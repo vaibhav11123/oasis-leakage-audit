@@ -5,8 +5,8 @@
 | her item | where it is answered | note |
 | --- | --- | --- |
 | task 1, leakage and evaluation audit | sections 1 and 2 | the count that needs no model, Table 1, the cancellation, the sweep |
-| task 2, slice position | the nine-page record, section 7 | not in this shorter document; accuracy by position for both splits, attribution named as not done |
-| task 3, shortcut and confound probing | the record, section 7, and section 4 here | masking and mean intensity sit inside the magnitude and equivalence work under other names; head position is untested |
+| task 2, slice position | the nine-page record, section 7 | accuracy and linear attribution reported there; no CNN saliency map because weights are not held |
+| task 3, shortcut and confound probing | the record, section 7, and section 4 here | masking and mean intensity here; head position and extent tested in the record |
 | the write-up | this document | |
 | the repository, with reproduction instructions | the record, section 6, and the repository README | what ships, what does not, how to rebuild each table |
 | the AI-use note | the note on how this was produced, in the record | names the case where the tool was wrong: balanced accuracy claimed stable across model class, withdrawn on four readouts |

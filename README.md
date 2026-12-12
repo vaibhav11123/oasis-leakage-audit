@@ -47,6 +47,8 @@ and it exits non-zero when the split puts the same person or acquisition on both
 
 | her item | where it is answered | note |
 | --- | --- | --- |
+| task 2, slice position | `docs/writeup.md`, section 7 | Accuracy by slice position for both splits. The linear arm reports logit-contribution mass of 0.089 to 0.108 across slice deciles and leave-one-position-out sensitivity capped at 0.0015. No CNN saliency map: the weights are not held. |
+| task 3, shortcut and confound probing | `docs/writeup.md`, sections 4 and 7 | Masking and mean intensity are covered. Head position and extent were tested: 0.35 to 0.42 balanced accuracy against 0.25 chance, with the splits differing by 0.004. |
 | the AI-use note | the AI use section above, and section 6 of the record | names three cases where the tool was wrong and the checks that caught each |
 
 ## What the paper found
