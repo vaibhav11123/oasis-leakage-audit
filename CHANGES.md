@@ -2124,3 +2124,11 @@ rows are M01-M10 and P01-P19, and nothing in this tree re-renders them.
 `docs/pipeline.md` is refreshed to the canonical table: 181 rows, 99 `regenerated`,
 53 `quoted`, 9 `derived`, 7 `cohort`, 2 `summary`, 2 `scope`, 8 `citation`, 1
 `unsupported`, and its header no longer places the claim table at the root.
+
+The delivered native-voxel magnitude package states OAS1_0354's intensity span as "about
+5.9 percent of the 12-bit range (raw maximum roughly 240 of 4095)". Measured on the same 61
+planes the peak is 448, which is 10.9 percent, and nothing in this tree accounts for 240.
+No shipped document outside that package quotes it: the write-up, both claim tables and the
+figure captions carry no 5.9 percent and no 240 for this subject. `raw_magnitude/RUN.md` and
+the docstring of its `code/probe_rule_0354.py` keep the figure as delivered, so 5.9 percent
+should not be quoted out of this repository until that run is re-measured.
