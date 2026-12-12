@@ -880,3 +880,59 @@ unchanged.
 discs alone cannot rebuild Table 2; it now also records that the mirror route has been taken,
 naming `feat.py` and `exp2.py` and the three rows it reproduces.
 
+## 36. Table 2 and the identity work as their own experiment directory
+
+`experiments/14_table2_and_identity/` holds two delivered packages, kept in the folders
+they arrived in, with their separation intact: `table2_oasis/` is a regeneration and
+`identity_oasis/` is a regeneration of the delivered 06 protocol plus a reconstruction of
+I01-I05. The directory README states which is which before anything else, because the two
+kinds of result must not be read as one.
+
+**Table 2.** Ten of the twelve cells are adoption shares and all ten reproduce to three
+decimals from the mirror's own volumes; the MLP's control-adjusted movement comes back at
++0.954 [+0.927, +0.979] against a published +0.935 [+0.903, +0.962], each estimate inside
+the other's interval. T04 therefore stays `quoted`, and the claim table says so.
+
+**Identity.** The delivered 06 protocol reproduces cell for cell: 204/205 on four readouts,
+32/205 on 5-NN, the single failure 0330 matching 0345 with its own identity ranked 110th,
+and the deranged control at 0/205. I01-I05 are a reconstruction with a 40-cell sweep of the
+four undocumented choices, and no cell of it reaches the published pattern, so those rows
+are uncheckable from the record rather than contradicted.
+
+**The claim table revision that came with them** changes five notes and nothing else: I01
+to I05 now carry the sweep's verdict, the row count is unchanged at 129, and the split is
+unchanged at 60 regenerated and 51 quoted. `docs/claim-table.md` is regenerated from the
+CSV by the same mapping as before, and the delivered rendered page was checked against it
+byte for byte before that.
+
+**One disagreement between the two delivered things, flagged and not edited.** The I03 and
+I04 notes say the brain-only mask "moves nothing beyond about 0.02 either way". That is
+true of the one-scan gallery cells and false of the four-scan cells, where the shipped
+`identity_sweep.csv` puts the same comparison at 0.12 for 1-NN and 0.23 for the MLP, making
+the mask the largest single lever there. The directory README states the numbers the CSV
+supports and names the mismatch; the note itself is delivered text and is left as it
+arrived. The same README corrects nothing else in the package's prose.
+
+**The N32 check ships.** `table2_oasis/n32_check.py` execs `exp2.py` unmodified and prints
+the untouched-group movement under the unrelated-swap arm for the main run and its positive
+control, which is the one-command answer to the contradiction entry 34 records. Its
+docstring predates that entry: it calls what it prints "the quantity definitions.md names
+for the untouched subjects", and `definitions.md` now names four untouched-group quantities.
+What the script prints is the unrelated-arm term, the control subtracted from spillover, not
+spillover and not the fifth column. The directory README says so in the same place a reader
+meets the script, and the script's own prose is unedited.
+
+**Path normalisation.** Eleven substitutions, all of them a path literal and nothing else,
+recorded in `runs/path-normalisation.tsv`: `feat.py` and `exp2.py` in
+`table2_oasis/regenerate.sh`; the run root, the `exp2.py` source and the output path in
+`n32_check.py`; the run, panel and manifest paths in `identity_2afc.py` and
+`identity_sweep.py`; and the panel default in `identity_oasis/regenerate.sh`. Three new
+directories join the one data root, listed in `src/oasis_audit/paths.py` and `README.md`:
+`<root>/official_mlp` (the 205-panel array, built by 11), `<root>/table2` and
+`<root>/identity`.
+
+**Nothing per-person ships, and none was delivered.** The run folders behind both packages
+hold `scores_per_subject.csv`, `label_swaps.csv`, `split_manifest.csv`, the 796 panel
+feature arrays and the 160 reliability arrays; none of those is in the tree, each folder's
+`checksums.sha256` names only what shipped, and `docs/withheld.md` carries the statement.
+

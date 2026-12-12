@@ -7,15 +7,21 @@ __pycache__/
 .venv/
 .DS_Store
 
-# data root, if someone points OASIS_AUDIT_DATA_ROOT at the repository
-data/
-predictions/
-kaggle/
-oasis_release/
-wrong_label/
-crossover/
-dallas/
-onharmony/
+# data root, if someone points OASIS_AUDIT_DATA_ROOT at the repository.
+# Anchored to the repository root: a bare name would also match a run folder's own
+# subdirectory, which is how 14_table2_and_identity/table2_oasis/wrong_label/out/ first
+# went missing from a commit.
+/data/
+/predictions/
+/kaggle/
+/oasis_release/
+/wrong_label/
+/crossover/
+/dallas/
+/onharmony/
+/official_mlp/
+/table2/
+/identity/
 
 # local paper rebuilds from `make paper`; the committed docs/paper.pdf is not one of these
 # derived arrays and figures

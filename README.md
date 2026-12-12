@@ -79,6 +79,9 @@ The layout under it, one directory per experiment that needs working files:
     <root>/crossover          the crossover run's 24^3 volumes and outputs
     <root>/dallas             ds004856 volumes, blocks, features, outputs
     <root>/onharmony          ds004712 images, features, outputs
+    <root>/official_mlp       the 205-panel feature array and cohort, built by 11
+    <root>/table2             the Table 2 re-run's sessions, volumes, features, outputs
+    <root>/identity           the identity protocol's panel run, reliability features, outputs
 
 ## The tree
 
@@ -113,6 +116,7 @@ against the paper's own names for the table, figure or sentence.
 | `11_official_mlp_rebuild` | section 2, the official-release arm, rebuilt | O01-O05 | no: needs the twelve discs and the workbook (account) |
 | `12_routeA_predictive` | section 4, the pre-registered magnitude test | F01-F10 | no: needs the twelve discs and two inputs that cannot ship |
 | `13_dallas_rerun` | section 5, the second cohort, re-run | D01-D21 | yes: ds004856 is CC0 and public |
+| `14_table2_and_identity` | section 3 Table 2 and the section 5 identity paragraph, checked | T01-T04, I01-I05 | yes: the Hugging Face mirror is public and ungated |
 
 ## What `make` does
 

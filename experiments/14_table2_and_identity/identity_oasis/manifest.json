@@ -1,0 +1,133 @@
+{
+ "run": "identity reconstruction 2026-12-12",
+ "date": "2026-12-12",
+ "kind": "reconstruction for I01-I05; regeneration for the delivered 06 protocol",
+ "delivered_06": {
+  "script": "experiments/06_identity_205_and_audit/scripts/experiment.py unmodified",
+  "probe_mpr2_pooled": {
+   "1nn": 204,
+   "centroid": 204,
+   "logistic": 204,
+   "mlp": 204,
+   "5nn": 32,
+   "5nn_dw": 204,
+   "n": 205
+  },
+  "single_failure": "0330 -> 0345, own rank 110",
+  "deranged_control": "0 of 205, seeds 2000-2004"
+ },
+ "reconstruction": {
+  "design": "2AFC, own vs one competitor per person, 20 trials per seed",
+  "seeds": "0-24",
+  "space": "mean-norm+log1p; z-score and PCA(min(120,rows-1)) on gallery rows",
+  "readouts": "1nn, centroid, logistic(C=1,max_iter=2000), MLP(256,alpha=1e-3,max_iter=800)",
+  "controls": "withheld (matched stranger gallery), deranged (permuted gallery labels)",
+  "summary": {
+   "observed": {
+    "1nn": {
+     "mean": 0.732,
+     "min": 0.5,
+     "max": 0.85,
+     "sd": 0.09000000000000001,
+     "seeds": 25
+    },
+    "centroid": {
+     "mean": 0.8519999999999999,
+     "min": 0.7,
+     "max": 0.95,
+     "sd": 0.06689544080129828,
+     "seeds": 25
+    },
+    "logistic": {
+     "mean": 0.8519999999999999,
+     "min": 0.7,
+     "max": 0.95,
+     "sd": 0.06689544080129828,
+     "seeds": 25
+    },
+    "mlp": {
+     "mean": 0.688,
+     "min": 0.45,
+     "max": 0.85,
+     "sd": 0.09604686356149272,
+     "seeds": 25
+    }
+   },
+   "withheld": {
+    "1nn": {
+     "mean": 0.5160000000000001,
+     "min": 0.45,
+     "max": 0.55,
+     "sd": 0.031358146203711315,
+     "seeds": 25
+    },
+    "centroid": {
+     "mean": 0.128,
+     "min": 0.0,
+     "max": 0.2,
+     "sd": 0.061373175465073225,
+     "seeds": 25
+    },
+    "logistic": {
+     "mean": 0.33399999999999996,
+     "min": 0.25,
+     "max": 0.4,
+     "sd": 0.045000000000000005,
+     "seeds": 25
+    },
+    "mlp": {
+     "mean": 0.068,
+     "min": 0.0,
+     "max": 0.15,
+     "sd": 0.040517485937144056,
+     "seeds": 25
+    }
+   },
+   "deranged": {
+    "1nn": {
+     "mean": 0.512,
+     "min": 0.25,
+     "max": 0.65,
+     "sd": 0.09495613022162742,
+     "seeds": 25
+    },
+    "centroid": {
+     "mean": 0.512,
+     "min": 0.3,
+     "max": 0.65,
+     "sd": 0.09712534856222312,
+     "seeds": 25
+    },
+    "logistic": {
+     "mean": 0.512,
+     "min": 0.3,
+     "max": 0.65,
+     "sd": 0.09712534856222312,
+     "seeds": 25
+    },
+    "mlp": {
+     "mean": 0.47600000000000003,
+     "min": 0.3,
+     "max": 0.7,
+     "sd": 0.08431093246627826,
+     "seeds": 25
+    }
+   },
+   "cp_one_sided_95_lower_20of20": 0.8608916593317348
+  }
+ },
+ "inputs": {
+  "mirror": "https://huggingface.co/datasets/ProbioticFarmer/oasis-1-lab-processed",
+  "manifest_sha256": "968d85744a634a2f3e77fa7d37a83469800a65a3980e33c71000179866d944ff",
+  "rel_volumes": [
+   "b316270d233f505a0c2626d5affc8031249eb355cb276cf8abf2cc459cfdea25",
+   160
+  ],
+  "feat_rel": [
+   "c35469342b6c66f0d45d171260832d0766f069d9bfd24dc62d6725946d07a318",
+   160
+  ],
+  "panel_feat_sha256": "95b2ac16a3e701c0ea93d8d4ae2534fff64f050996bc3f3d19a47f92cfb4aa9a"
+ },
+ "container_check": "max abs difference 0 against feat.dat row 0 acq 0"
+}

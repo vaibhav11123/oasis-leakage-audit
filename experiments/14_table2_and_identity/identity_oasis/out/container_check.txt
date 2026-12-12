@@ -1,0 +1,1 @@
+OAS1_0001_MR1_mpr-1_anon.nii.gz through feat_nifti.py vs disc-built feat.dat[0,0]: max abs diff 0, identical True
