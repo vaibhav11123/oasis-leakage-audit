@@ -1,0 +1,19 @@
+{
+  "experiment": "07_dallas",
+  "paper": "section 5, the second cohort",
+  "claim_rows": "D01-D21",
+  "input": "OpenNeuro ds004856, the Dallas Lifespan Brain Study, CC0 and public, no account",
+  "input_hash": "code/mkmanifest.py writes a per-volume sha256 manifest behind the QC gate; checksums.sha256 names 55 files from the run folder",
+  "sampling_rule": "162 cognitively normal people aged 60 to 89 at wave 1, MMSE 26 or above; sessions from two waves, T1 and T2 arms",
+  "split_construction": "the frozen protocol in SPEC.md and SPEC_T2.md; identity arms use leave-one-session-out galleries",
+  "split_seed": "25 shuffled-label seeds, 1000 to 1024, in both exp_e3.py and the T2 arms",
+  "fold_population": "per-person galleries across sessions; no cross-validation folds",
+  "model": "PCA random_state 0, MLP random_state 0 with hidden 256, alpha 1e-3 and max_iter 800, logistic C=1.0 with max_iter 2000",
+  "init_seed": "MLP random_state 0, PCA random_state 0, shuffled-label seeds 1000 to 1024",
+  "training_budget": "MLP max_iter 800; logistic max_iter 2000",
+  "aggregation_rule": "one gallery set against one probe per person per arm",
+  "evaluation_level": "subject level",
+  "metric_definitions": "identification rate and its person-level bootstrap interval; shuffled-label and derangement controls; the QC gate that excludes volumes",
+  "bootstrap_seed": "7, 5,000 person-level resamples",
+  "artefact": "claim_table.csv rows D01-D21; results/ holds per-person ranks, per-seed control rows and the aggregate JSON"
+}

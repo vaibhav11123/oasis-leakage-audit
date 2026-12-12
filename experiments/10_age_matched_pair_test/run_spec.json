@@ -1,0 +1,22 @@
+{
+  "experiment": "10_age_matched_pair_test",
+  "paper": "the matched-pair reconciliation in section 5",
+  "claim_rows": "none by design",
+  "input": "the pair universe from the OASIS-1 clinical table and the per-subject score export for the linear and CNN arms",
+  "input_hash": {
+    "unrecorded": true,
+    "note": "the per-subject score export is not shipped; the scripts read it from the data root and the README names the file"
+  },
+  "sampling_rule": "235 CDR-labelled subjects for the demographic ceiling; exact-age and exact-sex pairs (192), the disjoint maximum matching (56), and the 138 pairs that survive the export intersection",
+  "split_construction": "no folds: within-pair comparisons and leave-one-out for the demographic classifier",
+  "split_seed": "20261212 for every permutation and bootstrap",
+  "fold_population": "no folds; leave-one-out for the demographics-only classifier",
+  "model": "linear arm and CNN arm scores from the export; nWBV, eTIV and age as the comparators; a leave-one-out age-and-sex classifier for the demographic ceiling",
+  "init_seed": "not applicable: nothing is fitted beyond the leave-one-out classifier, which has no random initialisation",
+  "training_budget": "not applicable: no iterative training",
+  "aggregation_rule": "per pair: whether the impaired member ranks higher, then averaged over pairs",
+  "evaluation_level": "pair level, reported at subject level",
+  "metric_definitions": "within-pair rank agreement with a Clopper-Pearson interval, a within-pair permutation p and a cluster bootstrap over healthy subjects; exact McNemar on the same pairs",
+  "bootstrap_seed": "20261212; 5,000 permutation and 2,000 cluster-bootstrap draws in 01, 20,000 and 20,000 in 03, 5,000 bootstrap draws in 02",
+  "artefact": "no claim row by design; pair_stats.json, pair_table.csv, model_pair_stats.json and pair_table_scores.csv"
+}

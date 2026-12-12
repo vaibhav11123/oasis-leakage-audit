@@ -1,0 +1,22 @@
+{
+  "experiment": "08_onharmony",
+  "paper": "not in the paper",
+  "claim_rows": "none",
+  "input": "OpenNeuro ds004712, ON-Harmony: 20 participants, 165 T1w sessions, 8 scanner codes at 5 sites and 3 vendors, CC0",
+  "input_hash": "inputs_sha256.txt, shipped with the run",
+  "sampling_rule": "every session in the release; leave-one-scanner-out identification",
+  "split_construction": "leave-one-scanner-out: the gallery excludes the probe's scanner, so the match has to travel across scanners",
+  "split_seed": "25 shuffled-label seeds per ordered scanner pair, recorded individually",
+  "fold_population": "one hold-out per scanner, not k-fold",
+  "model": "1-NN primary, with 5-NN, nearest centroid, logistic and MLP as secondary readouts; PCA random_state 0 and MLP random_state per seed",
+  "init_seed": "MLP random_state per seed; PCA random_state 0; shuffled-label seeds recorded individually",
+  "training_budget": {
+    "unrecorded": true,
+    "note": "the run's own README_onharmony.md is the authority; no epoch budget is restated here"
+  },
+  "aggregation_rule": "one probe session against a gallery that excludes its scanner",
+  "evaluation_level": "session level within participant, reported at subject level for identification",
+  "metric_definitions": "cross-scanner 1-NN identification against chance 0.050; same-scanner reference; the paired drop; shuffled-label and derangement controls; Clopper-Pearson and bootstrap intervals",
+  "bootstrap_seed": "7, 10,000 draws",
+  "artefact": "no claim row; the run's numbers are in README_onharmony.md and the aggregate JSON under the run folder"
+}

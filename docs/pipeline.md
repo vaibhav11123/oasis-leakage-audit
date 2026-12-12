@@ -47,6 +47,21 @@ files that cannot ship under the data use agreement, and each directory's README
 a reader has to restore to re-run it.
 `scripts/check_coverage.py` fails if a number in the write-up appears in no row.
 
+## The construction record
+
+Every experiment directory carries `run_spec.json`: input and its hash, sampling rule, split
+construction and seed, fold population, model and init seed, training budget, aggregation
+rule, evaluation level, metric definitions, bootstrap seed, and the artefact that carries the
+numbers. The field list is the one the paper's construction record names, so the two can be
+read side by side.
+
+A field either carries a value or says `unrecorded` with a note naming what the
+reconstruction found. The second form is not a gap left open by accident: it is the honest
+state of an arm whose original construction is not documented, and it is what the CNN arm
+says about the choices under review. `scripts/check_run_specs.py` runs inside `make check`
+and fails on a directory with no spec, a field that is missing, or a field that is empty,
+so the gap cannot reappear quietly.
+
 ## What is not here, and why
 
 - **No images, no subject identifiers, no per-subject predictions.** OASIS-1 is

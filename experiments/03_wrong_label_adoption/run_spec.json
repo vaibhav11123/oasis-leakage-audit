@@ -1,0 +1,22 @@
+{
+  "experiment": "03_wrong_label_adoption",
+  "paper": "section 3 and Table 2",
+  "claim_rows": "T01-T04, N14-N22, N26, N32, N33, N37-N39",
+  "input": "the 205-panel features under the wrong_label data root; the run's own files are scores_per_subject.csv, split_manifest.csv and label_swaps.csv",
+  "input_hash": {
+    "unrecorded": true,
+    "note": "no input hash was recorded for this run; panel_definition.md and definitions.md fix the panel and the quantities, and the delivered scores_per_subject.csv carries the per-subject scores"
+  },
+  "sampling_rule": "205 documented subjects reduced to 70 matched pairs, 65 targeted and 75 untouched (panel_definition.md); pairs are same sex and nearest age, greedy over the minority class",
+  "split_construction": "no cross-person fold split: each readout is fitted on a person's two training acquisitions and scored on the held-out acquisition; the five arms differ in which label the training acquisitions carry",
+  "split_seed": "0, 1 and 2, the three seeds the arm was run over",
+  "fold_population": "no folds: per-person fit against a held-out acquisition",
+  "model": "1-NN, 5-NN, nearest centroid, logistic and MLP; the MLP uses 64 principal components, 400 Adam epochs, learning rate 1e-2 and L2 1e-3 as written in exp2.py",
+  "init_seed": "MLP readout over seeds 0, 1 and 2; mlp_seeds.py runs five seeds for the seed range behind the MLP row",
+  "training_budget": "400 Adam epochs, 64 principal components",
+  "aggregation_rule": "movement is the mean per-subject signed score movement toward the wrong label minus the same quantity under an equal-count unrelated swap",
+  "evaluation_level": "subject level",
+  "metric_definitions": "adoption share per readout; paired bootstrap over the 70 pairs; exact McNemar where quoted",
+  "bootstrap_seed": "5, 2,000 draws",
+  "artefact": "claim_table.csv rows T01-T04, N14-N22, N26, N32, N33, N37-N39; results_final.json and scores_per_subject.csv, neither shipped"
+}

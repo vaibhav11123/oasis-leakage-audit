@@ -591,3 +591,27 @@ failed to reproduce, or as replaced. `README.md`, `docs/pipeline.md`,
 same thing they said at the last commit, that the arm was run earlier, its per-slice
 predictions were not retained, and those cells are quoted. Nothing needed putting back.
 
+## 26. A machine-readable construction record per experiment, and a check that keeps it
+
+Each of the twelve experiment directories now carries `run_spec.json`: the same fields the
+paper's construction record names, so a reader can rebuild an arm and land on the same cells
+without asking anyone. Input and its hash, sampling rule, split construction and seed, fold
+population, model and init seed, training budget, aggregation rule, evaluation level, metric
+definitions, bootstrap seed, and the artefact that carries the numbers, plus the paper
+section and claim rows the directory serves.
+
+Where the original construction is not documented, the field says `unrecorded` and names what
+the reconstruction found. Eleven fields across the twelve specs are in that state, and the
+list is short enough to read: `03`'s input hash, `04`'s init seed and training budget, `05`'s
+input hash, `06`'s training budget, `08`'s training budget, `09`'s input hash, `10`'s input
+hash, and `02`'s model, init seed and training budget. `02` is the CNN arm: its construction
+is being swept on four choices, so the spec does not restate them and the note says the sweep
+will decide whether the README's account is the construction. No number moved.
+
+`scripts/check_run_specs.py` is wired into `make check` and fails on an experiment directory
+with no spec, a missing field, an empty field, or an `unrecorded` field with no note. Checked
+against a temporary tree rather than asserted: a copy with an empty `split_seed` and a
+directory with no spec produced exit 1 naming both, and the real tree produces exit 0 with
+the eleven unrecorded fields listed by name. `docs/pipeline.md` has a section on the record
+and `README.md`'s `make check` line and start-here table both mention it.
+
