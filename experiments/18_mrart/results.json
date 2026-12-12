@@ -55,6 +55,20 @@
    ]
   }
  },
+ "graded": {
+  "n": 140,
+  "hm1_rate": 0.14285714285714285,
+  "hm2_rate": 0.12142857142857143,
+  "hm2_below_hm1": 16,
+  "hm2_above_hm1": 13,
+  "identical": 111,
+  "mean_extra_drop_points": 2.142857142857143,
+  "ci_points": [
+   -5.0,
+   9.285714285714286
+  ],
+  "reading": "HM2 recovery below HM1 recovery per person; a positive number means HM2 is worse on that person"
+ },
  "rows": [
   {
    "person": "sub-000103",

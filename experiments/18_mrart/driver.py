@@ -255,6 +255,24 @@ def score():
                             both=both, stand_only=stand_only, condition_only=cond_only, neither=neither,
                             drop_points=float(np.mean(d) * 100), ci_points=[lo * 100, hi * 100])
 
+    # The graded comparison, on the people who have both motion conditions. The second
+    # addendum fixes this on the 140 with both, because HM1 and HM2 are 141 and 147 over
+    # disjoint missing sets and comparing the two aggregate drops would confound the
+    # condition with who is in each panel.
+    both_people = [p for p in panel if "headmotion1" in by_person[p] and "headmotion2" in by_person[p]]
+    c1 = {p: next(x["correct_knn1"] for x in rows if x["person"] == p and x["condition"] == "headmotion1") for p in both_people}
+    c2 = {p: next(x["correct_knn1"] for x in rows if x["person"] == p and x["condition"] == "headmotion2") for p in both_people}
+    hm2_below = sum(1 for p in both_people if c2[p] < c1[p])
+    opposite = sum(1 for p in both_people if c2[p] > c1[p])
+    identical = sum(1 for p in both_people if c2[p] == c1[p])
+    diff = [c1[p] - c2[p] for p in both_people]
+    glo, ghi = boot_mean(diff)
+    graded = dict(n=len(both_people), hm1_rate=float(np.mean([c1[p] for p in both_people])),
+                  hm2_rate=float(np.mean([c2[p] for p in both_people])),
+                  hm2_below_hm1=hm2_below, hm2_above_hm1=opposite, identical=identical,
+                  mean_extra_drop_points=float(np.mean(diff) * 100), ci_points=[glo * 100, ghi * 100],
+                  reading="HM2 recovery below HM1 recovery per person; a positive number means HM2 is worse on that person")
+
     out = dict(
         panel=dict(participants=len(panel),
                    volumes=len(keys),
@@ -266,6 +284,7 @@ def score():
         rates={c: dict(knn1=rate(c), knn5=rate(c, "correct_knn5"), centroid=rate(c, "correct_centroid"))
                for c in CONDITIONS},
         paired=paired,
+        graded=graded,
         rows=rows,
     )
     os.makedirs(HERE, exist_ok=True)
