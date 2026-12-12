@@ -747,3 +747,26 @@ the release's raw volumes plane for plane. The directory's README states both, a
 `12`'s run spec names both packages in its `input` and `artefact` fields, so the construction
 record covers the raw run without a second spec file.
 
+## 32. The Hugging Face mirror, checked instead of assumed
+
+`docs/data-availability.md` said the mirror the wrong-label pipeline reads was unverified
+and that it needed an account, on the strength of the brief the page was written from. Both
+were wrong. The page now carries what the endpoints return:
+
+- `GET huggingface.co/api/datasets/ProbioticFarmer/oasis-1-lab-processed` gives
+  `private: false`, `gated: false`, `disabled: false`, so the files download over plain
+  HTTPS with no token and no account.
+- `metadata/sessions.parquet` hashes to
+  `968d85744a634a2f3e77fa7d37a83469800a65a3980e33c71000179866d944ff`, downloaded and
+  hashed here rather than taken on trust, and the datasets server reports the sessions
+  config as 436 rows and 29 columns including `cdr`, `age`, `sex`, `n_raw_mprage_scans`,
+  `raw_mprage_paths` and `is_test_retest_rescan`.
+- The audit's 205-panel subset is 205 sessions and 796 raw volumes.
+- The volumes are the release's volumes: the identity work's validated chain, run on one of
+  them, reproduces the disc-built feature array at maximum absolute difference zero.
+
+What stays open is narrower than before: the card's tag is `license: other` and names no
+terms, so the OASIS-1 agreement is the only licence this page can point at, and per-volume
+hashes were never written down. The "two of these need an account" sentence is corrected to
+one, and the row in the dataset table now reads verified rather than unverified.
+
