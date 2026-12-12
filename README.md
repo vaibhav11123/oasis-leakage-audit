@@ -81,7 +81,7 @@ The layout under it, one directory per experiment that needs working files:
 ## The tree
 
     README.md  LICENSE  CITATION.cff  requirements.txt  Makefile  CHANGES.md
-    claim_table.csv              106 rows: every number, its cohort, denominator, interval, source
+    claim_table.csv              108 rows: every number, its cohort, denominator, interval, source
     docs/                        paper.md, paper.pdf, claim-table.md, withheld.md,
                                  claim-check.md, input-schema.md, results.md, pipeline.md,
                                  data-availability.md, figures/, pre-registration/
