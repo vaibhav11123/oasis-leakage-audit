@@ -1,0 +1,23 @@
+# Commands run, in order. Times IST, 2026-12-12. Rerun box: 1 vCPU, 2 GB RAM, no GPU.
+# Every command below is reproduced by regenerate.sh; this file is the record of the
+# order actually used, including how many resumable passes each extract script took.
+07:21  unpack oasis-leakage-audit-7ce7b25 (zip comment: 7ce7b2555489b7c6f7bbdf436220199b617c871f)
+07:21  curl https://s3.amazonaws.com/openneuro.org/ds004856/participants.tsv
+         sha256 d739c81d5728d2f2968f30dfcaeef1320f1f3d435f2c42ea26be2286ca239c75, 463 subjects
+07:21  S3 ListObjectsV2 prefix=ds004856/ (30 pages) -> keys.tsv
+         29,008 keys, 242,606,671,436 bytes, 967 T1w, 968 T2w; sha256 c7f789a2d31851dbaa96a1c0422caaa127069177fac3b24fada8916c4bded56d
+07:22  code/mklist.py -> need.txt, 412 T1w (162 wave1, 162 wave2, 88 wave3)
+07:22  T2 list built by the same rule -> need_t2.txt, 248 T2w (162 wave1, 86 wave3)
+07:22  curl -P 12 all 660 volumes, 5.0 GB, 90 s
+07:25  sha256 of all 660 -> inputs_sha256.txt; sha256 of that file cb0c17533627c73681b5ce59f6a41b15f672ee4533090504efa3eff9fdae6d72
+07:25  code/extract1.py x4 passes (each self-limited to 95 s) -> 412 blocks of (44,52,44)
+07:32  code/extract2.py x4 passes -> 412 refined volumes, work/template.npy
+07:38  code/mkmanifest.py -> work/manifest.csv, 412 rows
+07:38  code/prep.py -> work/Z.npy 412x120, evr 0.9337, 162 people, 88 with wave 3, 0 QC exclusions
+07:38  code/exp_e1e2.py ; code/exp_e5.py
+07:38  code/exp_e3.py w1w2 (56 s) ; 07:39 code/exp_e3.py w1w3 (35 s)
+07:40  code/extract1_t2.py x3 passes -> 248 T2 blocks
+07:44  code/extract2_t2.py x3 passes -> 248 refined T2 volumes, work/template_t2.npy
+07:48  code/mkmanifest_t2.py -> work/manifest_t2.csv, 248 rows (162 wave1, 86 wave3, 0 excluded)
+07:48  code/prep_t2.py -> T1 transform replay max|diff| 2.384e-06; arm 2 spaces; arm 1 at 85 components
+07:48  code/exp_t2.py arm2 (53 s) ; 07:49 code/exp_t2.py arm1 ; code/matched.py

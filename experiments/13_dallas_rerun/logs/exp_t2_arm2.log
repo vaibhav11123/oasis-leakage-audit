@@ -1,0 +1,25 @@
+=== ARM 2 readout 2P (T1 gallery wave1 vs T2 query wave1) ===
+arm2_2P N=162 rank1 10/162 = 0.0617 [0.030,0.111] chance 0.0062 medrank 60 top10 32
+   centroid  0.0556 [0.026,0.103]
+   logreg    0.0617 [0.030,0.111]
+   knn1      0.0556 [0.026,0.103]
+   knn5      0.0309 [0.010,0.071]
+   mlp       0.0432 [0.018,0.087]
+   shuffled centroid  A 0.518 B 0.491 D 0.492
+   shuffled logreg    A 0.513 B 0.489 D 0.503
+   shuffled knn1      A 0.516 B 0.486 D 0.495
+   shuffled knn5      A 0.518 B 0.486 D 0.484
+   shuffled mlp       A 0.514 B 0.487 D 0.495
+=== ARM 2 readout 2S (T1 gallery wave1 vs T2 query wave1) ===
+arm2_2S N=162 rank1 9/162 = 0.0556 [0.026,0.103] chance 0.0062 medrank 50 top10 36
+   centroid  0.0370 [0.014,0.079]
+   logreg    0.0494 [0.022,0.095]
+   knn1      0.0370 [0.014,0.079]
+   knn5      0.0247 [0.007,0.062]
+   mlp       0.0556 [0.026,0.103]
+   shuffled centroid  A 0.524 B 0.479 D 0.499
+   shuffled logreg    A 0.514 B 0.479 D 0.497
+   shuffled knn1      A 0.519 B 0.495 D 0.500
+   shuffled knn5      A 0.511 B 0.500 D 0.500
+   shuffled mlp       A 0.524 B 0.478 D 0.498
+done arm2

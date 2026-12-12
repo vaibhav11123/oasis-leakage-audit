@@ -40,6 +40,8 @@ EXPERIMENTS = [
      ["oasis_release/oasis_cs.xlsx", "oasis_release/disc1"]),
     ("12_routeA_predictive", "section 4, the pre-registered magnitude test",
      ["oasis_release/disc1", "crossover/vol"]),
+    ("13_dallas_rerun", "section 5, the second cohort, re-run",
+     ["dallas/ds004856"]),
 ]
 
 

@@ -1,0 +1,13 @@
+w1w2 N=162 rank1 49 (0.3025) CP[0.233,0.379] median rank 6  0.3s
+w1w2   centroid  acc 0.1975 [0.139,0.267]  0.0s
+w1w2   logreg    acc 0.3210 [0.250,0.399]  0.0s
+w1w2   knn1      acc 0.1975 [0.139,0.267]  0.0s
+w1w2   knn5      acc 0.1049 [0.062,0.163]  0.0s
+w1w2   mlp       acc 0.3148 [0.244,0.392]  0.4s
+w1w3 N=88 rank1 29 (0.3295) CP[0.233,0.438] median rank 9  0.0s
+w1w3   centroid  acc 0.2273 [0.145,0.329]  0.0s
+w1w3   logreg    acc 0.3182 [0.223,0.426]  0.0s
+w1w3   knn1      acc 0.2273 [0.145,0.329]  0.0s
+w1w3   knn5      acc 0.0682 [0.025,0.143]  0.0s
+w1w3   mlp       acc 0.3182 [0.223,0.426]  0.2s
+done

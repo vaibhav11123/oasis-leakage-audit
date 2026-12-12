@@ -1,0 +1,13 @@
+=== ARM 1 (T2 gallery wave1 vs T2 query wave3, eight years) ===
+arm1 N=86 rank1 35/86 = 0.4070 [0.302,0.518] chance 0.0116 medrank 2 top10 65
+   centroid  0.4070 [0.302,0.518]
+   logreg    0.4070 [0.302,0.518]
+   knn1      0.4070 [0.302,0.518]
+   knn5      0.1163 [0.057,0.203]
+   mlp       0.3953 [0.292,0.507]
+   shuffled centroid  A 0.656 B 0.493 D 0.501
+   shuffled logreg    A 0.656 B 0.491 D 0.494
+   shuffled knn1      A 0.690 B 0.499 D 0.496
+   shuffled knn5      A 0.623 B 0.479 D 0.507
+   shuffled mlp       A 0.666 B 0.491 D 0.499
+done arm1
