@@ -770,3 +770,22 @@ terms, so the OASIS-1 agreement is the only licence this page can point at, and 
 hashes were never written down. The "two of these need an account" sentence is corrected to
 one, and the row in the dataset table now reads verified rather than unverified.
 
+## 33. The two untouched-group quantities, named, and the identity that tells them apart
+
+`experiments/03_wrong_label_adoption/definitions.md` defined four quantities and neither of
+the two that can be computed on the 75 untouched subjects, which is how a column with no
+glossary entry came to be compared against a computation of something else. Both are now
+named there:
+
+- **untouched spillover movement**: mean over the 75 of `sign_i * (p_i(65-swap) - p_i(correct))`.
+  Movement caused in people whose own labels were left alone. This is Table 2's fifth column.
+- **untouched own-swap movement**: mean over the same 75 of `sign_i * (p_i(unrelated-swap) - p_i(correct))`.
+  The same people with their own labels flipped, because the unrelated-swap arm flips exactly
+  the untouched pool. Not a claim row.
+
+No number and no row changed. The section also records the check that decides which quantity a
+column is, because it needs nothing but the table: column four minus column five is the
+difference in differences, and the paper's five values (1.000, 0.926, 0.483, 0.491, 0.364)
+reproduce to the digit against the published columns. N32 stays as it is until the re-run's
+owner prints both quantities from its saved predictions.
+
