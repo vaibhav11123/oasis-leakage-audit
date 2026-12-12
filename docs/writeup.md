@@ -130,6 +130,16 @@ of its own, because the only control in the design is the 65-flip unrelated swap
 are indicative rather than like-for-like. The person-specific quantity needs no control and
 is the primary statement; the adjusted one is the secondary reading.
 
+**What a fresh run reproduces, and what it does not.** A rerun of the same protocol against the
+mirror's own volumes reproduces the adoption cells to three decimals on all four learned
+readouts, 0.9846, 0.7385, 0.8000 and 0.7538, with their untouched cells matching too, and 1-NN
+at 1.000 and 0.000. The movement carries less well. That package reports one movement row, the
+MLP's, at +0.954 against the +0.935 above, 0.019 higher with intervals that overlap, so the
+point estimate moves and the reading does not. The other three movements, +0.417, +0.406 and
++0.391, have no counterpart there at all, because the package reports a single movement row,
+so those three stand on the earlier run alone and a reader who re-runs this will find exactly
+that.
+
 Table 2. Wrong-label adoption on the held-out acquisition, per readout: the share of
 subjects whose frozen scan is assigned the wrong class, targeted against untouched, then
 the targeted group's control-adjusted movement toward the wrong label, with its bootstrap
@@ -188,7 +198,10 @@ saturates, the training-half movement becomes near-constant, the slope explodes,
 R squared runs from minus 41 to minus 240,000 across the six brain-interior cells. The magnitude hypothesis fails on
 every representation that can be tested, and two post-hoc accounts of the same variation had
 already failed out of sample: the near-tie rule scored 0.693 against a 0.707 majority
-baseline, and the low-confidence rule 0.721 against 0.707.
+baseline, and the low-confidence rule 0.721 against 0.707. Those two accuracies are marked
+unsupported in the claim table, because nothing in this repository or in its delivered
+packages computes either rule or contains those values: they are carried from the earlier
+run, and the rules are named here without the standing of a delivered result.
 
 The mechanism is worth more than the failure, because it explains all three. The movement is
 fit-dependent rather than a person-level quantity: on the full-frame arms, mean movement among
@@ -242,9 +255,10 @@ bound clears the tolerance by three thousandths and should not carry the claim a
 representation also carries an acquisition-level brightness and contrast factor that per-feature
 standardisation does not cancel, since it standardises each feature across subjects: per-slice
 maxima on OAS1_0354 run 221 to 255 with only 11 to 13 of 61 slices pinned at 255, ruling out both a
-single global map and a per-slice max-to-255 rule, and the native-RAW rebuild is separately
-confirming the same thing from the release side, though that confirmation is not yet in the
-record. So its transfer figure carries a session-level intensity signature and its
+single global map and a per-slice max-to-255 rule. A native-RAW rebuild would confirm the same
+thing from the release side, and it has not run: it needs the OASIS-1 release under a data use
+request and the volume shards built from it, neither of which is held here. The signature
+therefore rests on the within-release analysis above, not on that arm. So its transfer figure carries a session-level intensity signature and its
 identity cue is not purely anatomical, a second reason brain-interior is primary; that arm shares
 the scaling, so the two stay comparable. Not quantified, because its size has not been measured. The
 sigma-0 AUROC here, 0.758, is not to be differenced against 0.777 on the narrower panel,
@@ -432,4 +446,6 @@ assistant working from my direction, and every number here is regenerated from s
 process produced errors a check caught and reading did not: an early version claimed balanced
 accuracy was stable across model class, and four readouts gave a spread that withdrew the claim.
 Which cells regenerate is listed per arm in the claim table, one row per number with the run that
-carries it.
+carries it and a provenance field saying where each artefact lives: 38 rows name a path in the
+repository, 69 a run package that ships with it, 44 a run nobody has re-run here, and one names
+nothing at all. The field is machine-checked, so a row that points nowhere stops the build.

@@ -1757,3 +1757,37 @@ README now carries one: the four arms' intervals with their exact bounds, the bo
 and the fact that recomputing needs `predictions.csv` from the archive, so a reader can check the
 interval against the log line but cannot rebuild it from the shipped files alone. `08_onharmony`'s
 README already named `analysis.log` line 6 for the same interval.
+
+## 55. The paper he is holding, and the census its note quotes
+
+`docs/` replaced from the write-up agent's package at its commit 0e8f681: `writeup.md` and
+`writeup.pdf`. The package's `build.py` and `style.css` arrived byte-identical to the tree's, so
+the only files that changed are the paper and its built copy.
+
+The PDF is the one built from that markdown, checked rather than assumed: rebuilt from the
+delivered markdown with the command the package documents and the rendered text came back
+identical, seven pages both, and `make paper` reproduces it again. The canonical rule is now in
+the README in full: the markdown is what the paper says, the PDF is rebuilt from it, and a PDF
+newer than its markdown means the markdown is stale, not the PDF.
+
+What the newer paper carries that the tree's copy did not: the ON-Harmony external-site result in
+section 5 with its three limits and the vendor structure; the paragraph in section 3 on what a
+fresh run reproduces, adoption to three decimals, the one movement row 0.019 higher with
+overlapping intervals, and the other three with no counterpart; section 6's sweep sentence
+naming two constructions at or above the published gap; sigma as a limit rather than a fitted
+value and the native-RAW rebuild as a conditional with its blocker; and Table 1's corrected
+grouped balanced-accuracy intervals.
+
+Its production note also counts the table's provenance split, and that count was stale by the
+five rows this batch moved, then unbacked: `make check` failed on 67 with no row behind it. The
+delivered sentence said 34 path, 67 archive, 49 unverified, one nothing. Counted, the table is 38
+path, 69 archive, 44 unverified and one nothing, over 152 rows including the row that counts
+them. So the sentence now says that, and the count has a row of its own, N42, on the same terms
+as N29's reconciliation count, which is what the coverage check was asking for. The sentence is
+the author's and the numbers in it are this table's; it is reported rather than quietly absorbed,
+because the write-up agent should see that his note moved under him.
+
+One weakness the episode exposes: `scripts/check_coverage.py` compares whole numeric tokens, so
+34 and 49 had passed for months because other rows happen to contain them as values. That is
+luck, not coverage. The census row makes this sentence honest; the general point is worth a
+stricter check than a token lookup, and that is a bigger change than this commit.
