@@ -54,6 +54,7 @@ experiments/05_magnitude/measures.py	'/tmp/oas	6
 experiments/05_magnitude/analyse.py	'/tmp/oas	3
 experiments/05_magnitude/analyse.py	'/downloads/wrong-label/export	1
 experiments/05_magnitude/graded.py	'/tmp/oas	4
+experiments/05_magnitude/held_out_graded.py	'/tmp/oas	1
 experiments/06_identity_205_and_audit/audit/audit1_measure.py	'/downloads	3
 experiments/06_identity_205_and_audit/audit/audit1_summary.py	'/downloads	1
 experiments/06_identity_205_and_audit/audit/audit1_features_nz.py	'/downloads	2
