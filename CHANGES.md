@@ -2107,3 +2107,20 @@ the data root, and the subtitle should then read "205 subjects at CDR 0 or 0.5".
 `fig3_wrong_label` in the same sweep is blocked for a second reason: the script formats
 N17's full-precision 0.7385 as 0.739 where the table and the paper quote 0.738, so the
 redraw would move a number as well as the label.
+
+`fig3_wrong_label.py` now reproduces its own committed image. Two defects stood in the
+way: it formatted N17's full-precision 0.7385 as 0.739 where the table quotes 0.738, and
+it read N16's movement with a bare `float()` that the note now appended to that cell
+broke, so the script could not run at all. It rounds the way the table quotes, half to
+even on the decimal string, and takes the leading number of a cell that carries a note.
+Regenerated into a scratch directory it is pixel-identical to the committed PNG, zero of
+1,153,489 pixels differing, and its SVG differs only in matplotlib's generated clip ids.
+The image itself is not replaced.
+
+`docs/claim-table.md` and `claims/claim_table.md` now open with a note: each is a 152-row
+render of the root table deleted above, the canonical table has 181 rows, the 29 missing
+rows are M01-M10 and P01-P19, and nothing in this tree re-renders them.
+
+`docs/pipeline.md` is refreshed to the canonical table: 181 rows, 99 `regenerated`,
+53 `quoted`, 9 `derived`, 7 `cohort`, 2 `summary`, 2 `scope`, 8 `citation`, 1
+`unsupported`, and its header no longer places the claim table at the root.

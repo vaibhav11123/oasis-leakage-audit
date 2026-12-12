@@ -15,6 +15,7 @@ import argparse
 import csv
 import os
 import re
+from decimal import Decimal, ROUND_HALF_EVEN
 import sys
 
 import matplotlib.pyplot as plt
@@ -32,10 +33,18 @@ def load(root):
         return {r["claim_id"]: r for r in csv.DictReader(fh)}
 
 
+def q3(x):
+    """Three decimals as the table quotes them: N17 is 0.7385, quoted as 0.738."""
+    return str(Decimal(str(x)).quantize(Decimal("0.001"), rounding=ROUND_HALF_EVEN))
+
+
 def parse_row(row):
     """estimate is "adoption targeted / adoption untouched / movement"."""
     parts = [p.strip() for p in row["estimate"].split("/")]
-    adopt_t, adopt_u, move = float(parts[0]), float(parts[1]), float(parts[2])
+    adopt_t, adopt_u = float(parts[0]), float(parts[1])
+    # A quoted row may carry a note after its movement value; the value is the
+    # leading number.
+    move = float(re.match(r"[-+]?\d+\.\d+", parts[2]).group(0))
     m = re.findall(r"[-+]?\d+\.\d+", row["interval"])
     lo, hi = (float(m[0]), float(m[1])) if len(m) >= 2 else (move, move)
     return adopt_t, adopt_u, move, lo, hi
@@ -80,7 +89,7 @@ def arms(ax, claims):
              sub=[f"{n_targ} of the {n_eval} evaluation subjects take their partner's class",
                   "the partner keeps its own label: 65 labels change, not the 130 a two-way exchange would"],
              lab="the partner's class", edge=S.REF,
-             out=[(f"→ adopts the wrong label · adoption {a_1nn:.3f} (1-NN) to {a_cen:.3f} "
+             out=[(f"→ adopts the wrong label · adoption {q3(a_1nn)} (1-NN) to {q3(a_cen)} "
                    f"(centroid) on the {n_targ} targeted", S.REF)]),
         dict(y=3.22, title="3 · unrelated-person swap, the control",
              sub=[f"{n_donor} unpaired controls' labels flipped, no evaluation subject touched"],
@@ -141,7 +150,7 @@ def forest(ax, claims):
                 va="center", fontweight="bold")
         ax.text(1.05, y + 0.18, f"{move:+.3f}  [{lo:+.3f}, {hi:+.3f}]", fontsize=6.6,
                 color=S.INK, ha="left", va="center")
-        ax.text(1.05, y - 0.12, f"adoption {adopt_t:.3f} / {adopt_u:.3f}", fontsize=6.2,
+        ax.text(1.05, y - 0.12, f"adoption {q3(adopt_t)} / {q3(adopt_u)}", fontsize=6.2,
                 color=S.MUTED, ha="left", va="center")
 
     ax.axvline(0, color=S.INK, linewidth=0.9)
