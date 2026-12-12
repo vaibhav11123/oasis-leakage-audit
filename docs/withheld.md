@@ -97,6 +97,26 @@ archived transcript rather than delivered. Those four rows are `regenerated` all
 because the shipped outputs reproduce them on the same zip across 30 fits; what is
 reconstructed there is the code, not the numbers.
 
+## The wrong-label transfer rows, and the 0.019 miss
+
+The rerun against the public mirror (`archive:table2_oasis_2026-12-12`) settles half of this
+group and the split is worth stating plainly, because it is a discrepancy and not a bookkeeping
+gap.
+
+Every adoption cell reproduces to three decimals: 0.9846, 0.7385, 0.8000 and 0.7538 on the
+targeted side, 0.0400, 0.2000, 0.2133 and 0.2267 on the untouched. The MLP's control-adjusted
+movement does not: the published value is +0.935 [+0.901, +0.963] and the rerun's corresponding
+cell, `positive_control/mlp/diff`, is +0.954 [+0.927, +0.979], which is 0.019 higher with
+overlapping intervals. The other three movements, +0.417, +0.406 and +0.391, have no counterpart
+in that package at all: it reports one movement row, the MLP's. So N16 is settled on adoption and
+not on movement, N17 to N19 are settled on adoption and neither confirmed nor contradicted on
+movement, and N38 reproduces two cells (5-NN 0.375 and nearest centroid 0.441) with the rest
+having no column in the file. N39 has no counterpart anywhere in it.
+
+N20 is the other kind of gap: the pre-registration that fixes the ten-point threshold was never
+saved, so the threshold is stated in the paper and in the table with no document behind it in
+this repository or in any archive held here.
+
 ## What regenerates, per arm
 
 This is the list the paper's production note points at. One line per arm, in the order the

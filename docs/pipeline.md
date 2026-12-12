@@ -147,6 +147,11 @@ for the CNN.
 
 ## Tree
 
+This is the original pipeline's layout, as it was delivered. The layout of the repository
+that actually ships is in the root `README.md`; the two differ in where the claim table and
+the provenance records live, and in one results directory being committed. Where they differ,
+the root README is the one to read.
+
 ```
 README.md                  this file
 data/README.md             input schema, what is excluded, how the splits are built
@@ -154,7 +159,9 @@ claims/claim_table.csv     71 rows: cohort, outcome, denominator, estimate, inte
 claims/withheld.md         what is contested or withdrawn, and why it is not reported
 provenance/*.json          one record per result: command, seed, input hashes, script version
 scripts/                   pipeline (see above)
-results/                   outputs; regenerated, not committed
+results/                   outputs, not committed, with one exception:
+                           experiments/16_cnn_reconstruction_sweep/results/ is committed,
+                           because the paper says the sweep ships here and C08-C12 cite it
 ```
 
 ## Environment
