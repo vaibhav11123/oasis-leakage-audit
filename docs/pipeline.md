@@ -1,3 +1,8 @@
+*This is the write-up agent's own README, as delivered, and it describes the
+`scripts/` layout it shipped with. In this repository those files live together in
+`experiments/01_four_cells/`, and the claim table is at the root; the tree at the top
+of `README.md` is the current one.*
+
 # OASIS-1 slice leakage: does a metric still show it when a CNN does not?
 
 One command reproduces Table 1 and Figure 1:
