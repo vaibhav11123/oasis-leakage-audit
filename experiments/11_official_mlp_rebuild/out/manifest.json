@@ -1,0 +1,91 @@
+{
+ "run": "official_mlp_2026-12-12 rebuild",
+ "built": "2026-12-12",
+ "panel": {
+  "sessions_on_disk": 436,
+  "documented": 235,
+  "cohort": 205,
+  "cdr0": 135,
+  "cdr05": 70,
+  "acquisitions_per_subject": {
+   "4": 178,
+   "3": 27
+  },
+  "samples": 793,
+  "sample_prior_impaired": 0.34047919293820933,
+  "subject_prior_impaired": 0.34146341463414637
+ },
+ "splits": {
+  "folds": 5,
+  "seed": 20261212,
+  "slice_random_max_subjects_shared_fold_train": 127,
+  "patient_grouped_max_subjects_shared_fold_train": 0,
+  "patient_grouped_fold_sizes": {
+   "0": 161,
+   "1": 156,
+   "2": 160,
+   "3": 160,
+   "4": 156
+  },
+  "slice_random_fold_sizes": {
+   "0": 131,
+   "1": 169,
+   "2": 165,
+   "3": 166,
+   "4": 162
+  }
+ },
+ "recipe": {
+  "features": "06/scripts/features.py: Analyze 7.5 header, 99.5th pct of positive voxels, 8x8x8 block mean -> 32x32x16 uint8",
+  "prep": "per-row mean normalisation + log1p; per-fold z-score and PCA(120, random_state=0) fitted on training rows only",
+  "model": "MLPClassifier(hidden_layer_sizes=(256,), alpha=1e-3, max_iter=800, random_state=1000)",
+  "aggregation": "mean of acquisition probabilities within subject, argmax at 0.5",
+  "metrics": "metrics.py conventions; intervals resample subjects, 2000 draws, seed 20261212"
+ },
+ "results": {
+  "splits": {
+   "slice_random": {
+    "n_subjects": 205,
+    "accuracy": 0.9951219512195122,
+    "recall_control": 1.0,
+    "recall_impaired": 0.9857142857142858,
+    "balanced_accuracy": 0.9928571428571429,
+    "accuracy_lo": 0.9853658536585366,
+    "accuracy_hi": 1.0,
+    "balanced_accuracy_lo": 0.9765531994047619,
+    "balanced_accuracy_hi": 1.0,
+    "n_samples": 793,
+    "sample_prior_impaired": 0.34047919293820933,
+    "subject_prior_impaired": 0.34146341463414637,
+    "sample_accuracy": 0.9911727616645649
+   },
+   "patient_grouped": {
+    "n_subjects": 205,
+    "accuracy": 0.6487804878048781,
+    "recall_control": 0.7925925925925926,
+    "recall_impaired": 0.37142857142857144,
+    "balanced_accuracy": 0.5820105820105821,
+    "accuracy_lo": 0.5804878048780487,
+    "accuracy_hi": 0.7121951219512195,
+    "balanced_accuracy_lo": 0.5165690053364461,
+    "balanced_accuracy_hi": 0.6484850268129949,
+    "n_samples": 793,
+    "sample_prior_impaired": 0.34047919293820933,
+    "subject_prior_impaired": 0.34146341463414637,
+    "sample_accuracy": 0.6469104665825978
+   }
+  },
+  "mcnemar": {
+   "discordant_naive_only": 71,
+   "discordant_grouped_only": 0,
+   "p_exact": 8.470329472543003e-22,
+   "delta_accuracy_points": 34.63414634146341,
+   "delta_balanced_points": 41.08465608465608
+  },
+  "n_subjects": 205,
+  "n_samples": 793,
+  "folds": 5,
+  "seed": 20261212,
+  "draws": 2000
+ }
+}

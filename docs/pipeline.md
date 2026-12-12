@@ -35,11 +35,14 @@ So whether a leaky benchmark looks inflated depends on the metric *and* on the
 model, and accuracy is the reading most likely to go blind. Table 1 is the four
 cells behind that; Figure 1 is the same thing as a picture, with paired intervals.
 
-Every number in the write-up has a row in `claims/claim_table.csv`, with its cohort,
+Every number in the write-up has a row in `claim_table.csv`, with its cohort,
 denominator, interval and source, and every row says what stands behind it:
-`regenerated` (a delivered file reproduces it, 18 rows), `quoted` (a run
-that is not in this repository, 41), `derived` (arithmetic over other rows,
-7), `cohort` (5) or `summary` (1).
+`regenerated` (a delivered file reproduces it, 27 rows), `quoted` (a run that is not in
+this repository, 81), `derived` (arithmetic over other rows, 9), `cohort` (6), `summary`
+(1), `scope` (1) or `citation` (1). For the official-release arm the delivered file is
+the run archive in `experiments/11_official_mlp_rebuild/`, not the repository's own
+output: its per-subject predictions cannot ship under the data use agreement, so what
+reproduces the number is that archive plus `regenerate.sh`.
 `scripts/check_coverage.py` fails if a number in the write-up appears in no row.
 
 ## What is not here, and why
@@ -48,8 +51,11 @@ that is not in this repository, 41), `derived` (arithmetic over other rows,
   under a data use agreement (non-commercial, no redistribution, request-based
   access). The Kaggle redistribution's Apache-2.0 label does not override it. See
   `data/README.md`.
-- **No retraining.** This repository starts from exported predictions. It does not
-  train a CNN and cannot: that needs the images and the GPU budget.
+- **No retraining of the CNN.** This repository starts from exported predictions. It does
+  not train a CNN and cannot: that needs the images and the GPU budget. The one training
+  run it does hold is `11_official_mlp_rebuild`, which rebuilds the official-release MLP
+  from the twelve discs; that run's README says plainly that the rebuild is not a
+  reproduction of the published arm.
 - **No ds004856 replication data.** The Dallas Lifespan Brain Study numbers in the
   write-up come from a separate cohort and a separate run, and no per-subject scores from
   it are shipped. Those rows are marked `quoted` in the claim table.
@@ -65,12 +71,13 @@ broken build. The unit tests run without any data: `make test`.
 
 ## What reproduces today
 
-Against the exports this project holds, all 18 rows marked `regenerated`
+Against the exports this project holds, all 27 rows marked `regenerated`
 reproduce: every cell the linear model contributes at both levels and both splits, the
-CNN's grouped cells, the McNemar of 36 against 0, both inflation figures (10.4 points of
-accuracy, 32.9 of balanced accuracy), and the export's own row counts, per-class recalls
-and bootstrap seed. The 41 `quoted` rows are not re-derivable here, and the
-7 `derived` rows are arithmetic over rows of either kind.
+CNN's grouped cells, the two held-out graded models, the McNemar of 36 against 0, both
+inflation figures (10.4 points of accuracy, 32.9 of balanced accuracy), the export's own
+row counts, per-class recalls and bootstrap seed, and the rebuilt official-release cells
+(O06-O12) from the run archive in `11_official_mlp_rebuild`. The 81 `quoted` rows are not
+re-derivable here, and the 9 `derived` rows are arithmetic over rows of either kind.
 
 The two that do not are the CNN's slice-random cells: that arm was run earlier and its
 per-slice predictions were not retained, so no delivered file carries the CNN scored under

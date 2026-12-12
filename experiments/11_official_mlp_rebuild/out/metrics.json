@@ -1,0 +1,46 @@
+{
+ "splits": {
+  "slice_random": {
+   "n_subjects": 205,
+   "accuracy": 0.9951219512195122,
+   "recall_control": 1.0,
+   "recall_impaired": 0.9857142857142858,
+   "balanced_accuracy": 0.9928571428571429,
+   "accuracy_lo": 0.9853658536585366,
+   "accuracy_hi": 1.0,
+   "balanced_accuracy_lo": 0.9765531994047619,
+   "balanced_accuracy_hi": 1.0,
+   "n_samples": 793,
+   "sample_prior_impaired": 0.34047919293820933,
+   "subject_prior_impaired": 0.34146341463414637,
+   "sample_accuracy": 0.9911727616645649
+  },
+  "patient_grouped": {
+   "n_subjects": 205,
+   "accuracy": 0.6487804878048781,
+   "recall_control": 0.7925925925925926,
+   "recall_impaired": 0.37142857142857144,
+   "balanced_accuracy": 0.5820105820105821,
+   "accuracy_lo": 0.5804878048780487,
+   "accuracy_hi": 0.7121951219512195,
+   "balanced_accuracy_lo": 0.5165690053364461,
+   "balanced_accuracy_hi": 0.6484850268129949,
+   "n_samples": 793,
+   "sample_prior_impaired": 0.34047919293820933,
+   "subject_prior_impaired": 0.34146341463414637,
+   "sample_accuracy": 0.6469104665825978
+  }
+ },
+ "mcnemar": {
+  "discordant_naive_only": 71,
+  "discordant_grouped_only": 0,
+  "p_exact": 8.470329472543003e-22,
+  "delta_accuracy_points": 34.63414634146341,
+  "delta_balanced_points": 41.08465608465608
+ },
+ "n_subjects": 205,
+ "n_samples": 793,
+ "folds": 5,
+ "seed": 20261212,
+ "draws": 2000
+}
