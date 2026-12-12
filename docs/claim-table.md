@@ -1,5 +1,10 @@
 # Claim table
 
+> Rendered from the 152-row `claim_table.csv` that stood in the repository root until
+> 2026-12-13 and has since been deleted. The canonical table is `claims/claim_table.csv`,
+> 181 rows; this render is 29 rows short, missing M01-M10 and P01-P19, and nothing in this
+> tree re-renders it.
+
 One row per number the write-up uses. `source_kind` says what stands behind it:
 
 - `regenerated` - a delivered file reproduces it.
