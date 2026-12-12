@@ -21,6 +21,28 @@ The layout is in `README.md`.
 | OpenNeuro ds004712 (ON-Harmony) | CC0 | 165 T1w volumes, 1.5 GB | `https://s3.amazonaws.com/openneuro.org/ds004712/`, DOI `10.18112/openneuro.ds004712.v2.0.1` | **no** | all 165 in `experiments/08_onharmony/inputs_sha256.txt`, shipped |
 | OASIS-1 clinical CSV, public mirror | the mirror repository's own licence; the content is the OASIS-1 clinical table, so the OASIS-1 agreement still applies to it | 436 rows, 416 subjects | `github.com/jddunn/dementia-progression-analysis/blob/master/oasis_cross-sectional.csv` | no | **not recorded**; 436 rows and the 416 / 100-impaired counts were checked against the release description |
 
+## Registered and pending, not shipped
+
+Two cohorts appear on the replication page's list of six and are not in the table above,
+because neither has been accessed and no byte of either is in this repository. They are
+recorded here so that the register is complete and so that a reader does not mistake their
+absence for an oversight.
+
+| dataset | what it is | access route | status | data held |
+| --- | --- | --- | --- | --- |
+| MIRIAD (Minimal Interval Resonance Imaging in Alzheimer's Disease) | longitudinal MRI cohort, the third-party cohort the replication page names | registration through the UCL site | registered, awaiting the site administrator's enablement: registration submitted 12 December 2026 at 06:29, email verified, and the data use agreement accepted with its five terms | **none**: no data access yet |
+| ADNI (Alzheimer's Disease Neuroimaging Initiative) | longitudinal cohort, the sixth name on that list | the ADNI application and data use agreement | **not filed**: this one needs the account holder to apply, and nothing has been submitted | **none**: no data access yet |
+
+A reader should conclude from these two rows that no data from either cohort has been accessed
+and that no number in the paper depends on either of them yet: they are named because the
+replication plan names them, not because anything here rests on them.
+
+Neither is a shipped dataset and neither has a licence recorded here, because no licence
+has been granted: an application that is pending is not a permission, and writing the terms
+of one as though it were would be the same error as quoting a number with no row behind it.
+When either is granted, the row moves into the table above with its licence, size and the
+sha256 of the bytes actually used.
+
 **One of these needs an account.** The OASIS-1 release does: the discs and the two
 workbooks require a data-use request to OASIS. The Hugging Face processed volumes do not,
 which was checked rather than assumed: `GET huggingface.co/api/datasets/ProbioticFarmer/oasis-1-lab-processed`

@@ -47,6 +47,15 @@ recovery rates down, not up).
 | quantity | value | 95% | n people | chance |
 |---|---|---|---|---|
 | cross-scanner 1-NN, 4 shared scanners | 0.529 | 0.429-0.629 (bootstrap) | 20 | 0.050 |
+
+The unrounded estimate and its bounds behind that row are committed, in the 2026-12-12 rerun
+that reproduced this table to the digit: `experiments/17_onharmony_cross_scanner/results.json`
+holds `X4.mean_rate` = 0.5291666666666667, and
+`experiments/17_onharmony_cross_scanner/analysis.log` line 6 prints the same estimate with
+`CI(0.4291666666666667, 0.6291666666666667)` and the mean rank of the true match, 3.46 of 20.
+The numbers in this table are that run's, so the table cites a file rather than restating a
+rounded figure; the pair readout in that directory is newer than this arm and is not what these
+cells come from.
 | cross-scanner 1-NN, phase A (6 scanners) | 0.477 | 0.397-0.553 | 10 | 0.100 |
 | cross-scanner 1-NN, phase B (6 scanners) | 0.557 | 0.467-0.643 | 10 | 0.100 |
 | same-scanner reference (9 repeat people) | 0.689 | 0.422-0.933 | 9 | 0.050 |

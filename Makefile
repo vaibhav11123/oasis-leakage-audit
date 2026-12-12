@@ -32,6 +32,7 @@ all: check test data-status
 # Fails the build on either check.
 check:
 	$(PYTHON) scripts/check_coverage.py
+	$(PYTHON) scripts/check_provenance.py
 	$(PYTHON) scripts/check_run_specs.py
 	$(PYTHON) scripts/verify_checksums.py
 

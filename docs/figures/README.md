@@ -9,23 +9,37 @@ README shows them. `fig_pos_curve` and `fig_pos_drift` are here as `.png` for
 `docs/pages/task2-slice-position.md`; their script, `fig_pos.py`, is the write-up agent's and is
 not in this tree either.
 
-Their drawing scripts are not in this tree. They are the write-up agent's, they run against its
-layout, and nothing here reproduces the images; what each one draws is stated on its own canvas
-and its footer names the claim rows and files the numbers were read from, so a reader can check
-every value against `claim_table.csv` even though the drawing cannot be repeated from this
-repository. That is the trade this directory makes, and it is the opposite of the rule below,
-which is why both are written down: a figure that is committed can drift from the code that drew
-it, so the four here are checked against the table by hand rather than regenerated.
+Their drawing scripts ship with them, one per directory, and `style.py` beside each because
+every script puts its own directory on `sys.path` before importing it. The copies of `style.py`
+are byte-identical; they are five copies of one module, not five modules.
+
+| visual | script | reads |
+| --- | --- | --- |
+| `fig1_split_and_cells` | `experiments/02_accuracy_cancellation/fig1_split_and_cells.py` | `claim_table.csv` rows L01-L04, L10, L11, C01-C07, N06 |
+| `fig2_sweep_accuracy` | `experiments/02_accuracy_cancellation/fig2_sweep.py` | `experiments/16_cnn_reconstruction_sweep/results/all_combinations.csv` |
+| `fig_leak_cells`, `fig_leak_row`, `fig_leak_undocumented` | `experiments/02_accuracy_cancellation/fig_leak.py` | `claim_table.csv`, the sweep's table and folds report |
+| `fig3_wrong_label` | `experiments/03_wrong_label_adoption/fig3_wrong_label.py` | `claim_table.csv` rows N14-N20, N32, N33 |
+| `fig_mech` | `experiments/03_wrong_label_adoption/fig_mech.py` | the mechanism page's rows |
+| `fig_provenance` | `experiments/03_wrong_label_adoption/fig_provenance.py` | `runs/provenance/`, `claim_table.csv` |
+| `vote_trace` (interactive) | `experiments/03_wrong_label_adoption/make_vote_trace.py` | `docs/interactive/vote_trace.json` |
+| `fig_shortcut_sheet`, `fig_shortcut_baselines` | `experiments/04_smoothing_tolerance/fig_shortcuts.py` | `claim_table.csv` rows V05, V06, N23, N24 |
+| `fig_pos_curve`, `fig_pos_drift` | `experiments/16_cnn_reconstruction_sweep/code/fig_pos.py` | `results/position_curve.csv` |
+
+`fig_pos.py` and `fig_shortcuts.py` were each run here: `fig_shortcuts.py` reproduces the
+delivered `fig_shortcut_baselines.png` byte for byte and draws the sheet that the task-three
+page refers to, which had not been delivered. The rest were placed as delivered and checked
+against the table rather than regenerated, and each canvas states on its face which rows it
+drew from.
 
 One path inside `fig2_sweep_accuracy`'s footer is the write-up agent's and not this tree's: it
 names `experiments/02_accuracy_cancellation/sweep/all_combinations.csv`, and in this repository
 the sweep's table is `experiments/16_cnn_reconstruction_sweep/results/all_combinations.csv`. The
-rows and the 51-row count are the same file's contents; only the path differs.
+rows and the 51-row count are the same file's contents; only the path differs, and the root
+README says so where the figure appears.
 
-Two companion panels the write-up agent's README block links to, `fig2_sweep_paired.png` and
-`fig2_sweep_balanced.png`, and the still `vote_trace_k1.png`, were not delivered with the rest
-and are not in this directory. The README says nothing about them until they arrive, rather than
-linking to files that do not exist.
+`fig2_sweep_paired.png`, `fig2_sweep_balanced.png` and `vote_trace_k1.png`, which the write-up
+agent's README block links to, were not delivered. The README says nothing about them until they
+arrive, rather than linking to files that do not exist.
 
 ## The paper's own figures, not committed
 

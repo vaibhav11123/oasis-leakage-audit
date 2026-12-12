@@ -1,0 +1,20 @@
+# Run packages that ship with this repository, one name per line.
+# The claim table's archive:<name> provenance must name one of these.
+# A name is the run's own name, not a directory; the directory holding it is given
+# in the comment above each entry so a reader can go and look.
+# experiments/16_cnn_reconstruction_sweep
+oasis-reconstruction-sweep
+# experiments/13_dallas_rerun
+dallas_rerun_2026-12-12
+# experiments/11_official_mlp_rebuild
+official_mlp_20261212
+# experiments/12_routeA_predictive
+routeA-predictive-20261212
+# experiments/15_routeA_smoothing
+routeA-smoothing-20261212
+# experiments/14_table2_and_identity
+table2_oasis_2026-12-12
+# experiments/09_exposure_control
+exposure_control_rebuild
+# experiments/17_onharmony_cross_scanner
+onh_run_20261212
