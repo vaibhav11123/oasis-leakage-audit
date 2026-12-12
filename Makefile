@@ -29,10 +29,15 @@ all: check test data-status
 	  echo "   Everything that does not need them has run. See docs/data-availability.md."; \
 	fi
 
-# Fails the build on either check.
+# Fails the build on any check. Both write-ups are coverage-checked, and the
+# census row the paper and the short paper both quote is checked by name, because
+# two of its four numbers also sit in unrelated rows and a stale census would pass
+# coverage on those.
 check:
 	$(PYTHON) scripts/check_coverage.py
+	$(PYTHON) scripts/check_coverage.py --writeup docs/writeup-short.md
 	$(PYTHON) scripts/check_provenance.py
+	$(PYTHON) scripts/check_census.py
 	$(PYTHON) scripts/check_run_specs.py
 	$(PYTHON) scripts/verify_checksums.py
 
@@ -61,19 +66,27 @@ figure:
 	  --predictions $(PRED_SUBJECT) --predictions $(PRED_SLICES) \
 	  --out $(OUT) --seed $(SEED) --draws $(DRAWS)
 
-# The paper as a PDF, from the same markdown the coverage check reads.
+# The papers as PDFs, from the same markdown the coverage check reads.
 #
-# docs/build.py turns docs/writeup.md into HTML and wkhtmltopdf prints it, which is the
-# route the committed docs/writeup.pdf was made by. A local re-render goes to docs/build/
-# so that running make can never change the document a reader compares against.
-paper: docs/build/writeup-rebuilt.pdf
+# docs/build.py takes the markdown's name as its argument and writes the matching HTML;
+# wkhtmltopdf prints it, which is the route the committed docs/writeup.pdf and
+# docs/writeup-short.pdf were made by. A local re-render goes to docs/build/ so that
+# running make can never change the document a reader compares against.
+paper: docs/build/writeup-rebuilt.pdf docs/build/writeup-short-rebuilt.pdf
 
 docs/build/writeup-rebuilt.pdf: docs/writeup.md docs/build.py docs/style.css
 	@mkdir -p docs/build
-	cd docs && python3 build.py && \
+	cd docs && python3 build.py writeup.md && \
 	  wkhtmltopdf --enable-local-file-access -q -s A4 -T 16 -B 16 -L 20 -R 20 \
 	    writeup.html ../docs/build/writeup-rebuilt.pdf
 	@rm -f docs/writeup.html
+
+docs/build/writeup-short-rebuilt.pdf: docs/writeup-short.md docs/build.py docs/style.css
+	@mkdir -p docs/build
+	cd docs && python3 build.py writeup-short.md && \
+	  wkhtmltopdf --enable-local-file-access -q -s A4 -T 16 -B 16 -L 20 -R 20 \
+	    writeup-short.html ../docs/build/writeup-short-rebuilt.pdf
+	@rm -f docs/writeup-short.html
 
 # Rewrite runs/checksums.sha256 after any change to a shipped file.
 checksums:
