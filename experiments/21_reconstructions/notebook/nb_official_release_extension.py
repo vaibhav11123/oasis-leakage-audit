@@ -14,7 +14,7 @@ Two substitutions have to be said out loud before any number here is read, becau
 the row is about the official OASIS-1 release and neither the release nor its
 pretrained instrument is reachable from this session:
 
-* the cohort. The official release is the twelve discs, 205 documented subjects,
+* the cohort. The official release is the twelve discs, 205 subjects at CDR 0 or 0.5,
   under a data use agreement that does not let us ship them. The images mounted in
   this notebook are the Kaggle JPEG export: a different cohort on a different
   pipeline. This script therefore measures the design on the export and says so in

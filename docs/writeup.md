@@ -124,8 +124,8 @@ The audit says the split hands the model the person. The next question is whethe
 label attached to that person travels with them, which is a different claim and a
 harder one to make.
 
- 205 documented subjects with at least three raw
-MPRAGE repeats, 135 at CDR 0 and 70 at CDR 0.5, give 70 disjoint same-sex nearest-age
+ 205 subjects at CDR 0 or 0.5, out of the 235 whose CDR is documented, and with at least
+three raw MPRAGE repeats, 135 at CDR 0 and 70 at CDR 0.5, give 70 disjoint same-sex nearest-age
 pairs. Training uses the first two repeats. The third is frozen: never trained on,
 never used to fit any transform, with every normalisation and projection fitted per
 arm on training data only. Three arms plus a control: the person's own acquisitions

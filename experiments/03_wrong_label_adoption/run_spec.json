@@ -7,7 +7,7 @@
     "unrecorded": true,
     "note": "no input hash was recorded for this run; panel_definition.md and definitions.md fix the panel and the quantities, and the delivered scores_per_subject.csv carries the per-subject scores"
   },
-  "sampling_rule": "205 documented subjects reduced to 70 matched pairs, 65 targeted and 75 untouched (panel_definition.md); pairs are same sex and nearest age, greedy over the minority class",
+  "sampling_rule": "205 subjects at CDR 0 or 0.5 reduced to 70 matched pairs, 65 targeted and 75 untouched (panel_definition.md); pairs are same sex and nearest age, greedy over the minority class",
   "split_construction": "no cross-person fold split: each readout is fitted on a person's two training acquisitions and scored on the held-out acquisition; the five arms differ in which label the training acquisitions carry",
   "split_seed": "0, 1 and 2, the three seeds the arm was run over",
   "fold_population": "no folds: per-person fit against a held-out acquisition",

@@ -401,7 +401,7 @@ the file that was sent.
 ## 19. The official-release arm, rebuilt
 
 A run arrived that closes one of the three declared gaps: `official_mlp_2026-12-12`,
-rebuilt on 2026-12-12 from the public release on the 205 documented subjects, because the
+rebuilt on 2026-12-12 from the public release on the 205 subjects at CDR 0 or 0.5, because the
 original arm's code was never delivered. It is in `experiments/11_official_mlp_rebuild/`
 with its own `README_RUN.md` exactly as delivered, the six scripts it runs
 (`train_mlp.py`, `regenerate.sh`, `fetch.sh`, `features_driver.sh`, and `clinical.py` and
@@ -1699,7 +1699,7 @@ between the two beyond the column itself.
 
 The first batch of the reproduction standard. C13 moves to `archive:oasis-reconstruction-sweep`,
 because the sweep it describes ships. N14, N21 and N28 move to paths, because the cohort and
-design counts they carry are written down in shipped files: 205 documented subjects to 70 pairs
+design counts they carry are written down in shipped files: 205 subjects at CDR 0 or 0.5 to 70 pairs
 with 65 targeted and 75 untouched in `experiments/03_wrong_label_adoption/run_spec.json` and
 `panel_definition.md`, and the CNN's 86,437 slices against the 22,672-slice sample in
 `experiments/02_accuracy_cancellation/run_spec.json`. Those four were a mislabel and three path
@@ -2066,3 +2066,14 @@ the rebuild run. Corrected the first band's displayed balanced accuracy to
 0.518, labelled band decisions as subject-level, and shipped the linear figure
 from the corrected paired columns. Added the native midpoint interpretation
 and aggregate provenance only; no person-level outputs ship.
+
+The independence audit corrected one denominator. The panel the binary and matched-pair
+arms rest on is 205 subjects at CDR 0 or 0.5, not "205 documented subjects": the release
+has 235 subjects with a documented CDR, 135 at 0, 70 at 0.5, 28 at 1.0 and 2 at 2.0, and
+181 blank. The phrase is corrected in the claim table's cohort column (13 rows; the
+denominator column is unchanged at 205 subjects), in section 3 of the write-up, in the
+interactive vote-trace page and its generator and data, in the 03 README and run spec, in
+the 06 README and the label-audit docstring, and in the two earlier sections of this file
+that carried it. Documents that arrived with the runs keep their own words
+(`panel_definition.md`, `definitions.md`, `11/README_RUN.md`, `06/README_identity-205.md`),
+and the frozen pre-registration is not edited at all.
