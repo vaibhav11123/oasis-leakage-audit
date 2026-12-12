@@ -1189,14 +1189,12 @@ documents changed. `RUNBOOK.md` still names `predictions/run1_slice_predictions.
 it describes the export; that path is now the archive's, and the new section in `README_RUN.md`
 says so.
 
-`regenerate.sh` has not been executed here and both the sweep README and this file say it
-plainly. It rebuilds every table in `results/` from the public Kaggle export and refuses any
-file whose sha256 is not `441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1c3ecec5c9b3d0`;
-there is no 1.3 GB export in this environment, Kaggle's download endpoint refuses anonymous
-requests from it, and the script is the run owner's, tested from an empty directory in the full
-package. The copy here differs only by dropping `manifest/` and the one line that referenced
-it. Re-scoring with `REFIT=0` needs the held arrays; the shipped `results/` tables are the ones
-the rows cite.
+`regenerate.sh` rebuilds every table in `results/` from the public Kaggle export and refuses
+any file whose sha256 is not `441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1c3ecec5c9b3d0`.
+The copy here differs from the run owner's by dropping `manifest/` and the one line that
+referenced it. When this section was first written the script had not been executed; it has
+been since, and section 44 records that run. Re-scoring with `REFIT=0` needs the held arrays;
+the shipped `results/` tables are the ones the rows cite.
 
 C08, C09, C10, C11 and C12 move from `quoted` to `regenerated`, each with the source now named
 as `results/all_combinations.csv` and a note saying when and on what evidence it moved. I
@@ -1225,3 +1223,48 @@ on A4, text box x 57.000 to 537.248, Table 1 carrying 0.277 [0.254, 0.303] and 0
 `make check` on the committed tree: 143 rows, 0 distinct numeric tokens with no row, every
 file verified against `runs/checksums.sha256`. `make test` passes. Both were re-run on a fresh
 extract of the commit.
+
+## 44. The sweep corrected to two constructions, and the script's own run
+
+The paper is the write-up agent's rebuild at its commit 073483a, and the claim table is the one
+delivered with it. Two things were wrong in what this repository said before, and both are his
+corrections rather than mine.
+
+The sweep README said exactly one construction reaches or exceeds the published balanced-accuracy
+inflation of 28.2 points. That was wrong: `results/all_combinations.csv` has two, both at
+capacity 16-32-64-128 with three epochs, mean softmax at 0.2858 with accuracy inflation 0.4495
+and mean logits at 0.3418 with accuracy inflation 0.4870, which is the largest accuracy
+inflation in the sweep. Both sit at grouped accuracy 0.4323, the sweep's minimum. The paper's
+construction record now says that, claim row C11's estimate now reads two and its note records
+that the earlier wording was wrong, and the reissued package README carries the correction and
+says so itself. The table arrived reworded, so nothing in this section is my wording of a
+number.
+
+`README_RUN.md` is the reissued copy, swapped whole, and then two tree-specific edits re-applied
+on top, because his copy is written for the full package and not for this repository. Those two
+edits are: the `predictions/` line is out of the "What is here" list, and the section on what is
+held in the run archive is back in, with the same two hashes. Everything else in that file is
+his text, including the two-construction paragraph and the provenance paragraph below. The
+boundary matters, so it is stated: his sentences and this repository's edits share one file, and
+this section is the record of which is which.
+
+The provenance paragraph in that file is his account of the run: `regenerate.sh` has since been
+run end to end from this subset, from an empty directory against the verified export, exit 0 in
+65.8 seconds, 51 rows rebuilt, subject-level maximum absolute difference 0.00e+00 against
+`results/all_combinations.csv`, and slice-level 3.00e-04, inside the documented float16
+tolerance.
+
+What is not yet in this commit, and is deliberately not claimed by it: the run's own stdout and
+the regenerated `run1_cells.json`, which together carry the quoted output and the note on why
+the two regenerated export hashes differ from the ones this tree holds. Those arrive next and
+will be recorded here in a following section. Until then this repository has the run owner's
+summary of the run and not the run's output, and it says so rather than implying the stronger
+thing.
+
+`docs/claim-table.md` is regenerated from the new `claim_table.csv` by the same render as
+before, checked the same way: the delivered pair regenerates byte-identically. The counts are
+unchanged at 74 regenerated, 43 quoted, 9 derived, 6 cohort, 1 summary, 2 scope and 8 citation,
+because C11 changed wording and not kind.
+
+`make check` on this tree: 143 rows, 0 distinct numeric tokens with no row, every file verified
+against `runs/checksums.sha256`. `make test` passes.
