@@ -2,14 +2,22 @@ BREAK3 = False
 BREAK5 = False
 CONSTRUCTION_WIDTHS = [10, 15, 12, 15, 12, 8, 16, 12]
 wide = False
+import html as html_lib
 import re, sys
 src = sys.argv[1] if len(sys.argv) > 1 else 'writeup.md'
 raw=open(src).read()
-if '`' in raw:
-    sys.exit(f'{src}: backticks are markdown code spans this build cannot render; they would print as characters in the PDF')
 md=raw.split('\n')
 html=['<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css"></head><body>']
 def inline(t):
+    # Render simple single-backtick spans without treating their contents as emphasis.
+    parts = re.split(r'(`[^`]+`)', t)
+    for i in range(1, len(parts), 2):
+        parts[i] = '<code>' + html_lib.escape(parts[i][1:-1]) + '</code>'
+    for i in range(0, len(parts), 2):
+        parts[i] = emphasis(parts[i])
+    return ''.join(parts)
+
+def emphasis(t):
     t=re.sub(r'\*\*(.+?)\*\*',r'<strong>\1</strong>',t)
     t=re.sub(r'(?<!\*)\*([^*]+?)\*(?!\*)',r'<em>\1</em>',t)
     return t

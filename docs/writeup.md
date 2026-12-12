@@ -551,8 +551,10 @@ give session, series and slice index, which is position within a series and not 
 anatomical level, and turning one into the other needs registration to a template. The claim
 this document can make is about positions in this export, not about ventricles.
 
-Figure 2 in the repository plots both curves with the paired difference and its interval, and
-results/slice_position.csv carries all 61 rows.
+The position figure in the repository, `docs/figures/fig_pos_curve.png`, shows the CNN
+reconstruction sweep's curve at the 16 sampled positions. Its source is
+`experiments/16_cnn_reconstruction_sweep/results/position_curve.csv`. For the linear arm's
+curve at all 61 positions and both splits, see `results/slice_position.csv`.
 
 ### Task 3, item by item
 

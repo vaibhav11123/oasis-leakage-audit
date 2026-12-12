@@ -28,6 +28,8 @@ SKIP_DIRS = {".git", ".venv", "results", "__pycache__"}
 SKIP_FILES = {"checksums.sha256", "writeup.pdf", "writeup-short.pdf",
               "writeup.html", "writeup-short.html", "predictions.csv"}
 SKIP_PREFIXES = ("docs/build/",)
+# Reviewed aggregate artifact; other files under results/ are still ignored.
+REQUIRED_AGGREGATES = ("results/slice_position.csv",)
 
 
 def sha256(path):
@@ -39,7 +41,7 @@ def sha256(path):
 
 
 def shipped():
-    out = []
+    out = list(REQUIRED_AGGREGATES)
     for base, dirs, files in os.walk(ROOT):
         dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS)
         for name in sorted(files):
