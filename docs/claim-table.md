@@ -7,6 +7,8 @@ One row per number the write-up uses. `source_kind` says what stands behind it:
 - `derived` - arithmetic over other rows, named in the row.
 - `cohort` - a count that defines a population.
 - `summary` - a count over this table.
+- `scope` - the reach of a claim, with no number of its own.
+- `citation` - a published source, checked against the publication itself.
 
 | id | where | cohort | outcome | estimate | interval | source | kind |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -42,8 +44,8 @@ One row per number the write-up uses. `source_kind` says what stands behind it:
 | T02 | 3 | Official OASIS-1 release, 205 documented subjects, 70 matched pairs, 65 targeted | wrong-label adoption, learned readouts, targeted | **0.738-0.985** | none reported | wrong_label_transfer_2026-12-12 | quoted |
 | T03 | 3 | Official OASIS-1 release, 205 documented subjects, 70 matched pairs, 65 targeted | wrong-label adoption, learned readouts, untouched | **0.040-0.227** | none reported | wrong_label_transfer_2026-12-12 | quoted |
 | T04 | 3 | Official OASIS-1 release, 205 documented subjects, 70 matched pairs, 65 targeted | control-adjusted movement toward the wrong label (targeted arm) | **+0.935** | +0.901 to +0.963 | wrong_label_transfer_2026-12-12 | quoted |
-| S01 | 4 | Official OASIS-1 release, 205 documented subjects, 70 matched pairs, 65 targeted | flip predicted by the signed similarity difference, held-out AUC | **0.815 and 0.792** | per fold, no interval | similarity_rule_2026-12-12 | regenerated |
-| S02 | 4 | Official OASIS-1 release, 205 documented subjects, 70 matched pairs, 65 targeted | flip predicted by the magnitude of the similarity gap, held-out AUC | **0.470 and 0.453** | per fold, no interval | similarity_rule_2026-12-12 | regenerated |
+| S01 | 4 | Official OASIS-1 release, 205 documented subjects, 70 matched pairs, 65 targeted | flip predicted by the signed similarity difference, held-out AUC | **0.815 and 0.792** | per fold, no interval | experiments/05_magnitude/held_out_graded.py | regenerated |
+| S02 | 4 | Official OASIS-1 release, 205 documented subjects, 70 matched pairs, 65 targeted | flip predicted by the magnitude of the similarity gap, held-out AUC | **0.470 and 0.453** | per fold, no interval | experiments/05_magnitude/held_out_graded.py | regenerated |
 | V01 | 4-5 | Official OASIS-1 release, 205 documented subjects, 70 matched pairs, 65 targeted | control-subtracted wrong-label transfer, full-frame logistic readout, baseline and after Gaussian smoothing at sigma 8 | **0.946 to 0.411** | none reported | crossover_2026-12-12 | quoted |
 | V02 | 4-5 | Official OASIS-1 release, 205 documented subjects, 70 matched pairs, 65 targeted | unseen-person AUC, smoothed against baseline | **0.830 vs 0.834** | none reported | representation_intervention_2026-12-12 | quoted |
 | V03 | 4-5 | Official OASIS-1 release, fixed representation, paired pre-registered test | unseen-person AUROC cost of Gaussian smoothing at sigma 4 | **minus 0.064 and minus 0.066** | both intervals exclude zero | crossover_2026-12-12 | quoted |

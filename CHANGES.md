@@ -535,3 +535,31 @@ Three corrections in the paper, and the tree follows rather than keeps the old w
 - The fitted-against-unseen sentence is scoped to the full-frame arms, 0.40 to 0.45 fitted
   against 0.05 to 0.25 unseen, because the interior arms sit higher on the fitted side.
 
+## 23. S01 and S02 checked against the script, not against a recollection
+
+The write-up agent labelled S01 and S02 `regenerated` against
+`experiments/05_magnitude/held_out_graded.py` on instruction rather than on evidence, because
+its copy of the tree has no `experiments/` directory. The label is correct, and here is the
+evidence rather than the assurance:
+
+    git show 5f74c48:experiments/05_magnitude/held_out_graded.py | sed -n '26,33p'
+
+shows the loop `for col in ['signed','gap']`, so one script fits and scores both models: the
+signed similarity difference (S01) and the magnitude of the gap (S02). Running it against a
+synthetic frame at a temporary data root, and deleting that root afterwards, prints both
+lines, which is the mechanical check that neither branch is dead:
+
+    signed  held-out brier 0.2471 / 0.2479   AUC 0.559 / 0.563   coef -0.2 / -0.3
+    gap     held-out brier 0.2547 / 0.2549   AUC 0.467 / 0.469   coef +0.3 / -0.3
+
+The synthetic numbers mean nothing; the two lines are the point. The real input,
+`measures_per_subject.csv`, is a per-subject file with the diagnosis on every row and is not
+in this repository, so the run cannot be repeated here from the shipped files, which is why
+the script's own docstring records what it reproduced when it was written.
+
+One wording defect is carried rather than fixed, because the table and its markdown mirror
+were committed as delivered: both rows' notes say "That script is not in my copy of the
+tree", which is true of the write-up agent's copy and false here. In this repository the
+script ships at `experiments/05_magnitude/held_out_graded.py`, and the row above is what
+verifies it. Say the word and the two notes can be reworded in one commit.
+
