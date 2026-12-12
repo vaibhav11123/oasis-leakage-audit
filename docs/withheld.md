@@ -120,10 +120,10 @@ paper's construction record gives them.
   and their intervals are quoted from the run, which is why the donor arm has no row here.
 - **Identity and OASIS.** Not in the delivered files, so quoted. The code ships in
   `06_identity_205_and_audit` and `07_dallas`; the input is an OASIS request.
-- **Dallas.** The re-run in `13_dallas_rerun` reproduces every row that was quoted, from the
-  CC0 release, and re-verifies from an empty data root. The rows are still `quoted` in
-  `claim_table.csv` until the revision that moves them arrives; this line will read
-  `regenerated` in the same commit as that table.
+- **Dallas.** Regenerated. The re-run in `13_dallas_rerun` reproduces all eighteen rows that
+  were quoted (D02-D12, D14-D18, D20, D21) from the CC0 release, and re-verifies from an
+  empty data root: all 660 volumes hash for hash and all 31 outputs bit for bit. D01 stays
+  `cohort`, D13 `scope` and D19 `citation`, none of which a rerun settles.
 - **Magnitude test.** Regenerates from the routeA package held outside this repository:
   `out/predictive.json` and `out/folds.csv` ship in `experiments/12_routeA_predictive/`,
   and `out/predictions_oos.csv` does not, because it carries the label on every row. F10 has
