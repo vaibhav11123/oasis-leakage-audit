@@ -11,7 +11,9 @@ Two canvases carry it. Both draw schematics, never a scan.
 
 `docs/figures/fig_pos_curve.png`. Left, the 16 sampled positions of one series as a
 schematic strip: JPEG indices 100 to 160, every fourth slice of the 61-slice span, with one
-position outlined. Right, accuracy at each of those positions under both splits.
+position outlined. Right, accuracy at each of those positions under both splits. The curve is
+the CNN reconstruction sweep's arm, from its 45,344-row per-slice export; the linear arm's
+61-position curve is `results/slice_position.csv`, a different curve with the same shape.
 
 | | accuracy, patient-grouped | accuracy, slice-random |
 | --- | --- | --- |
@@ -22,6 +24,12 @@ position outlined. Right, accuracy at each of those positions under both splits.
 Every position holds 1,417 slices from 347 subjects, so the comparison is like for like
 along the whole curve. The two curves share their shape: the position effect is not an
 artefact of one split.
+
+On the linear arm, whose export carries all 61 positions, the same cut gives 0.7869 to 0.8765
+slice-random and 0.7142 to 0.7735 grouped, peaking at 121 and 151, with the first eight
+positions averaging 0.8142 against 0.8562 for positions 115 to 152 on the slice-random
+split and 0.7217 against 0.7504 grouped; the early positions are the weakest there too, so
+the shape is a property of the export rather than of one arm.
 
 Set against the split's own movement on the same export, from `claim_table.csv` L10 and
 L11: 10.4 points of accuracy and 32.9 points of balanced accuracy. A reader who wants to

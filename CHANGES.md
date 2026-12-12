@@ -2045,3 +2045,8 @@ Verified the committed feature and label builders on Kaggle with the mounted dat
 pinned kernel. Reference digests are from the retained originals, measured independently
 before the rerun. The compact container matched exactly; the label arrays matched, but ZIP
 member ordering differs. Recorded both container digests and the matched array digests.
+
+Shipped the aggregate linear-arm position CSV and added it to the checksum
+manifest without tracking other generated results. Distinguished the linear
+61-position table from the CNN sweep's 16-position figure. The PDF renderer
+now handles inline Markdown code spans, so the artifact paths stay marked.
