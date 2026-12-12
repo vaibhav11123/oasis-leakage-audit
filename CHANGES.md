@@ -2056,3 +2056,7 @@ under mean-of-softmax aggregation. Updated P04 and the record against those
 columns, retained the original per-slice columns, and included the method notes
 in the checksum manifest. Clarified the limits of CNN saliency separately from
 the reported linear attribution.
+
+Added the delivered writer of the 17-column linear position table. The CSV
+and its notes are independently verified; a data rerun requires the exact
+delivered per-slice prediction export.
