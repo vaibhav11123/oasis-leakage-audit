@@ -132,7 +132,9 @@ reads**. The audit's own arms (06, and the audit itself) read the raw individual
 acquisitions out of the twelve OASIS-1 discs, which are Analyze `.img`/`.hdr` pairs. The
 wrong-label pipeline behind Table 2 reads NIfTI volumes: `feat.py` globs
 `$OASIS_AUDIT_DATA_ROOT/wrong_label/vol/*.nii.gz`, and those volumes are not in the discs.
-A reader who obtains the discs alone cannot rebuild the 16x32x32 features or Table 2.
+A reader who obtains the discs alone cannot rebuild the 16x32x32 features or Table 2. This
+mirror is the route that has been taken: the re-run behind T01 to T03 in the claim table
+reproduces all five readouts from these volumes with `feat.py` and `exp2.py` unmodified.
 
 Access, licence and hashes, checked rather than claimed:
 
