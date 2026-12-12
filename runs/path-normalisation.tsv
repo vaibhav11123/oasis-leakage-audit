@@ -99,3 +99,14 @@ experiments/10_age_matched_pair_test/04_paired_comparisons.py	"/tmp/oasis_cs.txt
 experiments/10_age_matched_pair_test/04_paired_comparisons.py	"/downloads/oasis_subject_scores_kaggle-9d892b4f.csv"	1
 experiments/10_age_matched_pair_test/05_age_share_and_cohort_composition.py	"/tmp/oasis_cs.txt"	1
 experiments/10_age_matched_pair_test/05_age_share_and_cohort_composition.py	"/downloads/oasis_subject_scores_kaggle-9d892b4f.csv"	1
+experiments/14_table2_and_identity/table2_oasis/regenerate.sh	/downloads/repo/oasis-leakage-audit/experiments/03_wrong_label_adoption/feat.py	1
+experiments/14_table2_and_identity/table2_oasis/regenerate.sh	/downloads/repo/oasis-leakage-audit/experiments/03_wrong_label_adoption/exp2.py	1
+experiments/14_table2_and_identity/table2_oasis/n32_check.py	'/downloads/runs/table2_oasis' (data root)	1
+experiments/14_table2_and_identity/table2_oasis/n32_check.py	/downloads/repo/oasis-leakage-audit/experiments/03_wrong_label_adoption/exp2.py	1
+experiments/14_table2_and_identity/table2_oasis/n32_check.py	/downloads/runs/table2_oasis/wrong_label/out/n32_two_runs.json	1
+experiments/14_table2_and_identity/identity_oasis/identity_2afc.py	/downloads/runs/exp06_identity	1
+experiments/14_table2_and_identity/identity_oasis/identity_2afc.py	/downloads/runs/official_mlp_20261212	1
+experiments/14_table2_and_identity/identity_oasis/identity_2afc.py	/downloads/runs/table2_oasis/sessions.parquet	1
+experiments/14_table2_and_identity/identity_oasis/identity_sweep.py	/downloads/runs/exp06_identity	1
+experiments/14_table2_and_identity/identity_oasis/identity_sweep.py	/downloads/runs/official_mlp_20261212	1
+experiments/14_table2_and_identity/identity_oasis/regenerate.sh	/downloads/runs/official_mlp_20261212	2

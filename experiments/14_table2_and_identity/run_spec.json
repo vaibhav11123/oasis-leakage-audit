@@ -1,0 +1,19 @@
+{
+  "experiment": "14_table2_and_identity",
+  "paper": "section 3 and Table 2; section 5 and the identity paragraph",
+  "claim_rows": "T01-T04 regenerated from the mirror, except T04 which stays quoted; I01-I05 a reconstruction, uncheckable from the record",
+  "input": "Hugging Face mirror ProbioticFarmer/oasis-1-lab-processed, public and ungated: 796 raw volumes for the 205 panel and 160 for the 40 reliability sessions, plus the 205-panel feature array that 11_official_mlp_rebuild builds",
+  "input_hash": "out/inputs.sha256 in each folder: sessions.parquet 968d85744a634a2f3e77fa7d37a83469800a65a3980e33c71000179866d944ff; 796 volumes 86c8406e5c130a19b13e221da545312a4a34864ac8b1d23bd383b7ba0cfcf5f5; 796 feature arrays 5ce7e6f34d9539514eba8cd99da0c7b268d1111404204bd06a0455557ae02bd3; panel feat.dat 95b2ac16a3e701c0ea93d8d4ae2534fff64f050996bc3f3d19a47f92cfb4aa9a",
+  "sampling_rule": "panel: 205 documented subjects reduced to 70 matched pairs, 65 targeted and 75 untouched (03's panel_definition.md). reliability: the 40 sessions flagged is_test_retest_rescan with four raw acquisitions in each of MR1 and MR2, ages 19-34, CDR blank",
+  "split_construction": "panel: train mpr-1 and mpr-2, evaluate the last raw repeat. reliability: gallery is all four MR1 acquisitions, probe is the MR2 mpr-1 acquisition, and each person gets one two-alternative trial against a competitor from a disjoint pairing",
+  "split_seed": "panel: default_rng(7).choice(pset, 65) for the targeted set; bootstrap default_rng(11), 2000 pair draws. reliability: seeds 0-24 for the reconstruction and 0-4 per cell for the sweep",
+  "fold_population": "no cross-validation folds in either arm: one held-out acquisition per panel subject, one held-out visit per reliability subject",
+  "model": "panel: 1-NN, 5-NN, nearest centroid, multinomial logistic and MLP (64 components, 400 Adam epochs, lr 1e-2, L2 1e-3), readout fits averaged over seeds 0, 1, 2. reliability: 1-NN, nearest centroid, multinomial logistic (C=1, max_iter 2000) and MLP (256 hidden, alpha 1e-3, max_iter 800), with PCA capped at min(120, gallery rows - 1)",
+  "init_seed": "panel: readout fits at seeds 0, 1 and 2. reliability: the trial seed drives the competitor pairing and the MLP initialisation; PCA random_state 0",
+  "training_budget": "panel: 400 Adam epochs for the MLP, logistic to convergence. reliability: MLP max_iter 800, logistic max_iter 2000",
+  "aggregation_rule": "panel: adoption is a share over subjects; movement is the mean per-subject signed score change toward the wrong label, minus the same quantity under the equal-count unrelated swap. reliability: hits over 20 trials per seed, then the mean over seeds",
+  "evaluation_level": "subject level in both arms: one held-out acquisition per person",
+  "metric_definitions": "adoption share; person-specific and control-adjusted movement with a 2000-draw pair bootstrap; identification accuracy with a Clopper-Pearson interval and chance 0.500 for the two-alternative task",
+  "bootstrap_seed": "panel: default_rng(11), 2000 pair resamples. reliability: no bootstrap, 25 seeds and a one-sided Clopper-Pearson bound instead",
+  "artefact": "claim_table.csv rows T01-T04 and I01-I05; table2_oasis/wrong_label/out/{results_final.json, n32_definitions.json, inputs.sha256} and identity_oasis/out/{results.csv, identity_2afc_summary.json, identity_2afc_rows.csv, identity_sweep.csv, container_check.txt, inputs.sha256}; per-subject arrays and per-person score files stay in the run folders and out of this tree"
+}

@@ -16,6 +16,9 @@ docs/data-availability.md:
     <root>/crossover          the crossover run's 24^3 volumes and outputs
     <root>/dallas             ds004856 volumes, blocks, features, outputs
     <root>/onharmony          ds004712 images, features, outputs
+    <root>/official_mlp       the 205-panel feature array and cohort, built by 11
+    <root>/table2             the Table 2 re-run's sessions, volumes, features, outputs
+    <root>/identity           the identity protocol's panel run, reliability features, outputs
 """
 import os
 

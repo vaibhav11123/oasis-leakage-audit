@@ -118,8 +118,14 @@ paper's construction record gives them.
   cannot be redistributed, and that directory's README says what a reader has to restore.
 - **Wrong-label transfer, Route A.** Not in the delivered files. The per-readout estimates
   and their intervals are quoted from the run, which is why the donor arm has no row here.
-- **Identity and OASIS.** Not in the delivered files, so quoted. The code ships in
-  `06_identity_205_and_audit` and `07_dallas`; the input is an OASIS request.
+- **Identity and OASIS.** Two different things, and they are no longer in the same
+  position. The delivered 06 protocol regenerates cell for cell: `14_table2_and_identity`
+  runs `experiment.py` unmodified on the panel array and lands on the documented values,
+  204/205 for four readouts and 32/205 for 5-NN. I01-I05 are a reconstruction, not a
+  regeneration: their code was never delivered and the record does not describe the
+  design, so a declared reading of it was run and the four undocumented choices were
+  swept. No cell of that 40-cell sweep reaches the published pattern, so the rows are
+  uncheckable from the record rather than contradicted, and they stay `quoted`.
 - **Dallas.** Regenerated. The re-run in `13_dallas_rerun` reproduces all eighteen rows that
   were quoted (D02-D12, D14-D18, D20, D21) from the CC0 release, and re-verifies from an
   empty data root: all 660 volumes hash for hash and all 31 outputs bit for bit. D01 stays
