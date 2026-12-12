@@ -23,7 +23,7 @@ Three things to know before reading further.
 
 1. **No data is here.** Not a volume, not a derived array, not a per-subject prediction.
    `docs/data-availability.md` names every dataset with its licence, size, sha256 and
-   how to obtain it, and says which two need an OASIS account.
+   how to obtain it, and says which of them need an account.
 2. **The code is as it ran.** The only edit is the data root, and `CHANGES.md` lists
    every substitution, file by file, with counts.
 3. **`claim_table.csv` is the map.** Every number in the paper has a row there, and the
@@ -99,7 +99,7 @@ against the paper's own names for the table, figure or sentence.
 | directory | paper | claim rows | runs without restricted data? |
 | --- | --- | --- | --- |
 | `01_four_cells` | Table 1, Figure 1, section 1 and 2 | L01-L11, C01-C07, N06-N09, N34 | no: needs the prediction exports |
-| `02_accuracy_cancellation` | section 2 | C01-C07, N09-N11 | no code delivered |
+| `02_accuracy_cancellation` | section 2 | C01-C07, N09-N11 | no code: half regenerates from 01, half is quoted |
 | `03_wrong_label_adoption` | section 3, Table 2 | T01-T04, N14-N22, N26, N32, N33, N37-N39 | no: needs the 205-panel features |
 | `04_smoothing_tolerance` | section 4, the pre-registered paired tests | V01-V06, N25, N40, N41 | no: needs the JPEG tree |
 | `05_magnitude` | section 4, the failed explanation | S01, S02, N23, N24, N38, N39 | no: needs the crossover scores |
@@ -107,7 +107,7 @@ against the paper's own names for the table, figure or sentence.
 | `07_dallas` | section 5, the second cohort | D01-D21 | yes: ds004856 is CC0 and public |
 | `08_onharmony` | not in the paper | none | yes: ds004712 is CC0 and public |
 | `09_exposure_control` | section 2, the matched-exposure control | E01-E04 | code reconstructed from a transcript, not re-run |
-| `10_age_matched_pair_test` | the matched-pair reconciliation in section 5 | none by design | no: needs the clinical table |
+| `10_age_matched_pair_test` | the matched-pair reconciliation in section 5 | none by design | no: needs the per-subject score export |
 
 ## What `make` does
 
