@@ -615,3 +615,38 @@ directory with no spec produced exit 1 naming both, and the real tree produces e
 the eleven unrecorded fields listed by name. `docs/pipeline.md` has a section on the record
 and `README.md`'s `make check` line and start-here table both mention it.
 
+## 27. The construction table's paper, the 129-row table, and the withheld page reconciled
+
+Four files arrived together and are committed together: the paper source and PDF at four
+pages with the construction table and the production note that points at the per-arm list;
+the 129-row claim table, up from 126 with X01, X02 and X03 for the bootstrap convention, the
+MLP hyperparameters and the alternative split seeds, all three `regenerated`; and the
+write-up agent's withheld page.
+
+The withheld page was merged rather than overwritten, because it is an earlier copy of the
+same document with the new section bolted on. Everything this tree already had is kept: the
+corrected restricted-cohort paragraph, the "code not delivered" section, the official-arm
+paragraph and the F10 bullet. Two lines in the new section were corrected against this
+tree's own evidence, and both are worth naming:
+
+- The delivered line pointed at `results/table1_four_cells.csv` for the linear arm. That path
+  does not exist here: `results/` is build output and is not tracked. The line now points at
+  `experiments/01_four_cells/make_main_table.py` and the claim rows it produces, which is
+  where the numbers actually come from.
+- The delivered line said the magnitude test regenerates from `predictive.json`, `folds.csv`
+  and `predictions_oos.csv` in the routeA package. Two of those three ship here; the third is
+  withheld because it carries the label on every row. The line now says which is which,
+  rather than implying a file in this repository that is not in it.
+
+The third disagreement is the old one, settled the same way as before: the delivered page
+still says the restricted-cohort rerun is not done, and the paper says it is. The tree's
+version stands, because the paper is the artefact under review and the tree's line was
+corrected against it two revisions ago.
+
+The CNN line reads as you asked: under reconstruction, with the four construction choices
+named as the four this repository records for the arm (the 64x64 input, the three
+convolutional blocks, the every-fourth-slice subsample, no pretraining), no verdict, and the
+cells held as they are. The paper's pointer sentence now lands on a section that exists:
+`## What regenerates, per arm` at the end of `docs/withheld.md`, and `README.md`'s start-here
+table points at it too.
+

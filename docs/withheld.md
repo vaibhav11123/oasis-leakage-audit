@@ -90,3 +90,34 @@ an independent rebuild that agrees on direction and disagrees on level.
 The matched-exposure control (claim rows E01-E04) is in the same position as these three
 and is covered in `experiments/09_exposure_control/`, whose code was reconstructed from an
 archived transcript rather than delivered.
+
+## What regenerates, per arm
+
+This is the list the paper's production note points at. One line per arm, in the order the
+paper's construction record gives them.
+
+- **Linear 16x16, Kaggle export.** All four cells and both inflation figures regenerate from
+  the delivered slice export, through `experiments/01_four_cells/make_main_table.py` (claim
+  rows L01-L08, L10, L11).
+- **From-scratch CNN, same export.** The two grouped cells regenerate from the delivery
+  (C03, C04). The two slice-random cells cannot: their per-slice predictions were not
+  retained, so they are quoted from the earlier run and no sensitivity figure is drawn from
+  that arm (C01, C02, C05, C06, C07). This arm is under reconstruction: its architecture,
+  initialisation seed and training budget were never recorded, and four construction choices
+  are being swept, the four this repository records for the arm: the 64x64 input, the three
+  convolutional blocks, the every-fourth-slice subsample, and the absence of pretraining. No
+  verdict on the rebuild appears in the write-up or here, and the cells stay as they are
+  until that result lands.
+- **MLP-3D, official release.** Every rebuilt cell regenerates from the run archive in
+  `experiments/11_official_mlp_rebuild/` (O06-O13); the published cells stay quoted
+  (O01-O05). The archive is held outside this repository because its per-subject predictions
+  cannot be redistributed, and that directory's README says what a reader has to restore.
+- **Wrong-label transfer, Route A.** Not in the delivered files. The per-readout estimates
+  and their intervals are quoted from the run, which is why the donor arm has no row here.
+- **Identity, OASIS and Dallas.** Not in the delivered files, so quoted. The code ships in
+  `06_identity_205_and_audit` and `07_dallas`; the inputs are an OASIS request and a CC0
+  release respectively.
+- **Magnitude test.** Regenerates from the routeA package held outside this repository:
+  `out/predictive.json` and `out/folds.csv` ship in `experiments/12_routeA_predictive/`,
+  and `out/predictions_oos.csv` does not, because it carries the label on every row. F10 has
+  no backing anywhere in that package and the row says so.
