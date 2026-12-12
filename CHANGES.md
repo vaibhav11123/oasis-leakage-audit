@@ -2040,3 +2040,8 @@ and row ordering, parameterized paths and made alignment failures fatal.
 Imported the delivered metric battery (source SHA-256
 `84df2a68c6a3609240251d8b1a445c17e92d4f5971b726ce80c5f5b608b32122`),
 changing its input path to the documented predictions directory.
+
+Verified the committed feature and label builders on Kaggle with the mounted dataset and
+pinned kernel. Reference digests are from the retained originals, measured independently
+before the rerun. The compact container matched exactly; the label arrays matched, but ZIP
+member ordering differs. Recorded both container digests and the matched array digests.

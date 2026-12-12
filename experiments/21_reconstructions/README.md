@@ -39,9 +39,13 @@ Those seven take two environment variables: `OASIS_AUDIT_DATA_ROOT`, and `OASIS_
 the Kaggle JPEG tree. `notebook_common.py` looks for the images under `OASIS_AUDIT_IMAGES` first and then
 under `<root>/kaggle/Data`.
 
-The three 258-dump scripts cannot run in this repository as it stands: `feat258_compact.npz` and
-`feat258_labels.npz` are not shipped, and each of them exits naming the file it wanted. Their
-numbers are recorded in `RESULTS_TO_CODE.md` as `needs_gated_input`, not as reconstruction.
+The three feature-based scripts need locally derived `feat258_compact.npz` and
+`feat258_labels.npz`. The committed builders ran in 94.63 s and 2.06 s wall clock in the
+pinned Kaggle kernel. The compact NPZ reproduced the original container exactly; the label
+arrays matched exactly but ZIP member order changed the label container digest. See
+[REPRODUCE.md](../../REPRODUCE.md#build-the-two-derived-feature-inputs) for the commands and all
+reference digests. The derived files are not shipped, and this builder check does not rerun
+the three downstream experiments.
 
 ## What each one found
 
