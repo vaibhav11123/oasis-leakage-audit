@@ -1,0 +1,35 @@
+# 20 Crossover mechanism: the 2x2 interaction panel, one unpinned run
+
+**Paper:** none yet as a result of this file. The rows that cite this run are `V01`, `V03`, `V04`,
+`N25`, `N41` and `D22` in `claim_table.csv`, all still `unverified:crossover_2026-12-12`, and this
+directory does not change that: it holds one artefact from one run, not the run package.
+
+## What is here
+
+`crossover_unpinned_kaggle.jsonl`, 15 rows, one per representation by readout, from a Kaggle
+notebook run on the real JPEG tree with both scripts unmodified: `extract.py` wrote 1,417
+acquisitions across four shards with no FAIL lines, and `crossover.py` exited 0 in 94 seconds on
+default arguments. 58 matched pairs, 116 evaluation scans. Each row carries the four cells
+`S00`, `S10`, `S01`, `S11`, the unrelated-swap control `Sctrl`, the interaction
+`S11 - S10 - S01 + S00` with its paired-bootstrap interval, the asymmetry, and the movement terms.
+
+## The environment is not the pinned one
+
+This ran on the Kaggle default image: python 3.13.18, numpy 2.1.3, scipy 1.16.3, sklearn 1.6.1,
+against `requirements.txt`'s python 3.10, numpy 2.2.6, scipy 1.15.3, sklearn 1.7.2. The code was
+byte-identical to the GitHub blobs, sha256 checked file by file, so the environment is the only
+thing unpinned. A pinned rerun is in flight; when it lands it is a second file with its own name
+and a note comparing the two, never a replacement of this one.
+
+## The bytes are a rebuild, not the session's own
+
+The jsonl could not be downloaded from the Kaggle session through the browser bridge. It was
+rebuilt from the notebook's own `cat` of the file, captured verbatim, with every line re-parsed as
+JSON to check it is well formed before it was written here. Values and key order are unchanged,
+but these are not the bytes as written to disk. If the pinned run can hand over the session bytes
+directly, they replace this file and this paragraph goes with them.
+
+## What a reader should not do with it
+
+Do not promote a claim row on the strength of this file alone: it is one unpinned run, and the
+rows that cite the crossover run need the run package, which is still not in the tree.

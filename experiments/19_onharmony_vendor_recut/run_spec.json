@@ -1,0 +1,19 @@
+{
+  "experiment": "19_onharmony_vendor_recut",
+  "paper": "none yet: a re-cut of the ON-Harmony identity arm, not in the write-up",
+  "claim_rows": "none: no row in claim_table.csv carries these numbers",
+  "input": "the per-query predictions of the onh_run_20261212 run, predictions.csv, held in the run archive at sha256 1e0e69c1953a415fa1f3ea2c3346d85362a70c68500dae87d6cfad0d93343669; OpenNeuro ds004712 v2.0.1, CC0",
+  "input_hash": "1e0e69c1953a415fa1f3ea2c3346d85362a70c68500dae87d6cfad0d93343669 for predictions.csv, verified before the script ran",
+  "sampling_rule": "the twelve ordered pairs of the four scanners that scanned all 20 participants, restricted to the eight reference/same-vendor/different-vendor triples",
+  "split_construction": "fixed reference scanner as the gallery, query from a same-vendor scanner and from a different-vendor scanner; the gallery is 20 images and is identical in both conditions",
+  "split_seed": "not applicable: the gallery and query assignment are determined by the scanner codes",
+  "fold_population": "20 participants for every triple; each triple is a complete set of the same people",
+  "model": "no fitting: 1-NN rank-1 correctness read straight out of the run's own predictions.csv, which the frozen analysis.py produced from the registered 4 mm volumes",
+  "init_seed": "none",
+  "training_budget": "not applicable: nothing is trained and nothing is fitted here",
+  "aggregation_rule": "per-person correctness in each condition, then the person-paired mean difference in percentage points",
+  "evaluation_level": "person",
+  "metric_definitions": "rank-1 recovery at chance 0.05; the gap is the person-level mean of same-vendor correctness minus different-vendor correctness, in percentage points, with the frozen analysis.py's boot_paired at 10,000 draws and seed 7",
+  "bootstrap_seed": "7, 10,000 draws, the frozen boot_paired defaults",
+  "artefact": "results.json carries the eight triples and the summary; recut.py regenerates it from the held predictions.csv"
+}

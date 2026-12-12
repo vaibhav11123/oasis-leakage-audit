@@ -1,0 +1,255 @@
+{
+ "question": "does rank-1 recovery fall when the vendor changes, holding the reference scanner and the gallery fixed",
+ "arm": "cross-scanner, 4 shared scanners, n=20",
+ "scanners": {
+  "NOT1ACH": {
+   "vendor": "Philips",
+   "model": "Achieva",
+   "site": "Nottingham"
+  },
+  "NOT2ING": {
+   "vendor": "Philips",
+   "model": "Ingenia",
+   "site": "Nottingham"
+  },
+  "OXF1PRI": {
+   "vendor": "Siemens",
+   "model": "Prisma",
+   "site": "Oxford"
+  },
+  "OXF2PRI": {
+   "vendor": "Siemens",
+   "model": "Prisma",
+   "site": "Oxford"
+  }
+ },
+ "people": 20,
+ "chance": 0.05,
+ "triples": [
+  {
+   "reference": "NOT1ACH",
+   "same_vendor": "NOT2ING",
+   "different_vendor": "OXF1PRI",
+   "n": 20,
+   "rate_same": 0.95,
+   "rate_different": 0.3,
+   "both": 5,
+   "same_only": 14,
+   "different_only": 1,
+   "neither": 0,
+   "gap_points": 65.0,
+   "ci_points": [
+    40.0,
+    90.0
+   ],
+   "same_vendor_pair": {
+    "same_vendor": true,
+    "same_model": false,
+    "same_site": true
+   },
+   "different_vendor_pair": {
+    "same_vendor": false,
+    "same_model": false,
+    "same_site": false
+   }
+  },
+  {
+   "reference": "NOT1ACH",
+   "same_vendor": "NOT2ING",
+   "different_vendor": "OXF2PRI",
+   "n": 20,
+   "rate_same": 0.95,
+   "rate_different": 0.25,
+   "both": 5,
+   "same_only": 14,
+   "different_only": 0,
+   "neither": 1,
+   "gap_points": 70.0,
+   "ci_points": [
+    50.0,
+    90.0
+   ],
+   "same_vendor_pair": {
+    "same_vendor": true,
+    "same_model": false,
+    "same_site": true
+   },
+   "different_vendor_pair": {
+    "same_vendor": false,
+    "same_model": false,
+    "same_site": false
+   }
+  },
+  {
+   "reference": "NOT2ING",
+   "same_vendor": "NOT1ACH",
+   "different_vendor": "OXF1PRI",
+   "n": 20,
+   "rate_same": 0.95,
+   "rate_different": 0.25,
+   "both": 5,
+   "same_only": 14,
+   "different_only": 0,
+   "neither": 1,
+   "gap_points": 70.0,
+   "ci_points": [
+    50.0,
+    90.0
+   ],
+   "same_vendor_pair": {
+    "same_vendor": true,
+    "same_model": false,
+    "same_site": true
+   },
+   "different_vendor_pair": {
+    "same_vendor": false,
+    "same_model": false,
+    "same_site": false
+   }
+  },
+  {
+   "reference": "NOT2ING",
+   "same_vendor": "NOT1ACH",
+   "different_vendor": "OXF2PRI",
+   "n": 20,
+   "rate_same": 0.95,
+   "rate_different": 0.25,
+   "both": 5,
+   "same_only": 14,
+   "different_only": 0,
+   "neither": 1,
+   "gap_points": 70.0,
+   "ci_points": [
+    50.0,
+    90.0
+   ],
+   "same_vendor_pair": {
+    "same_vendor": true,
+    "same_model": false,
+    "same_site": true
+   },
+   "different_vendor_pair": {
+    "same_vendor": false,
+    "same_model": false,
+    "same_site": false
+   }
+  },
+  {
+   "reference": "OXF1PRI",
+   "same_vendor": "OXF2PRI",
+   "different_vendor": "NOT1ACH",
+   "n": 20,
+   "rate_same": 0.9,
+   "rate_different": 0.55,
+   "both": 11,
+   "same_only": 7,
+   "different_only": 0,
+   "neither": 2,
+   "gap_points": 35.0,
+   "ci_points": [
+    15.0,
+    55.00000000000001
+   ],
+   "same_vendor_pair": {
+    "same_vendor": true,
+    "same_model": true,
+    "same_site": true
+   },
+   "different_vendor_pair": {
+    "same_vendor": false,
+    "same_model": false,
+    "same_site": false
+   }
+  },
+  {
+   "reference": "OXF1PRI",
+   "same_vendor": "OXF2PRI",
+   "different_vendor": "NOT2ING",
+   "n": 20,
+   "rate_same": 0.9,
+   "rate_different": 0.35,
+   "both": 7,
+   "same_only": 11,
+   "different_only": 0,
+   "neither": 2,
+   "gap_points": 55.00000000000001,
+   "ci_points": [
+    35.0,
+    75.0
+   ],
+   "same_vendor_pair": {
+    "same_vendor": true,
+    "same_model": true,
+    "same_site": true
+   },
+   "different_vendor_pair": {
+    "same_vendor": false,
+    "same_model": false,
+    "same_site": false
+   }
+  },
+  {
+   "reference": "OXF2PRI",
+   "same_vendor": "OXF1PRI",
+   "different_vendor": "NOT1ACH",
+   "n": 20,
+   "rate_same": 0.8,
+   "rate_different": 0.45,
+   "both": 7,
+   "same_only": 9,
+   "different_only": 2,
+   "neither": 2,
+   "gap_points": 35.0,
+   "ci_points": [
+    5.0,
+    65.0
+   ],
+   "same_vendor_pair": {
+    "same_vendor": true,
+    "same_model": true,
+    "same_site": true
+   },
+   "different_vendor_pair": {
+    "same_vendor": false,
+    "same_model": false,
+    "same_site": false
+   }
+  },
+  {
+   "reference": "OXF2PRI",
+   "same_vendor": "OXF1PRI",
+   "different_vendor": "NOT2ING",
+   "n": 20,
+   "rate_same": 0.8,
+   "rate_different": 0.35,
+   "both": 6,
+   "same_only": 10,
+   "different_only": 1,
+   "neither": 3,
+   "gap_points": 45.0,
+   "ci_points": [
+    20.0,
+    70.0
+   ],
+   "same_vendor_pair": {
+    "same_vendor": true,
+    "same_model": true,
+    "same_site": true
+   },
+   "different_vendor_pair": {
+    "same_vendor": false,
+    "same_model": false,
+    "same_site": false
+   }
+  }
+ ],
+ "summary": {
+  "mean_rate_same": 0.9,
+  "mean_rate_different": 0.34375,
+  "mean_gap_points": 55.625,
+  "positive": 8,
+  "of": 8,
+  "intervals_excluding_zero": 8
+ },
+ "caveat": "Vendor is not isolated. The Nottingham pair is the same vendor and a different model, Achieva against Ingenia; the Oxford pair is the same vendor and the same model, Prisma against Prisma, differing in site only. So the same-vendor arm holds vendor fixed and lets model or site vary, and the different-vendor arm varies vendor as well."
+}
