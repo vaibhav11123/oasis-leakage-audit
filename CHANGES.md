@@ -2060,3 +2060,9 @@ the reported linear attribution.
 Added the delivered writer of the 17-column linear position table. The CSV
 and its notes are independently verified; a data rerun requires the exact
 delivered per-slice prediction export.
+
+Verified the position generator against the retained prediction export through
+the rebuild run. Corrected the first band's displayed balanced accuracy to
+0.518, labelled band decisions as subject-level, and shipped the linear figure
+from the corrected paired columns. Added the native midpoint interpretation
+and aggregate provenance only; no person-level outputs ship.

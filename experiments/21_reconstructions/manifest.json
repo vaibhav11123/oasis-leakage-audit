@@ -116,6 +116,16 @@
       "name": "position_curve_61.py",
       "bytes": 8621,
       "sha256": "0befe94176f96093f818ae587fa4a511f067525d09dd40e314f60712d62274eb"
+    },
+    {
+      "name": "bands_native.py",
+      "bytes": 4713,
+      "sha256": "4f6a3f87805cd7e9309db8b0db366c03950ce0d6a63e29e1a99413e6ccb87be1"
+    },
+    {
+      "name": "out/bands_native_summary.json",
+      "bytes": 3973,
+      "sha256": "cffde94ea0d075289bbd636d6a6aeec5ef064b8d7a0af69072a2fe82cdc6bb69"
     }
   ]
 }

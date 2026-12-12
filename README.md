@@ -168,7 +168,7 @@ The layout under it, one directory per experiment that needs working files:
 ## The tree
 
     README.md  LICENSE  CITATION.cff  requirements.txt  Makefile  CHANGES.md
-    claims/claim_table.csv       179 rows: every number, its cohort, denominator, interval, source
+    claims/claim_table.csv       181 rows: every number, its cohort, denominator, interval, source
     docs/                        writeup.md, the paper's markdown, the source of truth
                                  writeup.pdf, the built paper, seven pages, from that markdown
                                  writeup-short.md and writeup-short.pdf, the short version
