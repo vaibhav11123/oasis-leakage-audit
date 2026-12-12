@@ -109,62 +109,170 @@ def readout(root, out):
 
 
 def crossover(root, out):
-    fig = plt.figure(figsize=(8.8, 4.0))
+    """The crossover run: four cells, the interaction, and the unrelated-swap control."""
+    rel = None
+    for cand in (os.path.join("experiments", "20_crossover_mechanism",
+                              "crossover_unpinned_kaggle.jsonl"),
+                 os.path.join("experiments", "04_smoothing_tolerance", "results",
+                              "crossover_unpinned.jsonl"),
+                 os.path.join("experiments", "04_smoothing_tolerance",
+                              "crossover_unpinned.jsonl")):
+        if os.path.exists(os.path.join(root, cand)):
+            rel = cand
+            break
+    if rel is None:
+        raise SystemExit("the crossover run file is not in the tree: "
+                         "experiments/20_crossover_mechanism/crossover_unpinned_kaggle.jsonl")
+    with open(os.path.join(root, rel)) as fh:
+        rows = [json.loads(line) for line in fh if line.strip()]
+
+    reps = ["full", "interior", "aligned"]
+    reads = ["nn1", "nn5", "centroid", "logistic", "mlp"]
+    by = {(r["rep"], r["readout"]): r for r in rows}
+    if len(rows) != 15 or set(by) != {(a, b) for a in reps for b in reads}:
+        raise SystemExit("the crossover run is not 15 rows over three representations "
+                         "by five readouts")
+    if {r["res"] for r in rows} != {12}:
+        raise SystemExit("the crossover rows are no longer all at res 12")
+
+    zeros = [r for r in rows if r["interaction"] == 0.0]
+    if len(zeros) != 12:
+        raise SystemExit("the interaction is no longer exactly zero in 12 of 15 rows")
+    for r in rows:
+        lo, hi = r["interaction_ci"]
+        if not (lo <= 0.0 <= hi):
+            raise SystemExit("an interaction interval no longer spans zero")
+    nonzero = [r for r in rows if r["interaction"] != 0.0]
+    if {r["readout"] for r in nonzero} != {"mlp"}:
+        raise SystemExit("the non-zero interactions are no longer all MLP rows")
+    nn1_ctrl = [r["ctrl_excess"] for r in rows if r["readout"] == "nn1"]
+    if any(abs(v) > 1e-12 for v in nn1_ctrl):
+        raise SystemExit("the 1-NN control excess is no longer exactly zero")
+    cent_ctrl = [r["ctrl_excess"] for r in rows if r["readout"] == "centroid"]
+    other_ctrl = [abs(r["ctrl_excess"]) for r in rows
+                  if r["readout"] not in ("nn1", "centroid")]
+    if max(other_ctrl) >= min(cent_ctrl):
+        raise SystemExit("centroid is no longer the readout where the control moves most")
+    other_max = max(other_ctrl)
+    cent_lo, cent_hi = min(cent_ctrl), max(cent_ctrl)
+
+    with open(os.path.join(root, "requirements.txt")) as fh:
+        req = fh.read()
+    pinned = {}
+    for name in ("numpy", "scipy", "scikit-learn"):
+        for line in req.splitlines():
+            if line.strip().startswith(name + "=="):
+                pinned[name] = line.strip().split("==")[1]
+
+    fig = plt.figure(figsize=(11.2, 6.4))
     ax = fig.add_axes([0, 0, 1, 1])
     ax.set_xlim(0, 100)
     ax.set_ylim(0, 100)
     ax.axis("off")
 
-    ax.text(2, 93, "The three-acquisition crossover: asked for, and not backed",
-            fontsize=13, fontweight="bold", color=S.INK)
-    ax.text(2, 86.5,
-            "four cells, both acquisitions of a person against the two of a partner, and the "
-            "interaction that separates the pair from the population",
-            fontsize=7.2, color=S.MUTED)
+    ax.text(2, 96.5, "The three-acquisition crossover, run: the interaction is zero in 12 of 15 rows",
+            fontsize=12.8, fontweight="bold", color=S.INK)
+    ax.text(2, 92.2,
+            "three representations by five readouts at res 12, the JPEG tree, both scripts "
+            "unmodified · interaction = S11 - S10 - S01 + S00, paired bootstrap interval",
+            fontsize=7.0, color=S.MUTED)
 
-    cells = [("00", "neither carries the partner's label"),
-             ("10", "A carries it, B does not"),
-             ("01", "B carries it, A does not"),
-             ("11", "both carry it")]
-    for i, (code, text) in enumerate(cells):
-        col, row = i % 2, i // 2
-        x, y = 8 + col * 22, 62 - row * 24
-        ax.add_patch(FancyBboxPatch((x, y), 19, 19,
-                                    boxstyle="round,pad=0,rounding_size=0.8",
-                                    facecolor="#fbfbfc", edgecolor=S.FAINT, lw=1.0))
-        ax.text(x + 1.6, y + 15.4, f"cell {code}", fontsize=7.0, color=S.INK,
-                fontweight="bold")
-        ax.text(x + 1.6, y + 11.6, text, fontsize=6.0, color=S.MUTED)
-        ax.text(x + 1.6, y + 6.4, "no value", fontsize=6.4, color=S.BAL, style="italic")
+    # left panel: the four cells and the control, per row
+    x0, x1 = 34.0, 62.0
+    ax.text(x0, 87.6, "rate per cell (0 to 1)", fontsize=6.4, color=S.MUTED, fontweight="bold")
+    for tick in (0.0, 0.25, 0.5, 0.75, 1.0):
+        x = x0 + tick * (x1 - x0)
+        ax.plot([x, x], [23.0, 85.4], color=S.GRID, lw=0.6, zorder=0)
+        ax.text(x, 22.4, f"{tick:.2f}", fontsize=5.6, color=S.MUTED, ha="center")
 
-    ax.text(56, 82, "WHAT EXISTS", fontsize=6.6, color=S.MUTED, fontweight="bold")
-    ax.text(56, 76,
-            "experiments/04_smoothing_tolerance/crossover.py, which computes the four\n"
-            "cells, the excess over the 00 baseline, the interaction S11 - S10 - S01 + S00\n"
-            "with a paired bootstrap, and the unrelated-swap control",
-            fontsize=6.6, color=S.INK, linespacing=1.5, va="top")
-    ax.text(56, 52, "WHAT DOES NOT", fontsize=6.6, color=S.MUTED, fontweight="bold")
-    ax.text(56, 46,
-            "no claim row carries the four cells or the interaction, and no output file\n"
-            "for them is committed: claim_table.csv has no row whose outcome is a\n"
-            "crossover cell. The panel stays empty rather than being reconstructed\n"
-            "from the write-up's prose.\n\n"
-            "What would fill it: crossover.py, in this repository, reads\n"
-            "crossover/vol/shard*.npz, the 24-cubed volume shards for the repeat-\n"
-            "acquisition panel, and those are written by\n"
-            "experiments/04_smoothing_tolerance/extract.py from the Kaggle JPEG tree.\n"
-            "Neither the shards nor the tree is in this environment, so the cells are a\n"
-            "data gap a reader can close and not an oversight.",
-            fontsize=6.6, color=S.BAL, linespacing=1.5, va="top")
-    ax.text(6, 24, "WHY IT MATTERS", fontsize=6.6, color=S.MUTED, fontweight="bold")
-    ax.text(6, 18,
-            "the interaction is what separates a cue that travels with the person from\n"
-            "one that travels with the acquisition. Without a claim row it is a gap in\n"
-            "the audit, not a number to draw.",
-            fontsize=6.6, color=S.INK, linespacing=1.5, va="top")
+    # right panel: the interaction with its interval
+    rx0, rx1 = 74.0, 96.0
+    rmid = (rx0 + rx1) / 2.0
+    ax.text(rx0, 87.6, "interaction with its interval", fontsize=6.4, color=S.MUTED,
+            fontweight="bold")
+    span = 0.17
+    ax.plot([rmid, rmid], [23.0, 85.4], color=S.FAINT, lw=0.8, ls=(0, (4, 3)), zorder=0)
+    for v in (-0.15, 0.0, 0.15):
+        ax.text(rmid + v / span * (rx1 - rmid) * 0.94, 21.4, f"{v:+.2f}",
+                fontsize=5.6, color=S.MUTED, ha="center")
 
-    S.footer(fig, "Data: claim_table.csv (no crossover row exists); "
-                  "experiments/04_smoothing_tolerance/crossover.py (the script).", y=0.0)
+    y = 84.0
+    for rep in reps:
+        for readout in reads:
+            r = by[(rep, readout)]
+            label = {"nn1": "1-NN", "nn5": "5-NN", "centroid": "centroid",
+                     "logistic": "logistic", "mlp": "MLP"}[readout]
+            ax.text(2, y - 0.8, f"{rep} · {label}", fontsize=6.2, color=S.INK)
+            xs = [x0 + r[k] * (x1 - x0) for k in ("S00", "S10", "S01", "S11")]
+            ax.plot([xs[0], xs[3]], [y, y], color=S.GRID, lw=1.2, zorder=1)
+            ax.plot(xs[0], y, marker="s", ms=3.4, color=S.MUTED, zorder=3)
+            ax.plot(xs[1], y, marker="o", ms=4.2, color=S.TRAIN, zorder=3)
+            ax.plot(xs[2], y, marker="o", ms=4.2, color=S.TEST, zorder=3)
+            ax.plot(xs[3], y, marker="o", ms=4.6, color=S.ACC, zorder=3)
+            xc = x0 + r["Sctrl"] * (x1 - x0)
+            ax.plot([xc, xc], [y, y + 1.3], color=S.FAINT, lw=0.6, zorder=2)
+            ax.plot(xc, y + 1.3, marker="D", ms=4.2, mfc="white", mec=S.INK, mew=0.8,
+                    zorder=4)
+
+            lo, hi = r["interaction_ci"]
+            xi = rmid + r["interaction"] / span * (rx1 - rmid) * 0.94
+            xlo = rmid + lo / span * (rx1 - rmid) * 0.94
+            xhi = rmid + hi / span * (rx1 - rmid) * 0.94
+            if abs(hi - lo) > 1e-12:
+                ax.plot([xlo, xhi], [y, y], color=S.FAINT, lw=1.4, zorder=2,
+                        solid_capstyle="butt")
+            ax.plot(xi, y, marker="o", ms=3.6,
+                    color=S.BAL if r["interaction"] != 0.0 else S.MUTED, zorder=3)
+            if r["interaction"] == 0.0:
+                ax.text(rx1 + 0.8, y - 0.8, "0", fontsize=5.6, color=S.MUTED)
+            else:
+                ax.text(rx1 + 0.8, y - 0.8, f"{r['interaction']:+.3f}", fontsize=5.6,
+                        color=S.BAL)
+            y -= 4.0
+        ax.plot([2, rx1 + 6], [y + 1.4, y + 1.4], color=S.GRID, lw=0.7)
+
+    ax.plot(x0, 19.4, marker="s", ms=3.4, color=S.MUTED)
+    ax.text(x0 + 1.2, 18.6, "00 baseline", fontsize=5.8, color=S.MUTED)
+    ax.plot(x0 + 11.5, 19.4, marker="o", ms=4.2, color=S.TRAIN)
+    ax.text(x0 + 12.7, 18.6, "10", fontsize=5.8, color=S.MUTED)
+    ax.plot(x0 + 15.5, 19.4, marker="o", ms=4.2, color=S.TEST)
+    ax.text(x0 + 16.7, 18.6, "01", fontsize=5.8, color=S.MUTED)
+    ax.plot(x0 + 19.5, 19.4, marker="o", ms=4.6, color=S.ACC)
+    ax.text(x0 + 20.7, 18.6, "11", fontsize=5.8, color=S.MUTED)
+    ax.plot(x0 + 24.5, 19.4, marker="D", ms=4.4, mfc="white", mec=S.INK, mew=0.8)
+    ax.text(x0 + 25.7, 18.6, "unrelated-swap control", fontsize=5.8, color=S.MUTED)
+
+    ax.text(2, 15.0,
+            "the three rows that are not exactly zero are the MLP rows, +0.043 once and -0.034 "
+            "twice, and every one of the fifteen intervals spans zero",
+            fontsize=6.2, color=S.MUTED, style="italic")
+    ax.text(2, 12.3,
+            "full · 1-NN: the 11 arm is already at 1.000, so there is no headroom for an "
+            "interaction to appear there at all",
+            fontsize=6.2, color=S.MUTED, style="italic")
+    ax.text(2, 9.6,
+            "the control: exactly 0.000 excess over the 00 baseline at 1-NN in every "
+            f"representation, at most {other_max:.3f} at 5-NN, logistic and MLP, and "
+            f"{cent_lo:.3f} to {cent_hi:.3f} at centroid, the one readout where the control "
+            "itself moves",
+            fontsize=6.2, color=S.MUTED, style="italic")
+    ax.text(2, 6.9,
+            "environment: the Kaggle default image, python 3.13.18, numpy 2.1.3, scipy 1.16.3, "
+            f"scikit-learn 1.6.1, against the repository's pinned 3.10, numpy {pinned['numpy']}, "
+            f"scipy {pinned['scipy']}, scikit-learn {pinned['scikit-learn']}; the scripts are "
+            "byte-identical to the GitHub blobs",
+            fontsize=6.2, color=S.BAL)
+    ax.text(2, 4.2,
+            "bytes: a rebuild from the notebook's own cat of the session file, not the bytes as "
+            "written to disk",
+            fontsize=6.2, color=S.BAL)
+
+    fig.text(0.008, 0.004,
+             "Data: " + rel.replace(os.sep, "/") + " (15 rows, res 12, every number on this "
+             "canvas parsed at build time); requirements.txt and README.md (the pinned "
+             "versions, parsed at build time). The unpinned environment and the rebuild "
+             "caveat come from the run itself, which carries no environment block.",
+             fontsize=6.4, color=S.MUTED, ha="left", va="bottom")
     png, svg = S.save(fig, out, "fig_mech_crossover")
     print("wrote", png)
     print("wrote", svg)

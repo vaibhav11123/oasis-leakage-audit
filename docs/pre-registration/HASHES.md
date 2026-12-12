@@ -22,6 +22,8 @@ compute to.
 | `pre-registration-adni1-scanner-2026-12-12.md` | `408694040df8b85e6bdd3d6ca33ebe2714ad5d4d9163e7d184972858c69fce39` | 2026-12-12T20:40:05+05:30 | sealed-draft, re-sealed before any run |
 | `pre-registration-cue-swap-2026-12-12.md` | `4d5bb3acf60a73b6ec229ec8d109a8678a4d67713ca095e49fd747cddcacec77` | 2026-12-12T20:40:05+05:30 | sealed-draft |
 | `pre-registration-mr-art-2026-12-12.md` | `f6539d20925d7ff6d736dab3001f5fb8c06287c18f249aad8aca1f4d85d42aad` | 2026-12-12T20:40:05+05:30 | sealed-draft |
+| `execution-addendum-mr-art-motion-2026-12-12.md` | `3ab22eb801761800bd89366fd2b97c031790c88be6c5864ed27ecf2d03ad91eb` | 2026-12-12T20:49:00+05:30 | sealed-addendum |
+| `execution-addendum-mr-art-graded-withdrawal-2026-12-12.md` | `7436aa157a547a55d8fc2dd8433685252acc7cd744a54d1ad3eddce9c2a7ced6` | 2026-12-12T21:06:00+05:30 | sealed-addendum |
 | `execution-addendum-mr-art-denominators-2026-12-12.md` | `f68e68a189c78de3919b67a93674a983046db9bbb8c21fefa9140ce30626b1c6` | 2026-12-12T21:05:00+05:30 | sealed-addendum |
 | `execution-addendum-mr-art-framing-locks-2026-12-12.md` | `9a9263e9e30e8ebe8a7418d19535cc32cbcd1f11949d07dea59b56a8fb0850ae` | 2026-12-12T21:07:00+05:30 | sealed-addendum |
 
@@ -40,11 +42,8 @@ say so, and each records that no repository commit or registration is claimed. T
 were verified the same way as the five above, and their entries were merged into this table
 from the HASHES.md that accompanied them.
 
-Two of the seven documents this table lists had not reached this tree when the framing locks were
-committed: `execution-addendum-mr-art-motion-2026-12-12.md`, hash `3ab22eb8`, and
-`execution-addendum-mr-art-graded-withdrawal-2026-12-12.md`, hash `7436aa15`. Their entries are
-kept, because dropping them would hide a gap rather than close it, and both files should come over
-before the tree is pushed.
+All seven documents this table lists are in the directory, and each body hash was recomputed
+from line 2 down when it was committed.
 
 The MR-ART release has 148 adults, but eight are missing one of the two motion conditions, so the
 panel with all three acquisitions is 140 before any quality gate and the release carries 436 T1w
