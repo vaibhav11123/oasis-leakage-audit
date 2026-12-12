@@ -30,7 +30,7 @@ import style as S  # noqa: E402
 
 
 def load(root):
-    with open(os.path.join(root, "claim_table.csv"), newline="") as fh:
+    with open(os.path.join(root, "claims", "claim_table.csv"), newline="") as fh:
         claims = {r["claim_id"]: r for r in csv.DictReader(fh)}
     with open(os.path.join(root, "runs", "provenance", "table1_four_cells.json")) as fh:
         prov = json.load(fh)

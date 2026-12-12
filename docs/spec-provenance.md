@@ -1,9 +1,9 @@
 # Spec: the claim table's `provenance` column
 
-*Placed here from the write-up agent's `claims/SPEC_provenance.md`. Two path differences from
-that copy and nothing else: this tree keeps the table at `claim_table.csv` in the root rather
-than under `claims/`, and it keeps the spec at `docs/spec-provenance.md`. The checker's two
-constants carry the same note.*
+*Placed here from the write-up agent's `claims/SPEC_provenance.md`. One path difference from
+that copy and nothing else: this tree keeps the spec at `docs/spec-provenance.md`. The table
+sits at `claims/claim_table.csv`, the one copy in the tree, and the checker's table constant
+is that path.*
 
 Written for the tree owner, who owns the repository's make check. Column name and marker
 values are fixed here so the checker can be written against them.
@@ -57,7 +57,7 @@ reclassified from `unverified:` to a shipped archive or to a path in this tree. 
 the authority for a count that its own checker computes, so where this page and that line
 disagree, the line is right and this page is stale.
 
-At the commit this page ships with, the line reads: 152 rows, 38 `path:`, 69 `archive:`, 44
+At the commit this page ships with, the line reads: 181 rows, 55 `path:`, 69 `archive:`, 56
 `unverified:`, 1 `unsupported`, counting the census row N42 with the rest. The paper's production
 note quotes the same four numbers, and it quotes them from this table rather than from arithmetic
 done anywhere else.

@@ -32,7 +32,7 @@ def run(cmd, soft=False):
 
 
 def check_claims(out: Path, tol: float) -> int:
-    claims = pd.read_csv(ROOT / "claim_table.csv")
+    claims = pd.read_csv(ROOT / "claims" / "claim_table.csv")
     table = pd.read_csv(out / "table1_four_cells.csv")
     checkable = claims[claims["checkable"].astype(str).str.lower() == "yes"]
     if checkable.empty:

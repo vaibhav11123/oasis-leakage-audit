@@ -256,7 +256,7 @@ def label_join(root, out):
     S.footer(fig,
              "Sources: docs/input-schema.md (folder tree, subject and slice counts per "
              "class); docs/data-availability.md (436 rows, 416 participants); "
-             "experiments/03_wrong_label_adoption/panel_definition.md (205 documented, "
+             "experiments/03_wrong_label_adoption/panel_definition.md (205 at CDR 0 or 0.5, "
              "231 excluded, 135 and 70).", y=0.0)
     png, svg = S.save(fig, out, "fig_prov_label_join")
     print("wrote", png)

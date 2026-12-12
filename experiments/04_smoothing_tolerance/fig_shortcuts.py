@@ -28,7 +28,7 @@ ROWS = ["border edit", "mask", "intensity control (Gaussian blur)"]
 
 
 def load(root):
-    with open(os.path.join(root, "claim_table.csv"), newline="") as fh:
+    with open(os.path.join(root, "claims", "claim_table.csv"), newline="") as fh:
         return {r["claim_id"]: r for r in csv.DictReader(fh)}
 
 

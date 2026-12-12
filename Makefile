@@ -61,7 +61,7 @@ test:
 data-status:
 	$(PYTHON) scripts/data_status.py
 
-# The whole 01 pipeline, with the claim check against claim_table.csv.
+# The whole 01 pipeline, with the claim check against claims/claim_table.csv.
 reproduce:
 	$(PYTHON) experiments/01_four_cells/reproduce.py \
 	  --predictions "$(PRED_SUBJECT),$(PRED_SLICES)" \

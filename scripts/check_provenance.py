@@ -20,8 +20,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-# This tree keeps the table at the root rather than under claims/, so the two paths
-# below differ from the spec's and nothing else does.
+# The table has one copy in this tree, at claims/claim_table.csv, the path the spec names.
 TABLE = ROOT / "claims/claim_table.csv"
 ARCHIVES = ROOT / "provenance" / "archives.txt"
 

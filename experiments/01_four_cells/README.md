@@ -15,7 +15,7 @@ repository root, where the tree's shape puts it; it is the same file.
 | --- | --- | --- |
 | `make_main_table.py` | one row per (model, split, level): n, accuracy, balanced accuracy, macro F1, macro AUC, each with a subject-bootstrap interval, plus the paired McNemar between the two splits | Table 1 and its McNemar column (L01-L08, C01-C04, L09, C05) |
 | `make_main_figure.py` | inflation by metric for each model, with paired intervals, and the CNN's slice-random cells marked on the canvas as not regenerable | Figure 1 (L10, L11, C06, C07) |
-| `reproduce.py` | the pipeline in order, with the claim check against `claim_table.csv` | the gate a reader should use |
+| `reproduce.py` | the pipeline in order, with the claim check against `claims/claim_table.csv` | the gate a reader should use |
 | `selftest.py` | arithmetic on hand-computed rows, no data needed | none |
 | `metrics.py` | accuracy, balanced accuracy, macro F1, macro AUC, subject bootstrap, exact McNemar | every number above |
 | `aggregate_slices.py` | slice predictions to subject predictions: mean softmax within subject, then argmax at 0.5 | the subject-level rows |

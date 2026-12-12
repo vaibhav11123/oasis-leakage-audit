@@ -15,14 +15,14 @@ are byte-identical; they are five copies of one module, not five modules.
 
 | visual | script | reads |
 | --- | --- | --- |
-| `fig1_split_and_cells` | `experiments/02_accuracy_cancellation/fig1_split_and_cells.py` | `claim_table.csv` rows L01-L04, L10, L11, C01-C07, N06 |
+| `fig1_split_and_cells` | `experiments/02_accuracy_cancellation/fig1_split_and_cells.py` | `claims/claim_table.csv` rows L01-L04, L10, L11, C01-C07, N06 |
 | `fig2_sweep_accuracy` | `experiments/02_accuracy_cancellation/fig2_sweep.py` | `experiments/16_cnn_reconstruction_sweep/results/all_combinations.csv` |
-| `fig_leak_cells`, `fig_leak_row`, `fig_leak_undocumented` | `experiments/02_accuracy_cancellation/fig_leak.py` | `claim_table.csv`, the sweep's table and folds report |
-| `fig3_wrong_label` | `experiments/03_wrong_label_adoption/fig3_wrong_label.py` | `claim_table.csv` rows N14-N20, N32, N33 |
+| `fig_leak_cells`, `fig_leak_row`, `fig_leak_undocumented` | `experiments/02_accuracy_cancellation/fig_leak.py` | `claims/claim_table.csv`, the sweep's table and folds report |
+| `fig3_wrong_label` | `experiments/03_wrong_label_adoption/fig3_wrong_label.py` | `claims/claim_table.csv` rows N14-N20, N32, N33 |
 | `fig_mech` | `experiments/03_wrong_label_adoption/fig_mech.py` | the mechanism page's rows |
-| `fig_provenance` | `experiments/03_wrong_label_adoption/fig_provenance.py` | `runs/provenance/`, `claim_table.csv` |
+| `fig_provenance` | `experiments/03_wrong_label_adoption/fig_provenance.py` | `runs/provenance/`, `docs/data-availability.md`, `docs/input-schema.md`, `panel_definition.md` |
 | `vote_trace` (interactive) | `experiments/03_wrong_label_adoption/make_vote_trace.py` | `docs/interactive/vote_trace.json` |
-| `fig_shortcut_sheet`, `fig_shortcut_baselines` | `experiments/04_smoothing_tolerance/fig_shortcuts.py` | `claim_table.csv` rows V05, V06, N23, N24 |
+| `fig_shortcut_sheet`, `fig_shortcut_baselines` | `experiments/04_smoothing_tolerance/fig_shortcuts.py` | `claims/claim_table.csv` rows V05, V06, N23, N24 |
 | `fig_pos_curve`, `fig_pos_drift` | `experiments/16_cnn_reconstruction_sweep/code/fig_pos.py` | `results/position_curve.csv` |
 
 `fig_pos.py` and `fig_shortcuts.py` were each run here: `fig_shortcuts.py` reproduces the

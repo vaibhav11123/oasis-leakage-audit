@@ -30,7 +30,7 @@ SWEEP = os.path.join("experiments", "02_accuracy_cancellation", "sweep")
 
 
 def load_claims(root):
-    with open(os.path.join(root, "claim_table.csv"), newline="") as fh:
+    with open(os.path.join(root, "claims", "claim_table.csv"), newline="") as fh:
         return {r["claim_id"]: r for r in csv.DictReader(fh)}
 
 

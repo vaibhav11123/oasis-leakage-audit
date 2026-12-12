@@ -28,7 +28,7 @@ READOUTS = [("1-NN", "N15"), ("MLP", "N16"), ("nearest centroid", "N17"),
 
 
 def load(root):
-    with open(os.path.join(root, "claim_table.csv"), newline="") as fh:
+    with open(os.path.join(root, "claims", "claim_table.csv"), newline="") as fh:
         claims = {r["claim_id"]: r for r in csv.DictReader(fh)}
     trace_path = os.path.join(root, TRACE)
     if not os.path.exists(trace_path):          # local build before the interactive lands
