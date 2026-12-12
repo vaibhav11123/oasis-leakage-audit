@@ -1,0 +1,19 @@
+{
+  "experiment": "13_dallas_rerun",
+  "paper": "section 5, the second cohort",
+  "claim_rows": "D01-D21",
+  "input": "OpenNeuro ds004856 v1.3.0, the Dallas Lifespan Brain Study: CC0, public, plain HTTPS, no account",
+  "input_hash": "inputs/inputs_sha256.txt pins all 660 volumes; inputs/manifest.csv carries a per-volume sha256 and its QC metrics",
+  "sampling_rule": "162 cognitively normal people aged 60 to 89 at wave 1 with MMSE 26 or above; two waves, T1 and T2 arms",
+  "split_construction": "per-person galleries across waves and sessions: the probe is one session, the gallery is the person's other sessions; the T2 arms replay the frozen T1 transform",
+  "split_seed": "25 shuffled-label seeds, 1000 to 1024, in both the T1 and T2 controls",
+  "fold_population": "no cross-validation folds: one hold-out session per person per arm",
+  "model": "PCA to 120 components in the T1 arm and 85 in the T2 arm, then 1-NN, 5-NN, nearest centroid, logistic (C=1.0, max_iter 2000) and MLP (hidden 256, alpha 1e-3, max_iter 800)",
+  "init_seed": "MLP random_state 0, PCA random_state 0, shuffled-label seeds 1000 to 1024",
+  "training_budget": "MLP max_iter 800, logistic max_iter 2000",
+  "aggregation_rule": "one probe session against a gallery of the person's other sessions; identification is the top-1 match",
+  "evaluation_level": "subject level",
+  "metric_definitions": "identification rate with a Clopper-Pearson interval, the shuffled-label and derangement controls, the QC gate on registration NCC, and the matched-pair rank agreement for the T2 comparison",
+  "bootstrap_seed": "7, 5,000 person-level resamples",
+  "artefact": "claim_table.csv rows D01-D21; outputs/*.json and the per-seed control CSVs; the fourteen withheld files are named in checksums.sha256 and rebuilt by regenerate.sh"
+}

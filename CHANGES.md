@@ -667,3 +667,38 @@ wording in its three `unrecorded` fields, so the spec and the withheld page cann
 
 Still a hold, still no verdict, still every C cell quoted and no number moved.
 
+## 29. The Dallas re-run
+
+`experiments/13_dallas_rerun/` holds the re-run of the Dallas arm made from this tree at
+7ce7b25 against OpenNeuro ds004856 v1.3.0: 74 files, the run's own `README_RUN.md`, the code,
+the inputs and their hashes, the logs, the commands log, the seeds, the regenerate script, the
+per-seed control CSVs, the aggregate outputs, the run's checksums over all 89 files, and the
+regeneration check. All nineteen rows that were quoted reproduce exactly, and the
+regeneration check is the part that matters: from an empty data root the script re-downloaded
+all 660 volumes and reproduced all 31 outputs bit for bit.
+
+**Fifteen files are withheld**, the same rule as every other dataset: nine per-subject
+prediction arrays under `predictions/`, three derived arrays (`Z.npy`, `template.npy`,
+`template_t2.npy`), and the two per-participant rank files. ds004856 is CC0, so this is a
+house rule rather than a licence term, and `regenerate.sh` rebuilds all fifteen from the
+public bytes. Seventeen of the 31 outputs ship, so an in-tree re-verification covers those
+seventeen and the rest need the package; the run's `checksums.sha256` ships unmodified and
+names all 89, which makes it provenance rather than a checkable manifest.
+
+Two things the run exposed are documented in the directory's README rather than left in the
+package:
+
+- `code/extract2.py` buffers its QC log line. A terminated run can lose the line, the QC gate
+  then reads NCC 0.0, excludes the volume, and the cohort silently shrinks from 162 to 147.
+  The README says how to catch it (a `reg_ncc0` of exactly 0.0 beside a nonzero `bytes`) and
+  how to recover (re-run that volume rather than resuming from the manifest that recorded the
+  exclusion). The run shipped here did not hit it: the T1 manifest runs 0.588 to 0.915 with
+  no zero, the T2 manifest's second pass 0.741 to 0.944 with no zero.
+- T2 registration NCC runs 0.741 to 0.944 here against 0.741 to 0.987 published, the same
+  minimum, one or two volumes in a different optimum, no QC decision changed and no row moved.
+
+The withheld page's Dallas line now says the re-run reproduces every quoted row but that the
+rows stay `quoted` until the claim-table revision moves them, because committing a
+`regenerated` claim before the table says so would put the page ahead of the artefact it
+describes. The next commit flips it with the table.
+

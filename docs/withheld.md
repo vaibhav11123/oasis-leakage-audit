@@ -118,9 +118,12 @@ paper's construction record gives them.
   cannot be redistributed, and that directory's README says what a reader has to restore.
 - **Wrong-label transfer, Route A.** Not in the delivered files. The per-readout estimates
   and their intervals are quoted from the run, which is why the donor arm has no row here.
-- **Identity, OASIS and Dallas.** Not in the delivered files, so quoted. The code ships in
-  `06_identity_205_and_audit` and `07_dallas`; the inputs are an OASIS request and a CC0
-  release respectively.
+- **Identity and OASIS.** Not in the delivered files, so quoted. The code ships in
+  `06_identity_205_and_audit` and `07_dallas`; the input is an OASIS request.
+- **Dallas.** The re-run in `13_dallas_rerun` reproduces every row that was quoted, from the
+  CC0 release, and re-verifies from an empty data root. The rows are still `quoted` in
+  `claim_table.csv` until the revision that moves them arrives; this line will read
+  `regenerated` in the same commit as that table.
 - **Magnitude test.** Regenerates from the routeA package held outside this repository:
   `out/predictive.json` and `out/folds.csv` ship in `experiments/12_routeA_predictive/`,
   and `out/predictions_oos.csv` does not, because it carries the label on every row. F10 has

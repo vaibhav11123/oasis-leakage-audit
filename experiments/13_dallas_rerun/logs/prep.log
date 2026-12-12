@@ -1,0 +1,6 @@
+QC exclusions 0 []
+cohort wave1+wave2: 162 with wave3: 88
+stack 0.2s (412, 100672)
+standardised 0.4
+pca evr 0.9337 2.2s
+saved
