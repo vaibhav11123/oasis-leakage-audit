@@ -41,10 +41,7 @@ of this table is `runs/path-normalisation.tsv`.
 
 | file | substitutions |
 | --- | --- |
-| `experiments/01_four_cells/make_main_figure.py` | `sys.path.insert(0, str(Path(__file__).resolve().parent))` x1; `import metrics as M  # noqa: E402` x1 |
-| `experiments/01_four_cells/make_main_table.py` | `sys.path.insert(0, str(Path(__file__).resolve().parent))` x1; `import metrics as M  # noqa: E402` x1 |
-| `experiments/01_four_cells/reproduce.py` | `scripts/selftest.py` x1; `scripts/make_main_table.py` x1; `scripts/make_main_figure.py` x1; `scripts/record_provenance.py` x1; `ROOT / "claims" / "claim_table.csv"` x1; `default="data/predictions/subject_predictions.csv,"` x1; `ap.add_argument("--slices", default="data/predictions/slice_` x1 |
-| `experiments/01_four_cells/selftest.py` | `sys.path.insert(0, str(Path(__file__).resolve().parent))` x1; `import metrics as M  # noqa: E402` x1 |
+| `experiments/01_four_cells/reproduce.py` | `scripts/selftest.py` x1; `scripts/make_main_table.py` x1; `scripts/make_main_figure.py` x1; `scripts/record_provenance.py` x1; `ROOT / "claims" / "claim_table.csv"` x1 |
 | `experiments/03_wrong_label_adoption/cnn.py` | `f'/tmp/oas` x2; `'/tmp/oas` x2 |
 | `experiments/03_wrong_label_adoption/exp.py` | `'/tmp/oas` x5 |
 | `experiments/03_wrong_label_adoption/exp2.py` | `'/tmp/oas` x6 |
@@ -53,6 +50,7 @@ of this table is `runs/path-normalisation.tsv`.
 | `experiments/03_wrong_label_adoption/feat.py` | `'/tmp/oas` x3 |
 | `experiments/03_wrong_label_adoption/feat_v.py` | `f'/tmp/oas` x3; `'/tmp/oas` x1 |
 | `experiments/03_wrong_label_adoption/fig.py` | `'/tmp/oas` x2; `'/downloads/wrong-label` x2 |
+| `experiments/03_wrong_label_adoption/fig_inputs.py` | `'/tmp/oas` x1 |
 | `experiments/03_wrong_label_adoption/leak.py` | `'/tmp/oas` x3 |
 | `experiments/03_wrong_label_adoption/leak2.py` | `'/tmp/oas` x3 |
 | `experiments/03_wrong_label_adoption/mlp_seeds.py` | `'/tmp/oas/exp2.py'` x1; `f'/tmp/oas` x1; `'/tmp/oas` x2 |
@@ -86,12 +84,18 @@ of this table is `runs/path-normalisation.tsv`.
 | `experiments/07_dallas/code/extract2_t2.py` | `HOME=os.path.expanduser('~'); D=HOME+'/dl'` x1 |
 | `experiments/07_dallas/code/prep.py` | `HOME=os.path.expanduser('~'); D=HOME+'/dl'` x1 |
 | `experiments/07_dallas/regenerate.sh` | `D="$HOME/dl"` x1; `cp "$RUN/inputs/keys.tsv" "$D/keys.tsv"` x1 |
-| `experiments/08_onharmony/regenerate.sh` | `WORK=${1:-$HOME/onh_regen}` x1 |
+| `experiments/08_onharmony/regenerate.sh` | `WORK=${1:-$HOME/onh_regen}` x1; `resolve $0 before cd (bug fix)` x1 |
 | `experiments/08_onharmony/scripts/analysis.py` | `os.path.expanduser('~/onh/...')` x4 |
 | `experiments/08_onharmony/scripts/extract.py` | `os.path.expanduser('~/onh/...')` x2 |
 | `experiments/08_onharmony/scripts/montage2.py` | `'/downloads/reg2_check.png'` x1 |
 | `experiments/08_onharmony/scripts/register3.py` | `os.path.expanduser('~/onh/...')` x2 |
 | `experiments/08_onharmony/scripts/sens.py` | `os.path.expanduser('~/onh/...')` x5 |
+| `experiments/09_exposure_control/analyze.py` | `'/downloads/work` x2 |
+| `experiments/09_exposure_control/build_folds.py` | `'/downloads/work` x3 |
+| `experiments/09_exposure_control/cnn_fit.py` | `'/downloads/work` x5 |
+| `experiments/09_exposure_control/eval_preds.py` | `'/downloads/work` x5 |
+| `experiments/09_exposure_control/prep.py` | `'/downloads/imagesoasis.zip'` x1; `'/downloads/work` x2 |
+| `experiments/09_exposure_control/run_all.py` | `'/downloads/work` x6 |
 | `experiments/10_age_matched_pair_test/01_pair_universe_and_volume_baseline.py` | `/tmp/oasis_cs.txt` x1 |
 | `experiments/10_age_matched_pair_test/02_demographic_ceiling.py` | `/tmp/oasis_cs.txt` x1 |
 | `experiments/10_age_matched_pair_test/03_model_pair_test.py` | `/tmp/oasis_cs.txt` x1; `/downloads/oasis_subject_scores_kaggle-9d892b4f.csv` x1 |
@@ -127,8 +131,7 @@ Nothing was rewritten, but files moved into the tree the paper's shape asks for.
 | delivered | here |
 | --- | --- |
 | `scripts/check_coverage.py` | `scripts/check_coverage.py` |
-| `scripts/{metrics,aggregate_slices,adapt_predictions,make_splits,record_provenance}.py` | `src/oasis_audit/` |
-| `scripts/{make_main_table,make_main_figure,reproduce,selftest}.py` | `experiments/01_four_cells/` |
+| the write-up pipeline's other nine files (`metrics`, `aggregate_slices`, `adapt_predictions`, `make_splits`, `record_provenance`, `make_main_table`, `make_main_figure`, `reproduce`, `selftest`) | `experiments/01_four_cells/`, together and unedited except `reproduce.py` |
 | `docs/writeup.md` | `docs/paper.md` |
 | `claims/claim_table.csv` | `claim_table.csv` |
 | `claims/claim_table.md`, `withheld.md`, `check_on_delivered_export.md` | `docs/claim-table.md`, `docs/withheld.md`, `docs/claim-check.md` |
@@ -141,6 +144,7 @@ Nothing was rewritten, but files moved into the tree the paper's shape asks for.
 | the Dallas run | `experiments/07_dallas/` |
 | the ON-Harmony run | `experiments/08_onharmony/` |
 | the age-matched pair test | `experiments/10_age_matched_pair_test/` |
+| the reconstructed exposure-control bundle | `experiments/09_exposure_control/` |
 | the pre-registration checker | `docs/pre-registration/` |
 
 Two files were renamed so that each directory's own README stays readable beside the
@@ -150,20 +154,21 @@ experiment README written for this tree: `06/README.md` became
 
 ## 5. Adjustments inside the write-up agent's own pipeline
 
-Five small edits, all in `experiments/01_four_cells/` and `scripts/`, all following
-from the move:
+Nine of its ten files are byte-identical to what was delivered. They stay together in
+one directory because they import each other by bare name (`import metrics as M` after
+putting their own directory on `sys.path`); splitting them into a package would have
+meant editing files that produced published numbers, for no gain.
 
-- `make_main_table.py`, `make_main_figure.py` and `selftest.py`: the line that put
-  their own directory on `sys.path` now puts `../../src` there, and `import metrics
-  as M` became `from oasis_audit import metrics as M`, because `metrics.py` moved into
-  the `src/oasis_audit/` package.
-- `reproduce.py`: `ROOT` is now `parents[2]`, the five script paths and the claim
-  table path follow the new tree, and the default `--predictions` / `--slices` paths
-  are `predictions/...` under the data root rather than `data/predictions/...`.
-- `scripts/check_coverage.py`: its defaults are now `docs/paper.md` and
+Two files needed path edits, because the tree moved around them:
+
+- `experiments/01_four_cells/reproduce.py`: `ROOT` is now `parents[2]`, the five script
+  paths it invokes follow the new locations, and it reads `claim_table.csv` from the
+  repository root instead of `claims/claim_table.csv`. Its `--predictions` and
+  `--slices` defaults are unchanged.
+- `scripts/check_coverage.py`: its two defaults are now `docs/paper.md` and
   `claim_table.csv`.
 
-No computation, threshold or output format changed.
+No computation, threshold, seed or output format changed.
 
 ## 6. Redactions
 
@@ -207,14 +212,66 @@ column names are as delivered. The three design documents that arrived with the 
 
 ## 9. Gaps in the delivered code, recorded rather than filled
 
-- `03/fig.py` reads `results_paired_targ.json` and `results_paired.json` from the run
-  directory, and no delivered script writes either file. The figure cannot be
-  regenerated from the delivered code alone.
+- The wrong-label figure's chain is complete: `fig.py` reads `results_paired_targ.json`
+  and `results_paired.json`, and `fig_inputs.py` writes both from the saved
+  `scores_per_subject.csv` and `label_swaps.csv` without fitting anything. That is the
+  figure behind Table 2, not Figure 1; Figure 1 is drawn by
+  `experiments/01_four_cells/make_main_figure.py` from the same two prediction files the
+  table reads.
 - The two held-out AUCs in claim rows S01 and S02 are not produced by any delivered
   script. `05/rule.py` reports the accuracy, sensitivity, specificity and confusion
   counts of the same rule.
-- `02_accuracy_cancellation` and `09_exposure_control` have no delivered code. Their
-  READMEs say what the runs were, from the claim table's own notes, and what would
-  fill them.
+- `02_accuracy_cancellation` has no code, and correctly so: section 2's regenerated half
+  comes from 01, and the quoted half comes from two runs whose code was never delivered.
+  Its README says which half is which.
+- `09_exposure_control` holds a reconstruction from an archived transcript, not the
+  original working copy. It compiles and its design matches the frozen spec, but it has
+  not been re-run against the reported numbers, because the inputs, fold arrays, weights
+  and per-fit predictions are not in the archive. See section 11.
 - `04/analyze.py` sweeps whatever blur values it is given; the delivered result files
   for the sigma 8 sweep behind claim rows V01 and V02 were not part of the delivery.
+
+## 10. One bug fixed, in the ON-Harmony driver
+
+`experiments/08_onharmony/regenerate.sh` changed directory before resolving its own
+location, so `bash experiments/08_onharmony/regenerate.sh WORK` from the repository root
+failed with `cd: experiments/08_onharmony: No such file or directory` before downloading
+anything. The two lines are swapped so the script's own directory is resolved first, and
+nothing else in it changed. This is the only edit in the repository that fixes a defect
+rather than relocating a path, and it is here because a script that cannot be invoked the
+way its own README says is worse than a recorded one-line fix.
+
+## 11. The exposure bundle
+
+`experiments/09_exposure_control/` was reconstructed from the deleted agent's archived
+transcript: each file appears there as a heredoc inside the shell command that wrote it,
+and two later inline-Python edits were recovered and applied. It is not the working copy,
+and its README says so before anything else. The only edits made here are the same data
+root substitutions as everywhere else: `/downloads/work` became
+`$OASIS_AUDIT_DATA_ROOT/exposure/work` and `/downloads/imagesoasis.zip` became
+`$OASIS_AUDIT_DATA_ROOT/kaggle/imagesoasis.zip`. `FROZEN.md` and `NOTE.md` are the run's
+own frozen documents and are shipped unedited.
+
+## 12. The wrong-label figure
+
+Two files arrived last for `experiments/03_wrong_label_adoption/`:
+
+- `fig_inputs.py`, which writes the two result files `fig.py` reads. Its own docstring
+  says what it is: reconstructed from the ad-hoc computation that produced those files at
+  05:22, reproducing the same values from `scores_per_subject.csv`, with no fitting and no
+  new numbers. Its only edit here is the data root, `/tmp/oas` to
+  `$OASIS_AUDIT_DATA_ROOT/wrong_label`.
+- `figure_wrong_label_transfer.png`, the figure as it stands, committed because a figure
+  is a picture rather than data. It was drawn from the corrected definition, where the
+  control is measured on the targeted 65 subjects rather than over all 140, so its
+  intervals differ from an earlier version while its point estimates do not. The earlier
+  version is not in this repository and should not be presented anywhere.
+
+## 13. The pre-registration documents
+
+Five frozen documents arrived last, each with one added first line carrying its
+sha256, freeze timestamp, source name and status. The body below that line is
+byte-identical to the frozen original, and `tail -n +2 <file> | sha256sum` reproduces
+the header hash for all five. They are documents, not code, so no other rule in this
+file applies to them. `docs/pre-registration/HASHES.md` lists the five hashes and the
+check command.

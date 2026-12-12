@@ -66,7 +66,7 @@ docs/paper.pdf: docs/paper.md
 	@pandoc $< -o $@ --pdf-engine=pdflatex -V geometry:margin=1in -V fontsize=10pt 2>/dev/null \
 	  || { echo "pdflatex route unavailable here, rendering through HTML instead"; \
 	       pandoc $< -s -t html5 -o docs/paper.html \
-	         --metadata title="OASIS-1 slice leakage: an audit, a cancellation, and a wrong label" \
+	         --metadata pagetitle="OASIS-1 slice leakage: an audit, a cancellation, and a wrong label" \
 	       && wkhtmltopdf --quiet --enable-local-file-access docs/paper.html $@ \
 	       && rm -f docs/paper.html; }
 

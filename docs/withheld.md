@@ -50,3 +50,33 @@ reader.
   and the run is incomplete. The mechanism should survive the restriction, because
   within-subject redundancy does not care who sits in the control class, while the
   accuracy-side magnitude should rise. The write-up says this rather than assuming it.
+
+## Code not delivered, and therefore not in this repository
+
+*Added for this tree. These runs produced numbers that are in the paper and in
+`claim_table.csv`, marked `quoted`. Their code was never delivered, and no
+reimplementation is included, because a reimplementation is not the code that ran: it
+would produce numbers with no provenance of their own and could be mistaken for the
+original. The runs are named here so that a reader who wants to check them knows exactly
+which run to ask for.*
+
+- **The CNN arm's slice-random cells** (run `cnn_cancellation_2026-12-12`): accuracy
+  0.772 [0.729, 0.816] and balanced accuracy 0.567 [0.515, 0.793], the McNemar of 49
+  against 50 at p = 1.0, and the minus 0.3 and 28.2 point inflations that follow
+  (claim rows C01, C02, C05, C06, C07). The arm was run earlier and its per-slice
+  predictions were not retained. Its patient-grouped cells (C03, C04) do regenerate,
+  from the delivered subject-score export.
+- **The official-release MLP figures** (run `official_mlp_2026-12-12`): 0.937 accuracy
+  and 0.924 balanced accuracy under the naive slice split, 0.607 and 0.549 under the
+  patient-grouped split, and per-class recalls 0.967 and 0.881 against 0.733 and 0.364
+  (claim rows O01-O05). A different release, a different pipeline, and no code in the
+  delivered bundles.
+- **The similarity rule's two held-out AUCs** (run `similarity_rule_2026-12-12`): 0.815
+  and 0.792 for the signed similarity difference, and 0.470 and 0.453 for the magnitude
+  of the gap (claim rows S01, S02). `experiments/05_magnitude/rule.py` reports the
+  accuracy, sensitivity, specificity and confusion counts of the same rule; the AUCs
+  came from a script that was not delivered.
+
+The matched-exposure control (claim rows E01-E04) is in the same position as these three
+and is covered in `experiments/09_exposure_control/`, whose code was reconstructed from an
+archived transcript rather than delivered.

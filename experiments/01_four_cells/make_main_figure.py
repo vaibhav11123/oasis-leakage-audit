@@ -17,8 +17,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
-from oasis_audit import metrics as M  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import metrics as M  # noqa: E402
 
 METRICS = [("accuracy", "Accuracy"), ("balanced_accuracy", "Balanced accuracy")]
 

@@ -2,8 +2,8 @@
 # Rebuild this run from the public dataset in a fresh workspace.
 # Needs python3 with numpy scipy scikit-learn nibabel and curl. 1 CPU, ~6 min, 2 GB disk.
 set -e
-WORK=${1:-${OASIS_AUDIT_DATA_ROOT:-$HOME/oasis-audit-data}/onharmony}; mkdir -p "$WORK"/{img,json,feat,reg3}; cd "$WORK"
 SD="$(cd "$(dirname "$0")" && pwd)/scripts"
+WORK=${1:-${OASIS_AUDIT_DATA_ROOT:-$HOME/oasis-audit-data}/onharmony}; mkdir -p "$WORK"/{img,json,feat,reg3}; cd "$WORK"
 curl -sL https://raw.githubusercontent.com/OpenNeuroDatasets/ds004712/main/dataset_description.json -o dd.json
 curl -sL https://raw.githubusercontent.com/OpenNeuroDatasets/ds004712/main/participants.tsv -o participants.tsv
 curl -sL "https://api.github.com/repos/OpenNeuroDatasets/ds004712/git/trees/main?recursive=1" -o tree.json
