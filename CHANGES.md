@@ -2132,3 +2132,11 @@ No shipped document outside that package quotes it: the write-up, both claim tab
 figure captions carry no 5.9 percent and no 240 for this subject. `raw_magnitude/RUN.md` and
 the docstring of its `code/probe_rule_0354.py` keep the figure as delivered, so 5.9 percent
 should not be quoted out of this repository until that run is re-measured.
+
+The delivered `experiments/15_routeA_smoothing/README_RUN.md` reads the smoothing verdict as
+all four arms inconclusive. Read against the pre-registered wording the rule gives one
+explains and three inconclusive, which is what section 4 of the write-up says and what
+`out/smoothing_aggregate.json` supports: the 2D full frame passes both point-estimate
+clauses with both intervals inside the band, and the model is ahead on AUROC in the other
+three. The delivered file keeps its reading; the correction lives in
+`experiments/15_routeA_smoothing/README.md` and in the write-up.

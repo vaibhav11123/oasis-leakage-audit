@@ -56,10 +56,11 @@ fourth: 2D interior AUROC -0.0001 [-0.0034, +0.0034] and transfer -0.0025 [-0.00
    about the preferred width, and the test's result does not rest on it.
 2. **The producer's code implements one clause of its own pre-registered rule backwards.**
    As computed, two arms read "smoothing explains the readout" and two read "inconclusive".
-   Read against the wording, all four are inconclusive, because the model is ahead by 0.0001
-   to 0.0026 in three of them and the fourth fails the same clause on AUROC. Both readings
-   are in the run's `verdict` field and both are reported here rather than the one that
-   suits the argument.
+   Read against the wording, one arm reads explains and three are inconclusive: the model is
+   ahead on AUROC in three of them, by 0.00007, 0.00022 and 0.01206, and the fourth, the 2D
+   full frame, passes both clauses, point AUROC plus 0.00022 and point transfer minus 0.00257,
+   with both intervals inside the band. Both readings are in the run's `verdict` field and both
+   are reported here rather than the one that suits the argument.
 3. **The comparator shares the model's architecture.** The smoothing arm is the same chain
    with a blur in front of it, so this test can show that the model does not need fine
    detail; it cannot show that a smoothing-only classifier reproduces the model. That would
