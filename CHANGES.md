@@ -1054,3 +1054,27 @@ unit is now stated where a reader meets the grid, so the paper's sigma 4 can be 
 with the 4 mm of the Route A smoothing test (entry 38) instead of being read as the same
 width.
 
+## 41. The paper states sigma's unit and points at the smoothing test
+
+The write-up source and PDF were swapped in whole. Section 4 now says what sigma is counted
+in: voxels of the 24-cubed grid, one about a twenty-fourth of the in-plane field of view, of
+order ten millimetres full-frame, so sigma 4 is tens of millimetres and not the few the
+paper's later paragraph compares it with. The millimetre figure is given as an order, which
+is how entry 40 records it in `04_smoothing_tolerance`'s README, so the paper and the
+directory now say the same thing in the same form and neither quotes it as a measurement.
+
+The end of the smoothing passage now names the pre-registered test in the repository: the cue
+is preserved under blur out to 4 mm, an order of magnitude below sigma 4 here, with the gap to
+the model inside its band throughout, and bands and limits on that page. That closes the
+comparison entry 38 and entry 40 were written for.
+
+Two smaller edits came with the same revision and are recorded here because they touch the
+construction record: the section 5 sentence now reads "removable by heavy smoothing", and the
+construction record's wording is tightened in two cells ("centroid" for "nearest centroid",
+and the unrecorded clauses). No number moved.
+
+No claim row changed: 129 rows, 60 regenerated and 51 quoted, as before. The PDF is the new
+render, checked in its text layer rather than assumed: the unit sentence, "tens of
+millimetres", and the sentence naming the pre-registered test all appear in it, across four
+pages.
+

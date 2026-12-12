@@ -204,12 +204,13 @@ anything. The version above is the leak-free one, and it fails. A paper about le
 a leak it caught in its own analysis would be worse than one that reports the failure.
 
 Whether the cue can be weakened without destroying the representation depends on how hard
-you smooth. On the full-frame
+you smooth. Sigma is counted in voxels of the 24-cubed grid, one about a twenty-fourth of the in-plane field
+of view, of order ten millimetres full-frame, so sigma 4 is tens of millimetres, not the few below. On the full-frame
 representation the logistic readout starts at 0.946 control-subtracted transfer, and at
 sigma 8 it falls to 0.411 while unseen-person AUC moves from 0.834 to 0.830. The
-endpoint is 0.411, not the 0.343 an earlier draft carried, which a search of every delivered file
-finds only inside an unrelated interval. That is not a free repair; the thresholds are record entries SM-02 and SM-03, dated 12
-December. At sigma 4 the AUROC
+endpoint is 0.411, not the 0.343 an earlier draft carried, which a search of the delivered files
+finds only inside an unrelated interval. That is not a free repair; the thresholds are entries SM-02
+and SM-03, dated 12 December. At sigma 4 the AUROC
 cost is detected, minus 0.064 and minus 0.066 with intervals excluding zero, so moderate
 smoothing trades utility for the cue. At sigma 6 transfer falls by 0.336 and 0.446 with
 intervals clearing the 0.20 bar, while the AUROC drop is bounded rather than absent:
@@ -217,7 +218,9 @@ the point estimates, minus 0.02 and minus 0.00, sit inside the tolerance, and th
 equivalence test fails on interval width, upper bounds plus 0.026 and plus 0.060 against a 0.02
 tolerance 58 pairs cannot resolve. Heavy smoothing
 removes most of the cue with an AUROC cost not detectable here: a bounded absence within
-about 0.06, not a demonstration that the cost is zero.
+about 0.06, not a demonstration that the cost is zero. A pre-registered test in the repository
+finds the cue preserved under blur out to 4 mm, an order of magnitude below sigma 4 here, with
+the gap to the model inside its band throughout; bands and limits are on that page.
 
 That bound is what a wider panel then certified. With the tolerance fixed at 0.045 before
 it ran, on 81 pairs and 162 evaluation subjects and the positive class at CDR 0.5 or worse
@@ -323,7 +326,7 @@ the same visit, the same person in the same scanner, it collapses to 0.06. Anato
 the two contrasts share and contrast is what they do not, so the recoverable signal is
 structure that is stable for years and specific to the acquisition, not anatomy that
 generalises across acquisitions. That is what this pipeline does, not a claim about brains in
-general. Section 4 points the same way: most of the transfer cue is removable by smoothing
+general. Section 4 points the same way: most of the transfer cue is removable by heavy smoothing
 while unseen-person performance holds within tolerance. Three limits were declared before the
 run: T2 carries weaker grey-white contrast than T1, so this is a T1-versus-T2 test rather than
 a clean anatomy-versus-contrast test; the two modalities are aligned to their own templates,
@@ -363,15 +366,15 @@ subject-level test carries the claim.
 
 ## 6. Construction record
 
-Every choice a stranger needs to rerun an arm and land on the same cells. Where the original run never recorded a choice, the cell says unrecorded rather than supplying one.
+Every choice a stranger needs to rerun an arm and land on the same cells; where the original run never recorded one, the cell says unrecorded.
 
 <!--table:construction-->
 | arm | input | split, seed | model, seed | aggregation | level | metric, bootstrap | artefact |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | linear 16x16, Kaggle export | slice export, 86,437 rows per partition; sha256 in the provenance record | slice-random and patient-grouped, 5 folds, seed 20261212 | linear 16x16; initialisation and training budget unrecorded | mean slice probability within subject, argmax | slice and subject | accuracy, balanced accuracy, macro F1, AUC; 2,000 subject resamples, seed 20261212 | table1_four_cells.csv in results/ |
-| from-scratch CNN, same export | same export | same folds, seed 20261212 | architecture, initialisation seed and training budget unrecorded; four choices under sweep, so this row stays unrecorded pending that result | same | slice and subject | same | grouped cells regenerate from the delivery; slice-random predictions not retained |
+| from-scratch CNN, same export | same export | same folds, seed 20261212 | architecture, initialisation seed and training budget unrecorded; four choices under sweep, so it stays unrecorded pending that result | same | slice and subject | same | grouped cells regenerate from the delivery; slice-random predictions not retained |
 | MLP-3D, official release | 205-subject workbook, 12 release discs by sha256, feature array 95b2ac16 | 5 folds, seed 20261212 | MLP(256), alpha 1e-3, max_iter 800, random_state 1000; PCA 120, random_state 0 | mean acquisition probability within subject, argmax at 0.5 | acquisition and subject | accuracy, balanced accuracy, recall, exact McNemar; 2,000 resamples, seed 20261212 | official_mlp_20261212 archive, out/metrics.json |
-| wrong-label transfer, Route A | 162 people, 70 matched pairs, 12-cubed features | pair-level, seeds 0 and 100 to 119 | 1-NN, 5-NN, nearest centroid, logistic, MLP-256; initialisation seeds and training budget unrecorded | acquisition to subject | subject | adoption share, movement, control-adjusted movement; bootstrap seed 20261212 | not in the delivered files |
+| wrong-label transfer, Route A | 162 people, 70 matched pairs, 12-cubed features | pair-level, seeds 0 and 100 to 119 | 1-NN, 5-NN, centroid, logistic, MLP-256; init seeds and budget unrecorded | acquisition to subject | subject | adoption share, movement, control-adjusted movement; bootstrap seed 20261212 | not in the delivered files |
 | identity, OASIS and Dallas | 20-person reliability subset; ds004856, 162 people | held-out people, 25 seeds; waves 1 to 2 and 1 to 3 | 1-NN, nearest centroid, logistic, MLP | within subject | subject | rank-1 recovery, median rank, top-ten count; chance from gallery size | not in the delivered files |
 | magnitude test | export 12-cubed features and the RAW rebuild; 162 people | pair-level, seeds 0 and 100 to 119 | least squares on m = a + b s | person-level | person | out-of-sample R squared and MAE; 2,000 resamples, seed 20261212 | routeA-predictive package, out/predictive.json |
 
