@@ -360,3 +360,35 @@ kind of thing a stranger would hit: the first attempt at this commit rewrote
 tree, so the manifest named a file that is not shipped and `make check` failed on a fresh
 extract with one missing file. The checksum script now skips `docs/build/` outright, and
 `make check` passes on a clean extract of this archive with a local rebuild present.
+
+## 18. The acquisition-level naming correction, and a markdown that has not arrived
+
+Two files were replaced together: `docs/paper.pdf` with the revision that stops calling the
+official-release arm slice-level, and `claim_table.csv` with the matching 108-row table.
+`docs/claim-table.md` was re-rendered from the CSV by the same rule as before, so it carries
+the corrected cohort text on O01 to O05 without being edited by hand.
+
+The change is a naming correction, not a re-measurement. The arm's sample unit is one raw
+acquisition aggregated to the subject, so the paper now says that, and O01 to O05 carry the
+corrected cohort plus a note saying how the unit was established: from the model column
+(`mlp-3d`) and the documented feature chain, not from the original sample table, because
+that run's code was never delivered. The word "slice" is left where it means the Kaggle 2D
+export. `experiments/02_accuracy_cancellation/README.md` was corrected to match, since it
+described the same arm.
+
+Checked rather than assumed: a word-level diff of the two PDFs shows exactly two changes.
+One is the section 2 naming correction and its new sentence about how the unit was
+established. The other is the half-clause dropped from section 4 to hold four pages, "and
+the pre-registered paired test says why", which the surrounding text still supports from the
+record entries it names. Nothing else in the paper moved. The two PDFs also contain exactly
+the same set of numeric tokens, which is why the coverage check below still means something.
+
+`docs/paper.md` is the one file left behind. The source markdown for this revision was not
+available when the PDF and the table were sent, so the PDF was taken as authoritative and
+the markdown left at the previous revision rather than edited to approximate it. The two
+differ in wording only. The consequence is stated plainly: `make check` runs coverage over
+`docs/paper.md`, so in this archive it verifies the previous revision's wording, and the
+numbers it checks are the same numbers the committed PDF contains. The markdown will be
+swapped in when it arrives, the coverage check re-run against it, and the README note about
+the gap removed in the same commit.
+

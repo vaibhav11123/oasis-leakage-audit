@@ -29,11 +29,15 @@ an oversight.
   every fourth slice (22,672 of 86,437), no pretraining, on the same folds, the same
   mean-of-softmax aggregation and the same bootstrap as 01. Its patient-grouped cells
   regenerate (C03, C04); its slice-random cells do not (C01, C02, C05).
-- **The official-release MLP** (run `official_mlp_2026-12-12`): a slice-level MLP on the
-  205 documented subjects, binary, at 0.937 accuracy and 0.924 balanced accuracy under the
-  naive slice split against 0.607 and 0.549 grouped (O01-O04), with per-class recalls
-  0.967 and 0.881 against 0.733 and 0.364 (O05). On this release accuracy does not go
-  blind, which is why the paper states the cancellation as a property of this export and
+- **The official-release MLP** (run `official_mlp_2026-12-12`): an MLP on the 205
+  documented subjects, binary, whose sample row is one raw acquisition aggregated to the
+  subject, at 0.937 accuracy and 0.924 balanced accuracy under the naive split against
+  0.607 and 0.549 grouped (O01-O04), with per-class recalls 0.967 and 0.881 against 0.733
+  and 0.364 (O05). The unit is not "slice" in the Kaggle sense: the run's own code was
+  never delivered, and O01's note says how the unit was established from the model column
+  and the documented feature chain. Slice here means a sample row in that pipeline, and
+  the name was inherited. On this release accuracy does not go blind, which is why the
+  paper states the cancellation as a property of this export and
   of one architecture rather than of convolutional models in general.
 - The arithmetic that explains the cancellation (N09-N11) is recomputed in the claim table
   from C01-C04, not by a script in this tree.
