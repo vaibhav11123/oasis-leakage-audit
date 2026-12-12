@@ -25,6 +25,23 @@ plus 0.030 per acquisition, with the median over twenty alternative pair-level s
 negative in every case. That is the failed hypothesis the paper reports: direction predicts
 who flips, magnitude does not.
 
+## Two packages, not one
+
+This directory holds two runs that back different claims in the same section:
+
+- The predictive test in this directory, whose code, pre-registration, fold assignments and
+  aggregate metrics are here. It answers whether magnitude predicts a held-out person: it
+  does not.
+- `raw_magnitude/`, the native-voxel run. It answers whether the association is mechanically
+  forced by the shared held-out scan (it is not) and whether it survives replacing the JPEG
+  export with native RAW voxels (it does, with the interior arm as the one to trust). It also
+  carries the two limits on any comparison between the pipelines: the export's intensity rule
+  is not pinned, and its provenance is unknown beyond the plane-for-plane match.
+
+Neither package replaces the other and neither moves a claim row: F01 to F09 are backed by the
+predictive test, and the raw run backs the geometry and robustness statements the paper makes
+in prose.
+
 ## What these rows are backed by, and what one of them is not
 F01 to F09 are `regenerated` in `claim_table.csv`, and the file that reproduces them is
 this package, held outside the repository rather than checked into it. F10, the note that
