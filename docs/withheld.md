@@ -71,11 +71,16 @@ which run to ask for.*
   patient-grouped split, and per-class recalls 0.967 and 0.881 against 0.733 and 0.364
   (claim rows O01-O05). A different release, a different pipeline, and no code in the
   delivered bundles.
-- **The similarity rule's two held-out AUCs** (run `similarity_rule_2026-12-12`): 0.815
-  and 0.792 for the signed similarity difference, and 0.470 and 0.453 for the magnitude
-  of the gap (claim rows S01, S02). `experiments/05_magnitude/rule.py` reports the
-  accuracy, sensitivity, specificity and confusion counts of the same rule; the AUCs
-  came from a script that was not delivered.
+- **The similarity rule's held-out AUCs** (run `similarity_rule_2026-12-12`, claim rows
+  S01 and S02). These are computable from delivered output but are not the original
+  computation, and the values are not restated here. The computation is two lines: rank
+  the subject-arm rows of `rule_per_subject.csv`, which `rule.py` writes, by the signed
+  similarity difference and then by its magnitude, and take the AUC of the flip
+  indicator. No delivered script does that, the per-subject file itself is not shipped,
+  and the published rows are per fold on a two-fold split that the delivered code does
+  not define. `experiments/05_magnitude/verify_S01_S02.py` performs that ranking and
+  prints its own AUC beside the published values whenever the per-subject file is
+  present; it is a check written for this repository, not the code that ran.
 
 The matched-exposure control (claim rows E01-E04) is in the same position as these three
 and is covered in `experiments/09_exposure_control/`, whose code was reconstructed from an

@@ -270,7 +270,17 @@ imports `auc` from `boot.py`, and all four scripts import `analyze.py`, so all t
 sit in the same directory. They do. No script in this directory imports
 `05_magnitude/magnitude.py`.
 
-## 13. The wrong-label figure
+## 13. One file written for this repository
+
+`experiments/05_magnitude/verify_S01_S02.py` is the only Python file in the tree that did
+not come from a run. It reads `rule_per_subject.csv`, which `rule.py` writes, ranks it by
+the signed similarity difference and by its magnitude, and prints the AUC of the flip
+indicator beside the published S01 and S02 values. It exists because those two claim rows
+are computable from delivered output without being the original computation, and a check
+is better than an assertion either way. Its docstring says what it is not, it prints
+nothing when the per-subject file is absent, and S01 and S02 stay quoted.
+
+## 14. The wrong-label figure
 
 Two files arrived last for `experiments/03_wrong_label_adoption/`:
 
@@ -285,7 +295,7 @@ Two files arrived last for `experiments/03_wrong_label_adoption/`:
   intervals differ from an earlier version while its point estimates do not. The earlier
   version is not in this repository and should not be presented anywhere.
 
-## 14. The pre-registration documents
+## 15. The pre-registration documents
 
 Five frozen documents arrived last, each with one added first line carrying its
 sha256, freeze timestamp, source name and status. The body below that line is
