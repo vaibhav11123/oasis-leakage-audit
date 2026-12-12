@@ -1958,3 +1958,23 @@ no features: 347 subjects by 61 slices is 21,167. It is not settled here because
 in this workspace; the Kaggle download endpoint refuses an unauthenticated request and the dataset
 page renders its file list client-side, so the count needs either the tree, which the phone
 verification in flight will allow, or the dump itself. The check is two lines once either lands.
+
+## 62. N02 settled, with the reading that makes it true stated in the row
+
+N02 said "347 subjects x 61 slices = 21,167 slices", carried as unverified because the embedding
+dump is not in this tree. The count has now been made against the mounted export by the kernel:
+86,437 JPEGs, 347 distinct subjects, 366 distinct subject-visits, 1,417 distinct subject-visit
+series, every series exactly 61 slices numbered 100 to 160, and no unparsed filenames. 347 times 61
+is 21,167 and 86,437 divided by 61 is 1,417 exactly, and 1,417 is the same acquisition count the
+crossover run's extract.py reported, arrived at independently.
+
+The row is true as a one-series-per-subject count and false if a reader takes it as the tree's
+file count, so the row now says which reading holds and which does not. Only the per-series count
+is uniform: subjects hold 2, 3, 4, 6 or 8 series, distributed 2 subjects at 2, 45 at 3, 280 at 4,
+1 at 6 and 19 at 8, and the extra 65,270 files are the additional 1,070 series times 61. The 19
+subjects with an eighth series carry an MR2 second visit, which is why subject-visits is 366
+rather than 347. The class split, from the same inventory, is 67,222 non-demented, 13,725 very
+mild, 5,002 mild and 488 moderate images over 266, 58, 21 and 2 subjects.
+
+The provenance form is unchanged, `unverified:`, because what the row is a count of, the dump,
+still is not held here. What changed is that the count itself is now measured rather than quoted.
