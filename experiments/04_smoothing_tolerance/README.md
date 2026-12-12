@@ -45,7 +45,24 @@ first.
 
 Blur grid 0, 4 and 6 for the pre-registered paired tests; the sigma 8 endpoints in V01
 and V02 come from the same `analyze.py` with `--blur 0,8`, whose result files were not
-part of the delivery. Bootstrap: `default_rng(1)`, 2,000 draws, in both `boot.py`
+part of the delivery.
+
+**The blur unit, which the paper does not state and this directory did not either.**
+`analyze.py:50` applies `gaussian_filter(v, blur, mode='nearest')` inside `downsample()`,
+called on the volume at line 153 after it has already been built at 24 cubed
+(`extract.py:26 RES = 24`, `analyze.py:29 NAT = 24`), and no spacing is passed or divided
+out. **Sigma is therefore in voxels of the 24-cubed representation, not millimetres.** One
+voxel is a twenty-fourth of the in-plane field that representation covers: the whole frame
+for `full`, the acquisition-level interior crop for `interior`, and a head-relative window
+of side about 2.6r for `aligned`. So sigma 4 is one sixth of the frame width. In
+millimetres that is **an estimate from the resize geometry, not a measurement and not
+something the tree records**: at the release's in-plane spacings (1.25 mm rows, 1.00 mm
+columns) and a 256-pixel frame, one voxel is about 10.7 to 13.3 mm and sigma 4 lands near
+43 to 53 mm for `full`; the crops are narrower, around 6 to 8 mm per voxel, putting sigma 4
+near 25 to 32 mm. Nobody should quote those figures as if they were recorded. What is
+recorded is the unit, and the unit is voxels of the 24-cubed grid.
+
+Bootstrap: `default_rng(1)`, 2,000 draws, in both `boot.py`
 (58 pairs) and `route_a.py` (81 pairs); the folds are the fixed patient-grouped
 5-fold partition and are not resampled. Unseen-person AUROC is computed from those
 fixed out-of-fold predictions, so the bootstrap captures subject sampling only.
