@@ -1,0 +1,89 @@
+file	original_literal	substitutions
+experiments/01_four_cells/make_main_table.py	sys.path.insert(0, str(Path(__file__).resolve().parent))	1
+experiments/01_four_cells/make_main_table.py	import metrics as M  # noqa: E402	1
+experiments/01_four_cells/make_main_figure.py	sys.path.insert(0, str(Path(__file__).resolve().parent))	1
+experiments/01_four_cells/make_main_figure.py	import metrics as M  # noqa: E402	1
+experiments/01_four_cells/selftest.py	sys.path.insert(0, str(Path(__file__).resolve().parent))	1
+experiments/01_four_cells/selftest.py	import metrics as M  # noqa: E402	1
+experiments/01_four_cells/reproduce.py	"scripts/selftest.py"	1
+experiments/01_four_cells/reproduce.py	"scripts/make_main_table.py"	1
+experiments/01_four_cells/reproduce.py	"scripts/make_main_figure.py"	1
+experiments/01_four_cells/reproduce.py	"scripts/record_provenance.py"	1
+experiments/01_four_cells/reproduce.py	ROOT / "claims" / "claim_table.csv"	1
+experiments/01_four_cells/reproduce.py	default="data/predictions/subject_predictions.csv,"	1
+experiments/01_four_cells/reproduce.py	ap.add_argument("--slices", default="data/predictions/slice_	1
+scripts/check_coverage.py	default='docs/writeup.md'	1
+scripts/check_coverage.py	default='claims/claim_table.csv'	1
+scripts/check_coverage.py	every number in the write-up has a row in claims/claim_table	1
+experiments/03_wrong_label_adoption/exp2.py	'/tmp/oas	6
+experiments/03_wrong_label_adoption/exp.py	'/tmp/oas	5
+experiments/03_wrong_label_adoption/exp3.py	'/tmp/oas/exp2.py'	1
+experiments/03_wrong_label_adoption/exp3.py	'/tmp/oas	1
+experiments/03_wrong_label_adoption/sex.py	'/tmp/oas	3
+experiments/03_wrong_label_adoption/sex5.py	'/tmp/oas	3
+experiments/03_wrong_label_adoption/sex67.py	'/tmp/oas	3
+experiments/03_wrong_label_adoption/fig.py	'/tmp/oas	2
+experiments/03_wrong_label_adoption/fig.py	'/downloads/wrong-label	2
+experiments/03_wrong_label_adoption/export.py	'/tmp/oas	6
+experiments/03_wrong_label_adoption/export.py	'/downloads/wrong-label/export	7
+experiments/03_wrong_label_adoption/cnn.py	f'/tmp/oas	2
+experiments/03_wrong_label_adoption/cnn.py	'/tmp/oas	2
+experiments/03_wrong_label_adoption/leak.py	'/tmp/oas	3
+experiments/03_wrong_label_adoption/leak2.py	'/tmp/oas	3
+experiments/03_wrong_label_adoption/variant.py	'/tmp/oas/exp2.py'	1
+experiments/03_wrong_label_adoption/variant.py	f'/tmp/oas	1
+experiments/03_wrong_label_adoption/variant.py	'/tmp/oas	4
+experiments/03_wrong_label_adoption/mlp_seeds.py	'/tmp/oas/exp2.py'	1
+experiments/03_wrong_label_adoption/mlp_seeds.py	f'/tmp/oas	1
+experiments/03_wrong_label_adoption/mlp_seeds.py	'/tmp/oas	2
+experiments/03_wrong_label_adoption/feat.py	'/tmp/oas	3
+experiments/03_wrong_label_adoption/feat_v.py	f'/tmp/oas	3
+experiments/03_wrong_label_adoption/feat_v.py	'/tmp/oas	1
+experiments/04_smoothing_tolerance/route_a.py	sys.path.insert(0, '/downloads/wl')	1
+experiments/04_smoothing_tolerance/route_a.py	'/downloads/wl	2
+experiments/04_smoothing_tolerance/boot.py	sys.path.insert(0, '/downloads/wl')	1
+experiments/04_smoothing_tolerance/boot.py	'/downloads/wl	2
+experiments/04_smoothing_tolerance/analyze.py	'/downloads/wl	2
+experiments/04_smoothing_tolerance/extract.py	ROOT = "/downloads/oasis/Data"	1
+experiments/04_smoothing_tolerance/extract.py	'/downloads/wl	1
+experiments/04_smoothing_tolerance/export.py	sys.path.insert(0, '/downloads/wl')	1
+experiments/04_smoothing_tolerance/export.py	'/downloads/wl	2
+experiments/04_smoothing_tolerance/exp4.py	'/tmp/oas/exp2.py'	1
+experiments/04_smoothing_tolerance/exp4.py	'/tmp/oas	3
+experiments/05_magnitude/magnitude.py	sys.path.insert(0, '/downloads/wl')	1
+experiments/05_magnitude/magnitude.py	'/downloads/wl	2
+experiments/05_magnitude/rule.py	'/tmp/oas	5
+experiments/05_magnitude/measures.py	'/tmp/oas	6
+experiments/05_magnitude/analyse.py	'/tmp/oas	3
+experiments/05_magnitude/analyse.py	'/downloads/wrong-label/export	1
+experiments/05_magnitude/graded.py	'/tmp/oas	4
+experiments/06_identity_205_and_audit/audit/audit1_measure.py	'/downloads	3
+experiments/06_identity_205_and_audit/audit/audit1_summary.py	'/downloads	1
+experiments/06_identity_205_and_audit/audit/audit1_features_nz.py	'/downloads	2
+experiments/06_identity_205_and_audit/audit/audit2_retrieval.py	'/downloads	2
+experiments/06_identity_205_and_audit/audit/audit3_labels.py	'/downloads	1
+experiments/06_identity_205_and_audit/audit/audit_lib.py	'/downloads	1
+experiments/06_identity_205_and_audit/audit/build_manifest.py	'/downloads	5
+experiments/06_identity_205_and_audit/audit/manifest.json	subjects block redacted (205 subjects)	1
+experiments/07_dallas/code/common.py	HOME=os.path.expanduser('~'); D=HOME+'/dl'	1
+experiments/07_dallas/code/extract1.py	HOME=os.path.expanduser('~'); D=HOME+'/dl'	1
+experiments/07_dallas/code/extract1_t2.py	HOME=os.path.expanduser('~'); D=HOME+'/dl'	1
+experiments/07_dallas/code/extract2.py	HOME=os.path.expanduser('~'); D=HOME+'/dl'	1
+experiments/07_dallas/code/extract2_t2.py	HOME=os.path.expanduser('~'); D=HOME+'/dl'	1
+experiments/07_dallas/code/prep.py	HOME=os.path.expanduser('~'); D=HOME+'/dl'	1
+experiments/07_dallas/regenerate.sh	D="$HOME/dl"	1
+experiments/07_dallas/regenerate.sh	cp "$RUN/inputs/keys.tsv" "$D/keys.tsv"	1
+experiments/08_onharmony/scripts/extract.py	os.path.expanduser('~/onh/...')	2
+experiments/08_onharmony/scripts/register3.py	os.path.expanduser('~/onh/...')	2
+experiments/08_onharmony/scripts/analysis.py	os.path.expanduser('~/onh/...')	4
+experiments/08_onharmony/scripts/sens.py	os.path.expanduser('~/onh/...')	5
+experiments/08_onharmony/scripts/montage2.py	'/downloads/reg2_check.png'	1
+experiments/08_onharmony/regenerate.sh	WORK=${1:-$HOME/onh_regen}	1
+experiments/10_age_matched_pair_test/01_pair_universe_and_volume_baseline.py	"/tmp/oasis_cs.txt"	1
+experiments/10_age_matched_pair_test/02_demographic_ceiling.py	"/tmp/oasis_cs.txt"	1
+experiments/10_age_matched_pair_test/03_model_pair_test.py	"/tmp/oasis_cs.txt"	1
+experiments/10_age_matched_pair_test/03_model_pair_test.py	"/downloads/oasis_subject_scores_kaggle-9d892b4f.csv"	1
+experiments/10_age_matched_pair_test/04_paired_comparisons.py	"/tmp/oasis_cs.txt"	1
+experiments/10_age_matched_pair_test/04_paired_comparisons.py	"/downloads/oasis_subject_scores_kaggle-9d892b4f.csv"	1
+experiments/10_age_matched_pair_test/05_age_share_and_cohort_composition.py	"/tmp/oasis_cs.txt"	1
+experiments/10_age_matched_pair_test/05_age_share_and_cohort_composition.py	"/downloads/oasis_subject_scores_kaggle-9d892b4f.csv"	1

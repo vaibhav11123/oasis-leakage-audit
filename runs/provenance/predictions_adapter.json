@@ -1,0 +1,55 @@
+{
+  "result_id": "predictions_adapter",
+  "command": "python3 scripts/adapt_predictions.py --scores /downloads/oasis_subject_scores_kaggle-9d892b4f.csv --folds /downloads/oasis_folds_347-4b8e2c19-8e8ca973.csv --split-label patient_grouped",
+  "seed": null,
+  "script_version": "adapt_predictions.py",
+  "created_utc": "2026-12-12T00:22:55+00:00",
+  "inputs": {
+    "/downloads/oasis_subject_scores_kaggle-9d892b4f.csv": "9b694455409a35e0cf01625566fb8cc00a37d4c6d56c2270d3c2ac4c698f2f39",
+    "/downloads/oasis_folds_347-4b8e2c19-8e8ca973.csv": "f181585506f3e48415e50449981bb4e3b959c194187daa5a6f2a9dd885e005c3"
+  },
+  "outputs": {
+    "data/predictions/subject_predictions.csv": "3c31134d9af95edd3c9074a5c4cce914c799d61225462cb1c122d5ecf9709f8a"
+  },
+  "readouts": [
+    "cnn",
+    "linear"
+  ],
+  "model_name_map": {
+    "cnn": "cnn-from-scratch",
+    "linear": "linear-16x16"
+  },
+  "split_label": "patient_grouped",
+  "subjects": 347,
+  "rows_out": 694,
+  "class_counts": {
+    "non_demented": 266,
+    "very_mild": 58,
+    "mild": 21,
+    "moderate": 2
+  },
+  "fold_counts": {
+    "0": 70,
+    "1": 70,
+    "2": 69,
+    "3": 69,
+    "4": 69
+  },
+  "fold_join": "fold present in both files and identical on all 347 subjects; joined on subject_id",
+  "prob_row_sum_range": {
+    "cnn": [
+      0.999999,
+      1.000001
+    ],
+    "linear": [
+      0.999999,
+      1.000001
+    ]
+  },
+  "dropped_columns": [
+    "n_slices_linear",
+    "p_impaired_linear",
+    "p_impaired_cnn"
+  ],
+  "note": "One probability block per readout means one arm. No second split is invented; --split-label records which arm these scores are. p_impaired_* is a binary head that duplicates 1 - p_non_demented and is dropped; n_slices_* is carried nowhere because it is not a prediction."
+}

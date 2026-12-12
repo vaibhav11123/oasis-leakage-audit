@@ -1,0 +1,48 @@
+cff-version: 1.2.0
+message: "If you use this code, cite it as below. If you use the data, cite the datasets it names."
+title: "OASIS-1 slice leakage: an audit, a cancellation, and a wrong label"
+abstract: >-
+  Code and claim table for an audit of the OASIS-1 slice benchmark: how much of a
+  published accuracy is retrieval of the person rather than classification of
+  dementia, why a from-scratch CNN shows no accuracy inflation on the same folds
+  while showing 28 points of balanced-accuracy inflation, and what happens to a
+  model when the label attached to a person is deliberately wrong.
+authors:
+  - family-names: "Singh"
+    given-names: "Vaibhav"
+version: "1.0.0"
+date-released: "2026-12-12"
+license: MIT
+references:
+  - type: article
+    title: "Open Access Series of Imaging Studies (OASIS): Cross-sectional MRI Data in Young, Middle Aged, Nondemented, and Demented Older Adults"
+    authors:
+      - family-names: "Marcus"
+        given-names: "Daniel S."
+      - family-names: "Wang"
+        given-names: "Tze Howe"
+      - family-names: "Parker"
+        given-names: "Jodi"
+      - family-names: "Csernansky"
+        given-names: "John G."
+      - family-names: "Morris"
+        given-names: "John C."
+      - family-names: "Buckner"
+        given-names: "Randy L."
+    journal: "Journal of Cognitive Neuroscience"
+    volume: 19
+    issue: 9
+    start: 1498
+    end: 1508
+    year: 2007
+    doi: "10.1162/jocn.2007.19.9.1498"
+  - type: article
+    title: "A generic acquisition protocol for structural and functional MRI of the human brain across the lifespan (Dallas Lifespan Brain Study)"
+    authors:
+      - family-names: "Park"
+    journal: "Scientific Data"
+    volume: 12
+    start: 846
+    year: 2025
+    doi: "10.1038/s41597-025-04847-7"
+    notes: "ds004856, the second cohort. Author list shortened here: see the dataset's own citation."

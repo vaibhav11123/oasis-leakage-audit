@@ -1,0 +1,148 @@
+# OASIS-1 slice leakage: an audit, a cancellation, and a wrong label
+
+The code behind every number in `docs/paper.md`. Nine agents wrote it in one night;
+this tree puts it in one place, normalises the one thing that could not travel (each
+run's hardcoded data root), and labels every script with the table, figure or sentence
+it produced.
+
+Three things to know before reading further.
+
+1. **No data is here.** Not a volume, not a derived array, not a per-subject prediction.
+   `docs/data-availability.md` names every dataset with its licence, size, sha256 and
+   how to obtain it, and says which two need an OASIS account.
+2. **The code is as it ran.** The only edit is the data root, and `CHANGES.md` lists
+   every substitution, file by file, with counts.
+3. **`claim_table.csv` is the map.** Every number in the paper has a row there, and the
+   table below says which experiment directory produced each row's quantity.
+
+## Start here
+
+| if you want | read |
+| --- | --- |
+| the argument | `docs/paper.md` (rendered to `docs/paper.pdf` by `make paper`) |
+| to check a number | `claim_table.csv`, then the experiment README the table below names |
+| to run something without the data | `make check`, `make test`, `make data-status` |
+| to know what you cannot get | `docs/data-availability.md` |
+| to know what changed in the code | `CHANGES.md` |
+| what was withheld, and why | `docs/withheld.md` |
+| the row-by-row claim check on the delivered exports | `docs/claim-check.md` |
+
+## The one edit: the data root
+
+Every script reads its inputs and writes its outputs under one root, set in one place,
+`src/oasis_audit/paths.py`, from the environment variable `OASIS_AUDIT_DATA_ROOT`. The
+default is `~/oasis-audit-data`. Each script carries a marked block at the top that
+binds that root to the variable name it already used, so the body of the script is
+unchanged apart from its literal path prefixes. Nothing else in this repository
+hardcodes a path, and no expression, seed, threshold or hyperparameter was touched.
+
+    export OASIS_AUDIT_DATA_ROOT=/path/to/your/oasis-audit-data
+
+The layout under it, one directory per experiment that needs working files:
+
+    <root>/kaggle/Data        the Kaggle OASIS-1 2D slice JPEG tree
+    <root>/predictions        subject-level and slice-level prediction exports
+    <root>/oasis_release      OASIS-1 discs, clinical workbook, reliability workbook
+    <root>/wrong_label        the 205-panel wrong-label run's sessions, features, outputs
+    <root>/crossover          the crossover run's 24^3 volumes and outputs
+    <root>/dallas             ds004856 volumes, blocks, features, outputs
+    <root>/onharmony          ds004712 images, features, outputs
+
+## The tree
+
+    README.md  LICENSE  CITATION.cff  requirements.txt  Makefile  CHANGES.md
+    claim_table.csv              106 rows: every number, its cohort, denominator, interval, source
+    docs/                        paper.md, paper.pdf, claim-table.md, withheld.md,
+                                 claim-check.md, input-schema.md, results.md, pipeline.md,
+                                 data-availability.md, figures/, pre-registration/
+    src/oasis_audit/             shared: paths, metrics, aggregation, splits, provenance
+    experiments/                 01 to 10, one directory per experiment, each with its README
+    runs/                        provenance records, the path-normalisation log, seeds, checksums
+    scripts/                     check_coverage.py, verify_checksums.py, data_status.py
+
+## From a number in the paper to the script that made it
+
+One hop: find the number in `claim_table.csv`, read its `where` column for the paper
+section, then open the directory below. Each experiment README names its scripts
+against the paper's own names for the table, figure or sentence.
+
+| directory | paper | claim rows | runs without restricted data? |
+| --- | --- | --- | --- |
+| `01_four_cells` | Table 1, Figure 1, section 1 and 2 | L01-L11, C01-C07, N06-N09, N34 | no: needs the prediction exports |
+| `02_accuracy_cancellation` | section 2 | C01-C07, N09-N11 | no code delivered |
+| `03_wrong_label_adoption` | section 3, Table 2 | T01-T04, N14-N22, N26, N32, N33, N37-N39 | no: needs the 205-panel features |
+| `04_smoothing_tolerance` | section 4, the pre-registered paired tests | V01-V06, N25, N40, N41 | no: needs the JPEG tree |
+| `05_magnitude` | section 4, the failed explanation | S01, S02, N23, N24, N38, N39 | no: needs the crossover scores |
+| `06_identity_205_and_audit` | section 5, the identity paragraph | I01-I05, N27, N35, N36 | no: needs the OASIS-1 discs (account) |
+| `07_dallas` | section 5, the second cohort | D01-D21 | yes: ds004856 is CC0 and public |
+| `08_onharmony` | not in the paper | none | yes: ds004712 is CC0 and public |
+| `09_exposure_control` | section 2, the matched-exposure control | E01-E04 | no code delivered |
+| `10_age_matched_pair_test` | the matched-pair reconciliation in section 5 | none by design | no: needs the clinical table |
+
+## What `make` does
+
+    make check        the coverage check (every number in the paper has a row) and the
+                      checksum verification (every shipped file matches runs/checksums.sha256).
+                      The build fails on either.
+    make test         arithmetic on hand-computed rows, no data needed
+    make data-status  which experiments have their inputs under the data root, and which do not
+    make all          check, test, data-status, then Table 1 and Figure 1 if and only if the
+                      prediction exports are present. It says what it did not build and why
+                      instead of failing or pretending.
+    make reproduce    the full 01 pipeline with the claim check against claim_table.csv
+    make paper        render docs/paper.pdf from docs/paper.md
+
+`make all` on a fresh clone with no data will pass `check`, pass `test`, print the
+status table, and stop there with a message. That is the honest result: most of this
+paper needs images that cannot be redistributed.
+
+## What is not here, and why
+
+- **No data of any kind.** OASIS-1 is under a data use agreement: non-commercial, no
+  redistribution, request-based access. The Kaggle redistribution's Apache-2.0 label
+  does not override it. A per-subject predictions file is a row per person with their
+  diagnosis on it, which is exactly what the agreement covers. `docs/data-availability.md`
+  has the detail, including which datasets a reader cannot get without an account.
+- **No retraining.** The 01 pipeline starts from exported predictions. It does not train
+  a CNN and cannot: that needs the images and the GPU budget. The CNN arm that produced
+  C01 and C02 was run earlier and its per-slice predictions were not retained, so those
+  two cells are quoted rather than regenerated, and Figure 1 names the omission on its
+  own canvas.
+- **No code for two experiments.** `02_accuracy_cancellation` and `09_exposure_control`
+  arrived as results, not as code. Their READMEs say what the runs were, from the claim
+  table's own notes, and what would fill them. Nothing was written to cover the gap.
+- **The pre-registration is here, with its hashes.** Five frozen documents live in
+  `docs/pre-registration/`, each with its sha256 on the first line; the body below that
+  line reproduces the hash with `tail -n +2 <file> | sha256sum`, and Appendix C stays in
+  marked withdrawn because a frozen document that is wrong in a known way is evidence.
+  Hashing a Google Docs export of the same text will not match: the Doc carries appendix
+  header lines the files do not.
+
+## Conventions that change numbers
+
+All four are enforced in `src/oasis_audit/metrics.py` and stated in `docs/input-schema.md`.
+
+- Intervals resample **subjects**, never slices. 249 slices of one person are not 249
+  independent observations; that is the assumption the audit prices.
+- Balanced accuracy averages per-class recall over all four classes, so the two-subject
+  Moderate class enters at recall 0 rather than being dropped.
+- Macro F1 keeps a never-predicted class at F1 = 0.
+- AUC is macro one-vs-rest with ties counted half.
+
+## Known issues, kept from the write-up
+
+- The CNN's slice-random decision thresholds were fitted on out-of-fold predictions from
+  the same subjects they are scored on, so that arm's sensitivity is contaminated twice.
+  No sensitivity figure is quoted from it.
+- The four-class restricted-cohort numbers are structurally broken; three-class is the
+  publishable restriction.
+- `lambda`, the fraction of a metric's headroom a leak captures, is not cohort-invariant.
+- The identity result the paper quotes is 20 people aged 19 to 34, all non-demented: an
+  existence proof, not a population estimate.
+
+## Licence, citation, and the data statement
+
+Code: MIT (`LICENSE`). Data: not included, not redistributable. If you use OASIS-1,
+cite Marcus et al. 2007, *Journal of Cognitive Neuroscience* 19(9):1498-1508,
+doi 10.1162/jocn.2007.19.9.1498. If you use ds004856, cite Park et al., *Scientific
+Data* 12, 846 (2025), doi 10.1038/s41597-025-04847-7. `CITATION.cff` has both.

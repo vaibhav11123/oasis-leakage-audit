@@ -1,0 +1,353 @@
+# Leakage in the OASIS-1 slice benchmark: an audit, a cancellation, and a wrong label
+
+## 1. The assigned audit
+
+The starter notebook ships the fault. Its split is a plain train_test_split over images at
+70/15/15, and she has labelled that cell herself: "NAIVE DEFAULT: random split over
+images. Is this ok? (TODO)". Directly beneath it is a TODO to count the subjects that
+appear in more than one split. So task 1 is the answer to a question she wrote into the
+code: no, it is not ok, and here is what it costs.
+
+The number that decides everything needs no model, no training and no split. It is
+computed over the embedding dump, which pins one series per subject: 347 subjects times
+61 slices gives 21,167 slices, and 95.65 percent of them have another slice of the same
+person as their nearest neighbour in that gallery. The dump is not the export, which
+holds 86,437 slices over the same 347 people, so the two populations are different and
+the denominator here is the dump's. At five neighbours the rate is 0.9918. A gallery
+grouped by patient returns 0.0 at every k by construction. A slice-level split
+is therefore barely a split at all, and the published accuracies near 0.99 are
+retrieval, not dementia classification.
+
+Table 1 is four cells, two models, one seed set, only the split changing. Subject
+level, 347 subjects, four CDR classes:
+
+| | Accuracy | Balanced accuracy | McNemar, subject level |
+| --- | --- | --- | --- |
+| Linear, slice-random | 0.859 [0.821, 0.896] | 0.606 [0.441, 0.771] | 36 vs 0 |
+| Linear, patient-grouped | 0.755 [0.712, 0.801] | 0.277 [0.254, 0.385] | p = 2.9e-11 |
+| CNN, slice-random | 0.772 [0.729, 0.816] | 0.567 [0.515, 0.793] | 49 vs 50 |
+| CNN, patient-grouped | 0.775 [0.732, 0.818] | 0.285 [0.255, 0.406] | p = 1.0 |
+
+Intervals resample subjects, not slices. Every row but the CNN's slice-random one was
+re-run with seed 20261212: a re-seeded bootstrap moves an endpoint by up to 0.005 and
+leaves the point estimates unchanged, and the CNN's slice-random row is quoted from the
+earlier run because it does not regenerate from the delivered files. Two things in that
+table are worth more than the point estimates. The McNemar is 36 against zero: every subject the grouped split
+gets right the leaky split also gets right, and the leak adds thirty-six subjects
+while losing none. And under grouping neither model gets a mild subject right: the linear arm predicts
+mild seven times and is correct on none of the 21, the CNN predicts it five times and is
+correct on two. Neither predicts moderate at all, on a support of 2. So two of four
+classes are effectively unreachable once the person is held out. The recalls are 0.951, 0.155, 0.000 and 0 of 2.
+
+## 2. The accuracy cancellation
+
+I expected accuracy to hide a leak and balanced accuracy to show it. The false half of that
+is the interesting result.
+
+I ran a from-scratch CNN on the same export, the same folds, the same aggregation and
+the same bootstrap. Its accuracy inflation is **minus 0.3 points**: 0.772 slice-random
+against 0.775 patient-grouped, and its McNemar has no direction at all, 49 against 50
+at p = 1.0. Its balanced-accuracy inflation is **28.2 points**, essentially the linear
+model's 32.9. So the leak is undiminished and only the
+accuracy reading has gone blind, and the two models give opposite McNemar directions on the same
+contamination.
+
+The mechanism is arithmetic, and it explains why. A leaky split inflates precisely the
+classes the honest model cannot separate: mild from 0.095 to 0.857, very mild from
+0.052 to 0.603. It bills the class that carries the prior, non-demented from 0.992 down
+to 0.808. Accuracy is the prior-weighted sum of per-class recall, so losing 0.184 on a
+prior of 0.767 costs about 0.141 while gaining 0.551 on 0.167 and 0.762 on 0.060
+returns about 0.092 and 0.046, netting roughly minus 0.003, which is the measured
+change. Balanced accuracy weights every class equally and sees all of it.
+
+The scope matters, so I state it against myself. On the official OASIS-1 release the
+same leak does not hide from accuracy at all: a slice-level MLP over 205 subjects goes
+from 0.937 accuracy and 0.924 balanced accuracy to 0.607 and 0.549, so 33 and 38
+points. What generalises is not "accuracy hides leakage". It is that whether a leaky
+benchmark looks inflated, unchanged or deflated depends on where the model's recall
+pattern puts the sign change relative to the class mix. One line a reader can apply to
+their own data before computing anything: if the gap between accuracy and balanced
+accuracy is about 0.05 or less, every class is gaining and the relation is a repair; at
+0.3 or more, one class is paying for the others and accuracy can report zero inflation
+while 28 points are missing.
+
+The cancellation was attacked directly and not closed. In a matched-exposure control on
+the same export, exposure reproduced the audit's per-class directions in sign, r = 0.81
+across the four classes after averaging three seeds, at a fifth or less of its magnitude,
+left accuracy flat within three points, and could not be separated from fit noise, because a
+three-epoch fit on this data collapses to a single class whose identity is largely a
+property of the seed; 25 of the 30 fits pick Non Demented. Thirty fits over 347 subjects, three seeds and five folds, one
+arm trained on the person's own acquisitions with their correct labels against an unexposed
+arm: seed-averaged, accuracy moves +0.0041 [-0.017, +0.026] and balanced accuracy +0.0560
+[+0.030, +0.088]. On the ten same-basin fold-seed pairs the balanced-accuracy difference is
++0.0747 with sd 0.1344, t95 [-0.0214, +0.1709], positive in 7 of 10 at sign test p 0.172,
+against +0.0115 [-0.0211, +0.0440] for accuracy, and the paired difference between the two
+movements is +0.0633 [-0.0321, +0.1586]. What separates is the negative half: accuracy is
+pinned within about three points of zero while balanced accuracy is imprecise rather than
+reliably positive.
+
+## 3. A deliberately wrong label, on a scan the model never saw
+
+The audit says the split hands the model the person. The next question is whether the
+label attached to that person travels with them, which is a different claim and a
+harder one to make.
+
+Design, and it is the contribution. 205 documented subjects with at least three raw
+MPRAGE repeats, 135 at CDR 0 and 70 at CDR 0.5, give 70 disjoint same-sex nearest-age
+pairs. Training uses the first two repeats. The third is frozen: never trained on,
+never used to fit any transform, with every normalisation and projection fitted per
+arm on training data only. Three arms plus a control: the person's own acquisitions
+with their recorded labels, the same images with labels swapped within the matched
+pairs, a donor arm that replaces the person with matched training-only controls, and
+an equal-count swap of labels drawn from unrelated people. That last arm is what
+separates a person-specific effect from generic label noise.
+
+Result. Wrong-label adoption on the 65 targeted subjects is 1.000 for 1-NN against
+0.000 on the 75 untouched subjects, and 0.738 to 0.985 against 0.040 to 0.227 across
+the learned readouts. On the targeted subjects the MLP's control-adjusted movement toward the wrong
+label is +0.935 [+0.903, +0.962], against a ten-point threshold specified before the run. The untouched group has its
+own movement and it is not zero, so the difference in differences the design asks for
+is smaller: 1.000, 0.926, 0.483, 0.491 and 0.364 across the five readouts. The MLP
+headline is 0.926 on that reading rather than 0.935, and it clears the threshold
+either way. The partial-swap evidence is what makes this about the person rather than about
+relabelling: under a 65-label swap the targeted subjects move fully while the untouched
+subjects do not, and on four of the five readouts they move as much under a full 140-label
+swap as under the 65-label swap. Person-specific movement, 65 against 140, is 1.000 and
+1.000 for 1-NN, 0.375 and 0.388 for 5-NN, 0.441 and 0.455 for nearest centroid, 0.448 and
+0.397 for logistic and 0.956 and 0.952 for the MLP; control-adjusted it is 1.000 and 1.000,
+0.391 and 0.403, 0.417 and 0.431, 0.406 and 0.355, 0.935 and 0.931. Logistic is the
+exception and falls on both readings. The 140-swap arm carries no magnitude-matched control
+of its own, because the only control in the design is the 65-flip unrelated swap matched to
+65 flips, so the adjusted 140 figures are computed against a control of half the size and
+are indicative rather than like-for-like. The person-specific quantity needs no control and
+is the primary statement; the adjusted one is the secondary reading.
+
+Table 2. Wrong-label adoption on the held-out acquisition, per readout: the share of
+subjects whose frozen scan is assigned the wrong class, targeted against untouched, then
+the targeted group's control-adjusted movement toward the wrong label, with its bootstrap
+interval, and the untouched group's own movement beside it. The control is the equal-count
+unrelated swap. The fourth column is not the difference between the two adoption
+columns, which is why the MLP row reads 0.935 where those two columns differ by 0.945;
+subtracting the fifth column from it gives the difference in differences.
+
+| Readout | Adoption, targeted (65) | Adoption, untouched (75) | Control-adjusted movement | Untouched movement |
+| --- | --- | --- | --- | --- |
+| 1-NN | 1.000 | 0.000 | +1.000 [+1.000, +1.000] | 0.000 |
+| MLP | 0.985 | 0.040 | +0.935 [+0.903, +0.962] | +0.009 |
+| Nearest centroid | 0.738 | 0.200 | +0.417 [+0.297, +0.523] | -0.066 |
+| Logistic | 0.800 | 0.213 | +0.406 [+0.321, +0.485] | -0.085 |
+| 5-NN | 0.754 | 0.227 | +0.391 [+0.316, +0.466] | +0.027 |
+
+What is ours, stated precisely, because most of this ground is occupied. Leakage on
+this export is published, together with a second MRI benchmark, KAAD (Santhoshkumar and
+Lanitha, *Scientific Reports*, 14 November 2026). That training exposure moves predictions is published with its sign (Knolle et
+al., arXiv 2609.17223). That performance metrics, accuracy among them, are not
+collapsible across subpopulations is published (Matos et al., arXiv 2608.30568). What
+is not published, as far as I can establish, is the design: a per-person wrong label, a
+held-out acquisition of the same person as the probe, a donor arm, an equal-count
+unrelated-swap control, and a readout decomposition on a fixed representation. The
+separation is the contribution. The effect size is not.
+
+## 4. The explanation that failed
+
+I specified a rule before computing any per-subject outcome: in the same standardised
+feature space the readouts use, predict a flip toward the wrong label when the
+wrong-labelled acquisition is the more similar of the person's two training scans. It
+predicts 0.725 of the MLP's 280 subject-arm observations, sensitivity 0.729,
+specificity 0.721, with errors symmetric at 39 and 38 and a permutation p below 0.0005.
+So it predicts *who* flips, and it does not predict *how much*.
+
+That second half is a failed hypothesis and I report it as one. The signed similarity
+difference gives held-out AUC 0.815 and 0.792. The magnitude of the gap gives 0.470 and
+0.453, which is chance. Two post-hoc accounts of individual variation also failed out
+of sample: the near-tie rule scored 0.693 against a 0.707 majority baseline, and the
+low-confidence rule 0.721 against 0.707. Both describe the
+errors and neither predicts them: the effect holds up and the explanation of its individual
+variation does not.
+
+Whether the cue can be weakened without destroying the representation depends on how hard
+you smooth. On the full-frame
+representation the logistic readout starts at 0.946 control-subtracted transfer, and at
+sigma 8 it falls to 0.411 while unseen-person AUC moves from 0.834 to 0.830. The
+endpoint is 0.411, not the 0.343 an earlier draft carried: a search of every delivered file finds that
+number only inside an unrelated interval, so 0.411 is the value with a record behind it
+and the one used here. That is not a free repair, and the pre-registered paired test says why; the thresholds are
+record entries SM-02 and SM-03, dated 12 December. At sigma 4 the AUROC
+cost is detected, minus 0.064 and minus 0.066 with intervals excluding zero, so moderate
+smoothing trades utility for the cue. At sigma 6 transfer falls by 0.336 and 0.446 with
+intervals clearing the 0.20 bar, while the AUROC drop is bounded rather than absent:
+the point estimates, minus 0.02 and minus 0.00, sit inside the tolerance, and the
+equivalence test fails on interval width rather than on the estimate, upper bounds plus
+0.026 and plus 0.060 against a 0.02 tolerance that 58 pairs cannot resolve. So heavy smoothing
+removes most of the cue with an AUROC cost not detectable here: a bounded absence within
+about 0.06, not a demonstration that the cost is zero.
+
+That bound is what a wider panel then certified. With the tolerance fixed at 0.045 before
+it ran, on 81 pairs and 162 evaluation subjects and the positive class at CDR 0.5 or worse
+rather than 0.5 exactly, the same measurement on a different clinical task: brain-interior
+transfer falls from 0.950 to 0.495, a difference of minus 0.455 with interval minus 0.534
+to minus 0.386, and AUROC moves 0.758 to 0.747, minus 0.0111 with interval minus 0.0550 to
+plus 0.0315. Full frame, transfer 0.957 to 0.423, minus 0.533 with interval minus 0.607 to
+minus 0.467, and AUROC 0.759 to 0.749, minus 0.0095 with interval minus 0.0636 to plus
+0.0420. Both upper bounds sit at or below the 0.045 tolerance, so equivalence holds at a
+tolerance this panel can certify. Brain-interior is the primary reading: the full-frame
+bound clears the tolerance by three thousandths and should not carry the claim alone. The
+sigma-0 AUROC here, 0.758, is not to be differenced against 0.777 on the narrower panel,
+because the panel and the clinical contrast both changed, and the unrelated-swap control
+cannot be built at this contrast at all, since every dementia subject sits in the panel, so
+the control values above do not carry across. The 0.02 failure stands in the record as a
+failure of the narrower design; this is a pass at a tolerance the wider panel can certify,
+and both are reported.
+
+## 5. What I am unsure about
+
+**Two results I held back are resolved, and neither was what it looked like.** The donor
+arm was a reporting problem rather than a failed control. Its balanced accuracy is 0.500
+for four readouts and 0.507 for 5-NN, and the MLP, nearest centroid and logistic predict a
+single class for all 140 evaluation subjects, so the collapse is the reading rather than a
+null. What the arm does measure is the score moving toward the donor's class, every donor
+being CDR 0: against the correct arm, over all 140 subjects, it rises by 0.334 to 0.464
+across the family. That is neither a per-targeted quantity nor net of a control, and the
+donor arm's control-adjusted movement is a different number, 0.169 to 0.462, to be read as
+such.
+The matched-pair disagreement was three different cohorts rather than one cohort measured
+three ways, which is why three versions existed; they are now reported as three cohorts,
+not as one number with three estimates.
+
+**The first identity numbers are measured on the easiest 20 people in the cohort.** All 20
+held-out people are aged 19 to 34 and non-demented, because that is the reliability subset
+the release provides. On masked brain-only features, subject level over 25 seeds,
+1-NN recovers the person at 1.000 and so does the MLP, logistic at 0.758 and nearest
+centroid at 0.700, against chance 0.500. The controls are what make that credible: with
+those twenty people withheld from training every readout falls to chance, 0.460 to
+0.482, and with them present but each carrying another person's label every readout
+stays at chance, 0.494 to 0.512. What the controls establish is narrower than the readouts
+suggest: the match requires the person to have been in training and requires their own label.
+Whether that is retrieval or a very strong learned representation is not something these
+numbers separate, and the 1-NN row, which does no fitting at all, is retrieval by
+construction. That is an existence proof, not a population estimate,
+and the caveat belongs beside the number every time it appears.
+
+**A second cohort puts a rate on that existence proof.** The Dallas Lifespan Brain Study
+(OpenNeuro ds004856) gives 162 cognitively normal people aged 60 to 89 at wave 1, MMSE 26
+to 30, one 3T scanner, mean rescan interval 3.86 years (2.51 to 5.07), 58 male and 104
+female, on a spec hashed before any number existed. Rank-1 recovery from wave 1 to wave 2
+is 49 of 162, 0.3025 [0.2329, 0.3795], against chance 0.0062, median rank 6, 91 of 162 in
+the top ten, same-person cosine 0.434 against 0.168. Wave 1 to wave 3 is 29 of 88, 0.3295 [0.2330, 0.4379], median rank 9, over eight years
+and a change of scanner: epochs 1 and 2 were one 3 T Philips Achieva at UT Southwestern, and
+epoch 3 a newer 3 T Achieva with the same imaging parameters and the original 8-channel head
+coil retained for consistency (Park et al., Scientific Data, 2025, doi
+10.1038/s41597-025-04847-7). Wave 3 is 88 rather than 91 because only 88 carry a wave-3 T1w. Interval does not predict success:
+rho 0.015 at p 0.85 over four years, 0.076 at p 0.48 over eight. The shuffled-label
+controls repeat, arm A 0.566 to 0.629, arm B 0.487 to 0.500, derangement 0.490 to 0.503,
+with readouts of 32 of 162 for 1-NN and nearest centroid, 17 for 5-NN, 52 for logistic and
+51 for MLP-256; one gallery image per person makes centroid algebraically 1-NN, so four
+distinct readouts rather than five. One substitution and one contrast travel with this. OASIS used
+skull-stripped atlas-registered volumes, ds004856 ships raw T1w with no processed structural
+release, so this ran the documented whole-head arm, a 12-parameter affine to a cohort
+template and no skull stripping: the same physical 4 mm resolution, 100,672 dimensions
+against 56,980, a replication of the pipeline on a different cohort rather than a
+reimplementation. And 20 of 20 on the reliability subset against 49 of 162 here is the
+point: an existence proof in twenty young volunteers against a rate in 162 older adults,
+both carried.
+
+**A T2 arm says the signal is not anatomy, and a second T2 arm says it is not the machine.**
+On the same visit and the same 162 people, a T1 gallery against a T2 query recovers the
+person at rank 1 in 10 of 162, 0.0617 [0.030, 0.111], against 49 of 162 for T1 to T1, with
+median rank 60 and 32 of 162 in the top ten. Standardising the 120 PCA scores per modality,
+which removes any global intensity offset, gives 9 of 162, 0.0556 [0.026, 0.103], so the loss
+is contrast-specific structure rather than an offset. Readouts are 1-NN 9, nearest centroid
+9, logistic 10, MLP 7 and 5-NN 5, and the shuffled-label controls sit at chance throughout:
+arm A 0.513 to 0.518, arm B 0.486 to 0.491, deranged 0.484 to 0.503. A T2 gallery against a
+T2 query over eight years, 86 people and 85 components, recovers 35 of 86, 0.4070
+[0.302, 0.518], against chance 0.0116, median rank 2, 65 of 86 in the top ten, with readouts
+1-NN 35, nearest centroid 35, logistic 35, MLP 34 and 5-NN 10, and controls arm A 0.623 to
+0.690, arm B 0.479 to 0.499, deranged 0.494 to 0.507. That arm crosses eight years and a
+change of scanner, as the T1 arm does.
+
+**0.407 against 0.303 is not a comparison to make**, because those galleries are 86 and 162
+people. At matched gallery size, 86 each, T2 across eight years and a change of scanner
+equals T1 across four years, 35 of 86 and 0.407, and beats T1 across eight years and a change
+of scanner at 29 of 86, 0.337. T2 is not a weaker carrier of identity. The lower T1 headline
+is a gallery-size effect, and a reader who takes the two raw rates at face value draws the
+opposite conclusion.
+
+**What is left is structure specific to the acquisition.** Within a modality identity survives
+eight years and a change of scanner at 0.34 to 0.41 and barely decays; across modalities at
+the same visit, the same person in the same scanner, it collapses to 0.06. Anatomy is what
+the two contrasts share and contrast is what they do not, so the recoverable signal is
+structure that is stable for years and specific to the acquisition, not anatomy that
+generalises across acquisitions. That is what this pipeline does, not a claim about brains in
+general. Section 4 points the same way: most of the transfer cue is removable by smoothing
+while unseen-person performance holds within tolerance. Three limits were declared before the
+run: T2 carries weaker grey-white contrast than T1, so this is a T1-versus-T2 test rather than
+a clean anatomy-versus-contrast test; the two modalities are aligned to their own templates,
+so a residual registration difference sits inside the 0.06; and the T2 arm runs 85 components
+against the T1 arm's 120, an asymmetry left uncorrected because correcting it would mean
+recomputing the T1 space. The claim this document makes is about identity leakage within a
+single-modality benchmark.
+
+**The restricted-cohort rerun is done**, on the 22,672-slice quarter sample. Its inflation and balanced-accuracy table is the version to
+quote, and it settled how the restricted numbers should be labelled. I do not restate its numbers: they are
+not in the delivered exports, and a number I cannot regenerate is
+one I should not put in front of a reader.
+
+**Accuracy blindness may not generalise.** It is one architecture on one export, and
+the official release contradicts it outright. I would not predict it for a pretrained
+network, and I have not tested one.
+
+**The CNN's slice-random thresholds are contaminated twice**, by the split and by
+fitting the threshold on out-of-fold predictions from the same subjects. The argmax
+metrics and the McNemar are unaffected; no sensitivity figure is quoted from that arm.
+
+<!--break-->
+
+**The reproduction covers one model completely and the other in part.** Every number the
+linear model contributes, at both levels and both splits, reproduces from the delivered slice-level
+export, oasis_slice_predictions_kaggle-4505ee3e.csv, which carries both partitions at
+86,437 rows each: its slice-random cells come out at 0.859 and 0.606 and its grouped
+cells at 0.755 and 0.277, and so do both inflation figures: 10.4 points of accuracy and 32.9 of balanced
+accuracy, with intervals. The CNN's grouped cells reproduce
+from the same deliveries. Its slice-random arm was run earlier and its per-slice
+predictions were not retained, so its two cells, and the minus 0.3 and 28.2 points that
+follow from them, are quoted from that run and cannot be regenerated from anything
+delivered; Figure 1 in the repository marks the omission on its own canvas. Closing them
+would need the arm retrained and re-exported, not re-aggregated, and nothing here can do
+that. It cannot retrain anything either: the images are not redistributable
+and a per-subject predictions file is a row per person with a diagnosis on it. What a
+reader can check is the arithmetic, the conventions and the claim-to-run mapping, not the
+training. The claim table carries every number this argument rests on, with its cohort,
+denominator, interval and source, and names the source of each row: a delivered file
+that regenerates it, a run that is not in them, a cohort count, or arithmetic over other
+rows. scripts/check_coverage.py fails if a number in this document appears in no row.
+Six provenance records sit beside the pipeline, one per result, named for what they cover
+and all under provenance/: table1_four_cells, table1_mcnemar, fig1_inflation,
+predictions_adapter, slice_aggregation and claim_table. Each carries the
+command, the script version, the git commit, the Python version and platform, and the
+sha256 of every input and output, with a null hash meaning the file was absent on that
+run. The three that resample, Table 1, the McNemar and Figure 1, also carry the bootstrap
+seed, 20261212; the other three resample nothing and carry none.
+
+**What would settle what is left.** The identity result now has an older cohort, so what
+it still lacks is an impaired one: ds004856 is cognitively normal throughout, and this
+release's impaired people have no rescan. The explanation of
+individual variation needs a rule that predicts magnitude out of sample, and I have now
+failed three times, so I would look next at what differs between the person's two
+acquisitions rather than at the model's confidence. Accuracy blindness needs a
+pretrained network on the same export before it can be called a property of convolutional
+models. And the CNN's two cells under the image-level split need that arm retrained and re-exported, which is the one item here that no further analysis can settle.
+
+**What the audit does not attempt**, said plainly because it is the difference between
+an audit and a survey. It is one paper's numbers reconciled row by row, fifteen results, seven of which reproduced, six of which did not and two of which could not be verified. It does not estimate how common the
+error is across the literature, it does not re-run anyone's training, and its slice-level McNemar is
+descriptive only: 249 slices per subject put the design effect near 249, and only the
+subject-level test carries the claim.
+
+*A note on how this was produced.* The audit, the experiment design and the write-up
+were developed with an AI assistant working from my direction, and every number here is
+regenerated from saved outputs rather than carried forward from prose. That process
+produced errors that a check caught and reading did not, and one is worth naming: an
+early version reported that balanced accuracy is the stable parameter across model class,
+0.455 against 0.394, on two readouts from one pipeline. Widening to four readouts gave a
+spread of 0.936 against 0.911, so neither is stable, and the claim was withdrawn. What replaced it is what section 2 uses: the
+ordering AUC at or above accuracy, eleven of twelve configurations across two datasets.

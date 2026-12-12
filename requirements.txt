@@ -1,0 +1,17 @@
+# Pinned to the versions the runs used, from the environment files delivered with
+# the code (experiments/06_identity_205_and_audit/out/env.txt and
+# experiments/08_onharmony/environment.txt). Python 3.10 throughout.
+#
+# Everything: pip install -r requirements.txt
+# The 01 pipeline alone needs only numpy, pandas and matplotlib.
+numpy==2.2.6
+pandas==2.3.3
+matplotlib==3.10.9
+scipy==1.15.3
+scikit-learn==1.7.2
+nibabel==5.4.2
+openpyxl==3.1.5
+# 03/cnn.py only, and only for the CNN readout on the 205-panel. The delivered run's
+# torch version is not recorded in any delivered environment file, so it is left
+# unpinned on purpose rather than guessed.
+torch
