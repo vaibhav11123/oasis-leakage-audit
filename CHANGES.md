@@ -563,3 +563,17 @@ tree", which is true of the write-up agent's copy and false here. In this reposi
 script ships at `experiments/05_magnitude/held_out_graded.py`, and the row above is what
 verifies it. Say the word and the two notes can be reworded in one commit.
 
+## 24. The two notes that said the script was missing
+
+The last table changed exactly two cells, the S01 and S02 notes, and both now say what is
+true of this repository: the script ships at `experiments/05_magnitude/held_out_graded.py`,
+it grades both the signed difference and the magnitude, and its input
+`measures_per_subject.csv` is withheld under the OASIS-1 agreement, so the values are the
+ones the script recorded when it was written and the ones the run's own CSV carries. The
+sentence claiming the script was not in the tree is gone, and with it the last place where
+the CSV and the repository contradicted each other.
+
+`docs/claim-table.md` is untouched, as it should be: it renders id, where, cohort, outcome,
+estimate, interval, source and kind, and does not carry the note column, so the mirror was
+already correct.
+
