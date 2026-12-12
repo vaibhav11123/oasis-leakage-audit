@@ -1,8 +1,12 @@
 # Claims held back, and why
 
 Anything listed here is either contested, unverified, or withdrawn. None of it
-appears in the write-up or in `claim_table.csv`, and none of it should be quoted
-until the row that settles it lands.
+appears in the write-up, and none of it is a row of its own in `claim_table.csv`;
+none of it should be quoted until the row that settles it lands.
+
+One section is the exception to that rule and says so in its own heading: the runs whose
+code was never delivered do have rows, and the section lists them to say why each is
+`quoted` rather than to hold them back.
 
 ## Resolved, and still not in the claim table
 
@@ -89,7 +93,9 @@ intervals. The published figures still stand as what that run reported; what exi
 an independent rebuild that agrees on direction and disagrees on level.
 The matched-exposure control (claim rows E01-E04) is in the same position as these three
 and is covered in `experiments/09_exposure_control/`, whose code was reconstructed from an
-archived transcript rather than delivered.
+archived transcript rather than delivered. Those four rows are `regenerated` all the same,
+because the shipped outputs reproduce them on the same zip across 30 fits; what is
+reconstructed there is the code, not the numbers.
 
 ## What regenerates, per arm
 
@@ -110,8 +116,12 @@ paper's construction record gives them.
   softmax against majority vote against mean logits; and the training budget, since three
   epochs is recorded nowhere and the published arm behaves like a near-majority predictor.
   That distinction is the point of the construction record: what is fixed is written down,
-  what is not is named rather than assumed. No verdict on the rebuild appears in the write-up
-  or here, and the cells stay as they are until that result lands.
+  what is not is named rather than assumed. The sweep has since run and ships in
+  `experiments/16_cnn_reconstruction_sweep/`, and its 51 constructions are claim rows
+  C08-C12, `regenerated` against `results/all_combinations.csv` there. It did not reproduce
+  the pair: every construction gives a positive accuracy gap, +3.2 to +48.7 points, none
+  reaches the earlier run's -0.3 with +28.2, and the paper says so in its own voice. What
+  remains quoted is the earlier arm's own four cells and its McNemar.
 - **MLP-3D, official release.** Every rebuilt cell regenerates from the run archive in
   `experiments/11_official_mlp_rebuild/` (O06-O13); the published cells stay quoted
   (O01-O05). The archive is held outside this repository because its per-subject predictions
@@ -143,3 +153,19 @@ paper's construction record gives them.
   `out/predictive.json` and `out/folds.csv` ship in `experiments/12_routeA_predictive/`,
   and `out/predictions_oos.csv` does not, because it carries the label on every row. F10 has
   no backing anywhere in that package and the row says so.
+
+Two arms are newer than this list and belong in it, in the order the paper now takes them:
+
+- **The 51-construction reconstruction sweep, Kaggle export.** Regenerates in this repository:
+  `experiments/16_cnn_reconstruction_sweep/` ships the run's code, `regenerate.sh`, the thirteen
+  aggregate tables including `results/all_combinations.csv`, and the run's own record of having
+  been executed end to end from an empty directory against the verified export. Claim rows
+  C08-C12 are `regenerated` against that file. The per-fit arrays and the per-slice predictions
+  the scoring reads are held in the run archive and hashed there, so `REFIT=0` re-scoring needs
+  the archive and the shipped tables are what the rows cite.
+- **ON-Harmony cross-scanner, OpenNeuro ds004712.** Regenerates in this repository:
+  `experiments/17_onharmony_cross_scanner/` ships `results.json`, `pair_sim.json`, the manifest,
+  the input hashes, the run's log and all seven scripts. Claim rows H01-H08 are H01 the cohort
+  definition and H02-H08 `regenerated` against those files. The two per-query prediction files
+  are held in the run archive and hashed, on the same line as every other arm: summaries ship,
+  match predictions and ranks do not.
