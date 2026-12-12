@@ -23,7 +23,7 @@ third decimal between library versions.
 The experiments under `experiments/` need two more packages, only if you run them:
 `pip install scikit-learn nibabel`.
 
-The mapped entrypoints discussed below read its inputs from `OASIS_AUDIT_DATA_ROOT` (default
+Every experiment script reads its inputs from `OASIS_AUDIT_DATA_ROOT` (default
 `~/oasis-audit-data`) and holds no absolute path. Run any of the four entrypoints with
 `--print-paths` to see every file it would open before it opens one. The documents also need `wkhtmltopdf` (system package) for
 step 10.
@@ -31,9 +31,9 @@ step 10.
 ## 2. Fetch the data
 
 ```
-curl -sSL -o "$OASIS_AUDIT_DATA_ROOT/imagesoasis.zip" \
+curl -sSL -o data/imagesoasis.zip \
   "https://www.kaggle.com/api/v1/datasets/download/ninadaithal/imagesoasis"
-sha256sum "$OASIS_AUDIT_DATA_ROOT/imagesoasis.zip"
+sha256sum data/imagesoasis.zip
 ```
 Should print `441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1c3ecec5c9b3d0` and the file is
 1,322,017,985 bytes. Eight seconds on a datacentre link; on a home connection it is a 1.3 GB
@@ -65,7 +65,7 @@ The zero is the whole point of the audit; if it is not zero, stop.
 ## 4. The one input that is not shipped
 
 Steps 6 to 9 need the per-slice and per-subject predictions, which are not in this repository
-because they are rows per person with a diagnosis on them. Put three files in `${OASIS_AUDIT_DATA_ROOT}/predictions/`:
+because they are rows per person with a diagnosis on them. Put three files in `data/predictions/`:
 
 | file | one row per | required columns |
 | --- | --- | --- |
@@ -115,7 +115,7 @@ than regenerated.
 make slices
 ```
 Should print `slice rows 172874  subject rows 694` and the two per-partition subject counts, both
-347. Under a second. It rewrites `${OASIS_AUDIT_DATA_ROOT}/predictions/slice_predictions.csv` in canonical form and
+347. Under a second. It rewrites `data/predictions/slice_predictions.csv` in canonical form and
 writes `runs/provenance/slice_aggregation.json`.
 
 ## 8. Slice position, task 2
@@ -172,7 +172,7 @@ of them is the code that ran. They need one public download beyond the export:
 
 ```
 mkdir -p /tmp/oasis-audit-data/predictions /tmp/oasis-audit-data/oasis_release
-cp ${OASIS_AUDIT_DATA_ROOT}/predictions/slice_predictions.csv /tmp/oasis-audit-data/predictions/
+cp data/predictions/slice_predictions.csv /tmp/oasis-audit-data/predictions/
 curl -sSL -o /tmp/oasis-audit-data/oasis_release/oasis_cross-sectional.csv \
   https://raw.githubusercontent.com/jddunn/dementia-progression-analysis/master/oasis_cross-sectional.csv
 md5sum /tmp/oasis-audit-data/oasis_release/oasis_cross-sectional.csv
@@ -191,6 +191,11 @@ say which convention it used, and only one of them reproduces it. The metadata s
 record. The aggregation script: 0.7435 to 0.7637 grouped against the record's 0.744 to 0.764, after it
 reproduces the linear arm's four cells exactly. It also prints what the record does not state: the same five
 rules move slice-random balanced accuracy from 0.5979 to 0.7306, 13.3 points.
+
+Three more in the same directory, `recon_identity.py`, `recon_neardup.py` and `recon_gallery.py`, read a
+258-feature dump instead, `feat258_compact.npz` and `feat258_labels.npz`, which is not shipped. Each exits
+with "missing input" naming the file it wanted, so on a clean clone those three rows stay
+needs_gated_input in `RESULTS_TO_CODE.md` rather than reconstruction.
 
 The mirror is not the release workbook. The scripts check the md5 and print it, and they read the export's
 sha256 before using it.
