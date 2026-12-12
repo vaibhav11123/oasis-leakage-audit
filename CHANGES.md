@@ -1917,3 +1917,22 @@ Dallas documents carry, so their freeze time comes from their own Freeze record 
 quoted in `HASHES.md` from there. And where the Dallas document says "the user's call" these two
 say "Vaibhav's call"; if this tree is ever shared outside its author's hands that difference is
 worth a re-seal rather than an edit.
+
+## 60. The short paper's PDF was ignored by git, and a build artifact was in the manifest
+
+Caught by running `make check` on a fresh extract of HEAD rather than in the working tree, which
+is the only place this could show up. Two problems, both from the same afternoon's work.
+
+`docs/writeup-short.pdf` was never committed. `.gitignore` excludes `*.pdf` with a single
+exception for `docs/writeup.pdf`, and the new short paper's built copy was not added to it, so
+`git add -A` silently left it out while the tree looked clean. The exception is there now and the
+PDF is tracked, so a clone gets both built copies.
+
+And `runs/checksums.sha256` listed `docs/writeup.html`, a file `docs/build.py` writes on the way
+to a PDF and that nothing ships. `make checksums` walks the filesystem, so a stray build artifact
+in the working tree entered the manifest and made a fresh extract fail on a file that was never
+going to be there. The HTML names and both PDFs are now skipped by the manifest, which is what
+the script already did for `writeup.pdf` alone, and the stray file is deleted.
+
+The working tree's own check passed both times, which is exactly why the fresh extract is the
+test that counts.

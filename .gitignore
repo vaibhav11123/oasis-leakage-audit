@@ -35,6 +35,7 @@ __pycache__/
 *.png
 *.pdf
 !docs/writeup.pdf
+!docs/writeup-short.pdf
 docs/build/
 !experiments/03_wrong_label_adoption/figure_wrong_label_transfer.png
 # the visuals under docs/figures are committed, unlike every other png here
