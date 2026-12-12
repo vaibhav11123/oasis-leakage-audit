@@ -1,6 +1,7 @@
-# outputs, never committed: a result that is checked in drifts from the code
+# outputs, never committed: a result that is checked in drifts from the code.
+# experiments/06_identity_205_and_audit/out/ is a delivered run folder and IS shipped,
+# so nothing here ignores a bare "out/".
 results/
-out/
 *.pyc
 __pycache__/
 .venv/
