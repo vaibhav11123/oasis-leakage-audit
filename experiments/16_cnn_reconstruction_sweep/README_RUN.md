@@ -9,8 +9,11 @@ epochs, capacity and aggregation, every one of them reported rather than selecte
 
 - accuracy inflation positive in all 51, from +3.2 to +48.7 points
 - grouped accuracy from 0.432 to 0.723, never reaching the published 0.775
-- exactly one construction at or above the published balanced-accuracy inflation of 28.2
-  points: capacity 16-32-64-128 with mean softmax, at 28.58
+- two constructions at or above the published balanced-accuracy inflation of 28.2 points,
+  both at capacity 16-32-64-128 with three epochs: mean softmax at 28.58 with accuracy
+  44.95, and mean logits at 34.18 with accuracy 48.70, the largest accuracy inflation in
+  the sweep. Both sit at grouped accuracy 0.4323. An earlier version of this README said
+  exactly one; that was wrong, because nothing else had been checked against the bar.
 
 `results/all_combinations.csv` is the table, one row per construction, with both arms'
 cells, intervals, McNemar counts and per-class predictions. `results/all_combinations.md`
@@ -65,6 +68,9 @@ is held, not a corrupt package. Re-scoring with `REFIT=0` needs that archive; th
 The run folder, its scripts and its tables are the run owner's work of 2026-12-12, and the
 full package was regenerated from an empty directory there. This subset was assembled from
 that package by removing `manifest/` and the `manifest/` copy line in `regenerate.sh`, and
-by nothing else. It has not been executed end to end in the environment that assembled it,
-because the 1.3 GB export is not present there and the Kaggle download endpoint refuses
-anonymous requests.
+by nothing else.
+
+`regenerate.sh` has since been run end to end from this subset, from an empty directory
+against the verified export: exit 0 in 65.8 seconds, 51 rows rebuilt, subject-level maximum
+absolute difference 0.00e+00 against `results/all_combinations.csv`, and slice-level
+3.00e-04, inside the documented float16 tolerance.

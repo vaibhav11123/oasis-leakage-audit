@@ -386,8 +386,10 @@ An earlier exploratory CNN run showed a near-zero subject-level accuracy gap (-0
 points, slice-random minus subject-grouped) alongside a +28.2-point balanced-accuracy gap. We tested
 51 reconstruction configurations because the original training and evaluation settings were
 incompletely recorded. All 51 produced positive accuracy gaps (+3.2 to +48.7 points), and grouped
-accuracy ranged from 0.432 to 0.723, below the earlier 0.775. One configuration produced a similar
-balanced-accuracy gap (+28.6 points). The original cancellation remains unverified.
+accuracy ranged from 0.432 to 0.723, below the earlier 0.775. Two configurations reach or exceed the
+published balanced-accuracy gap, both at the four-block capacity: mean softmax at +28.6 with accuracy
++45.0, and mean logits at +34.2 with accuracy +48.7, the largest accuracy inflation in the sweep. The
+original cancellation remains unverified.
 
 *A note on how this was produced.* The audit, design and write-up were developed with an AI
 assistant working from my direction, and every number here is regenerated from saved outputs. That
