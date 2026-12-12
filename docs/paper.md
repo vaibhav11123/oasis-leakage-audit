@@ -61,9 +61,11 @@ returns about 0.092 and 0.046, netting roughly minus 0.003, which is the measure
 change. Balanced accuracy weights every class equally and sees all of it.
 
 The scope matters, so I state it against myself. On the official OASIS-1 release the
-same leak does not hide from accuracy at all: a slice-level MLP over 205 subjects goes
-from 0.937 accuracy and 0.924 balanced accuracy to 0.607 and 0.549, so 33 and 38
-points. What generalises is not "accuracy hides leakage". It is that whether a leaky
+same leak does not hide from accuracy at all: an MLP over 205 subjects at acquisition
+level, one sample per raw acquisition aggregated to the subject, goes from 0.937 accuracy and
+0.924 balanced accuracy to 0.607 and 0.549, so 33 and 38 points. Its unit comes from the model
+column and the documented feature chain, not from the original sample table, since that run's code
+was never delivered. What generalises is not "accuracy hides leakage". It is that whether a leaky
 benchmark looks inflated, unchanged or deflated depends on where the model's recall
 pattern puts the sign change relative to the class mix. One line a reader can apply to
 their own data before computing anything: if the gap between accuracy and balanced
@@ -170,8 +172,8 @@ representation the logistic readout starts at 0.946 control-subtracted transfer,
 sigma 8 it falls to 0.411 while unseen-person AUC moves from 0.834 to 0.830. The
 endpoint is 0.411, not the 0.343 an earlier draft carried: a search of every delivered file finds that
 number only inside an unrelated interval, so 0.411 is the value with a record behind it
-and the one used here. That is not a free repair, and the pre-registered paired test says why; the thresholds are
-record entries SM-02 and SM-03, dated 12 December. At sigma 4 the AUROC
+and the one used here. That is not a free repair; the thresholds are record entries SM-02 and SM-03, dated 12
+December. At sigma 4 the AUROC
 cost is detected, minus 0.064 and minus 0.066 with intervals excluding zero, so moderate
 smoothing trades utility for the cue. At sigma 6 transfer falls by 0.336 and 0.446 with
 intervals clearing the 0.20 bar, while the AUROC drop is bounded rather than absent:
