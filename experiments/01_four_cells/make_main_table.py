@@ -18,8 +18,8 @@ from pathlib import Path
 
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
-from oasis_audit import metrics as M  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import metrics as M  # noqa: E402
 
 REQUIRED = ["subject_id", "model", "split", "y_true", "y_pred"] + [
     f"p_{c}" for c in M.CLASSES

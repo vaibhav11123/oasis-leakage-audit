@@ -15,7 +15,7 @@ The layout is in `README.md`.
 | OASIS-1 clinical workbook | same agreement | 436 rows, 416 subjects | the OASIS-1 page | **yes: an OASIS account** | `e603a8fd45e10acd83371291784bcc2d7d4f183e58fc5fae724b3f62753c54d9` |
 | OASIS-1 reliability workbook (the 20 MR2 subjects) | same agreement | 20 subjects, two sessions | the OASIS-1 page | **yes: an OASIS account** | `a6c8d71025046dbc03f4c3463a5268475c35538ed86d4dbc94f91b1ab6f78a3d` |
 | OASIS-1 facts sheet (PDF) | same agreement | not recorded | the OASIS-1 page | **yes: an OASIS account** | `6c792f2db944e7610557fb5bb5689dc2430d0d5c9550ba597adaf9e7a01a4d2d` |
-| Kaggle OASIS-1 2D slice export | Kaggle page says Apache-2.0; the underlying images remain under the OASIS-1 agreement, which the Kaggle label does not override | 86,437 JPEG slices, 1,417 acquisitions of 61 slices, 347 subjects; archive size not recorded | `kaggle.com/datasets/ninadaithal/imagesoasis` | a Kaggle account (free), no OASIS request | **not recorded**; see below for what is |
+| Kaggle OASIS-1 2D slice export | Kaggle page says Apache-2.0; the underlying images remain under the OASIS-1 agreement, which the Kaggle label does not override | 1,322,017,985 bytes as a zip; 86,437 JPEG slices, 1,417 acquisitions of 61 slices, 347 subjects | `kaggle.com/datasets/ninadaithal/imagesoasis` | a Kaggle account (free), no OASIS request | **not recorded**; see below for what is |
 | Hugging Face processed volumes | not recorded in any delivered file | not recorded | not recorded in any delivered file | unverified; see below | **not recorded** |
 | OpenNeuro ds004856 (Dallas Lifespan Brain Study) | CC0 | 242.6 GB in the bucket, 967 T1w volumes; the run used 412 T1w (2.9 GB) and 248 T2w (2.34 GB) | `https://s3.amazonaws.com/openneuro.org/ds004856/`, DOI `10.18112/openneuro.ds004856.v1.3.0` | **no** | per volume in the run's two manifests, which are not shipped; see below |
 | OpenNeuro ds004712 (ON-Harmony) | CC0 | 165 T1w volumes, 1.5 GB | `https://s3.amazonaws.com/openneuro.org/ds004712/`, DOI `10.18112/openneuro.ds004712.v2.0.1` | **no** | all 165 in `experiments/08_onharmony/inputs_sha256.txt`, shipped |
@@ -64,7 +64,8 @@ Neuroscience* 19(9):1498-1508, doi 10.1162/jocn.2007.19.9.1498.
 
 Public, no OASIS request: a Kaggle account is enough to download it. It is a
 redistribution of OASIS-1 slices, so the OASIS-1 agreement still governs what you may do
-with the images, and `docs/input-schema.md` says the same. Layout
+with the images, and `docs/input-schema.md` says the same. The archive is 1,322,017,985
+bytes as a zip, as recorded in `experiments/09_exposure_control/FROZEN.md`. Layout
 `Data/<class folder>/OAS1_dddd_MRn_mpr-k_ddd.jpg`, 61 slices per acquisition, class from
 the folder name: 266 / 58 / 21 / 2 subjects at slice level 67,222 / 13,725 / 5,002 / 488.
 

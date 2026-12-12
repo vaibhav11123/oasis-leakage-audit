@@ -22,3 +22,4 @@ onharmony/
 *.png
 *.pdf
 !docs/paper.pdf
+!experiments/03_wrong_label_adoption/figure_wrong_label_transfer.png

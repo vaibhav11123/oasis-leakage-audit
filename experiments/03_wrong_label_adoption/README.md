@@ -21,7 +21,9 @@ cannot be carried under another one's label).
 | `variant.py` | representation variants (sparse, bbox, masked) of the same design | not a claim row |
 | `mlp_seeds.py` | the MLP readout over five seeds | the seed range behind the MLP row |
 | `feat.py`, `feat_v.py` | feature extraction from the release volumes, 16x16x32, and its variants | the input to all of the above |
+| `fig_inputs.py` | writes the two result files `fig.py` reads, by re-aggregating saved predictions; fits nothing and adds no number | the input to the figure |
 | `fig.py` | the wrong-label figure and its series CSV | the figure behind Table 2 |
+| `figure_wrong_label_transfer.png` | the figure as it stands, drawn from the corrected definition | the figure behind Table 2 |
 | `export.py` | the five per-subject CSVs the later agents worked from; written to the export directory, not shipped | the export |
 | `definitions.md`, `panel_definition.md` | the quantities and the panel, as delivered | the paper's definitions |
 
@@ -42,8 +44,19 @@ CDR, age, sex, raw MPRAGE paths, count) and the per-acquisition feature arrays u
 `wrong_label/feat/`. Both are built from the OASIS-1 release, which needs an account;
 neither is shipped. `feat.py` builds the arrays from `wrong_label/vol/*.nii.gz`.
 
-## What cannot be regenerated here
+## The figure
 
-`fig.py` reads `results_paired_targ.json` and `results_paired.json`, and no delivered
-script writes either. The figure therefore cannot be redrawn from this tree alone; the
-numbers it plots are in Table 2 and in the claim rows above.
+`figure_wrong_label_transfer.png` is the figure as it stands, drawn from the corrected
+definition. The chain is complete and runs in this order: `feat.py` builds the feature
+arrays, `exp2.py` fits the five arms and writes `scores_per_subject.csv` and
+`label_swaps.csv`, `fig_inputs.py` re-aggregates those two files into
+`results_paired.json` and `results_paired_targ.json`, and `fig.py` draws the figure from
+them. Nothing in that chain fits a model twice.
+
+The definition changed after an earlier version of the figure. Both the person-specific
+term and the control are now measured on the targeted 65 subjects; the earlier version
+took the control over all 140 evaluation subjects. Point estimates are unchanged. The
+intervals moved for four of the five readouts, 5-NN, nearest centroid, logistic and MLP;
+1-NN's movement is 1.000 for every targeted subject, so its interval is [1.000, 1.000]
+under either definition and could not move. The earlier version of the figure should not
+be presented anywhere, and it is not in this repository.

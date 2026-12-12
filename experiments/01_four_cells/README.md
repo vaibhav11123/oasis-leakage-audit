@@ -3,6 +3,12 @@
 **Paper:** Table 1 (four rows, both metrics, the McNemar column) and Figure 1. Section 1
 and section 2. **Claim rows:** L01-L11, C01-C07, N06-N09, N34.
 
+Nine files here, exactly as delivered. This pipeline has no package layout and its
+modules import each other by bare name (`import metrics as M` after putting their own
+directory on `sys.path`), so they stay together in one directory rather than being split
+into a package. The tenth file of the set, `check_coverage.py`, sits at `scripts/` in the
+repository root, where the tree's shape puts it; it is the same file.
+
 ## Scripts
 
 | script | what it produces | paper name |
@@ -11,11 +17,11 @@ and section 2. **Claim rows:** L01-L11, C01-C07, N06-N09, N34.
 | `make_main_figure.py` | inflation by metric for each model, with paired intervals, and the CNN's slice-random cells marked on the canvas as not regenerable | Figure 1 (L10, L11, C06, C07) |
 | `reproduce.py` | the pipeline in order, with the claim check against `claim_table.csv` | the gate a reader should use |
 | `selftest.py` | arithmetic on hand-computed rows, no data needed | none |
-| `../../src/oasis_audit/metrics.py` | accuracy, balanced accuracy, macro F1, macro AUC, subject bootstrap, exact McNemar | every number above |
-| `../../src/oasis_audit/aggregate_slices.py` | slice predictions to subject predictions: mean softmax within subject, then argmax at 0.5 | the subject-level rows |
-| `../../src/oasis_audit/adapt_predictions.py` | the wide subject-score export to the canonical long CSV | the input format |
-| `../../src/oasis_audit/make_splits.py` | both splits from an image manifest, printing the realised overlap | the folds |
-| `../../src/oasis_audit/record_provenance.py` | command, seed, input hashes, script version per result | `runs/provenance/` |
+| `metrics.py` | accuracy, balanced accuracy, macro F1, macro AUC, subject bootstrap, exact McNemar | every number above |
+| `aggregate_slices.py` | slice predictions to subject predictions: mean softmax within subject, then argmax at 0.5 | the subject-level rows |
+| `adapt_predictions.py` | the wide subject-score export to the canonical long CSV | the input format |
+| `make_splits.py` | both splits from an image manifest, printing the realised overlap | the folds |
+| `record_provenance.py` | command, seed, input hashes, script version per result | `runs/provenance/` |
 
 ## Inputs
 

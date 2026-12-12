@@ -55,7 +55,7 @@ The layout under it, one directory per experiment that needs working files:
     docs/                        paper.md, paper.pdf, claim-table.md, withheld.md,
                                  claim-check.md, input-schema.md, results.md, pipeline.md,
                                  data-availability.md, figures/, pre-registration/
-    src/oasis_audit/             shared: paths, metrics, aggregation, splits, provenance
+    src/oasis_audit/             paths.py: the one place the data root is set
     experiments/                 01 to 10, one directory per experiment, each with its README
     runs/                        provenance records, the path-normalisation log, seeds, checksums
     scripts/                     check_coverage.py, verify_checksums.py, data_status.py
@@ -76,7 +76,7 @@ against the paper's own names for the table, figure or sentence.
 | `06_identity_205_and_audit` | section 5, the identity paragraph | I01-I05, N27, N35, N36 | no: needs the OASIS-1 discs (account) |
 | `07_dallas` | section 5, the second cohort | D01-D21 | yes: ds004856 is CC0 and public |
 | `08_onharmony` | not in the paper | none | yes: ds004712 is CC0 and public |
-| `09_exposure_control` | section 2, the matched-exposure control | E01-E04 | no code delivered |
+| `09_exposure_control` | section 2, the matched-exposure control | E01-E04 | code reconstructed from a transcript, not re-run |
 | `10_age_matched_pair_test` | the matched-pair reconciliation in section 5 | none by design | no: needs the clinical table |
 
 ## What `make` does
@@ -108,9 +108,13 @@ paper needs images that cannot be redistributed.
   C01 and C02 was run earlier and its per-slice predictions were not retained, so those
   two cells are quoted rather than regenerated, and Figure 1 names the omission on its
   own canvas.
-- **No code for two experiments.** `02_accuracy_cancellation` and `09_exposure_control`
-  arrived as results, not as code. Their READMEs say what the runs were, from the claim
-  table's own notes, and what would fill them. Nothing was written to cover the gap.
+- **One experiment's code is a reconstruction.** `09_exposure_control` was rebuilt from
+  the deleted agent's archived transcript, not delivered as a working copy. It compiles
+  and matches the frozen spec, and it has not been re-run against the reported numbers
+  because the inputs, fold arrays and weights are not in the archive. Its README says all
+  of that before it says anything else. `02_accuracy_cancellation` has no code at all:
+  half of section 2 regenerates from 01, the other half comes from runs whose code was
+  never delivered, and `docs/withheld.md` lists them by run name and number.
 - **The pre-registration is here, with its hashes.** Five frozen documents live in
   `docs/pre-registration/`, each with its sha256 on the first line; the body below that
   line reproduces the hash with `tail -n +2 <file> | sha256sum`, and Appendix C stays in
@@ -120,7 +124,8 @@ paper needs images that cannot be redistributed.
 
 ## Conventions that change numbers
 
-All four are enforced in `src/oasis_audit/metrics.py` and stated in `docs/input-schema.md`.
+All four are enforced in `experiments/01_four_cells/metrics.py` and stated in
+`docs/input-schema.md`.
 
 - Intervals resample **subjects**, never slices. 249 slices of one person are not 249
   independent observations; that is the assumption the audit prices.

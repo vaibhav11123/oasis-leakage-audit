@@ -62,11 +62,11 @@ def check_claims(out: Path, tol: float) -> int:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--predictions",
-                    default="predictions/subject_predictions.csv,"
-                            "predictions/subject_from_slices.csv",
+                    default="data/predictions/subject_predictions.csv,"
+                            "data/predictions/subject_from_slices.csv",
                     help="comma-separated; later files win on an overlap, after the "
                          "overlap is checked for agreement")
-    ap.add_argument("--slices", default="predictions/slice_predictions.csv")
+    ap.add_argument("--slices", default="data/predictions/slice_predictions.csv")
     ap.add_argument("--out", default="results")
     ap.add_argument("--seed", type=int, default=20261212)
     ap.add_argument("--draws", type=int, default=2000)
@@ -104,7 +104,7 @@ def main() -> None:
     if ok_fig:
         prov.append(("fig1_inflation", [f"{args.out}/fig1_inflation_by_metric.png"]))
     for rid, outs in prov:
-        run([sys.executable, "src/oasis_audit/record_provenance.py", "--result-id", rid,
+        run([sys.executable, "experiments/01_four_cells/record_provenance.py", "--result-id", rid,
              "--command", "python3 scripts/reproduce.py --predictions " + args.predictions,
              "--seed", str(args.seed), "--inputs", *args.predictions.split(","),
              "--outputs", *outs])

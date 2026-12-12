@@ -1,17 +1,9 @@
 file	original_literal	substitutions
-experiments/01_four_cells/make_main_table.py	sys.path.insert(0, str(Path(__file__).resolve().parent))	1
-experiments/01_four_cells/make_main_table.py	import metrics as M  # noqa: E402	1
-experiments/01_four_cells/make_main_figure.py	sys.path.insert(0, str(Path(__file__).resolve().parent))	1
-experiments/01_four_cells/make_main_figure.py	import metrics as M  # noqa: E402	1
-experiments/01_four_cells/selftest.py	sys.path.insert(0, str(Path(__file__).resolve().parent))	1
-experiments/01_four_cells/selftest.py	import metrics as M  # noqa: E402	1
 experiments/01_four_cells/reproduce.py	"scripts/selftest.py"	1
 experiments/01_four_cells/reproduce.py	"scripts/make_main_table.py"	1
 experiments/01_four_cells/reproduce.py	"scripts/make_main_figure.py"	1
 experiments/01_four_cells/reproduce.py	"scripts/record_provenance.py"	1
 experiments/01_four_cells/reproduce.py	ROOT / "claims" / "claim_table.csv"	1
-experiments/01_four_cells/reproduce.py	default="data/predictions/subject_predictions.csv,"	1
-experiments/01_four_cells/reproduce.py	ap.add_argument("--slices", default="data/predictions/slice_	1
 scripts/check_coverage.py	default='docs/writeup.md'	1
 scripts/check_coverage.py	default='claims/claim_table.csv'	1
 scripts/check_coverage.py	every number in the write-up has a row in claims/claim_table	1
@@ -39,6 +31,7 @@ experiments/03_wrong_label_adoption/mlp_seeds.py	'/tmp/oas	2
 experiments/03_wrong_label_adoption/feat.py	'/tmp/oas	3
 experiments/03_wrong_label_adoption/feat_v.py	f'/tmp/oas	3
 experiments/03_wrong_label_adoption/feat_v.py	'/tmp/oas	1
+experiments/03_wrong_label_adoption/fig_inputs.py	'/tmp/oas	1
 experiments/04_smoothing_tolerance/route_a.py	sys.path.insert(0, '/downloads/wl')	1
 experiments/04_smoothing_tolerance/route_a.py	'/downloads/wl	2
 experiments/04_smoothing_tolerance/boot.py	sys.path.insert(0, '/downloads/wl')	1
@@ -79,6 +72,14 @@ experiments/08_onharmony/scripts/analysis.py	os.path.expanduser('~/onh/...')	4
 experiments/08_onharmony/scripts/sens.py	os.path.expanduser('~/onh/...')	5
 experiments/08_onharmony/scripts/montage2.py	'/downloads/reg2_check.png'	1
 experiments/08_onharmony/regenerate.sh	WORK=${1:-$HOME/onh_regen}	1
+experiments/08_onharmony/regenerate.sh	resolve $0 before cd (bug fix)	1
+experiments/09_exposure_control/prep.py	'/downloads/imagesoasis.zip'	1
+experiments/09_exposure_control/prep.py	'/downloads/work	2
+experiments/09_exposure_control/build_folds.py	'/downloads/work	3
+experiments/09_exposure_control/cnn_fit.py	'/downloads/work	5
+experiments/09_exposure_control/eval_preds.py	'/downloads/work	5
+experiments/09_exposure_control/run_all.py	'/downloads/work	6
+experiments/09_exposure_control/analyze.py	'/downloads/work	2
 experiments/10_age_matched_pair_test/01_pair_universe_and_volume_baseline.py	"/tmp/oasis_cs.txt"	1
 experiments/10_age_matched_pair_test/02_demographic_ceiling.py	"/tmp/oasis_cs.txt"	1
 experiments/10_age_matched_pair_test/03_model_pair_test.py	"/tmp/oasis_cs.txt"	1

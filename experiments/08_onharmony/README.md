@@ -34,3 +34,15 @@ ds004712 T1w images and sidecars, 165 volumes, 1.5 GB, downloaded by `regenerate
 from s3.amazonaws.com/openneuro.org (CC0, no account). `manifest_sessions.csv` is kept
 because it is the scanner table the results are read against. No images or derived
 arrays are shipped.
+
+## Running it
+
+    OASIS_AUDIT_DATA_ROOT=/path/to/root bash experiments/08_onharmony/regenerate.sh
+
+That downloads the volumes, then runs `extract.py`, `register3.py` and `analysis.py` and
+writes `results.json`, `predictions.csv` and `predictions_repeats.csv` under the data
+root. The delivered driver changed directory before resolving its own location, so a
+relative invocation failed before downloading anything; the two lines are swapped here and
+`CHANGES.md` section 10 records it. This is the one experiment in the repository that a
+reader can run end to end without asking anyone for access, which is why it is the one the
+smoke test uses.
