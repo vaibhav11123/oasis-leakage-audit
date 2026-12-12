@@ -1,0 +1,19 @@
+{
+  "experiment": "17_onharmony_cross_scanner",
+  "paper": "the ON-Harmony arm the paper update adds; H01 to H08 are the rows the write-up agent's table carries for it",
+  "claim_rows": "H01-H08",
+  "input": "OpenNeuro ds004712 v2.0.1 (ON-Harmony), CC0, no account; 20 participants, 165 T1w volumes, 3T, 1 mm isotropic, defaced whole heads, eight scanner instances at five sites and three vendors, six scanners per person",
+  "input_hash": "per file rather than per archive: inputs_sha256.txt holds the sha256 of all 165 volumes and all 165 sidecars, and manifest_sessions.csv repeats the volume hash on each row",
+  "sampling_rule": "every T1w volume of the 20 participants: 165 volumes, six scanners per person",
+  "split_construction": "leave-one-scanner-out: the gallery is the person's other scanners and the query is the held-out one; the four-shared-scanner arm uses the scanners all 20 people attended, the phase arms use six scanners at n=10, and the matched design holds the gallery fixed for the nine people with genuine repeats",
+  "split_seed": "not applicable to the identity arms, which are deterministic given the volumes; the permutation control draws 25 seeds per ordered pair, 6,000 draws in total",
+  "fold_population": "20 participants for the four-shared-scanner arm, 10 per phase arm, and 9 people with genuine repeats for the matched design",
+  "model": "no learned model in the identity arms: cosine similarity in the frozen feature space of 08 (4 mm grid in a moment-normalised frame after 6-parameter rigid registration), with 1-NN primary and 5-NN, nearest centroid, logistic and MLP leave-one-scanner-out as secondary readouts; the added pair readout scores same-person against different-person cosine with the PCA fitted on the gallery rows, 20 images and 19 components",
+  "init_seed": "none in the identity arms; the only randomness is the permutation control's 25 seeds per ordered pair",
+  "training_budget": "not applicable: the identity arms train nothing, and the pair readout is a closed-form cosine in the frozen space",
+  "aggregation_rule": "per-person rates and per-ordered-pair means; a person's AUC is computed over that person's same-person and different-person pairs",
+  "evaluation_level": "person, and ordered scanner pair for the pair readout",
+  "metric_definitions": "rank-1 identification against chance 0.05 with Clopper-Pearson and bootstrap intervals, cosine contrast and AUC, from the frozen analysis.py of 08 plus the pair readout's own definitions in scripts/pair_sim.py",
+  "bootstrap_seed": "as 08: the frozen analysis.py's own seeds, unchanged and not restated in README_RUN.md",
+  "artefact": "results.json and pair_sim.json carry the numbers the README reports, with analysis.log as the run's own log; the per-query predictions are held in the run archive and hashed in HELD_IN_RUN_ARCHIVE.sha256"
+}

@@ -1,0 +1,29 @@
+=== dataset ===
+people 20 sessions 165
+people per scanner {'NOT1ACH': 20, 'NOT2ING': 20, 'NOT3GEM': 10, 'NOT4GEP': 10, 'OXF1PRI': 20, 'OXF2PRI': 20, 'OXF3TRI': 10, 'OXF4GEP': 10}
+
+--- X4: cross-scanner, 4 shared scanners, n=20  pairs=12 n=20 chance=0.050
+  1-NN mean person rate 0.529  CI(0.4291666666666667, 0.6291666666666667)  5-NN 0.529  centroid 0.529  all-correct 1/20 CP (0.001, 0.249)  mean rank 3.46
+--- XA: cross-scanner, phase A, 6 scanners, n=10  pairs=30 n=10 chance=0.100
+  1-NN mean person rate 0.477  CI(0.3966666666666666, 0.5533333333333335)  5-NN 0.477  centroid 0.477  all-correct 0/10 CP (0.0, 0.308)  mean rank 2.88
+--- XB: cross-scanner, phase B, 6 scanners, n=10  pairs=30 n=10 chance=0.100
+  1-NN mean person rate 0.557  CI(0.4666666666666667, 0.6433333333333333)  5-NN 0.557  centroid 0.557  all-correct 0/10 CP (0.0, 0.308)  mean rank 2.46
+--- X4_allfit: sensitivity: PCA fit on all 165 images  pairs=12 n=20 chance=0.050
+  1-NN mean person rate 0.213  CI(0.12916666666666668, 0.2958333333333334)  5-NN 0.213  centroid 0.213  all-correct 0/20 CP (0.0, 0.168)  mean rank 9.28
+
+--- repeat people (same scanner reference) ---
+  13192 OXF1PRI   same=1.000 (n=5) cross=0.467 (n=30) drop=+0.533
+  14229 OXF2PRI   same=0.400 (n=5) cross=0.267 (n=30) drop=+0.133
+  14230 OXF3TRI   same=0.000 (n=5) cross=0.167 (n=30) drop=-0.167
+  14482 NOT1ACH   same=1.000 (n=5) cross=0.567 (n=30) drop=+0.433
+  15320 NOT2ING   same=1.000 (n=5) cross=0.600 (n=30) drop=+0.400
+  16745 NOT4GEP   same=0.600 (n=5) cross=0.600 (n=30) drop=+0.000
+  16766 OXF2PRI   same=1.000 (n=5) cross=0.667 (n=30) drop=+0.333
+  16974 OXF1PRI   same=0.200 (n=5) cross=0.433 (n=30) drop=-0.233
+  16975 OXF4GEP   same=1.000 (n=5) cross=0.733 (n=30) drop=+0.267
+same-scanner mean 0.689 CI (0.422, 0.933) all-correct 5 / 9 CP (0.212, 0.863)
+paired cross mean 0.500 CI (0.381, 0.607) all-correct 0 / 9 CP (0.0, 0.336)
+DROP mean +0.189 CI (0.189, 0.011, 0.352)
+
+control shuffled 0.044 range 0.0 0.15 deranged 0.033 chance 0.05
+discriminative {"phaseA": {"logreg": 0.9, "mlp": 0.923}, "phaseB": {"logreg": 0.9, "mlp": 0.9}, "chance": 0.1}
