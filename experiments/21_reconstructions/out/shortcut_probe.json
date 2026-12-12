@@ -1,0 +1,18 @@
+{
+  "document_band": [
+    0.35,
+    0.42
+  ],
+  "rows": [
+    {
+      "balanced_accuracy": 0.261790784394435,
+      "slices": 12965,
+      "split": "image-random"
+    },
+    {
+      "balanced_accuracy": 0.33665341944030464,
+      "slices": 12993,
+      "split": "grouped"
+    }
+  ]
+}

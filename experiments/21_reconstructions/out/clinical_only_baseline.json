@@ -1,0 +1,17 @@
+{
+  "arms": {
+    "clinical": {
+      "accuracy": 0.7666666666666667,
+      "predicted_impaired": 22
+    },
+    "image": {
+      "accuracy": 0.5833333333333334,
+      "predicted_impaired": 21
+    }
+  },
+  "document": {
+    "clinical": 0.562,
+    "image": 0.545
+  },
+  "n_subjects": 60
+}

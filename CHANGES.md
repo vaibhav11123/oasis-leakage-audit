@@ -2019,3 +2019,8 @@ remains quoted and the code status is unchanged.
 Added the within-panel similarity-rule row (N23). The portable script
 already ships; its required subject-level inputs and aggregate output are
 not held here. The historical result remains quoted and is not a held-out test.
+
+Added seven separately labelled Kaggle notebook reconstructions and their
+aggregate outputs. Removed the clinical cohort identifier list from its
+JSON and writer; cohort size and reported aggregates are unchanged. The
+map distinguishes this batch from exact reproduction of the original arms.

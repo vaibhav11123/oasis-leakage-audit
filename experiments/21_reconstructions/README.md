@@ -20,12 +20,24 @@ the same way.
 | `recon_gallery.py` | the count behind the opening 95.65 percent: same-person nearest neighbours in the 21,167-slice gallery, with and without the query's own index and its neighbours | the 258-feature dump |
 
 Every input is read from `OASIS_AUDIT_DATA_ROOT`, or passed explicitly with `--slices` and
-`--clinical`, never from an absolute path. The shared repository helper is `src/oasis_audit/paths.py`. These scripts also accept the environment variable directly:
+`--clinical`. These scripts accept the environment variable directly; the shared repository helper is `src/oasis_audit/paths.py`.
 
     export OASIS_AUDIT_DATA_ROOT=/path/to/oasis-audit-data
     python3 experiments/21_reconstructions/recon_metadata_channel.py
     python3 experiments/21_reconstructions/recon_aggregation.py
     python3 experiments/21_reconstructions/recon_age_signal.py
+
+Seven further rows are reconstructions run in a Kaggle notebook on the public export. Their scripts
+are in `notebook/`, with the shared module `notebook_common.py` beside them, and their outputs are in
+`out/`, one JSON per row: `cnn_slice_random.json`, `five_recipes.json`, `restricted_cohort.json`,
+`shortcut_probe.json`, `attribution_mass.json`, `clinical_only_baseline.json`,
+`official_release_extension.json`. Each reads the Kaggle export rather than the OASIS release, so each
+is the arm's design and not the document's number, and `RESULTS_TO_CODE.md` says per row where the
+reconstruction agrees with the document and where it does not.
+
+Those seven take two environment variables: `OASIS_AUDIT_DATA_ROOT`, and `OASIS_AUDIT_IMAGES` pointing at
+the Kaggle JPEG tree. `notebook_common.py` looks for the images under `OASIS_AUDIT_IMAGES` first and then
+under `<root>/kaggle/Data`.
 
 The three 258-dump scripts cannot run in this repository as it stands: `feat258_compact.npz` and
 `feat258_labels.npz` are not shipped, and each of them exits naming the file it wanted. Their
@@ -63,3 +75,5 @@ numbers are recorded in `RESULTS_TO_CODE.md` as `needs_gated_input`, not as reco
   `777f0d56f43276530f59df58e5cc8072229541bd426201a0bf3176afe1513586`. No CNN
   per-slice predictions exist anywhere, so no number in this directory is a CNN
   number.
+
+The clinical-only output keeps cohort size and aggregate scores only.
