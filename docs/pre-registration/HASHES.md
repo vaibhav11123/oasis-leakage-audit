@@ -26,6 +26,7 @@ compute to.
 | `execution-addendum-mr-art-graded-withdrawal-2026-12-12.md` | `7436aa157a547a55d8fc2dd8433685252acc7cd744a54d1ad3eddce9c2a7ced6` | 2026-12-12T21:06:00+05:30 | sealed-addendum |
 | `execution-addendum-mr-art-denominators-2026-12-12.md` | `f68e68a189c78de3919b67a93674a983046db9bbb8c21fefa9140ce30626b1c6` | 2026-12-12T21:05:00+05:30 | sealed-addendum |
 | `execution-addendum-mr-art-framing-locks-2026-12-12.md` | `9a9263e9e30e8ebe8a7418d19535cc32cbcd1f11949d07dea59b56a8fb0850ae` | 2026-12-12T21:07:00+05:30 | sealed-addendum |
+| `pre-registration-probe-mask-control-2026-12-12.md` | `63e3afdbca622e6da47a34ea53dfc334e6e481dcb54e3de35775fac3759b0e62` | 2026-12-12T22:31:58+05:30 | sealed-draft, unrun |
 
 The ADNI document was re-sealed before any execution, to add the holder-run route in its
 section 8: an approved data holder runs the frozen audit in their own environment and returns
@@ -42,8 +43,9 @@ say so, and each records that no repository commit or registration is claimed. T
 were verified the same way as the five above, and their entries were merged into this table
 from the HASHES.md that accompanied them.
 
-All seven documents this table lists are in the directory, and each body hash was recomputed
-from line 2 down when it was committed.
+All eight documents this table lists are in the directory, and each body hash was recomputed from
+line 2 down when it was committed. The probe pre-registration is a separate study on the
+258-feature linear model and is not evidence about the ResNet architecture.
 
 The MR-ART release has 148 adults, but eight are missing one of the two motion conditions, so the
 panel with all three acquisitions is 140 before any quality gate and the release carries 436 T1w
