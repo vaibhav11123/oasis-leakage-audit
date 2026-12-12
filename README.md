@@ -123,16 +123,19 @@ The layout under it, one directory per experiment that needs working files:
     README.md  LICENSE  CITATION.cff  requirements.txt  Makefile  CHANGES.md
     claim_table.csv              143 rows: every number, its cohort, denominator, interval, source
     docs/                        writeup.md, the paper's markdown, the source of truth
-                                 writeup.pdf, the built paper, six pages, from that markdown
+                                 writeup.pdf, the built paper, seven pages, from that markdown
                                  build.py, markdown to HTML for the PDF
                                  style.css, the PDF's stylesheet and page margins
                                  claim-table.md, withheld.md, claim-check.md, input-schema.md,
                                  results.md, pipeline.md, data-availability.md,
-                                 figures/, pre-registration/
+                                 spec-provenance.md, pages/, figures/, interactive/,
+                                 pre-registration/
     src/oasis_audit/             paths.py: the one place the data root is set
-    experiments/                 01 to 15, one directory per experiment, each with its README
+    experiments/                 01 to 17, one directory per experiment, each with its README
     runs/                        provenance records, the path-normalisation log, seeds, checksums
-    scripts/                     check_coverage.py, verify_checksums.py, data_status.py
+    scripts/                     check_coverage.py, check_provenance.py, verify_checksums.py,
+                                 data_status.py
+    provenance/                  archives.txt: the run packages this repository ships
 
 ## From a number in the paper to the script that made it
 
@@ -160,10 +163,11 @@ against the paper's own names for the table, figure or sentence.
 
 ## What `make` does
 
-    make check        the coverage check (every number in the paper has a row), the run-spec
-                      check (every experiment directory carries its construction record with no
-                      empty field), and the checksum verification (every shipped file matches
-                      runs/checksums.sha256). The build fails on any of the three.
+    make check        the coverage check (every number in the paper has a row), the provenance
+                      check (every row says where its artefact lives and a named path resolves),
+                      the run-spec check (every experiment directory carries its construction
+                      record with no empty field), and the checksum verification (every shipped
+                      file matches runs/checksums.sha256). The build fails on any of the four.
     make test         arithmetic on hand-computed rows, no data needed
     make data-status  which experiments have their inputs under the data root, and which do not
     make all          check, test, data-status, then Table 1 and Figure 1 if and only if the
@@ -180,6 +184,15 @@ in it has a row in the claim table; the PDF is what the paper is read from, and
 rebuilding it from `docs/writeup.md` reproduces its text exactly. `make paper` runs the
 same build into `docs/build/` and leaves the committed file alone, so running make can
 never change the document a reader compares against.
+
+Every row of `claim_table.csv` also carries a `provenance` column naming where its
+artefact lives: a path in this repository, a run package listed in
+`provenance/archives.txt`, a run reported by another agent and not held here, or
+`unsupported` for a number with nothing behind it. `scripts/check_provenance.py` fails
+if a path does not resolve or an archive is not listed, and prints every unverified row
+so the count cannot grow quietly. `docs/spec-provenance.md` is the spec. What it proves
+is that a named path exists, and nothing about whether the numbers in the row came from
+it.
 
 `make all` on a fresh clone with no data will pass `check`, pass `test`, print the
 status table, and stop there with a message. That is the honest result: most of this

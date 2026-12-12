@@ -62,6 +62,8 @@ of that file that leaves the archive.
 | what the split moves | `claim_table.csv` L10, L11 |
 | the per-slice export the table is aggregated from | `experiments/16_cnn_reconstruction_sweep/HELD_IN_RUN_ARCHIVE.sha256` |
 | why no scan is shown | `docs/data-availability.md` |
+| the script that draws both canvases | `experiments/16_cnn_reconstruction_sweep/code/fig_pos.py` |
+| the script that writes the aggregate table | `experiments/16_cnn_reconstruction_sweep/code/position_table.py` |
 
 ## Regenerating the canvases
 
@@ -70,7 +72,4 @@ of that file that leaves the archive.
 The script asserts that `results/position_curve.csv` exists, that both splits carry the
 same 16 positions, that every position has the same slice count, and that the position
 step is 4 across a 61-slice span. A drifting table fails the build rather than changing a
-picture quietly. That script is the write-up agent's and is not in this repository, so the
-assertions cannot be read or run here; what can be run is `code/position_table.py`, which
-reproduces this table from the archive's per-slice export, and it carries no assertions of
-its own.
+picture quietly.

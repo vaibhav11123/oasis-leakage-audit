@@ -1574,3 +1574,123 @@ recorded where a reader meets them instead of here alone.
 `docs/figures/README.md` lists the two new canvases with the others and says that their script is
 not in this tree either, so the directory's two rules, committed visuals with uncommitted drawing
 code and uncommitted figures with committed drawing code, stay distinguishable.
+
+## 51. The figure scripts, two rebuilt canvases, the shortcut page, and the crossover that cannot run
+
+Every canvas now has its script in the repository, which is the rule this tree works to from
+here. `style.py` sits beside each one because each script puts its own directory on `sys.path`
+before importing it: five copies of one byte-identical module, not five modules.
+`fig_pos.py` went to `experiments/16_cnn_reconstruction_sweep/code/` and `fig_shortcuts.py` to
+`experiments/04_smoothing_tolerance/`, as the pages name them; `fig1_split_and_cells.py`,
+`fig2_sweep.py` and `fig_leak.py` to `02_accuracy_cancellation`; `fig3_wrong_label.py`,
+`fig_mech.py` and `make_vote_trace.py` to `03_wrong_label_adoption`; `fig4_trace.py` to
+`01_four_cells`.
+
+`fig_provenance.py` went to `experiments/03_wrong_label_adoption/`, which is where its own
+docstring runs it from, rather than to `01_four_cells/` as proposed. The script's own statement of
+where it belongs is the better evidence than a proposal written before the file was read, and the
+audit page's evidence row, when it arrives, is the thing to check against this.
+
+Two canvases are rebuilt or new. `fig_pos_drift` now says on its face that every panel is a
+schematic and that both stacks are drawn to no subject's anatomy, which the earlier copy left to
+the page. `fig_shortcut_baselines` plots only the similarity rule at 0.725 and the majority
+baseline at 0.707, and names the near-tie and low-confidence rules under "not plotted, because
+nothing does". The task-three page refers to a third canvas, `fig_shortcut_sheet.png`, which was
+not in the delivery; rather than leave the page pointing at nothing, I ran
+`experiments/04_smoothing_tolerance/fig_shortcuts.py --root . --out` and it drew both canvases.
+
+That run is also the check on the delivery, and it passed in the strong form: the
+`fig_shortcut_baselines.png` it wrote is byte-identical to the one delivered, md5
+`a92673bd036e3006350b9e657e4ac568`. The sheet's own numbers were read back against the table,
+transfer 0.950 to 0.495 and 0.957 to 0.423 with AUROC differences minus 0.0111 and minus 0.0095,
+which are rows V05 and V06, and the two rows with no measurement say so on the canvas rather than
+borrowing the intensity result.
+
+`docs/pages/task2-slice-position.md` is replaced with the corrected copy, which no longer claims
+assertions from a script a reader could not open, and `docs/pages/task3-shortcuts.md` is added.
+Both pages' evidence tables were checked path by path against the working tree, which is how the
+missing sheet was found.
+
+**`experiments/04_smoothing_tolerance/crossover.py` cannot be run here, and the missing input is
+exact.** It loads `$OASIS_AUDIT_DATA_ROOT/crossover/vol/shard*.npz` through
+`analyze.load_vols`, the 24-cubed volume shards for the repeat-acquisition panel. Those shards are
+written by `experiments/04_smoothing_tolerance/extract.py` from the Kaggle JPEG tree at
+`$OASIS_AUDIT_DATA_ROOT/kaggle`, and neither the shards nor the export exist in this environment:
+no `crossover` directory, no `shard*.npz` anywhere, no `imagesoasis.zip`, and the same Kaggle
+captcha gate that stopped the sweep's zip stops this one. So the mechanism page's empty canvas
+stays empty here, and it is one 1.3 GB download away from being fillable rather than a dead end.
+Nothing was invented to fill it.
+
+`docs/data-availability.md` gained a section for the two cohorts that are registered and pending
+rather than held: MIRIAD, registered on 12 December 2026 at 06:29 with the email verified, the
+data use agreement accepted on its five terms and the account awaiting the UCL site
+administrator's enablement, and ADNI, whose application has not been filed and needs the account
+holder. Neither row carries a licence or a size, because a pending application is not a
+permission, and both say no data has been accessed.
+
+## 52. The provenance column, its checker, and the mechanism canvases drawn here
+
+`claim_table.csv` gains a `provenance` column, one value per row, from the write-up agent's
+commit dc24d98: `path:<relpath>` for a file in this repository, `archive:<name>` for a run
+package listed in `provenance/archives.txt`, `unverified:<name>` for a run reported by another
+agent with no artefact here, and `unsupported` for a number with nothing behind it. The spec is
+`docs/spec-provenance.md`, and `scripts/check_provenance.py` is wired into `make check` beside
+the coverage check.
+
+Three adaptations to this tree, all of them paths and none of them markers:
+
+- The table stays at `claim_table.csv` in the root rather than moving under `claims/`, because
+  every page, the README and both checkers already name it there. Eight rows said
+  `path:claims/claim_table.csv` and now say `path:claim_table.csv`.
+- Twenty-one rows named `path:provenance/<file>.json`. Those files exist here under
+  `runs/provenance/`, so the rows now name that prefix. The four names are the same four files.
+- `provenance/archives.txt` lists the packages by run name, and each entry carries a comment
+  naming the directory that holds it, because a name on its own does not tell a reader where to
+  look. The checker reads only the lines that are not comments.
+
+Three rows moved from `unverified:` to `path:` once the checker could test them, which is what
+the spec asks for: N23 to `experiments/05_magnitude/rule.py`, S01 and S02 to
+`experiments/05_magnitude/held_out_graded.py`. All three files ship here, so a row calling them
+unverified was a false alarm, and false alarms are how a check gets switched off. The table now
+reads 34 `path`, 67 `archive`, 49 `unverified` and 1 `unsupported`, and `make check` prints all
+49 unverified names on every run so the count is visible rather than discovered.
+
+**What this check proves, and what it does not.** It proves that a named path exists in the
+clone and that an `archive:` name is listed. It cannot prove that the numbers in the row came
+from that file: a path that resolves is a place to look, not evidence that anyone looked. That
+distinction is the whole of what the column buys, and a later reader who treats the green check
+as stronger than that will be wrong.
+
+The mechanism page's two canvases are drawn here, by `experiments/03_wrong_label_adoption/fig_mech.py`.
+`fig_mech_readout` reads rows N15-N19, N32 and N33 and the vote trace, and its numbers were read
+back against the table: adoption 1.000, 0.985, 0.738, 0.800 and 0.754 with differences in
+differences 1.000, 0.926, 0.483, 0.491 and 0.364, and the trace at k=1 to k=5 with 26 tied at
+k=4. `fig_mech_crossover` is the stated gap, not a pending result: four cells with no value, what
+exists, what does not, and the exact thing that stops it.
+
+Two edits inside that script are mine and are recorded here. The first adds the paragraph naming
+the blocker precisely, which the delivered canvas did not: `crossover.py` reads
+`crossover/vol/shard*.npz`, the 24-cubed volume shards for the repeat-acquisition panel, and
+those are written by `experiments/04_smoothing_tolerance/extract.py` from the Kaggle JPEG tree,
+neither of which is present here. The second moves that canvas's `WHY IT MATTERS` block from the
+right column to the left, because the added paragraph ran into it; the first render had the two
+texts overlapping, which the screenshot check caught before anything was committed.
+
+One line worth keeping from this round: the task-three page named a canvas,
+`fig_shortcut_sheet.png`, that the delivery did not contain, and running the shipped script
+produced it. That is the same class of catch as the bare `results/` rule, and it came from
+checking a page's evidence table path by path rather than reading it.
+
+`docs/data-availability.md` now says what a reader should conclude from the MIRIAD and ADNI rows:
+no data from either has been accessed and no number in the paper depends on either yet.
+
+`experiments/08_onharmony/README_onharmony.md` now points its table at the committed backing for
+its numbers instead of restating a rounded figure: `17_onharmony_cross_scanner/results.json`
+holds the unrounded `X4.mean_rate`, and that directory's `analysis.log` prints the same estimate
+with its bootstrap interval. The Dallas arm needed no equivalent fix: `13_dallas_rerun/outputs/`
+already carries sixteen committed result files, and `07_dallas` ships no outputs because its
+results live in the re-run.
+
+`docs/claim-table.md` is regenerated with the new column. The delivered render's separator row
+was one cell short of its header; the regenerated one is not, and that is the only difference
+between the two beyond the column itself.
