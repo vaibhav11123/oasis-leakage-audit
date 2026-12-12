@@ -6,6 +6,15 @@ directory does not change that: it holds one artefact from one run, not the run 
 
 ## What is here
 
+Two files, both 15 rows, one per representation by readout.
+
+`crossover_pinned_v2.jsonl` is the pinned run: python 3.10.22, numpy 2.2.6, scipy 1.15.3,
+scikit-learn 1.7.2, pillow 12.3.0, with the notebook asserting all five before either script runs.
+It is the file to quote. `RUN_pinned_v2.md` records what the run owner logged and the row-by-row
+comparison made here: identical to the unpinned file everywhere except the three MLP rows, whose
+largest difference is 0.0172, which is the only stochastic readout in the set and the only place
+the scikit-learn version can move a number.
+
 `crossover_unpinned_kaggle.jsonl`, 15 rows, one per representation by readout, from a Kaggle
 notebook run on the real JPEG tree with both scripts unmodified: `extract.py` wrote 1,417
 acquisitions across four shards with no FAIL lines, and `crossover.py` exited 0 in 94 seconds on
