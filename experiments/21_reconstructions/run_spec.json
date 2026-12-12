@@ -1,0 +1,19 @@
+{
+  "experiment": "21_reconstructions",
+  "split_seed": "No new split is claimed by this import; see the runnable scripts.",
+  "training_budget": "See entrypoint; not independently rerun in this checkout.",
+  "bootstrap_seed": "No new interval estimated by this import.",
+  "paper": "Age, missingness and aggregation",
+  "claim_rows": "Three reconstruction rows in RESULTS_TO_CODE.md",
+  "input": "Delivered slice predictions and/or mirrored clinical CSV, as stated per script",
+  "input_hash": "Input digests recorded in README.md and RESULTS_TO_CODE.md",
+  "sampling_rule": "Per script: age cohort, missingness table or slice export",
+  "split_construction": "No new training; aggregation uses delivered splits",
+  "fold_population": "Existing fold assignments for aggregation; not applicable to the clinical reconstructions",
+  "model": "AUC arithmetic and aggregation of delivered scores, no training",
+  "init_seed": "Not applicable; no training",
+  "aggregation_rule": "Defined per reconstruction and stated in README.md",
+  "evaluation_level": "Person for age and aggregation; clinical table row for missingness",
+  "metric_definitions": "AUC with explicitly stated tie handling, or subject-level accuracy",
+  "artefact": "recon_age_signal.py, recon_aggregation.py and recon_metadata_channel.py"
+}

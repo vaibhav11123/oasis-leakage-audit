@@ -55,7 +55,8 @@ CITE = re.compile(r'''
 # and a grid size written as 24-cubed. Blanking them is what keeps the check from
 # asking for a claim row behind a filename.
 IDENT = re.compile(r'''
-      \b\d{4}-\d{2}-\d{2}\b                                       # ISO date
+      \b[0-7][0-9A-HJKMNP-TV-Z]{25}\b                            # ULID revision id
+    | \b\d{4}-\d{2}-\d{2}\b                                       # ISO date
     | \b\d{1,2}\s+(?:January|February|March|April|May|June|July
         |August|September|October|November|December)\s+\d{4}\b        # 14 November 2026
     | \bexperiments/\d+[A-Za-z0-9_]*                                 # experiment path
@@ -94,7 +95,7 @@ def tokens(text, drop_citations=False):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('--writeup', default='docs/writeup.md')
-    p.add_argument('--table', default='claim_table.csv')
+    p.add_argument('--table', default='claims/claim_table.csv')
     a = p.parse_args()
     text = open(a.writeup, encoding='utf-8').read()
     rows = list(csv.DictReader(open(a.table, encoding='utf-8')))

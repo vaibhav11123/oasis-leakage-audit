@@ -1989,3 +1989,17 @@ tree and Git HEAD; `needs_gated_input` also names the gated input. `code_absent`
 until it first lands. The check
 needs a Git checkout and does not verify document coverage, accuracy of the
 commands or input hashes, or whether a script is original.
+
+## Results map and reconstruction import
+
+Imported reviewed scripts and documentation from the write-up snapshot without
+importing its ancestry. Omitted the four MLP prediction files; their provenance
+hashes do not ship the records. Kept the configurable data root, parameterized
+the N32, identity, magnitude and manifest entrypoints, and preserved existing
+portable exposure-control code. The two write-ups now use the canonical
+179-row `claims/claim_table.csv`. The coverage checker treats a document revision
+ULID as an identifier, not as a measured number. The map distinguishes scripts
+validated structurally from outcomes requiring data not in a clean checkout.
+The MR-ART result file and its writer now retain only aggregates in the tracked
+JSON. Its per-person CSV remains local and ignored. Existing Git history stays
+private; any later public release starts from a separately reviewed clean export.

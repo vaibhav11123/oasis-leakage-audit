@@ -285,7 +285,6 @@ def score():
                for c in CONDITIONS},
         paired=paired,
         graded=graded,
-        rows=rows,
     )
     os.makedirs(HERE, exist_ok=True)
     with open(os.path.join(HERE, "results.json"), "w") as fh:
@@ -298,7 +297,7 @@ def score():
                                                 x["n_gallery"],
                                                 "" if x["cos_to_own_standard"] is None else "%.6f" % x["cos_to_own_standard"])
         fh.write(w)
-    print(json.dumps({k: v for k, v in out.items() if k != "rows"}, indent=1))
+    print(json.dumps(out, indent=1))
 
 
 if __name__ == "__main__":

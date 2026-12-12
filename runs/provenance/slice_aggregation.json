@@ -1,15 +1,15 @@
 {
   "result_id": "slice_aggregation",
-  "command": "python3 scripts/aggregate_slices.py --slices /downloads/oasis_slice_predictions_kaggle-4505ee3e.csv --model linear-16x16",
+  "command": "python3 scripts/aggregate_slices.py --slices data/predictions/slice_predictions.csv --model linear-16x16",
   "seed": null,
   "script_version": "aggregate_slices.py",
-  "created_utc": "2026-12-12T00:26:26+00:00",
+  "created_utc": "2026-12-12T20:47:16+00:00",
   "inputs": {
-    "/downloads/oasis_slice_predictions_kaggle-4505ee3e.csv": "d28bc2e18c8763c566f826ab5e04933e7ec5ae23712d0164325c1006b72d847d"
+    "data/predictions/slice_predictions.csv": "27f73dca3799f14b0cf45841f07240d5882ab9f52f89bd366f2cedcbcca9fbaa"
   },
   "outputs": {
     "data/predictions/subject_from_slices.csv": "c8dc9a35d0540c0f070a763b93588b7605da3f4ce79228eb33f081d3c6735c3b",
-    "data/predictions/slice_predictions.csv": "777f0d56f43276530f59df58e5cc8072229541bd426201a0bf3176afe1513586"
+    "data/predictions/slice_predictions.csv": "27f73dca3799f14b0cf45841f07240d5882ab9f52f89bd366f2cedcbcca9fbaa"
   },
   "model": "linear-16x16",
   "aggregation": "mean of per-slice softmax within subject, then argmax",

@@ -4,7 +4,10 @@ CONSTRUCTION_WIDTHS = [10, 15, 12, 15, 12, 8, 16, 12]
 wide = False
 import re, sys
 src = sys.argv[1] if len(sys.argv) > 1 else 'writeup.md'
-md=open(src).read().split('\n')
+raw=open(src).read()
+if '`' in raw:
+    sys.exit(f'{src}: backticks are markdown code spans this build cannot render; they would print as characters in the PDF')
+md=raw.split('\n')
 html=['<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css"></head><body>']
 def inline(t):
     t=re.sub(r'\*\*(.+?)\*\*',r'<strong>\1</strong>',t)
@@ -15,6 +18,15 @@ while i < len(md):
     line=md[i]
     if line.startswith('# '):
         html.append(f'<h1>{inline(line[2:])}</h1>'); i+=1; continue
+    if line.startswith('### '):
+        html.append(f'<h3>{inline(line[4:])}</h3>'); i+=1; continue
+    if line.startswith('- '):
+        items=[]
+        while i < len(md) and md[i].startswith('- '):
+            items.append(md[i][2:]); i+=1
+            while i < len(md) and md[i].startswith('  ') and md[i].strip():
+                items[-1] += ' ' + md[i].strip(); i+=1
+        html.append('<ul>' + ''.join(f'<li>{inline(t)}</li>' for t in items) + '</ul>'); continue
     if line.startswith('## '):
         h=line[3:]
         if (h.startswith('3.') and BREAK3) or (h.startswith('5.') and BREAK5):

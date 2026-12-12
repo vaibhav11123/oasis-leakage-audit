@@ -15,7 +15,7 @@ PRED_SUBJECT ?= $(DATA_ROOT)/predictions/subject_predictions.csv
 PRED_SLICES  ?= $(DATA_ROOT)/predictions/subject_from_slices.csv
 SLICES       ?= $(DATA_ROOT)/predictions/slice_predictions.csv
 
-.PHONY: all check test data-status reproduce table figure paper checksums clean
+.PHONY: manifest splits position slices all check test data-status reproduce table figure paper checksums clean
 
 # Honest about what it can regenerate without the data. The checks always run;
 # the table and the figure are built if and only if the prediction exports are
@@ -88,6 +88,18 @@ docs/build/writeup-short-rebuilt.pdf: docs/writeup-short.md docs/build.py docs/s
 	  wkhtmltopdf --enable-local-file-access -q -s A4 -T 16 -B 16 -L 20 -R 20 \
 	    writeup-short.html ../docs/build/writeup-short-rebuilt.pdf
 	@rm -f docs/writeup-short.html
+
+manifest:
+	OASIS_ZIP="$(DATA_ROOT)/imagesoasis.zip" $(PYTHON) scripts/manifest_from_zip.py
+
+splits:
+	$(PYTHON) scripts/make_splits.py --manifest "$(DATA_ROOT)/images.csv" --out "$(DATA_ROOT)/splits" --seed $(SEED)
+
+slices:
+	$(PYTHON) scripts/aggregate_slices.py --slices "$(SLICES)" --model linear-16x16 --provenance-out runs/provenance/slice_aggregation.json
+
+position:
+	$(PYTHON) scripts/slice_position.py --predictions "$(SLICES)"
 
 # Rewrite runs/checksums.sha256 after any change to a shipped file.
 checksums:

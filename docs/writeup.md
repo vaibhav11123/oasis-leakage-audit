@@ -1,5 +1,16 @@
 # Leakage in the OASIS-1 slice benchmark: an audit, an unreproduced cancellation, and a wrong label
 
+## What this document answers, in her numbering
+
+| her item | where it is answered | note |
+| --- | --- | --- |
+| task 1, leakage and evaluation audit | sections 1 and 2 | the count that needs no model, Table 1, the cancellation, and the 51-configuration sweep |
+| task 2, slice position | section 7 | accuracy by position for both splits, with the attribution half named as not done and why |
+| task 3, shortcut and confound probing | section 7 item by item, and section 4 | masking and mean intensity are answered inside section 4's magnitude and equivalence work, under other names; head position is untested and says so |
+| the write-up | this document | the three-page version in the repository is the submission copy |
+| the repository, with reproduction instructions | section 6, and the repository README | what is shipped, what is deliberately not, and how to rebuild each table |
+| the AI-use note | the note on how this was produced, section 6 | it names the case where the tool was wrong: balanced accuracy claimed stable across model class, withdrawn on four readouts |
+
 ## 1. The assigned audit
 
 The starter notebook ships the fault. Its split is a plain train_test_split over images at
@@ -14,7 +25,9 @@ computed over the embedding dump, which pins one series per subject: 347 subject
 person as their nearest neighbour in that gallery. The dump is not the export, which
 holds 86,437 slices over the same 347 people, so the two populations are different and
 the denominator here is the dump's. At five neighbours the rate is 0.9918. A gallery
-grouped by patient returns 0.0 at every k by construction. A slice-level split
+grouped by patient returns 0.0 at every k by construction, and the split ships as a file whose
+realised subject overlap the script computes and prints for both arms rather than asserting it for the
+grouped one. A slice-level split
 is therefore barely a split at all, and the published accuracies near 0.99 are
 retrieval, not dementia classification.
 
@@ -27,6 +40,16 @@ level, 347 subjects, four CDR classes:
 | Linear, patient-grouped | 0.755 [0.712, 0.801] | 0.277 [0.254, 0.303] | p = 2.9e-11 |
 | CNN, slice-random | 0.772 [0.729, 0.816] | 0.567 [0.515, 0.793] | 49 vs 50 |
 | CNN, patient-grouped | 0.775 [0.732, 0.818] | 0.285 [0.255, 0.323] | p = 1.0 |
+
+Two rows sit under that table and belong beside it. At image level, pooling slices rather than
+averaging within subject, the linear arm reads 0.846 [0.818, 0.874] accuracy and 0.645 [0.571,
+0.714] balanced under the leaky split, and 0.746 [0.708, 0.784] and 0.306 [0.287, 0.422] under
+grouping. And the constant baselines are 0.778 at image level and 0.767 at subject level, so the
+CNN's grouped 0.775 is one point above always predicting the majority class, which is the honest
+reading of that cell. The map prints wider upper bounds on the two grouped balanced-accuracy
+cells, 0.380 and 0.402 against 0.303 and 0.323 here; this record keeps its own because its
+bootstrap resamples within class, which is the defensible method for a class-averaged metric,
+and C04's note records the correction.
 
 Intervals resample subjects, not slices. Every row but the CNN's slice-random one was
 re-run with seed 20261212: a re-seeded bootstrap moves an endpoint by up to 0.005 and
@@ -254,7 +277,7 @@ bounds at or below the tolerance, so equivalence holds at a tolerance this panel
 bound clears the tolerance by three thousandths and should not carry the claim alone. The full-frame
 representation also carries an acquisition-level brightness and contrast factor that per-feature
 standardisation does not cancel, since it standardises each feature across subjects: per-slice
-maxima on OAS1_0354 run 221 to 255 with only 11 to 13 of 61 slices pinned at 255, ruling out both a
+maxima on the audited subject run 221 to 255 with only 11 to 13 of 61 slices pinned at 255, ruling out both a
 single global map and a per-slice max-to-255 rule. A native-RAW rebuild would confirm the same
 thing from the release side, and it has not run: it needs the OASIS-1 release under a data use
 request and the volume shards built from it, neither of which is held here. The signature
@@ -269,6 +292,16 @@ failure of the narrower design; this is a pass at a tolerance the wider panel ca
 and both are reported.
 
 ## 5. What I am unsure about
+
+**The claim most likely to fall is section 2's, and one run would settle it.** The CNN arm's
+configuration is unsourced rather than merely unrecorded: no code, run record or log stands behind
+any field of it, and the description that has circulated in this repository traces back to the claim
+table's own note, which cited nothing. So its cancellation is unverified rather than refuted, and no
+analysis of the delivered files can move it. The only run that can be made honestly from here is the
+starter notebook's own configuration, run as a comparability arm and never described as the original,
+because it is not the run that produced the cancellation; if that configuration cancels, the central
+negative result falls. It is the only unknown in this section that can invert a result rather than
+bound one.
 
 **Two results I held back are resolved, and neither was what it looked like.** The donor
 arm was a reporting problem rather than a failed control. Its balanced accuracy is 0.500
@@ -447,12 +480,115 @@ process produced errors a check caught and reading did not: an early version cla
 accuracy was stable across model class, and four readouts gave a spread that withdrew the claim.
 Which cells regenerate is listed per arm in the claim table, one row per number with the run that
 carries it and a provenance field saying where each artefact lives. The table's own census row puts the split as
-38 path, 69 archive, 44 unverified, 1 unsupported: 38 rows name a path in the repository, 69 a
-run package that ships with it, 44 a run nobody has re-run here, and one, N24, names nothing at
+54 path, 69 archive, 55 unverified, 1 unsupported: 54 rows name a path in the repository, 69 a
+run package that ships with it, 55 a run nobody has re-run here, and one, N24, names nothing at
 all. The field is machine-checked, and so is that sentence, so a row that points nowhere, or a
 document that states an older census, stops the build.
 
-## 7. Submission notes
+## 7. Task 2 and task 3: slice position, and the confounds behind it
+
+Task 2 asks for accuracy and attribution as a function of slice index within the volume, and a
+statement about which anatomical levels carry the signal. Numbers attributed to the research map
+in this section come from generation 32, revision 01M9KPEBCM1GNTYPBK1VCBXJ6B. The delivered export answers the
+accuracy half at slice resolution. The attribution half cannot be answered from anything held
+here, and the section says so rather than substituting a different quantity for it. Task 3 asks
+for shortcut and confound probing by name, and its four items are answered at the end of this
+section, including the one that was never tested.
+
+The export is 86,437 slices per split in 1,417 series of 61, so every one of the 61 positions
+carries 1,417 slices from 347 subjects. No position rests on a handful of subjects, so none of
+the numbers below is a small-sample accident.
+
+**Accuracy against position, slice level.** Under the image-level split it runs 0.787 to 0.877,
+lowest at the last position and highest at 121. Under grouping it runs 0.714 to 0.774, lowest at
+103 and highest at 151. Both fall away at the two ends of the series; the image-level curve peaks
+early-middle, the grouped curve late.
+
+**The leak is not localised.** Scoring each position on its own slices and pairing the two
+splits over subjects, the difference runs from +0.050 at the last position to +0.142 at 118, and
+all 61 intervals exclude zero. There is no band of the volume where grouping costs nothing, so
+this is not a leak carried by one anatomical region that a reader could excise.
+
+**Deciding from a single position.** Taking the subject decision from one position's slices
+alone scores 0.775 to 0.882 under the image-level split, best at 121, and 0.709 to 0.770 under
+grouping, best at 150. Fourteen of the 61 positions under grouping reach or exceed what the
+61-position average achieves, 0.755. Averaging the whole volume buys nothing over the grouped
+decision, and the best single position matches the mean of all of them.
+
+Table 3 recomputes the subject decision from eight position bands alone. Both splits keep their
+ordering in every band, and the grouped arm stays between 0.718 and 0.767 while the image-level
+arm runs 0.821 to 0.873.
+
+| position band | accuracy, image-level | accuracy, grouped | balanced, image-level | balanced, grouped |
+| --- | --- | --- | --- | --- |
+| 100-107 | 0.821 | 0.718 | 0.517 | 0.297 |
+| 108-114 | 0.856 | 0.741 | 0.593 | 0.286 |
+| 115-122 | 0.867 | 0.732 | 0.645 | 0.294 |
+| 123-129 | 0.873 | 0.749 | 0.655 | 0.324 |
+| 130-137 | 0.844 | 0.755 | 0.729 | 0.309 |
+| 138-145 | 0.847 | 0.741 | 0.704 | 0.286 |
+| 146-152 | 0.850 | 0.767 | 0.694 | 0.327 |
+| 153-160 | 0.824 | 0.749 | 0.526 | 0.296 |
+
+**Attribution.** It exists, computed by logit contribution, the contribution of a slice to the
+logit of its own predicted class, which is exact for a linear model: attribution mass runs 0.089
+to 0.108 across the position deciles with zero empty slices, so it is flat, and the flatness is
+the result rather than a failure to measure. The arm's weights are not in this repository, so
+this record cannot recompute it. What the delivered probabilities do support is a sensitivity,
+the change in the subject-level decision margin when a position's slices are removed from that
+subject's average. It never exceeds 0.0015 in absolute value at any position
+under the image-level split, 0.0011 under grouping, with a median of 0.0003. That is not a
+statement that anatomy is irrelevant. It is a statement that under a mean over 61 positions no
+single position is decisive, so this aggregation cannot rank levels for attribution at all. The
+attribution half needs a saliency map on a model whose weights are held, which is the
+comparability arm's work and not this one's.
+
+**What the data supports about levels.** Positions 115 to 152 carry the most signal in both
+splits, the first eight positions the least, and the gap between the splits is widest in the
+middle of the volume. Mapping a
+position to an anatomical level is a separate step that has not been done here: the filenames
+give session, series and slice index, which is position within a series and not a verified
+anatomical level, and turning one into the other needs registration to a template. The claim
+this document can make is about positions in this export, not about ventricles.
+
+Figure 2 in the repository plots both curves with the paired difference and its interval, and
+results/slice_position.csv carries all 61 rows.
+
+### Task 3, item by item
+
+Her four items in her order, with the numbers the research map holds and the ones this record
+holds, kept apart where they are different experiments.
+
+- **Head position.** Tested, and it carries a class signal with no leakage: head position, head
+  extent and the empty fraction of the frame predict class at 0.35 to 0.42 balanced accuracy
+  against 0.25 chance, and the two splits differ by 0.004, so the signal is a property of the
+  images rather than of the split. Background fraction rises with severity, 0.594, 0.633, 0.645
+  and 0.667 across the four classes; brain-mask area falls, 0.382, 0.329, 0.336 and 0.274; head
+  height holds at 0.957 to 0.982 while the mask shrinks. That is disease-related, because
+  background fraction is a proxy for brain volume, but it is geometry rather than the tissue
+  texture the task implies, which is the distinction she invited.
+- **Borders.** Probed, and it is not a class shortcut. On a clean split the border probe sits
+  near chance, balanced accuracy 0.30 to 0.32 with intervals touching the null and plain
+  accuracy 0.46 to 0.53, below the 0.767 prior. Its leaky-split gain is the largest of any small
+  probe, 0.315 to 0.625, and it grows with frame width: the border carries identity, not
+  diagnosis.
+- **Mean intensity.** Measured in two places. The map has background fraction, mask area and
+  head height above; this record has per-slice maxima 221 to 255 with 11 to 13 of the 61 slices
+  pinned at 255, which rules out both a global map and a per-slice max-to-255 rule, and an
+  acquisition-level brightness and contrast factor in the full-frame representation that
+  per-feature standardisation does not cancel, with its size unmeasured.
+- **Brain masking.** Two experiments, both negative for the objection that this is a framing
+  artefact. On the image probe, masking does not remove the inflation: 0.138 unmasked against
+  0.133 masked, with grouped 0.582 plain and 0.370 balanced unmasked against 0.597 and 0.364
+  masked, and slice-random 0.720 and 0.830 against 0.729 and 0.709. On the official-release
+  features, section 4's brain-interior arm is the primary reading throughout and the full-frame
+  bound clears the equivalence tolerance by three thousandths. Cropping does not fix the leak;
+  only the grouped split does.
+- **Clean negatives.** Two of her hints come back empty, which is a result. JPEG file size sits
+  at its null, p 0.49 and 0.60, and slice index, acquisition index and session together sit at
+  0.222 with p 0.65, so the filenames carry no class shortcut.
+
+## 8. Submission notes
 
 Two requirements sit outside the work itself, in her words.
 

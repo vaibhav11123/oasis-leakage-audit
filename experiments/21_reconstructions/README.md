@@ -1,0 +1,59 @@
+# 21 · Reconstructions of results whose code was never delivered
+
+Each script here was written after the fact for a result in `docs/writeup.md` whose
+original code was never delivered. None of them is the code that ran. Each one
+prints the document's number and its own number side by side, and where they differ
+the script says so: a disagreement is a result and is never tuned away.
+
+They are collected in one directory rather than filed under the experiment that owns
+the number, because what they have in common is provenance, not method: a reader
+looking for "the code behind this row" should find all of it in one place, labelled
+the same way.
+
+| script | result it reconstructs, from `RESULTS_TO_CODE.md` | inputs |
+| --- | --- | --- |
+| `recon_metadata_channel.py` | The metadata channel: missingness is the label — AUC 1.000 for a single MMSE-blank indicator on 436 rows | the public-mirror clinical table only |
+| `recon_aggregation.py` | The toolbox: aggregation rules 0.744 to 0.764 | the delivered per-slice export only |
+| `recon_age_signal.py` | The age signal lives entirely in the young controls — AUC 0.839 full export, 0.496 on the assessed cohort aged 60+ | the delivered per-slice export and the public-mirror clinical table |
+
+Every input is read from `OASIS_AUDIT_DATA_ROOT`, or passed explicitly with `--slices` and
+`--clinical`, never from an absolute path. There is no `src/oasis_audit/paths.py` in this
+repository, so the environment variable is the way in:
+
+    export OASIS_AUDIT_DATA_ROOT=/path/to/oasis-audit-data
+    python3 experiments/21_reconstructions/recon_metadata_channel.py
+    python3 experiments/21_reconstructions/recon_aggregation.py
+    python3 experiments/21_reconstructions/recon_age_signal.py
+
+## What each one found
+
+- **The metadata channel.** 201 of the 436 rows carry no MMSE, no CDR and no
+  education, and they are the same 201 rows. The indicator and the target are the
+  same data-entry act, so 1.000 is what this table must give. `docs/withheld.md`
+  keeps it out of the claim table as arithmetic rather than measurement, and this
+  script repeats that in its own output rather than promoting it.
+- **The aggregation sensitivity.** Five rules a practitioner might equally have
+  chosen, applied to the same delivered scores on the same folds, move
+  patient-grouped accuracy from 0.7435 to 0.7637, which is the document's 0.744 to
+  0.764. The rule the audit used sits inside that range. The same five rules move
+  slice-random balanced accuracy by 13.3 points, which is wider than the
+  28.2-point inflation the paper is about and is not stated anywhere in it.
+- **The age signal.** Reproduces exactly, 0.839 and 0.496, under the audit's
+  first-pass convention of counting AUC ties as zero. Counting ties as half instead
+  gives 0.8445 and 0.5134. The document does not say which convention it used; the
+  one that reproduces it is the one `experiments/01_four_cells/metrics.py` describes.
+
+## Conventions
+
+- Balanced accuracy averages per-class recall over the classes present in `y_true`,
+  as in `experiments/01_four_cells/metrics.py`. `recon_aggregation.py` checks itself
+  by reproducing the linear arm's four Table 1 cells exactly before it reports
+  anything about the other rules.
+- AUC tie handling is stated at every call site, because on integer-valued columns
+  such as age it is worth up to 0.02.
+- The clinical table is the **public mirror**, md5 `ecd859abdf68c60cf1ab704966bdda6c`,
+  never the OASIS-1 release workbook. The scripts print the hash they read.
+- The per-slice export is the **linear arm's**, sha256
+  `777f0d56f43276530f59df58e5cc8072229541bd426201a0bf3176afe1513586`. No CNN
+  per-slice predictions exist anywhere, so no number in this directory is a CNN
+  number.
