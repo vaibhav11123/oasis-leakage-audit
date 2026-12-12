@@ -124,7 +124,9 @@ against the paper's own names for the table, figure or sentence.
                       what ships: see the note under this list.
 
 `docs/paper.pdf` is the PDF the paper was reviewed as, and it is the authoritative
-document. `make paper` re-renders `docs/paper.md` through whatever toolchain is on the
+document. One known gap in this archive: `docs/paper.md` is one revision behind that
+PDF. The wording differs, no number does, and `CHANGES.md` section 18 says exactly how
+that was checked. `make paper` re-renders `docs/paper.md` through whatever toolchain is on the
 machine, so the rebuild can paginate differently from the committed PDF; that is why it
 writes to `docs/build/` and leaves the committed file alone. If you are checking whether
 you are reading the same paper everyone else read, read the committed PDF.

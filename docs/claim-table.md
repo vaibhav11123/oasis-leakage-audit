@@ -28,11 +28,11 @@ One row per number the write-up uses. `source_kind` says what stands behind it:
 | C05 | 1 | Kaggle 2D slice export: 86,437 slices, 347 subjects, four CDR classes | McNemar, subject-level correctness, slice-random vs patient-grouped, CNN | **49 vs 50** | p = 1.0 | cnn_cancellation_2026-12-12 | quoted |
 | C06 | 1 | Kaggle 2D slice export: 86,437 slices, 347 subjects, four CDR classes | accuracy inflation, CNN | **-0.3 points** | n/a (difference of two estimates) | cnn_cancellation_2026-12-12 | quoted |
 | C07 | 1 | Kaggle 2D slice export: 86,437 slices, 347 subjects, four CDR classes | balanced-accuracy inflation, CNN | **28.2 points** | n/a (difference of two estimates) | cnn_cancellation_2026-12-12 | quoted |
-| O01 | 2 | Official OASIS-1 release, slice-level MLP, 205 documented subjects, binary | accuracy, naive slice split | **0.937** | none reported | official_mlp_2026-12-12 | quoted |
-| O02 | 2 | Official OASIS-1 release, slice-level MLP, 205 documented subjects, binary | balanced accuracy, naive slice split | **0.924** | none reported | official_mlp_2026-12-12 | quoted |
-| O03 | 2 | Official OASIS-1 release, slice-level MLP, 205 documented subjects, binary | accuracy, patient-grouped split | **0.607** | none reported | official_mlp_2026-12-12 | quoted |
-| O04 | 2 | Official OASIS-1 release, slice-level MLP, 205 documented subjects, binary | balanced accuracy, patient-grouped split | **0.549** | none reported | official_mlp_2026-12-12 | quoted |
-| O05 | 2 | Official OASIS-1 release, slice-level MLP, 205 documented subjects, binary | per-class recall, patient-grouped split | **control 0.733, impaired 0.364** | none reported | official_mlp_2026-12-12 | quoted |
+| O01 | 2 | Official OASIS-1 release, acquisition-level MLP, 205 documented subjects, binary | accuracy, naive slice split | **0.937** | none reported | official_mlp_2026-12-12 | quoted |
+| O02 | 2 | Official OASIS-1 release, acquisition-level MLP, 205 documented subjects, binary | balanced accuracy, naive slice split | **0.924** | none reported | official_mlp_2026-12-12 | quoted |
+| O03 | 2 | Official OASIS-1 release, acquisition-level MLP, 205 documented subjects, binary | accuracy, patient-grouped split | **0.607** | none reported | official_mlp_2026-12-12 | quoted |
+| O04 | 2 | Official OASIS-1 release, acquisition-level MLP, 205 documented subjects, binary | balanced accuracy, patient-grouped split | **0.549** | none reported | official_mlp_2026-12-12 | quoted |
+| O05 | 2 | Official OASIS-1 release, acquisition-level MLP, 205 documented subjects, binary | per-class recall, patient-grouped split | **control 0.733, impaired 0.364** | none reported | official_mlp_2026-12-12 | quoted |
 | I01 | 5 | Official OASIS-1 release, 20 held-out MR2 subjects, labels destroyed | 1-NN recovers the person from the other acquisition | **1.000** | 20 of 20; Clopper-Pearson lower bound 0.861 | identity_cross_session_2026-12-12 | quoted |
 | I02 | 5 | Official OASIS-1 release, 20 held-out MR2 subjects, labels destroyed | MLP recovers the person from the other acquisition | **1.000** | across seeds | identity_cross_session_2026-12-12 | quoted |
 | I03 | 5 | Official OASIS-1 release, 20 held-out MR2 subjects, labels destroyed | nearest centroid recovers the person | **0.700** | across seeds | identity_cross_session_2026-12-12 | quoted |
