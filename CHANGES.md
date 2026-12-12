@@ -577,3 +577,17 @@ the CSV and the repository contradicted each other.
 estimate, interval, source and kind, and does not carry the note column, so the mirror was
 already correct.
 
+## 25. The CNN slice-random cells are held quoted, and nothing here says otherwise
+
+C01, C02, C05, C06 and C07 stay `quoted`. A rebuild of that arm is in progress outside this
+repository and its construction is being reviewed before there is a verdict, so the tree
+records no result for it either way. This section is a hold, not a finding: it is here so
+that a later reader can see the cells were deliberately left where they were rather than
+overlooked.
+
+Checked before writing this: no file in the tree describes the arm as rebuilt, as having
+failed to reproduce, or as replaced. `README.md`, `docs/pipeline.md`,
+`experiments/02_accuracy_cancellation/README.md` and `docs/withheld.md` all still say the
+same thing they said at the last commit, that the arm was run earlier, its per-slice
+predictions were not retained, and those cells are quoted. Nothing needed putting back.
+
