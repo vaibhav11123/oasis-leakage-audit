@@ -35,6 +35,10 @@ that results map.
 
 Three prediction exports are needed for Table 1, Figure 1 and the original slice analysis. None ships; the input table in [REPRODUCE.md](REPRODUCE.md) records the names, digests and access limits.
 
+The 258-feature builders were verified on the mounted Kaggle dataset: 94.63 s for the feature
+matrix, 2.06 s for labels. The compact NPZ matched the original byte-for-byte. The label arrays
+matched, but ZIP member order changed the container hash. [Commands and digests](REPRODUCE.md#build-the-two-derived-feature-inputs).
+
 If you have your own split and want to know whether it is leaking before you train
 anything, `docs/check-split.md` is the check the audit recommends: label-free, no model,
 and it exits non-zero when the split puts the same person or acquisition on both sides.

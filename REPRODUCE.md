@@ -44,8 +44,8 @@ workbooks, discs and external cohorts, and [prediction schemas](docs/imported/da
 | `predictions/subject_predictions.csv` | Holder-only original subject-level prediction export. Ask the study contact or data holder for an authorized way to run against it. No public download; contains restricted rows. | SHA-256 `3c31134d9af95edd3c9074a5c4cce914c799d61225462cb1c122d5ecf9709f8a` |
 | `predictions/subject_from_slices.csv` | Holder-only recorded subject aggregation. `make slices` can build a new aggregate from an authorized slice export; verify before substituting it for the recorded bytes. | SHA-256 `c8dc9a35d0540c0f070a763b93588b7605da3f4ce79228eb33f081d3c6735c3b` |
 | `predictions/slice_predictions.csv` | Holder-only delivered linear-arm per-slice scores. Ask the study contact or data holder for an authorized run. The source JPEG archive is not a substitute. | SHA-256 `777f0d56f43276530f59df58e5cc8072229541bd426201a0bf3176afe1513586` |
-| `feat258_compact.npz` | Derived from the verified Kaggle JPEG tree with `scripts/build_feat258.py`, below. Contains pixels, mean, standard deviation and acquisition keys; keep it local. | Historical MD5 `076644496e974f697b6dc8ad02240151`. |
-| `feat258_labels.npz` | Derived from the same JPEG tree with `scripts/build_feat258_labels.py`, after the feature build. Validates all row keys against the compact NPZ. Keep it local. | No historical digest was recorded. Record the local MD5 and check the row-alignment and count assertions; do not claim byte identity with the historical label NPZ. |
+| `feat258_compact.npz` | Derived from the verified Kaggle JPEG tree with `scripts/build_feat258.py`, below. Contains pixels, mean, standard deviation and acquisition keys; keep it local. | Original and verified rebuild: SHA-256 `24bdf5b28e7e253e601ea0795ae805add0b10002d286da4fd482c3a719f3c1df`, 15,734,713 bytes. |
+| `feat258_labels.npz` | Derived from the same JPEG tree with `scripts/build_feat258_labels.py`, after the feature build. Validates all row keys against the compact NPZ. Keep it local. | Verified rebuild: SHA-256 `f0edd3412418952a56287fef40ee342a257f9a594198c0ef04d25ecc7787e249`, 12,450 bytes. The retained original has identical arrays but a different container digest; see below. |
 | `oasis_release/oasis_cross-sectional.csv` | Public [clinical CSV mirror](https://raw.githubusercontent.com/jddunn/dementia-progression-analysis/master/oasis_cross-sectional.csv), not the release workbook. `make clinical-mirror` downloads and verifies it locally. Do not redistribute individual rows. | SHA-256 `2091ee6b8edc0fe2b6d507794cc0e90f0a0b318da497f58a1d357f54a8a9720d`; MD5 `ecd859abdf68c60cf1ab704966bdda6c` |
 | `kaggle/Data/` | Four class folders from the verified `imagesoasis.zip`, or the same Kaggle dataset mounted in a notebook. Set `OASIS_AUDIT_IMAGES` to the directory containing those folders (step 12). | Verify the ZIP hash above. The directory has no separate recorded content hash. |
 
@@ -165,16 +165,42 @@ Python 3.10.22 / NumPy 2.2.6 / Pillow 12.3.0 profile from step 1.
 ```sh
 export OASIS_AUDIT_IMAGES="$OASIS_AUDIT_DATA_ROOT/kaggle/Data"
 python3 scripts/build_feat258.py
-printf '%s  %s\n' 076644496e974f697b6dc8ad02240151 \
-  "$OASIS_AUDIT_DATA_ROOT/feat258_compact.npz" | md5sum -c -
+printf '%s  %s\n' 24bdf5b28e7e253e601ea0795ae805add0b10002d286da4fd482c3a719f3c1df \
+  "$OASIS_AUDIT_DATA_ROOT/feat258_compact.npz" | sha256sum -c -
 python3 scripts/build_feat258_labels.py
-md5sum "$OASIS_AUDIT_DATA_ROOT/feat258_labels.npz"
+printf '%s  %s\n' f0edd3412418952a56287fef40ee342a257f9a594198c0ef04d25ecc7787e249 \
+  "$OASIS_AUDIT_DATA_ROOT/feat258_labels.npz" | sha256sum -c -
 ```
 
-The measured feature build took 96.2 seconds on Kaggle with four CPU decode threads and no GPU;
-that was not the timing of the label build. Expect a float32 matrix of shape 86,437 × 258,
-347 subjects and 1,417 acquisition series, then label alignment across all 86,437 rows.
-Do not use an archive that fails its recorded hash to claim exact reproduction.
+The committed builders from `afb43d2` were measured on Kaggle with the mounted dataset, Python
+3.10.22, NumPy 2.2.6, Pillow 12.3.0, four decode threads and no GPU. The verification run took
+**94.63 s wall clock** for features and **2.06 s** for labels. The feature script reported 93.8 s
+internally, including 92.0 s decoding. A separate rerun took 95.88 s wall clock; the historical
+script printed 96.2 s. The compact NPZ matched in both reruns. The dense matrix was 86,437 × 258
+float32 (no NaNs), with 347 subjects and 1,417 acquisition series. The label builder validated
+all 86,437 row keys against the compact file.
+
+| Artifact | Retained original, hashed in place before the rerun | Verified rebuild |
+| --- | --- | --- |
+| `feat258_compact.npz` | SHA-256 `24bdf5b28e7e253e601ea0795ae805add0b10002d286da4fd482c3a719f3c1df`; MD5 `076644496e974f697b6dc8ad02240151` | Same bytes and digests. |
+| `feat258_labels.npz` | SHA-256 `82a4d1cbaaf023a6d96b0a155496eccad4748805899c25c4f451e1a3642c98`; MD5 `77f4e39e7b9084d05d20ed33f1c3075d` | SHA-256 `f0edd3412418952a56287fef40ee342a257f9a594198c0ef04d25ecc7787e249`; MD5 `0625db4ddafc4a001ac208e22c39c288`. |
+| `feat258.npy` | Original container digest not recorded here. | SHA-256 `79eafc158e10887509c1895f04a57bc168d5dc8e12813a33be6180fbd5cd20d8`. |
+
+The current label builder does not reproduce the historical **container** hash: the original ZIP
+put `row_subject` third; the builder writes it fifth. Both are 12,450 bytes and the five member
+arrays are identical. The following MD5 values agree across original and rebuilt arrays. Strings
+are joined with newlines and UTF-8 encoded before hashing.
+
+| Label array | MD5 of its contents |
+| --- | --- |
+| `labels` (86,437 uint8 values, raw bytes) | `adecad55020613dfcf8e1eb098ef0384` |
+| `row_subject` (86,437 strings) | `31709ac3a4fafb3a5ebbc647cd8bc431` |
+| `subject` (347 strings) | `34c921257257f7162097034b51baea46` |
+| `subject_class` (347 strings) | `7f6eb309c6bbf1cc4a3611a186e0393b` |
+
+`class_names` matched in the same order: Mild Dementia, Moderate Dementia, Non Demented,
+Very mild Dementia. This verifies the derived inputs, not a new run of the three downstream
+reconstructions. No NPZs or subject-level arrays are included in the repository.
 
 The linear metric battery is separate and needs only the recorded prediction export:
 
