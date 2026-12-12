@@ -1,0 +1,48 @@
+BREAK3 = False
+BREAK5 = False
+CONSTRUCTION_WIDTHS = [10, 15, 12, 15, 12, 8, 16, 12]
+wide = False
+import re, sys
+md=open('writeup.md').read().split('\n')
+html=['<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css"></head><body>']
+def inline(t):
+    t=re.sub(r'\*\*(.+?)\*\*',r'<strong>\1</strong>',t)
+    t=re.sub(r'(?<!\*)\*([^*]+?)\*(?!\*)',r'<em>\1</em>',t)
+    return t
+i=0
+while i < len(md):
+    line=md[i]
+    if line.startswith('# '):
+        html.append(f'<h1>{inline(line[2:])}</h1>'); i+=1; continue
+    if line.startswith('## '):
+        h=line[3:]
+        if (h.startswith('3.') and BREAK3) or (h.startswith('5.') and BREAK5):
+            html.append('<div style="page-break-before: always;"></div>')
+        html.append(f'<h2>{inline(h)}</h2>'); i+=1; continue
+    if line.startswith('|'):
+        rows=[]
+        while i < len(md) and md[i].startswith('|'):
+            rows.append(md[i]); i+=1
+        cells=[[c.strip() for c in r.strip('|').split('|')] for r in rows]
+        cells=[c for c in cells if not all(set(x) <= set('-: ') for x in c)]
+        cls = ' class="construction"' if wide else ''
+        html.append(f'<table{cls}>')
+        for j,row in enumerate(cells):
+            tag='th' if j==0 else 'td'
+            html.append('<tr>'+''.join(f'<{tag}>{inline(c)}</{tag}>' for c in row)+'</tr>')
+        html.append('</table>'); wide=False; continue
+    if line.strip() == '<!--table:construction-->':
+        wide=True; i+=1; continue
+    if line.strip() == '<!--break-->':
+        html.append('<div style="page-break-before: always;"></div>'); i+=1; continue
+    if not line.strip():
+        i+=1; continue
+    # paragraph: join consecutive non-empty, non-structural lines
+    buf=[line]
+    i+=1
+    while i < len(md) and md[i].strip() and not md[i].startswith(('#','|')):
+        buf.append(md[i]); i+=1
+    html.append(f'<p>{inline(" ".join(buf))}</p>')
+html.append('</body></html>')
+open('writeup.html','w').write('\n'.join(html))
+print("built")

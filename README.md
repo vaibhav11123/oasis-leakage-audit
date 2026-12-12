@@ -1,6 +1,6 @@
 # OASIS-1 slice leakage: an audit, a cancellation, and a wrong label
 
-The code behind every number in `docs/paper.md`. Nine agents wrote it in one night;
+The code behind every number in `docs/writeup.md`. Nine agents wrote it in one night;
 this tree puts it in one place, normalises the one thing that could not travel (each
 run's hardcoded data root), and labels every script with the table, figure or sentence
 it produced.
@@ -33,7 +33,7 @@ Three things to know before reading further.
 
 | if you want | read |
 | --- | --- |
-| the argument | `docs/paper.md`, and `docs/paper.pdf`, the reviewed copy of it |
+| the argument | `docs/writeup.md`, and `docs/writeup.pdf`, the built copy of it |
 | to check a number | `claim_table.csv`, then the experiment README the table below names |
 | to run something without the data | `make check`, `make test`, `make data-status` |
 | to know what you cannot get | `docs/data-availability.md` |
@@ -87,12 +87,16 @@ The layout under it, one directory per experiment that needs working files:
 ## The tree
 
     README.md  LICENSE  CITATION.cff  requirements.txt  Makefile  CHANGES.md
-    claim_table.csv              126 rows: every number, its cohort, denominator, interval, source
-    docs/                        paper.md, paper.pdf, claim-table.md, withheld.md,
-                                 claim-check.md, input-schema.md, results.md, pipeline.md,
-                                 data-availability.md, figures/, pre-registration/
+    claim_table.csv              143 rows: every number, its cohort, denominator, interval, source
+    docs/                        writeup.md, the paper's markdown, the source of truth
+                                 writeup.pdf, the built paper, six pages, from that markdown
+                                 build.py, markdown to HTML for the PDF
+                                 style.css, the PDF's stylesheet and page margins
+                                 claim-table.md, withheld.md, claim-check.md, input-schema.md,
+                                 results.md, pipeline.md, data-availability.md,
+                                 figures/, pre-registration/
     src/oasis_audit/             paths.py: the one place the data root is set
-    experiments/                 01 to 10, one directory per experiment, each with its README
+    experiments/                 01 to 15, one directory per experiment, each with its README
     runs/                        provenance records, the path-normalisation log, seeds, checksums
     scripts/                     check_coverage.py, verify_checksums.py, data_status.py
 
@@ -132,15 +136,16 @@ against the paper's own names for the table, figure or sentence.
                       prediction exports are present. It says what it did not build and why
                       instead of failing or pretending.
     make reproduce    the full 01 pipeline with the claim check against claim_table.csv
-    make paper        rebuild the paper from docs/paper.md into docs/build/. It is not
+    make paper        rebuild the paper from docs/writeup.md into docs/build/. It is not
                       what ships: see the note under this list.
 
-`docs/paper.pdf` is the PDF the paper was reviewed as, and it is the authoritative
-document. `docs/paper.md` is the same revision: the same two edits, verified word by
-word against the PDF. `make paper` re-renders `docs/paper.md` through whatever toolchain is on the
-machine, so the rebuild can paginate differently from the committed PDF; that is why it
-writes to `docs/build/` and leaves the committed file alone. If you are checking whether
-you are reading the same paper everyone else read, read the committed PDF.
+The paper's PDF is built from the markdown rather than edited beside it: `cd docs &&
+python3 build.py && wkhtmltopdf --enable-local-file-access -q -s A4 -T 16 -B 16 -L 20
+-R 20 writeup.html writeup.pdf`. The markdown is the source of truth and every number
+in it has a row in the claim table; the PDF is what the paper is read from, and
+rebuilding it from `docs/writeup.md` reproduces its text exactly. `make paper` runs the
+same build into `docs/build/` and leaves the committed file alone, so running make can
+never change the document a reader compares against.
 
 `make all` on a fresh clone with no data will pass `check`, pass `test`, print the
 status table, and stop there with a message. That is the honest result: most of this

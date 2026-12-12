@@ -62,20 +62,17 @@ figure:
 
 # The paper as a PDF, from the same markdown the coverage check reads.
 #
-# This rebuilds the paper from source; it does not overwrite the committed
-# docs/paper.pdf. That file is the copy the paper was reviewed as, and it stays
-# authoritative. A local re-render goes to docs/build/ so that running make can
-# never change the document a reader compares against.
-paper: docs/build/paper-rebuilt.pdf
+# docs/build.py turns docs/writeup.md into HTML and wkhtmltopdf prints it, which is the
+# route the committed docs/writeup.pdf was made by. A local re-render goes to docs/build/
+# so that running make can never change the document a reader compares against.
+paper: docs/build/writeup-rebuilt.pdf
 
-docs/build/paper-rebuilt.pdf: docs/paper.md
+docs/build/writeup-rebuilt.pdf: docs/writeup.md docs/build.py docs/style.css
 	@mkdir -p docs/build
-	@pandoc $< -o $@ --pdf-engine=pdflatex -V geometry:margin=1in -V fontsize=10pt 2>/dev/null \
-	  || { echo "pdflatex route unavailable here, rendering through HTML instead"; \
-	       pandoc $< -s -t html5 -o docs/build/paper.html \
-	         --metadata pagetitle="OASIS-1 slice leakage: an audit, a cancellation, and a wrong label" \
-	       && wkhtmltopdf --quiet --enable-local-file-access docs/build/paper.html $@ \
-	       && rm -f docs/build/paper.html; }
+	cd docs && python3 build.py && \
+	  wkhtmltopdf --enable-local-file-access -q -s A4 -T 16 -B 16 -L 20 -R 20 \
+	    writeup.html ../docs/build/writeup-rebuilt.pdf
+	@rm -f docs/writeup.html
 
 # Rewrite runs/checksums.sha256 after any change to a shipped file.
 checksums:
