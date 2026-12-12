@@ -1078,3 +1078,76 @@ render, checked in its text layer rather than assumed: the unit sentence, "tens 
 millimetres", and the sentence naming the pre-registered test all appear in it, across four
 pages.
 
+
+## 42. The paper swapped for the six-page revision, and the 143-row table it was written against
+
+`docs/writeup.md`, `docs/writeup.pdf`, `docs/build.py` and `docs/style.css` are the write-up
+agent's files from its commit 98b55af, taken whole. `docs/paper.md` and `docs/paper.pdf` are
+deleted rather than kept beside them, because the new write-up supersedes them: it carries the
+smoothing section and the reconstruction sweep, which the four-page version did not. No
+reference to the old names survives anywhere in the tree outside this file.
+
+Four pieces of machinery moved with the names. `check_coverage.py` defaults to
+`docs/writeup.md`; `verify_checksums.py` skips `writeup.pdf` instead of `paper.pdf`, so the
+PDF is still outside the checksum set for the reason it always was, that it is a build product;
+`.gitignore` drops the `paper.pdf` exception and gains `docs/writeup.html`, the intermediate
+`build.py` leaves behind; and the `paper` target now runs `build.py` and wkhtmltopdf into
+`docs/build/writeup-rebuilt.pdf`, replacing the pandoc invocation that built the old file.
+
+The README carries the four items from the delivery's `README_INSERT.md`. Item 3's paragraph,
+the one about what a reader should do when `make` stops for the missing predictions file, sits
+at the end of the repository-layout section where the old note about the PDF being
+authoritative stood. The insert placed it before a paragraph beginning "Consequence, stated
+plainly", which this README does not contain; that sentence lives in `docs/pipeline.md`. The
+subject is the same one the old note covered, so that is where it went, and the wording is the
+insert's, not mine.
+
+`check_coverage.py` now ignores numbers that belong to a citation. It blanks DOI strings, a
+`volume(issue):pages` reference and the year that follows one, before the body is tokenised,
+because no claim row should ever carry `41598` out of `10.1038/s41598-026-77108-1`. Measured
+before and after: exactly five spans are masked, in the three reference strings and two
+DOI-bearing sentences, and no other token in the file changes. The check went from 26
+uncovered tokens to 18, and the eight that went are the DOI and page fragments.
+
+`claim_table.csv` and `docs/claim-table.md` are the same commit's 143-row table, replacing the
+129-row one this tree held. Fourteen rows are new: C08-C13 for the reconstruction sweep,
+V07-V09 for the smoothing run, X04-X08 for the published sources the paper cites. None is
+removed. Four intervals are corrected: C04 to 0.255-0.323, L04 to 0.254-0.303, L06 to
+0.573-0.717 and L08 to 0.287-0.327. The first two are the ones printed in the paper's Table 1,
+which is the independent check on the swap: the PDF and the table now state the same two
+intervals, 0.277 [0.254, 0.303] and 0.285 [0.255, 0.323]. The table now reads 69 regenerated,
+48 quoted, 9 derived, 6 cohort, 1 summary, 2 scope and 8 citation, and the counts in
+`README.md` and `docs/pipeline.md` are updated to those figures rather than left at the old
+ones.
+
+The thirteen numbers that had no row under the older table are the smoothing readings and the
+sweep range. I checked the smoothing ones against the file the tree already ships rather than
+taking the table's word for them: `experiments/15_routeA_smoothing/out/smoothing_aggregate.json`
+carries 1.25 mm rows by 1.00 mm columns, the four pairs (0.6221 against 0.6221, 0.452 against
+0.449, 0.6117 against 0.6119, 0.418 against 0.415), the gaps 0.0121, 0.0218, 0.0002 and
+0.0001, the bound 0.0382, and sigma 3.5 mm in the fourth arm with the other three at the 0.5 mm
+edge. The rows are regenerated in this repository, not quoted.
+
+C09-C12 stay `quoted`, as the delivery had them. The reconstruction sweep is not in this
+repository: no file here holds 51 constructions, and the string `48.7` appears only in the
+paper. The delivery flagged that these could be flipped if the tree held the run, and it does
+not. One consequence is recorded here rather than fixed: the construction record's row for the
+from-scratch CNN arm (line 379 of `docs/writeup.md`) ends "the sweep is in the repository", and
+in this repository it is not. That sentence is the paper's, and correcting it means either
+shipping the sweep or editing the paper, so it is left standing and named here.
+
+N01 is the one regenerated row whose source is not a file in the tree: it is the Kaggle starter
+notebook's own `make_splits`, run at its own seed on the export's verified per-class slice
+counts. Both are inputs under the data root, which is where the paper says the notebook ships,
+so the row regenerates against data a reader downloads rather than against anything committed.
+
+The PDF was checked in its own text layer before the commit, not assumed from the markdown: six
+pages, text bounding box x 57.000 to 537.248 on a 595-point A4 page, and Table 1 carrying
+0.277 [0.254, 0.303] and 0.285 [0.255, 0.323]. A rebuild from `docs/writeup.md` through
+`build.py` reproduces the same extracted text, md5 ac7d339e2573b5976216f0269b995ebd; the
+committed PDF's bytes differ from the rebuild's, which is expected and is why the text digest
+rather than the file digest is the check.
+
+`make check` on the committed tree: 143 rows, 0 distinct numeric tokens with no row, 332 files
+verified against `runs/checksums.sha256`. `make test` passes. Both were re-run on a fresh
+extract of the commit, not only in the working tree.

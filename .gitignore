@@ -29,6 +29,7 @@ __pycache__/
 *.npz
 *.png
 *.pdf
-!docs/paper.pdf
+!docs/writeup.pdf
 docs/build/
 !experiments/03_wrong_label_adoption/figure_wrong_label_transfer.png
+docs/writeup.html

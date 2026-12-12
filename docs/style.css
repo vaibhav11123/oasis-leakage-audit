@@ -1,0 +1,27 @@
+@page { size: A4; margin: 20mm 21mm 19mm 21mm; }
+body { font-family: Georgia, "Times New Roman", serif; font-size: 11.2pt; line-height: 1.38;
+       color: #111; margin: 0; }
+h1 { font-size: 18pt; line-height: 1.38; margin: 0 0 3.5mm 0; font-weight: bold; letter-spacing: -0.2px; }
+h2 { page-break-after: avoid; font-size: 13pt; margin: 6.5mm 0 2.4mm 0; font-weight: bold; }
+p { widows: 1; orphans: 1; margin: 0 0 2.8mm 0; text-align: justify; hyphens: auto; }
+p:last-child { margin-bottom: 0; }
+table { page-break-inside: avoid; border-collapse: collapse; width: 100%; margin: 3.4mm 0 3.6mm 0; font-size: 10pt;
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+th, td { border-top: 0.5pt solid #999; border-bottom: 0.5pt solid #999; padding: 1.6mm 2mm; text-align: left; }
+th { font-weight: bold; background: #f2f2f2; }
+td:nth-child(2), td:nth-child(3), td:nth-child(4), td:nth-child(5) { font-variant-numeric: tabular-nums; }
+em { font-style: italic; }
+strong { font-weight: bold; }
+
+table.construction { font-size: 6.4pt; line-height: 1.10; table-layout: fixed; margin: 1.6mm 0 1.8mm 0; }
+table.construction td { overflow-wrap: break-word; word-break: normal; }
+table.construction th:nth-child(1), table.construction td:nth-child(1) { width: 9%; }
+table.construction th:nth-child(2), table.construction td:nth-child(2) { width: 17%; }
+table.construction th:nth-child(3), table.construction td:nth-child(3) { width: 11%; }
+table.construction th:nth-child(4), table.construction td:nth-child(4) { width: 14%; }
+table.construction th:nth-child(5), table.construction td:nth-child(5) { width: 12%; }
+table.construction th:nth-child(6), table.construction td:nth-child(6) { width: 8%; }
+table.construction th:nth-child(7), table.construction td:nth-child(7) { width: 17%; }
+table.construction th:nth-child(8), table.construction td:nth-child(8) { width: 12%; }
+table.construction th, table.construction td { padding: 0.4mm 1.0mm; vertical-align: top; }
+table.construction td:nth-child(n) { font-variant-numeric: normal; }

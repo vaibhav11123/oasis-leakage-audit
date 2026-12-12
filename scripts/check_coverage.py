@@ -6,6 +6,11 @@ leading '+', trailing punctuation), and looks each one up in the table's
 estimate, interval, denominator, cohort and note fields. Prints any token with
 no row behind it and exits non-zero if there is one.
 
+Numbers that belong to a citation are not claims and are not looked up: DOI
+strings, a volume(issue):pages reference, and the year that follows one are
+blanked before the body is tokenised. That is why 10.1038/s41598-026-77108-1
+contributes nothing to the count.
+
     python scripts/check_coverage.py [--writeup PATH] [--table PATH]
 """
 import argparse, csv, re, sys
@@ -18,8 +23,19 @@ def norm(t):
 
 SKIP = re.compile(r'(?:arXiv\s*|sha|v|V)(\d+(?:[.,]\d+)*)')
 
+# Numbers that belong to a citation rather than to the argument: a DOI string, a
+# volume(issue):pages reference and its trailing year. No claim row should ever
+# carry one of these, so the body pass blanks them before tokenising.
+CITE = re.compile(r'''
+      10\.\d{4,}/[^\s,;)]+                          # DOI
+    | \b\d+\s*\(\d+\)\s*:\s*\d+(?:\s*,\s*\d{4})?    # vol(issue):pages[, year]
+    | \b\d{1,3}:\d{3,}(?:\s*,\s*\d{4})?              # vol:pages[, year]
+''', re.X)
+
 def tokens(text, drop_citations=False):
     out = []
+    if drop_citations:
+        text = CITE.sub(lambda m: ' ' * len(m.group(0)), text)
     for m in re.finditer(r'\d+(?:[.,]\d+)*(?:e-?\d+)?', text):
         t = m.group(0)
         if drop_citations:
@@ -33,7 +49,7 @@ def tokens(text, drop_citations=False):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument('--writeup', default='docs/paper.md')
+    p.add_argument('--writeup', default='docs/writeup.md')
     p.add_argument('--table', default='claim_table.csv')
     a = p.parse_args()
     text = open(a.writeup, encoding='utf-8').read()
