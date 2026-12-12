@@ -57,5 +57,5 @@ while i < len(md):
         buf.append(md[i]); i+=1
     html.append(f'<p>{inline(" ".join(buf))}</p>')
 html.append('</body></html>')
-open(src.replace('.md','.html'),'w').write('\n'.join(html))
+open(sys.argv[2] if len(sys.argv) > 2 else src.replace('.md','.html'),'w').write('\n'.join(html))
 print("built")

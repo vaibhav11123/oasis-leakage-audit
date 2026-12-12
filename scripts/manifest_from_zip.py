@@ -33,6 +33,8 @@ EXPECT = {"slices": 86437, "subjects": 347, "class_slices": [67222, 13725, 5002,
 
 PAT = re.compile(r"(OAS1_\d+)_(MR\d+)_mpr-(\d+)_(\d+)\.jpg$")
 
+if not DATA.is_file():
+    sys.exit(f"missing input: {DATA}; see REPRODUCE.md, step 2")
 z = zipfile.ZipFile(DATA)
 names = sorted(n for n in z.namelist() if n.lower().endswith(".jpg"))
 rows = []

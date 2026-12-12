@@ -24,7 +24,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MANIFEST = os.path.join(ROOT, "runs", "checksums.sha256")
-SKIP_DIRS = {".git", "results", "__pycache__"}
+SKIP_DIRS = {".git", ".venv", "results", "__pycache__"}
 SKIP_FILES = {"checksums.sha256", "writeup.pdf", "writeup-short.pdf",
               "writeup.html", "writeup-short.html", "predictions.csv"}
 SKIP_PREFIXES = ("docs/build/",)

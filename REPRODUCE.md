@@ -1,246 +1,220 @@
 # Reproducing this work
 
-A numbered sequence for a fresh machine. Each step gives the command, what it should print, how
-long it takes, and what to do when it does not match. Steps 1 to 4 and 6 to 9 have been executed
-end to end from a clean clone on 13 December 2026; the timings are from that run on one CPU.
+Run these commands from the repository root. Use an approved checkout and keep all inputs and
+subject-level outputs out of Git. Set the data root once per shell. Both `make` and the scripts
+called below read it; the default is `~/oasis-audit-data`.
 
-Run everything from the repository root.
-
-## 1. Environment
-
+```sh
+export OASIS_AUDIT_DATA_ROOT="$HOME/oasis-audit-data"
+mkdir -p "$OASIS_AUDIT_DATA_ROOT/predictions" "$OASIS_AUDIT_DATA_ROOT/oasis_release"
 ```
+
+## 1. Set up a fresh environment
+
+Use Python 3.10.x. The pinned crossover run used **3.10.22** with NumPy **2.2.6**, SciPy
+**1.15.3**, scikit-learn **1.7.2**, and Pillow **12.3.0**. The default requirements pin those
+four package versions. They do not lock every transitive dependency. The verification below
+was also tested on Python 3.10.12. Install `make`, `curl`, `sha256sum` (GNU coreutils), and
+`wkhtmltopdf` for the public-only run. `wkhtmltopdf` is a system dependency, not a pip package.
+
+```sh
 python3 -V
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
 ```
-Should print `Python 3.10.x`. Anything else: stop, the numbers are not guaranteed.
 
+No default verification command needs PyTorch. Install it separately only for experiments
+that import it, including the two CNN notebook commands in step 12. Choose the CPU or GPU
+build appropriate to your platform using the [PyTorch installer](https://pytorch.org/get-started/locally/).
+The notebook work used a Kaggle base kernel with Python 3.13.18; that is a separate route
+from the pinned crossover environment, not a guarantee of matching numbers across versions.
+
+## 2. Get and verify only the inputs your steps need
+
+Paths below are relative to `$OASIS_AUDIT_DATA_ROOT`. A hash authenticates the input bytes
+against this record; it does not give access or permission to redistribute them. If an input
+is missing, skip the affected step. Do not substitute newer or convenient files and call that
+a reproduction. See [dataset access and licences](docs/data-availability.md) for the release
+workbooks, discs and external cohorts, and [prediction schemas](docs/imported/data-inputs.md).
+
+| Input path | Where to get it | Digest of the recorded input |
+| --- | --- | --- |
+| `imagesoasis.zip` | [Kaggle OASIS JPEG export](https://www.kaggle.com/datasets/ninadaithal/imagesoasis), 1,322,017,985 bytes. Use the dataset download subject to its access terms. | SHA-256 `441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1c3ecec5c9b3d0` |
+| `predictions/subject_predictions.csv` | Holder-only original subject-level prediction export. Ask the study contact or data holder for an authorized way to run against it. No public download; contains restricted rows. | SHA-256 `3c31134d9af95edd3c9074a5c4cce914c799d61225462cb1c122d5ecf9709f8a` |
+| `predictions/subject_from_slices.csv` | Holder-only recorded subject aggregation. `make slices` can build a new aggregate from an authorized slice export; verify before substituting it for the recorded bytes. | SHA-256 `c8dc9a35d0540c0f070a763b93588b7605da3f4ce79228eb33f081d3c6735c3b` |
+| `predictions/slice_predictions.csv` | Holder-only delivered linear-arm per-slice scores. Ask the study contact or data holder for an authorized run. The source JPEG archive is not a substitute. | SHA-256 `777f0d56f43276530f59df58e5cc8072229541bd426201a0bf3176afe1513586` |
+| `feat258_compact.npz` | Derived from the verified Kaggle JPEG tree with `scripts/build_feat258.py`, below. Contains pixels, mean, standard deviation and acquisition keys; keep it local. | Historical MD5 `076644496e974f697b6dc8ad02240151`. |
+| `feat258_labels.npz` | Derived from the same JPEG tree with `scripts/build_feat258_labels.py`, after the feature build. Validates all row keys against the compact NPZ. Keep it local. | No historical digest was recorded. Record the local MD5 and check the row-alignment and count assertions; do not claim byte identity with the historical label NPZ. |
+| `oasis_release/oasis_cross-sectional.csv` | Public [clinical CSV mirror](https://raw.githubusercontent.com/jddunn/dementia-progression-analysis/master/oasis_cross-sectional.csv), not the release workbook. `make clinical-mirror` downloads and verifies it locally. Do not redistribute individual rows. | SHA-256 `2091ee6b8edc0fe2b6d507794cc0e90f0a0b318da497f58a1d357f54a8a9720d`; MD5 `ecd859abdf68c60cf1ab704966bdda6c` |
+| `kaggle/Data/` | Four class folders from the verified `imagesoasis.zip`, or the same Kaggle dataset mounted in a notebook. Set `OASIS_AUDIT_IMAGES` to the directory containing those folders (step 12). | Verify the ZIP hash above. The directory has no separate recorded content hash. |
+
+For the Kaggle archive:
+
+```sh
+curl -fL -o "$OASIS_AUDIT_DATA_ROOT/imagesoasis.zip" \
+  https://www.kaggle.com/api/v1/datasets/download/ninadaithal/imagesoasis
+printf '%s  %s\n' 441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1c3ecec5c9b3d0 \
+  "$OASIS_AUDIT_DATA_ROOT/imagesoasis.zip" | sha256sum -c -
 ```
-pip install -r requirements.txt
-```
-Installs `numpy==2.2.6`, `pandas==2.3.3`, `matplotlib==3.10.9`. Two minutes on a cold cache.
-If pip resolves different versions: stop and pin them, because bootstrap intervals move in the
-third decimal between library versions.
 
-The experiments under `experiments/` need two more packages, only if you run them:
-`pip install scikit-learn nibabel`.
+If the hash differs, stop this branch of the workflow. Do not use the unverified archive.
+Steps 5, 9 and 10 do not depend on it. The metadata check uses only the clinical mirror.
 
-Every experiment script reads its inputs from `OASIS_AUDIT_DATA_ROOT` (default
-`~/oasis-audit-data`) and holds no absolute path. Run any of the four entrypoints with
-`--print-paths` to see every file it would open before it opens one. The documents also need `wkhtmltopdf` (system package) for
-step 10.
+## 3. Build the manifest and splits (Kaggle archive)
 
-## 2. Fetch the data
-
-```
-curl -sSL -o data/imagesoasis.zip \
-  "https://www.kaggle.com/api/v1/datasets/download/ninadaithal/imagesoasis"
-sha256sum data/imagesoasis.zip
-```
-Should print `441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1c3ecec5c9b3d0` and the file is
-1,322,017,985 bytes. Eight seconds on a datacentre link; on a home connection it is a 1.3 GB
-download, so allow minutes. If the hash differs: stop. Every count downstream is asserted
-against this file.
-
-Access terms: this is the Kaggle repackaging of OASIS-1, public and free to download, but the
-underlying release is under a data use agreement: non-commercial, no redistribution,
-request-based. The repository therefore ships no images, no subject identifiers, no per-subject
-predictions and no clinical table, and nothing below re-exports them.
-
-## 3. Build the manifest and the splits
-
-```
+```sh
 make manifest
-```
-Should print one JSON line: `{"slices": 86437, "subjects": 347, "class_slices": [67222, 13725,
-5002, 488], "class_subjects": [266, 58, 21, 2], "series": 1417}`, then `slices per series: {61:
-1417}`. Under a second. If it exits non-zero it names the count that disagrees: stop, you have a
-different file.
-
-```
 make splits
 ```
-Should print `patient-grouped: max subjects shared between a fold and its training set = 0` and
-`slice-random:    max subjects shared between a fold and its training set = 347`. Under a second.
-The zero is the whole point of the audit; if it is not zero, stop.
 
-## 4. The one input that is not shipped
+The manifest writes `images.csv` under the data root; the split step reads that same file and
+writes under `splits/`. Expect 86,437 slices, 347 subjects and 1,417 series of 61 slices. The
+five-fold audit should print maximum train/test subject overlap 0 grouped and 347 image-random.
+This five-fold check is not the starter notebook's 70/15/15 split.
 
-Steps 6 to 9 need the per-slice and per-subject predictions, which are not in this repository
-because they are rows per person with a diagnosis on them. Put three files in `data/predictions/`:
+## 4. Place the prediction exports (holder-only)
 
-| file | one row per | required columns |
-| --- | --- | --- |
-| `subject_predictions.csv` | subject, model, split | `subject_id, model, split, fold, y_true, y_pred, p_non_demented … p_moderate` |
-| `subject_from_slices.csv` | subject, model, split | same |
-| `slice_predictions.csv` | slice, model, split | `split, model, subject_id, y_true, y_pred, p_* , slice_key` |
+Put the three verified exports in `$OASIS_AUDIT_DATA_ROOT/predictions/`, as in step 2.
+If they are unavailable, skip steps 6–8. There is no substitute for the original CNN
+slice-random scores in the delivered exports.
 
-`docs/imported/data-inputs.md` states the constraints the loader enforces. Without these files, steps 6 to 9
-cannot run and will say so; steps 1 to 3, 5 and 10 still run.
+## 5. Run the metric self-test (no data)
 
-## 5. Self-test
-
-```
+```sh
 make test
 ```
-Should print `all checks passed` after six `PASS` lines. A tenth of a second. If it fails: stop,
-the metrics module itself is broken and every number downstream is suspect.
 
-## 6. Table 1 and the McNemar
+Expect nine PASS lines and `all checks passed`.
 
-```
+## 6. Table 1 and McNemar (prediction exports)
+
+```sh
 make table
+make figure
 ```
-Should end with `McNemar linear-16x16: 36 vs 0, p=2.91e-11, n=347` and
-`wrote results/table1_four_cells.csv`. Twenty-three seconds, most of it the 2,000-draw bootstrap
-per cell. It also writes `runs/provenance/table1_four_cells.json` and `table1_mcnemar.json`.
 
-Check the four subject-level cells in `results/table1_four_cells.csv`:
+Outputs go under `$OASIS_AUDIT_DATA_ROOT/results/`. The recorded linear arm reports 36 vs 0
+for paired McNemar with the delivered subject data. Do not expect the quoted CNN slice-random
+cells unless the missing original scores have been recovered and verified.
 
-| cell | accuracy | balanced accuracy |
-| --- | --- | --- |
-| linear, slice-random | 0.859 | 0.606 |
-| linear, patient-grouped | 0.755 | 0.277 |
-| CNN, slice-random | 0.772 | 0.567 |
-| CNN, patient-grouped | 0.775 | 0.285 |
+## 7. Slice aggregation (per-slice predictions)
 
-If a cell differs by more than 0.005: stop. A difference in the third decimal is the bootstrap
-seed and is expected; anything larger is a different input.
-
-Note the CNN slice-random row: it regenerates only if your `subject_from_slices.csv` carries it.
-The delivered predictions do not, and the record says so, which is why that cell is quoted rather
-than regenerated.
-
-## 7. Slice aggregation
-
-```
+```sh
 make slices
 ```
-Should print `slice rows 172874  subject rows 694` and the two per-partition subject counts, both
-347. Under a second. It rewrites `data/predictions/slice_predictions.csv` in canonical form and
-writes `runs/provenance/slice_aggregation.json`.
 
-## 8. Slice position, task 2
+Reads the recorded `predictions/slice_predictions.csv`. Writes new files under `derived/`,
+including `derived/predictions/subject_from_slices.csv`, the canonical slice export, and
+`derived/slice_aggregation.json`. It does not overwrite the recorded prediction inputs.
 
-```
+## 8. Slice position (per-slice predictions)
+
+```sh
 make position
 ```
-Should print the eight-band table, then `difference range +0.050 (position 160) to +0.141
-(position 118)`, `positions whose difference interval excludes zero: 61 of 61`, and the single
-position accuracy ranges, 0.775 to 0.882 image-level and 0.709 to 0.770 grouped. Five seconds. It
-writes `results/slice_position.csv`, `results/slice_position_bands.csv`,
-`results/fig2_slice_position.png` and `runs/provenance/slice_position.json`.
 
-If the range or the 61 of 61 differs: stop, you are not reading the same slice file.
+Reads the recorded slice predictions and writes aggregate tables and figures under `results/`
+and its run record under `runs/provenance/`, both under the data root.
 
-## 9. The checks
+## 9. Check the checkout (no gated data)
 
-```
+```sh
 make check
 ```
-Three checks, in order. Expected output:
 
-- coverage on the record: `179 rows; 0 distinct numeric tokens with no row`
-- coverage on the three-page version: the same line
-- census guard: `writeup.md: quotes N42 (54 path, 69 archive, 55 unverified, 1 unsupported)` and
-  the same for `writeup-short.md`, then `both write-ups quote the census row`
-- provenance: `179 rows; provenance forms: archive 69, path 54, unsupported 1, unverified 55`,
-  then **six known problems**, listed in the next section, then `6 provenance problems` and a
-  non-zero exit.
+This passes before any gated input is supplied. It checks coverage and provenance for 179
+claims, the census in both write-ups, 35 result-map rows, run specs and the checksum manifest.
+The checksum line reflects the current manifest.
+A structural check does not rerun a model or verify that a quoted outcome can be regenerated.
 
-Run this after steps 6 to 8, not before: the provenance check verifies the records those steps
-write. On a clean clone before them it reports 33 problems instead of 6.
+## 10. Build both PDFs (no data)
 
-## 10. The two documents
-
+```sh
+make paper
 ```
-cd docs && python3 build.py writeup.md && \
-  wkhtmltopdf --enable-local-file-access -q -s A4 -T 16 -B 16 -L 20 -R 20 \
-    writeup.html writeup.pdf && \
-  python3 build.py writeup-short.md && \
-  wkhtmltopdf --enable-local-file-access -q -s A4 -T 16 -B 16 -L 20 -R 20 \
-    writeup-short.html writeup-short.pdf && cd ..
-```
-Should leave `docs/writeup.pdf` at 9 pages and `docs/writeup-short.pdf` at 3. Ten seconds. The
-page margins come from the wkhtmltopdf flags, not from the stylesheet; changing them changes the
-page counts. If a page count differs: the markdown changed, and the census sentence in both
-documents must still quote the table's census row or step 9 fails.
 
-## 11. The reconstructions (optional)
+The PDFs and intermediary files land under ignored `docs/build/`. The checked-in PDFs are not
+modified. The verified renderer produced 9 pages for the record and 3 for the submission copy;
+other renderer or font versions may affect the pagination.
 
-Three results in the record came from code that was never delivered. `experiments/21_reconstructions/` holds
-a script for each, written after the fact. Each prints the record's number and its own side by side, and none
-of them is the code that ran. They need one public download beyond the export:
+## 11. Run the standalone reconstructions (input needs vary)
 
-```
-mkdir -p /tmp/oasis-audit-data/predictions /tmp/oasis-audit-data/oasis_release
-cp data/predictions/slice_predictions.csv /tmp/oasis-audit-data/predictions/
-curl -sSL -o /tmp/oasis-audit-data/oasis_release/oasis_cross-sectional.csv \
-  https://raw.githubusercontent.com/jddunn/dementia-progression-analysis/master/oasis_cross-sectional.csv
-md5sum /tmp/oasis-audit-data/oasis_release/oasis_cross-sectional.csv
-# ecd859abdf68c60cf1ab704966bdda6c, 436 data rows
-
-export OASIS_AUDIT_DATA_ROOT=/tmp/oasis-audit-data
+```sh
+make metadata-check
 python3 experiments/21_reconstructions/recon_age_signal.py
-python3 experiments/21_reconstructions/recon_metadata_channel.py
 python3 experiments/21_reconstructions/recon_aggregation.py
+python3 experiments/21_reconstructions/recon_identity.py
+python3 experiments/21_reconstructions/recon_neardup.py
+python3 experiments/21_reconstructions/recon_gallery.py
 ```
 
-What each prints. The age script: 0.8390 on the full export and 0.4963 on the assessed cohort aged 60 and
-over, exact with AUC ties counted as zero, and 0.8445 and 0.5134 with ties counted as half. The record does not
-say which convention it used, and only one of them reproduces it. The metadata script: AUC 1.0000 with a
-201 / 0 / 0 / 235 contingency, which is arithmetic rather than measurement and is labelled that way in the
-record. The aggregation script: 0.7435 to 0.7637 grouped against the record's 0.744 to 0.764, after it
-reproduces the linear arm's four cells exactly. It also prints what the record does not state: the same five
-rules move slice-random balanced accuracy from 0.5979 to 0.7306, 13.3 points.
+`make metadata-check` can run from an empty data root. It verifies the public mirror and prints
+AUC 1.000 for the missingness arithmetic check; this is not independent predictive signal.
+The age reconstruction also needs the slice export, and aggregation needs that export alone.
+Identity, near-duplication and gallery need the two aligned 258-feature artifacts in step 2.
+The [results map](RESULTS_TO_CODE.md) distinguishes numbers these scripts measure from quoted
+historical comparisons.
 
-Three more in the same directory, `recon_identity.py`, `recon_neardup.py` and `recon_gallery.py`, read a
-258-feature dump instead, `feat258_compact.npz` and `feat258_labels.npz`, which is not shipped. Each exits
-with "missing input" naming the file it wanted, so on a clean clone those three rows stay
-needs_gated_input in `RESULTS_TO_CODE.md` rather than reconstruction.
+### Build the two derived feature inputs
 
-The mirror is not the release workbook. The scripts check the md5 and print it, and they read the export's
-sha256 before using it.
+Use the extracted image tree from step 12 or its Kaggle mount. Point `OASIS_AUDIT_IMAGES`
+at the directory containing the four class folders. For exact-byte comparison use the pinned
+Python 3.10.22 / NumPy 2.2.6 / Pillow 12.3.0 profile from step 1.
 
-## Expected outputs, one line per experiment
+```sh
+export OASIS_AUDIT_IMAGES="$OASIS_AUDIT_DATA_ROOT/kaggle/Data"
+python3 scripts/build_feat258.py
+printf '%s  %s\n' 076644496e974f697b6dc8ad02240151 \
+  "$OASIS_AUDIT_DATA_ROOT/feat258_compact.npz" | md5sum -c -
+python3 scripts/build_feat258_labels.py
+md5sum "$OASIS_AUDIT_DATA_ROOT/feat258_labels.npz"
+```
 
-| experiment | directory | the number it should land on |
-| --- | --- | --- |
-| four cells | `scripts/make_main_table.py` | 0.859 / 0.606 and 0.755 / 0.277 linear; 0.772 / 0.567 and 0.775 / 0.285 CNN; McNemar 36 vs 0 |
-| splits | `scripts/make_splits.py` | grouped overlap 0 of 347 subjects, slice-random 347 of 347 |
-| slice position | `scripts/slice_position.py` | peak 0.877 at position 121; gap +0.050 to +0.141; 61 of 61 intervals exclude zero |
-| identity | `experiments/04_identity` | 1-NN 1.000, MLP 1.000, logistic 0.758, centroid 0.700 against chance 0.500; controls 0.46 to 0.48 and 0.49 to 0.51 |
-| exposure control | `experiments/09_exposure_control` | 30 fits; accuracy +0.0041 [-0.017, +0.026]; balanced accuracy +0.0560 [+0.030, +0.088]; 25 of 30 fits collapse to Non Demented |
-| magnitude, predictive test | `experiments/05_magnitude` | the pre-registration's thresholds, fixed before the run; see `PRE_REGISTRATION_predictive.md` |
-| wrong-label adoption | `experiments/03_wrong_label_adoption` | cannot be regenerated: the run code `exp2.py` is not in the delivered package |
-| official-release MLP | `experiments/11_official_mlp_rebuild` | the record's 0.937 accuracy and 0.924 balanced under the naive split against 0.607 and 0.549 grouped. The rebuild prints its own cells, 0.9951 and 0.9929 against 0.6488 and 0.5820, leak 34.6 and 41.1 points; it is a rebuild of a run whose code was never delivered, so quote both or quote the record |
-| age signal (reconstruction) | `experiments/21_reconstructions/recon_age_signal.py` | 0.8390 on the full export and 0.4963 on the assessed cohort aged 60+, with AUC ties counted as zero; 0.8445 and 0.5134 with ties as half |
-| metadata channel (reconstruction) | `experiments/21_reconstructions/recon_metadata_channel.py` | AUC 1.0000, contingency 201 / 0 / 0 / 235; arithmetic, not measurement |
-| aggregation rules (reconstruction) | `experiments/21_reconstructions/recon_aggregation.py` | 0.7435 to 0.7637 grouped against the record's 0.744 to 0.764, after reproducing the linear arm's four cells exactly; slice-random balanced 0.5979 to 0.7306 |
+The measured feature build took 96.2 seconds on Kaggle with four CPU decode threads and no GPU;
+that was not the timing of the label build. Expect a float32 matrix of shape 86,437 × 258,
+347 subjects and 1,417 acquisition series, then label alignment across all 86,437 rows.
+Do not use an archive that fails its recorded hash to claim exact reproduction.
 
-## Known gaps, stated so a reader does not discover them
+The linear metric battery is separate and needs only the recorded prediction export:
 
-1. **The CNN arm's configuration is unsourced.** No code, run record or log for
-   `cnn_cancellation_2026-12-12` exists in this repository or in the delivered packages, and the
-   description that circulated traces back to the claim table's own note. Its two slice-random
-   cells are quoted, not regenerated, and cannot be. The record says this where the cells appear
-   and the claim rows say it in their provenance field.
-2. **The embedding dump is rebuilt from a specification, not recovered.** It lands six subjects
-   off the archive on grouped accuracy. Anything measured on that instrument, including the mask
-   probe, is provisional and is labelled that way.
-3. **Five claim rows point at files that live in the run tree, not here**:
-   `experiments/05_magnitude/held_out_graded.py` (rows S01, S02, N23), `experiments/05_magnitude/rule.py`
-   (N23) and `experiments/03_wrong_label_adoption/run_spec.json` (two rows). This is why step 9
-   ends with five problems and a non-zero exit. They are listed rather than removed, because a row
-   that points nowhere should be visible, not tidied away.
-4. **The three-page version carries fewer results than the record by design.** It is the
-   submission copy; the record is the source of truth for every number.
+```sh
+python3 scripts/battery_delivered.py
+```
 
-## What a stranger cannot run
+## 12. Run the seven notebook reconstructions (Kaggle image tree)
 
-- **Anything measured on the official OASIS-1 release** (the 205-subject MLP arm, the identity
-  experiment, the magnitude test, the restricted cohort). The release needs a data use request to
-  OASIS; the Kaggle repackaging above does not contain it. The code ships, the data does not.
-- **The CNN arm's slice-random cells**, for the reason in gap 1.
-- **The strategy agent's probe experiments** (head position, border, masking, the clinical baseline,
-  the Rizvi reproduction): their code is not in this repository.
-  The results are quoted in the record with that provenance and marked as such.
-- **The Doc's blood-cell benchmark validation**: published work, not ours to run.
+The following expects an extracted Kaggle archive; in Kaggle, set `OASIS_AUDIT_IMAGES` instead
+to the mounted directory containing the four class folders. After checking the archive hash,
+use `unzip` to extract it locally. Keep `OASIS_AUDIT_DATA_ROOT` exported as above. The clinical
+baseline and restricted cohort also need `make clinical-mirror`; the CNN and release-extension
+scripts need optional PyTorch. Run only the commands for which those inputs are available.
+
+```sh
+mkdir -p "$OASIS_AUDIT_DATA_ROOT/kaggle" "$OASIS_AUDIT_DATA_ROOT/results/notebook"
+unzip -q "$OASIS_AUDIT_DATA_ROOT/imagesoasis.zip" -d "$OASIS_AUDIT_DATA_ROOT/kaggle"
+export OASIS_AUDIT_IMAGES="$OASIS_AUDIT_DATA_ROOT/kaggle/Data"
+make clinical-mirror
+python3 experiments/21_reconstructions/notebook/nb_attribution_mass.py --out "$OASIS_AUDIT_DATA_ROOT/results/notebook/attribution_mass.json"
+python3 experiments/21_reconstructions/notebook/nb_clinical_only_baseline.py --out "$OASIS_AUDIT_DATA_ROOT/results/notebook/clinical_only_baseline.json"
+python3 experiments/21_reconstructions/notebook/nb_cnn_slice_random.py --out "$OASIS_AUDIT_DATA_ROOT/results/notebook/cnn_slice_random.json"
+python3 experiments/21_reconstructions/notebook/nb_five_recipes.py --out "$OASIS_AUDIT_DATA_ROOT/results/notebook/five_recipes.json"
+python3 experiments/21_reconstructions/notebook/nb_official_release_extension.py --out "$OASIS_AUDIT_DATA_ROOT/results/notebook/official_release_extension.json"
+python3 experiments/21_reconstructions/notebook/nb_restricted_cohort.py --out "$OASIS_AUDIT_DATA_ROOT/results/notebook/restricted_cohort.json"
+python3 experiments/21_reconstructions/notebook/nb_shortcut_probe.py --out "$OASIS_AUDIT_DATA_ROOT/results/notebook/shortcut_probe.json"
+```
+
+Use the [checked-in aggregate outputs](experiments/21_reconstructions/out/) as comparators.
+These are Kaggle-export reconstructions, not the original runs. The optional release-extension
+script does not recreate the withdrawn pretrained volume-random arm.
+
+## One command with no gated data
+
+```sh
+make all
+```
+
+With the dependencies from step 1 and network access to the public mirror (or a verified local
+copy), this runs the tests and checks, renders both PDFs, verifies the mirror and runs the
+metadata arithmetic check. It finishes by reporting which work it did not run and why.
+It does not fetch gated data, download the large Kaggle archive, install PyTorch or launch training.

@@ -600,3 +600,15 @@ Two requirements sit outside the work itself, in her words.
 One gap named rather than filled: neither message says where the submission goes. No address, form
 or drive link appears in either of them, and the only address they carry is her own, in the
 signature. The deadline is 20 December, with no time of day and no timezone.
+
+## 9. The check this audit recommends
+
+The audit describes a fault and prices it. The remedy is a check anyone can run on their own
+data before training anything: scripts/check_split.py, documented at docs/check-split.md.
+It needs no labels and no model. It reports three numbers, the same-subject nearest-neighbour
+rate against the chance rate for that gallery, the number of subjects present on both sides, and
+the near-duplicate rate in training at a stated correlation, then prints a verdict with the
+thresholds it used and exits 0 for clean, 1 for leaking and 2 for unusable inputs. On this
+export the quantity it measures is the one the audit found: the nearest neighbour of a slice is
+another slice of the same person 95.65 per cent of the time in the historical dump; that figure is not independently verified here. The page's worked example is
+synthetic and says so; it shows the shape of the report, not a result.
