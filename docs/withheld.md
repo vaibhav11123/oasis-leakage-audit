@@ -130,13 +130,15 @@ paper's construction record gives them.
   were quoted (D02-D12, D14-D18, D20, D21) from the CC0 release, and re-verifies from an
   empty data root: all 660 volumes hash for hash and all 31 outputs bit for bit. D01 stays
   `cohort`, D13 `scope` and D19 `citation`, none of which a rerun settles.
-- **Smoothing, Route A.** The run ships in `15_routeA_smoothing/` with its log and its
-  pre-registration, and five of its fourteen files stay out: the per-person score file
-  `out/smoothing.json`, the per-person fold table `out/folds_smoothing.csv`, the 162-person
-  panel with a diagnosis on every row, the parsed CDR column and the OASIS workbook. The
-  log carries every sigma row and all four verdicts, so the run's numbers are checkable in
-  the tree; a reader who wants to re-run it restores those five, and the directory's README
-  names them.
+- **Smoothing, Route A.** The run ships in `15_routeA_smoothing/` with its log, its
+  pre-registration and an aggregate redaction of its JSON. Four of its fourteen files stay
+  out: the per-person fold table `out/folds_smoothing.csv`, the 162-person panel with a
+  diagnosis on every row, the parsed CDR column and the OASIS workbook. The delivered
+  `out/smoothing.json` also stays out, because it carries per-person held-out scores and
+  their labels; what ships in its place is `out/smoothing_aggregate.json`, the same file with
+  those three per-person keys removed and nothing else touched, with both hashes recorded in
+  the directory's README so a reader can see it is a redaction and reproduce it from the
+  delivered file.
 - **Magnitude test.** Regenerates from the routeA package held outside this repository:
   `out/predictive.json` and `out/folds.csv` ship in `experiments/12_routeA_predictive/`,
   and `out/predictions_oos.csv` does not, because it carries the label on every row. F10 has
