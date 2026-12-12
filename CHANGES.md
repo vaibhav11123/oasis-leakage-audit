@@ -1032,3 +1032,25 @@ at 4 mm, is plus 0.027 against a band of 0.05. So the grid contains no width at 
 smoothed chain is meaningfully worse or better than the model, which is what makes this a
 negative result about smoothing rather than an unidentified parameter.
 
+## 40. The blur unit, recorded where the code already decides it
+
+`experiments/04_smoothing_tolerance/README.md` gave the blur grid as 0, 4 and 6 and never
+said what sigma counted in, which is the same gap the paper has. The README now records
+what the code does: `analyze.py:50` applies `gaussian_filter(v, blur, mode='nearest')`
+inside `downsample()`, on the volume as built at 24 cubed (`extract.py:26`, `analyze.py:29`),
+with no spacing passed or divided out. Sigma is in voxels of the 24-cubed representation,
+one voxel being a twenty-fourth of that representation's in-plane field: the whole frame for
+`full`, the acquisition crop for `interior`, a 2.6r window for `aligned`. So sigma 4 is one
+sixth of the frame width.
+
+The millimetre figures are marked as an estimate from the resize geometry rather than a
+recorded value, because the tree records no frame size and 04 stores no spacing: about 10.7
+to 13.3 mm per voxel for `full` at a 256-pixel frame, sigma 4 near 43 to 53 mm, and 6 to 8
+mm per voxel for the crops, sigma 4 near 25 to 32 mm. The README says in as many words that
+nobody should quote those as measurements.
+
+Nothing else changed: no code, no number, no claim row. The point of the entry is that the
+unit is now stated where a reader meets the grid, so the paper's sigma 4 can be compared
+with the 4 mm of the Route A smoothing test (entry 38) instead of being read as the same
+width.
+
