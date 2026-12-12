@@ -39,6 +39,7 @@ check:
 	$(PYTHON) scripts/check_provenance.py
 	$(PYTHON) scripts/check_census.py
 	$(PYTHON) scripts/check_run_specs.py
+	$(PYTHON) scripts/check_results_to_code.py --allow-pending-map
 	$(PYTHON) scripts/verify_checksums.py
 
 # No data needed: arithmetic on hand-computed rows.
