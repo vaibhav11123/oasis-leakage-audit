@@ -1982,9 +1982,10 @@ still is not held here. What changed is that the count itself is now measured ra
 ## Results-to-code check
 
 `scripts/check_results_to_code.py` checks the six-column `RESULTS_TO_CODE.md`
-when it is present, accepts only the three declared statuses, and checks that
-every named script exists locally and is a regular file in Git HEAD. A
-`not_reconstructible` row can omit the script if it names the missing input or
-source. `make check` reports the map as pending until it first lands. The check
+when it is present. It accepts `original`, `reconstruction`, `needs_gated_input`,
+and `code_absent`. The first three require a regular script file in the working
+tree and Git HEAD; `needs_gated_input` also names the gated input. `code_absent`
+requires a blank or dash script path. `make check` reports the map as pending
+until it first lands. The check
 needs a Git checkout and does not verify document coverage, accuracy of the
 commands or input hashes, or whether a script is original.

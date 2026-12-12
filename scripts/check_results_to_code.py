@@ -10,8 +10,8 @@ import subprocess
 ROOT = Path(__file__).resolve().parents[1]
 MAP = 'RESULTS_TO_CODE.md'
 HEADER = ('section', 'doc_number', 'script_path', 'command', 'inputs_with_hashes', 'status')
-STATUSES = {'original', 'reconstruction', 'not_reconstructible'}
-EMPTY = {'', '-', 'n/a', 'na', 'none', 'unknown', 'missing', 'tbd', 'not_reconstructible'}
+STATUSES = {'original', 'reconstruction', 'needs_gated_input', 'code_absent'}
+EMPTY = {'', '-', 'n/a', 'na', 'none', 'unknown', 'missing', 'tbd'}
 
 
 def cells(line):
@@ -61,14 +61,15 @@ def check_rows(text, committed, root):
         if status not in STATUSES:
             errors.append(prefix + f'invalid status {status!r}')
             continue
-        if status == 'not_reconstructible':
-            if placeholder(inputs):
-                errors.append(prefix + 'inputs_with_hashes must name the missing input or source')
-            if placeholder(script):
-                continue
+        path = value(script)
+        if status == 'code_absent':
+            if path not in ('', '-'):
+                errors.append(prefix + 'code_absent requires a blank or dash script_path')
+            continue
+        if status == 'needs_gated_input' and placeholder(inputs):
+            errors.append(prefix + 'inputs_with_hashes must name the gated input')
         elif placeholder(command) or placeholder(inputs):
             errors.append(prefix + 'command and inputs_with_hashes must be present')
-        path = value(script)
         relative = PurePosixPath(path)
         if placeholder(script) or relative.is_absolute() or '..' in relative.parts or '\\' in path:
             errors.append(prefix + f'expected a repository-relative script_path, got {path!r}')
