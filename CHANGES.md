@@ -338,3 +338,19 @@ byte-identical to the frozen original, and `tail -n +2 <file> | sha256sum` repro
 the header hash for all five. They are documents, not code, so no other rule in this
 file applies to them. `docs/pre-registration/HASHES.md` lists the five hashes and the
 check command.
+
+## 17. The paper's own PDF, and the sentence about the rebuild
+
+The paper was replaced again, source and PDF together, at the revision that softens the
+sentence about the native-RAW rebuild to "is separately confirming ... though that
+confirmation is not yet in the record". Nothing numeric changed with it: the coverage
+check still reports 108 rows and no uncovered tokens, so the claim table did not move.
+
+`docs/paper.pdf` is now the reviewed PDF as it was sent, not a re-render of the markdown.
+`make paper` writes `docs/build/paper-rebuilt.pdf` instead of overwriting it, because a
+local toolchain can paginate the same 4,501 words differently (5 pages here against the
+reviewed 4) and a repository whose PDF changes when someone runs `make` is a repository
+where nobody can tell whether they are reading the same document. The committed PDF is
+authoritative and the README says so. `docs/paper.pdf` was already excluded from
+`runs/checksums.sha256` for the same reason; `docs/paper.md` is in the manifest and was
+re-hashed.

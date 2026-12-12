@@ -33,7 +33,7 @@ Three things to know before reading further.
 
 | if you want | read |
 | --- | --- |
-| the argument | `docs/paper.md` (rendered to `docs/paper.pdf` by `make paper`) |
+| the argument | `docs/paper.md`, and `docs/paper.pdf`, the reviewed copy of it |
 | to check a number | `claim_table.csv`, then the experiment README the table below names |
 | to run something without the data | `make check`, `make test`, `make data-status` |
 | to know what you cannot get | `docs/data-availability.md` |
@@ -120,7 +120,14 @@ against the paper's own names for the table, figure or sentence.
                       prediction exports are present. It says what it did not build and why
                       instead of failing or pretending.
     make reproduce    the full 01 pipeline with the claim check against claim_table.csv
-    make paper        render docs/paper.pdf from docs/paper.md
+    make paper        rebuild the paper from docs/paper.md into docs/build/. It is not
+                      what ships: see the note under this list.
+
+`docs/paper.pdf` is the PDF the paper was reviewed as, and it is the authoritative
+document. `make paper` re-renders `docs/paper.md` through whatever toolchain is on the
+machine, so the rebuild can paginate differently from the committed PDF; that is why it
+writes to `docs/build/` and leaves the committed file alone. If you are checking whether
+you are reading the same paper everyone else read, read the committed PDF.
 
 `make all` on a fresh clone with no data will pass `check`, pass `test`, print the
 status table, and stop there with a message. That is the honest result: most of this

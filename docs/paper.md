@@ -194,8 +194,9 @@ bound clears the tolerance by three thousandths and should not carry the claim a
 representation also carries an acquisition-level brightness and contrast factor that per-feature
 standardisation does not cancel, since it standardises each feature across subjects: per-slice
 maxima on OAS1_0354 run 221 to 255 with only 11 to 13 of 61 slices pinned at 255, ruling out both a
-single global map and a per-slice max-to-255 rule, and the native-RAW rebuild found the same from
-the release side. So its transfer figure carries a session-level intensity signature and its
+single global map and a per-slice max-to-255 rule, and the native-RAW rebuild is separately
+confirming the same thing from the release side, though that confirmation is not yet in the
+record. So its transfer figure carries a session-level intensity signature and its
 identity cue is not purely anatomical, a second reason brain-interior is primary; that arm shares
 the scaling, so the two stay comparable. Not quantified, because its size has not been measured. The
 sigma-0 AUROC here, 0.758, is not to be differenced against 0.777 on the narrower panel,
