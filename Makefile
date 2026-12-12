@@ -60,20 +60,25 @@ figure:
 	  --out $(OUT) --seed $(SEED) --draws $(DRAWS)
 
 # The paper as a PDF, from the same markdown the coverage check reads.
-paper: docs/paper.pdf
+#
+# This rebuilds the paper from source; it does not overwrite the committed
+# docs/paper.pdf. That file is the copy the paper was reviewed as, and it stays
+# authoritative. A local re-render goes to docs/build/ so that running make can
+# never change the document a reader compares against.
+paper: docs/build/paper-rebuilt.pdf
 
-docs/paper.pdf: docs/paper.md
+docs/build/paper-rebuilt.pdf: docs/paper.md
+	@mkdir -p docs/build
 	@pandoc $< -o $@ --pdf-engine=pdflatex -V geometry:margin=1in -V fontsize=10pt 2>/dev/null \
 	  || { echo "pdflatex route unavailable here, rendering through HTML instead"; \
-	       pandoc $< -s -t html5 -o docs/paper.html \
+	       pandoc $< -s -t html5 -o docs/build/paper.html \
 	         --metadata pagetitle="OASIS-1 slice leakage: an audit, a cancellation, and a wrong label" \
-	       && wkhtmltopdf --quiet --enable-local-file-access docs/paper.html $@ \
-	       && rm -f docs/paper.html; }
+	       && wkhtmltopdf --quiet --enable-local-file-access docs/build/paper.html $@ \
+	       && rm -f docs/build/paper.html; }
 
 # Rewrite runs/checksums.sha256 after any change to a shipped file.
 checksums:
 	$(PYTHON) scripts/verify_checksums.py --write
 
 clean:
-	rm -rf $(OUT)
-	rm -f docs/paper.pdf
+	rm -rf $(OUT) docs/build

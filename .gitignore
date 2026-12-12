@@ -17,10 +17,12 @@ crossover/
 dallas/
 onharmony/
 
+# local paper rebuilds from `make paper`; the committed docs/paper.pdf is not one of these
 # derived arrays and figures
 *.npy
 *.npz
 *.png
 *.pdf
 !docs/paper.pdf
+docs/build/
 !experiments/03_wrong_label_adoption/figure_wrong_label_transfer.png
