@@ -398,3 +398,78 @@ two PDFs shows, the naming correction in section 2 and the dropped half-clause i
 4. Markdown and PDF now describe the same document, and `docs/paper.pdf` still hashes to
 the file that was sent.
 
+## 19. The official-release arm, rebuilt
+
+A run arrived that closes one of the three declared gaps: `official_mlp_2026-12-12`,
+rebuilt on 2026-12-12 from the public release on the 205 documented subjects, because the
+original arm's code was never delivered. It is in `experiments/11_official_mlp_rebuild/`
+with its own `README_RUN.md` exactly as delivered, the six scripts it runs
+(`train_mlp.py`, `regenerate.sh`, `fetch.sh`, `features_driver.sh`, and `clinical.py` and
+`features.py`), and its `out/` exports.
+
+`clinical.py` and `features.py` are byte-identical to the copies already in
+`experiments/06_identity_205_and_audit/scripts/` (`0a5be1e3...` and `d75b900b...`), so this
+directory reuses the feature chain rather than re-deriving it, and the run's feature array
+hashes to `95b2ac16...`, the same value `README_identity-205.md` records for its own build.
+
+**Four files are not shipped.** The run wrote `predictions_subjects_slice_random.csv`,
+`predictions_subjects_patient_grouped.csv`, `predictions_samples_slice_random.csv` and
+`predictions_samples_patient_grouped.csv`. Each row carries a subject id, the diagnosis and
+a probability: that is a per-subject prediction file, which this repository does not ship
+for any dataset, and OASIS-1's agreement forbids redistributing it. `out/checksums.sha256`
+is shipped unmodified and names all four, so it is provenance rather than a checkable
+manifest, the same treatment as `06/out`'s and `07`'s manifests. `regenerate.sh` rebuilds
+them from the discs.
+
+**The rebuild is not a reproduction, and the tree now says so in the places that matter.**
+The rebuilt numbers sit above the published ones in all eight cells with the same sign, and
+the published naive cells fall below the rebuilt naive intervals: the leak costs 34.6
+accuracy points and 41.1 balanced-accuracy points here against the 33 and 38 the paper
+reports. So `11`'s README leads with that, `02`'s README now splits section 2 three ways
+(01 regenerates the linear and CNN grouped cells, 11 rebuilds the official-release arm, the
+CNN's slice-random cells stay quoted), `docs/withheld.md` drops the official-release bullet
+from "code not delivered" and says what replaced it, and `README.md` and `docs/pipeline.md`
+no longer say this repository never retrains anything.
+
+What happened to the rows, when the table arrived: they did not become `regenerated` in
+place. The write-up agent split them instead, which is better. O01 to O05 stay as the
+published cells, marked `quoted`, with "published cells" in their cohort so they cannot be
+read as this arm's result, and O06 to O13 are new rows for the rebuilt cells and the
+comparison between the two. Section 20 has that change; this paragraph is kept because it
+records what was expected before the table landed.
+
+## 20. The paper revision with the magnitude failure, the 126-row table, and the commit that carries them
+
+`docs/paper.md` and `docs/paper.pdf` are the revision that rewrites section 4 so the
+magnitude hypothesis fails in public: the pre-registered test fixed at 07:10, its numbers on
+two RAW representations and twenty splits, the saturated brain-interior arm, the
+fit-dependence mechanism, and the note that the run's first version refitted the logistic
+inside the held-out half and was fixed before it reported anything. Four pages, 5,087 words,
+and the deliberate page break is gone because the new material filled page 3.
+
+`claim_table.csv` is the matching table, 126 rows, taken whole. Eighteen rows are new: F01 to
+F10 for the pre-registered magnitude test, O06 to O13 for the rebuilt official-release cells
+and the comparison against the published ones. Coverage is clean at 126 rows with nothing
+uncovered, which is the check that the paper's numbers and the table agree.
+
+The split the write-up agent chose for the official arm is kept as it sent it. O01 to O05 are
+the published cells, `quoted`, their cohort reading "published cells" so a reader cannot take
+them for this arm's result; O06 to O13 are `regenerated` and `derived`. That is a better
+shape than turning O01 to O05 into regenerated rows would have been, because it keeps what
+the original run reported and what this rebuild produced as separate, comparable claims.
+
+One deliberate deviation, the same one as before: S01 and S02 arrive marked `quoted` and are
+set to `regenerated` here, with a note naming `experiments/05_magnitude/held_out_graded.py`,
+which ships. That is the only cell changed from the delivered file.
+
+Three sentences now agree with the write-up agent's own wording of what "regenerated" means:
+a delivered file reproduces the number, and for the official arm that file is the run archive
+in `11_official_mlp_rebuild`, not an output in the repository, because the per-subject
+predictions cannot ship under the data use agreement. `docs/pipeline.md`, the run's README
+and the row notes all say that, and `docs/pipeline.md` now carries the current counts: 27
+regenerated, 81 quoted, 9 derived, 6 cohort, 1 summary, 1 scope, 1 citation.
+
+`docs/withheld.md` gains the pre-registered magnitude test in its "code not delivered" list,
+with rows F01 to F10 named, because nothing in this repository computes those numbers. Its
+official-release bullet stays replaced by the paragraph pointing at the rebuild.
+

@@ -36,6 +36,8 @@ EXPERIMENTS = [
     ("10_age_matched_pair_test", "the matched-pair accounting (no claim row)",
      ["oasis_release/oasis_cs.txt",
       "predictions/oasis_subject_scores_kaggle-9d892b4f.csv"]),
+    ("11_official_mlp_rebuild", "section 2, the official-release arm, rebuilt",
+     ["oasis_release/oasis_cs.xlsx", "oasis_release/disc1"]),
 ]
 
 

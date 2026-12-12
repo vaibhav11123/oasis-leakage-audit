@@ -81,7 +81,7 @@ The layout under it, one directory per experiment that needs working files:
 ## The tree
 
     README.md  LICENSE  CITATION.cff  requirements.txt  Makefile  CHANGES.md
-    claim_table.csv              108 rows: every number, its cohort, denominator, interval, source
+    claim_table.csv              126 rows: every number, its cohort, denominator, interval, source
     docs/                        paper.md, paper.pdf, claim-table.md, withheld.md,
                                  claim-check.md, input-schema.md, results.md, pipeline.md,
                                  data-availability.md, figures/, pre-registration/
@@ -108,6 +108,7 @@ against the paper's own names for the table, figure or sentence.
 | `08_onharmony` | not in the paper | none | yes: ds004712 is CC0 and public |
 | `09_exposure_control` | section 2, the matched-exposure control | E01-E04 | code reconstructed from a transcript, not re-run |
 | `10_age_matched_pair_test` | the matched-pair reconciliation in section 5 | none by design | no: needs the per-subject score export |
+| `11_official_mlp_rebuild` | section 2, the official-release arm, rebuilt | O01-O05 | no: needs the twelve discs and the workbook (account) |
 
 ## What `make` does
 
@@ -141,18 +142,22 @@ paper needs images that cannot be redistributed.
   does not override it. A per-subject predictions file is a row per person with their
   diagnosis on it, which is exactly what the agreement covers. `docs/data-availability.md`
   has the detail, including which datasets a reader cannot get without an account.
-- **No retraining.** The 01 pipeline starts from exported predictions. It does not train
-  a CNN and cannot: that needs the images and the GPU budget. The CNN arm that produced
-  C01 and C02 was run earlier and its per-slice predictions were not retained, so those
-  two cells are quoted rather than regenerated, and Figure 1 names the omission on its
-  own canvas.
+- **One training run, and it is not the CNN.** The 01 pipeline starts from exported
+  predictions. The single run here that trains a model is
+  `11_official_mlp_rebuild`, which rebuilds the official-release MLP from the twelve
+  discs on 205 subjects; its README says before anything else that the rebuild is not a
+  reproduction of the published numbers, and how the two differ. The CNN arm that
+  produced C01 and C02 was run earlier, its per-slice predictions were not retained, and
+  no CNN is trained anywhere in this repository: those cells are quoted rather than
+  regenerated, and Figure 1 names the omission on its own canvas.
 - **One experiment's code is a reconstruction.** `09_exposure_control` was rebuilt from
   the deleted agent's archived transcript, not delivered as a working copy. It compiles
   and matches the frozen spec, and it has not been re-run against the reported numbers
   because the inputs, fold arrays and weights are not in the archive. Its README says all
-  of that before it says anything else. `02_accuracy_cancellation` has no code at all:
-  half of section 2 regenerates from 01, the other half comes from runs whose code was
-  never delivered, and `docs/withheld.md` lists them by run name and number.
+  of that before it says anything else. `02_accuracy_cancellation` holds no code of its
+  own: its linear and CNN grouped cells regenerate from 01, the official-release arm
+  regenerates from 11, and the CNN's slice-random cells are the only part of section 2
+  whose code was never delivered. `docs/withheld.md` names that run and its numbers.
 - **The pre-registration is here, with its hashes.** Five frozen documents live in
   `docs/pre-registration/`, each with its sha256 on the first line; the body below that
   line reproduces the hash with `tail -n +2 <file> | sha256sum`, and Appendix C stays in

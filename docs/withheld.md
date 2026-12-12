@@ -44,12 +44,16 @@ reader.
   rewritten as a severity figure. The corrected set (Rockwood 2000) is cited in the
   write-up only where it carries an argument.
 
-## Open, not contested
+## Done, and still not restated here
 
-- **The restricted-cohort leakage rerun** is not done: the images are held elsewhere
-  and the run is incomplete. The mechanism should survive the restriction, because
-  within-subject redundancy does not care who sits in the control class, while the
-  accuracy-side magnitude should rise. The write-up says this rather than assuming it.
+- **The restricted-cohort leakage rerun** is done, on the 22,672-slice quarter sample,
+  and the paper says so in those words. Its numbers are not in the delivered exports, so
+  this page does not restate them: the paper's sentence and, if the table carries one, its
+  row are the reference. An earlier version of this page called the rerun open and
+  expected the accuracy-side magnitude to rise under the restriction. Both are gone. The
+  rerun is not open, and the magnitude hypothesis failed its own pre-registered test
+  (paper section 4), so the restriction is owed no magnitude prediction in either
+  direction.
 
 ## Code not delivered, and therefore not in this repository
 
@@ -66,11 +70,20 @@ which run to ask for.*
   (claim rows C01, C02, C05, C06, C07). The arm was run earlier and its per-slice
   predictions were not retained. Its patient-grouped cells (C03, C04) do regenerate,
   from the delivered subject-score export.
-- **The official-release MLP figures** (run `official_mlp_2026-12-12`): 0.937 accuracy
-  and 0.924 balanced accuracy under the naive slice split, 0.607 and 0.549 under the
-  patient-grouped split, and per-class recalls 0.967 and 0.881 against 0.733 and 0.364
-  (claim rows O01-O05). A different release, a different pipeline, and no code in the
-  delivered bundles.
+- **The pre-registered magnitude test** (claim rows F01-F10, paper section 4): the
+  out-of-sample R squared and MAE in both directions, the twenty pair-level splits, the
+  two RAW representations, the saturated brain-interior arm, and the fit-dependence
+  figures that explain them. Fixed at 07:10 on 12 December before any number existed, run
+  once, failed on every representation that could be tested. No script in this repository
+  computes those numbers and the run's code was not delivered, so they are quoted rather
+  than regenerated, and this page names them rather than implying otherwise.
+The official-release arm (claim rows O01-O05) used to be listed here. It is not any more:
+`experiments/11_official_mlp_rebuild/` holds a rebuild of that run, made once from the
+public release on 2026-12-12. Read its README before quoting the numbers, because the
+rebuild is not a reproduction of the published arm: it lands above the published value in
+all eight cells with the same sign, and the published naive cells fall below the rebuilt
+intervals. The published figures still stand as what that run reported; what exists now is
+an independent rebuild that agrees on direction and disagrees on level.
 The matched-exposure control (claim rows E01-E04) is in the same position as these three
 and is covered in `experiments/09_exposure_control/`, whose code was reconstructed from an
 archived transcript rather than delivered.

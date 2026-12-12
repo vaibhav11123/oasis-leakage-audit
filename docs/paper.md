@@ -61,11 +61,17 @@ returns about 0.092 and 0.046, netting roughly minus 0.003, which is the measure
 change. Balanced accuracy weights every class equally and sees all of it.
 
 The scope matters, so I state it against myself. On the official OASIS-1 release the
-same leak does not hide from accuracy at all: an MLP over 205 subjects at acquisition
-level, one sample per raw acquisition aggregated to the subject, goes from 0.937 accuracy and
-0.924 balanced accuracy to 0.607 and 0.549, so 33 and 38 points. Its unit comes from the model
-column and the documented feature chain, not from the original sample table, since that run's code
-was never delivered. What generalises is not "accuracy hides leakage". It is that whether a leaky
+same leak does not hide from accuracy at all. Rebuilt on the release's own 205-subject
+workbook, an acquisition-level MLP with probabilities averaged within subject goes from 0.9951
+accuracy and 0.9929 balanced accuracy under the naive split to 0.6488 and 0.5820 under the
+patient-grouped split, a cost of 34.6 and 41.1 points, McNemar 71 against 0 at an exact p of
+8.5e-22: the grouped split gets nothing right that the naive split gets wrong. This is a
+re-implementation that lands above the published cells, not a reproduction of them. The published
+0.607 and 0.549 sit inside the rebuilt grouped intervals, 0.5805 to 0.7122 and 0.5166 to 0.6485,
+while the published 0.937 and 0.924 sit below the rebuilt naive ones, 0.9854 to 1.0000 and
+0.9766 to 1.0000, so the naive half of the gap is genuinely larger in our hands rather than
+merely noisier. The published arm reported no McNemar. Nothing was tuned: one fixed recipe, one
+run, on the repository's own unmodified feature chain. What generalises is not "accuracy hides leakage". It is that whether a leaky
 benchmark looks inflated, unchanged or deflated depends on where the model's recall
 pattern puts the sign change relative to the class mix. One line a reader can apply to
 their own data before computing anything: if the gap between accuracy and balanced
@@ -160,11 +166,40 @@ predicts 0.725 of the MLP's 280 subject-arm observations, sensitivity 0.729,
 specificity 0.721, with errors symmetric at 39 and 38 and a permutation p below 0.0005.
 So it predicts *who* flips, and it does not predict *how much*.
 
-That second half is a failed hypothesis and I report it as one. The signed similarity
-difference gives held-out AUC 0.815 and 0.792. The magnitude of the gap gives 0.470 and
-0.453, which is chance. Two post-hoc accounts of individual variation also failed out
-of sample: the near-tie rule scored 0.693 against a 0.707 majority baseline, and the
-low-confidence rule 0.721 against 0.707.
+That second half is a failed hypothesis, and it now has a pre-registered test behind it
+rather than a post-hoc one. The signed similarity difference gives held-out AUC 0.815 and
+0.792. The magnitude of the gap gives 0.470 and 0.453, which is chance. Before any number existed, at 07:10, the magnitude test was fixed:
+out-of-sample R squared at least 0.05 in both directions, bootstrap lower bound above zero,
+and out-of-sample MAE below the training-mean baseline, failing if R squared is at or below
+zero in either direction. Pairs split together, so both members of a matched pair stay in one
+half and the 81/81 class balance holds in both, and nothing from the held-out half enters the
+fit, standardisation statistics included. On the full-frame export the two directions give
+R squared minus 0.170 [-0.320, -0.064] with MAE 0.534 against a baseline of 0.503, and plus
+0.046 [-0.057, +0.156] with MAE 0.532 against 0.546. Twenty alternative pair-level splits put
+the median at minus 0.079 and the range at minus 0.459 to plus 0.046; the native RAW full
+frame gives minus 0.166 and plus 0.028 with a median of minus 0.058; the per-acquisition RAW
+full frame gives minus 0.219 and plus 0.030 with a median of minus 0.056. The brain-interior
+arm cannot be evaluated as a linear relation at all: at 80 training people the logistic
+saturates, the training-half movement becomes near-constant, the slope explodes, and held-out
+R squared runs from minus ten to minus a hundred thousand. The magnitude hypothesis fails on
+every representation that can be tested, and two post-hoc accounts of the same variation had
+already failed out of sample: the near-tie rule scored 0.693 against a 0.707 majority
+baseline, and the low-confidence rule 0.721 against 0.707.
+
+The mechanism is worth more than the failure, because it explains all three. The movement is
+fit-dependent rather than a person-level quantity: mean movement among the people a model was
+fitted on is 0.40 to 0.45, and among people that same model never saw it is 0.05 to 0.25. The
+association does not reappear inside a held-out half either, plus 0.19 one way and minus 0.12
+the other on the export's full frame. So the association is real, but it describes the fitting
+regime rather than an individual's susceptibility to a wrong label: a rule fitted on one half
+does not carry to the other, because the quantity itself is a property of the fit. That is why
+three attempts failed the same way, and it is why the signed-similarity rule above is the
+exception worth keeping, since it predicts who flips on features both halves share.
+
+One process note, given this document's subject. The first version of this run refitted the
+logistic inside the held-out half, which is a leak, and the run caught it before reporting
+anything. The version above is the leak-free one, and it fails. A paper about leakage that hid
+a leak it caught in its own analysis would be worse than one that reports the failure.
 
 Whether the cue can be weakened without destroying the representation depends on how hard
 you smooth. On the full-frame
@@ -301,8 +336,6 @@ quote, and it settled how the restricted numbers should be labelled. I do not re
 not in the delivered exports, and a number I cannot regenerate is
 one I should not put in front of a reader.
 
-<!--break-->
-
 **Accuracy blindness may not generalise.** It is one architecture on one export, and
 the official release contradicts it outright. I would not predict it for a pretrained
 network, and I have not tested one.
@@ -339,10 +372,11 @@ seed, 20261212; the other three resample nothing and carry none.
 
 **What would settle what is left.** The identity result now has an older cohort, so what
 it still lacks is an impaired one: ds004856 is cognitively normal throughout, and this
-release's impaired people have no rescan. The explanation of
-individual variation needs a rule that predicts magnitude out of sample, and I have now
-failed three times, so I would look next at what differs between the person's two
-acquisitions rather than at the model's confidence. Accuracy blindness needs a
+release's impaired people have no rescan. The magnitude of movement
+is a property of the fit rather than of the person, so what the individual-variation question
+needs is a measure of susceptibility that does not depend on a fitted model; until one exists,
+I would look at what differs between the person's two acquisitions rather than at the model's
+confidence. Accuracy blindness needs a
 pretrained network on the same export before it can be called a property of convolutional
 models. And the CNN's two cells under the image-level split need that arm retrained and re-exported, which is the one item here that no further analysis can settle.
 

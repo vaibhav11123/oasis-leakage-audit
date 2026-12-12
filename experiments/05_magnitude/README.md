@@ -1,8 +1,18 @@
 # 05 The magnitude probe, and the explanation that failed
 
 **Paper:** section 4, from "I specified a rule before computing any per-subject
-outcome" to "Both describe the errors and neither predicts them". **Claim rows:**
-S01, S02, N23, N24, and the person-specific movement rows N38 and N39.
+outcome" to "worse than one that reports the failure". **Claim rows:** S01, S02, N23,
+N24, the person-specific movement rows N38 and N39, and F01-F10 for the pre-registered
+magnitude test reported in the same section and not computed by anything here.
+
+Section 4 also reports a magnitude test that no script here computes: out-of-sample R
+squared and MAE against the training-mean baseline, fixed at 07:10 before any number
+existed, over twenty pair-level splits and two RAW representations, with the brain-interior
+arm saturating instead of yielding a slope. Those numbers are not in the delivered exports,
+so they are carried in the claim table rather than regenerated here. The magnitude
+hypothesis failed that test on every representation that could be tested, and this
+directory's own two failures (S02's held-out AUC and N24's two threshold rules) are the
+earlier, post-hoc half of the same story.
 
 ## Scripts
 

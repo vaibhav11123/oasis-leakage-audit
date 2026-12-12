@@ -14,6 +14,15 @@ tie the two together.
 | `README_checker.md` | the checker's own README, as delivered |
 | `HASHES.md` | the five hashes, the check command, and why a Google Docs export will not match |
 
+## Read them as the state of the record, not as the current result
+
+These five are frozen records of what was fixed before the runs, shipped byte-identical to
+what was frozen, with the hashes to prove it. Where one of them describes the magnitude
+test as still to be run, the paper's section 4 records that a magnitude test has since been
+run and failed. That test is not the Dallas test these documents fix: it was fixed at 07:10
+on the export's own panels, with an R squared and an MAE bar rather than the Dallas margin,
+so the Dallas route this directory pre-registers was not the one that ran.
+
 ## Check a document rather than trust it
 
 Each document's first line carries its sha256. The body below that line is byte-identical
