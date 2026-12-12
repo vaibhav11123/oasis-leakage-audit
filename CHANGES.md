@@ -383,12 +383,18 @@ the pre-registered paired test says why", which the surrounding text still suppo
 record entries it names. Nothing else in the paper moved. The two PDFs also contain exactly
 the same set of numeric tokens, which is why the coverage check below still means something.
 
-`docs/paper.md` is the one file left behind. The source markdown for this revision was not
-available when the PDF and the table were sent, so the PDF was taken as authoritative and
-the markdown left at the previous revision rather than edited to approximate it. The two
-differ in wording only. The consequence is stated plainly: `make check` runs coverage over
-`docs/paper.md`, so in this archive it verifies the previous revision's wording, and the
-numbers it checks are the same numbers the committed PDF contains. The markdown will be
-swapped in when it arrives, the coverage check re-run against it, and the README note about
-the gap removed in the same commit.
+`docs/paper.md` arrived after the PDF, which left the tree briefly in the state this
+paragraph describes and then out of it. For a few minutes the markdown was the previous
+revision while the PDF was current, so the markdown still said "a slice-level MLP over 205
+subjects" and contradicted the PDF it sat beside. The reason was a file name rather than a
+missing revision: the write-up agent calls the source `docs/writeup.md`, this tree calls the
+same content `docs/paper.md`, and the source looked absent because it was not named the way
+this tree names it. Once it arrived it was swapped in, coverage was re-run against it
+(108 rows, 0 uncovered), and the README note about the gap was removed.
+
+The markdown was checked against the PDF rather than trusted: the word-level diff between
+the previous markdown and this one is the same two changes the word-level diff between the
+two PDFs shows, the naming correction in section 2 and the dropped half-clause in section
+4. Markdown and PDF now describe the same document, and `docs/paper.pdf` still hashes to
+the file that was sent.
 
