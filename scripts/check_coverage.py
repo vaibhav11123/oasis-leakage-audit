@@ -63,6 +63,7 @@ IDENT = re.compile(r'''
     | \b[0-9a-f]{7,40}\b                                            # commit hash
     | \bSM-\d+\b                                                    # pre-registration entry
     | \b\d+-cubed\b                                                 # 24-cubed grid
+    | \b[A-Z]{1,2}\d{2}\b                                           # claim ids, N24, T04
 ''', re.I | re.X)
 
 # Numbers the paper names in order not to claim them. A row would assert these, so

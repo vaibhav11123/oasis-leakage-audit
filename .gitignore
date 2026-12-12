@@ -40,3 +40,4 @@ docs/build/
 # the visuals under docs/figures are committed, unlike every other png here
 !docs/figures/*.png
 docs/writeup.html
+docs/writeup-short.html

@@ -1853,3 +1853,43 @@ it is one of the 38 path rows, which is why 38 and not 37, and the claim table's
 The paper's numbers are a count of the table, not arithmetic done beside it, and emptying N42's
 estimate makes the coverage check fail on 44 and 69, which is the demonstration that they come
 from that row.
+
+## 58. The census guard, the short paper, and one file of the package that could not be taken
+
+The write-up agent's census guard is applied: `scripts/check_census.py`, both papers and the
+build script that now takes the markdown's name as an argument. The guard reads the census row's
+estimate out of the table and requires that exact string in `docs/writeup.md` and in
+`docs/writeup-short.md`, so a census that drifts in either document fails the build instead of
+passing on the two numbers that happen to sit in unrelated rows. Negative-tested both ways here:
+put the old 34/67/49/1 in the table and both documents fail, put a stale sentence in the short
+paper alone and that document fails.
+
+One file of the package could not be taken as delivered, and this is the part to know about. Its
+`Makefile` is the author's staging pipeline Makefile, with `data/predictions/`, `scripts/
+selftest.py`, `scripts/make_main_table.py` and a `results/` output directory: taken whole it would
+have replaced this tree's data root, its checksum, paper and run-spec targets, and the build would
+have stopped working. Its two substantive lines are instead in this tree's own `check` target,
+which is where the claim is enforced: coverage on both write-ups, and the census guard. Everything
+else from the package is taken as delivered. `check_census.py`'s default table path is repointed
+from `claims/claim_table.csv` to `claim_table.csv`, the same relocation the spec and the provenance
+checker already carry, because this tree keeps the table at its root. The two `.html` files are
+build artifacts and are not taken; both names are gitignored.
+
+`docs/writeup-short.md` is a new document, three pages, and it is coverage-checked like the full
+paper. That needed one addition to `scripts/check_coverage.py`: both new papers name claim rows in
+prose, and a row id like N24 was being read as the number 24, so claim ids are blanked before
+tokenising along with the other identifiers. Both documents now report zero tokens with no row.
+
+Both PDFs were checked rather than assumed: rebuilt from their markdown with the delivered
+`build.py`, seven pages and three pages, and the rendered text is identical in each case. `make
+paper` builds both into `docs/build/` and leaves the committed files alone.
+
+Two more stale counts turned up in the same sweep. The README's tree block still said 143 rows and
+now says 152, and it lists the short paper and both built copies.
+
+Two things the guard's author flagged, answered here. Z01 does not appear anywhere in this tree,
+in a README, the spec or the table, so nothing here dangles on it; it dangles in the staging tree
+that owns those pointers. And `path:claim_table.csv` is used by nine rows, not ten: N11, N12, N13,
+N22, N29, N31, N33, O13 and N42. `scripts/check_provenance.py` resolves a path value against the
+repository root, so all nine resolve to the table at the root, and the census row is not a special
+case; `make check` prints that every provenance form resolves.

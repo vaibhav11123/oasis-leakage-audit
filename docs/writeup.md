@@ -446,6 +446,21 @@ assistant working from my direction, and every number here is regenerated from s
 process produced errors a check caught and reading did not: an early version claimed balanced
 accuracy was stable across model class, and four readouts gave a spread that withdrew the claim.
 Which cells regenerate is listed per arm in the claim table, one row per number with the run that
-carries it and a provenance field saying where each artefact lives: 38 rows name a path in the
-repository, 69 a run package that ships with it, 44 a run nobody has re-run here, and one names
-nothing at all. The field is machine-checked, so a row that points nowhere stops the build.
+carries it and a provenance field saying where each artefact lives. The table's own census row puts the split as
+38 path, 69 archive, 44 unverified, 1 unsupported: 38 rows name a path in the repository, 69 a
+run package that ships with it, 44 a run nobody has re-run here, and one, N24, names nothing at
+all. The field is machine-checked, and so is that sentence, so a row that points nowhere, or a
+document that states an older census, stops the build.
+
+## 7. Submission notes
+
+Two requirements sit outside the work itself, in her words.
+
+| requirement | her wording | status |
+| --- | --- | --- |
+| student id or institutional email | "You can also include your student id number or institutional email id during submission." | optional, at my discretion, with the submission |
+| proof of enrolment | "You will need to submit proof of student enrollment once you are selected for the internship." | after selection, not part of the 20 December submission |
+
+One gap named rather than filled: neither message says where the submission goes. No address, form
+or drive link appears in either of them, and the only address they carry is her own, in the
+signature. The deadline is 20 December, with no time of day and no timezone.

@@ -3,7 +3,8 @@ BREAK5 = False
 CONSTRUCTION_WIDTHS = [10, 15, 12, 15, 12, 8, 16, 12]
 wide = False
 import re, sys
-md=open('writeup.md').read().split('\n')
+src = sys.argv[1] if len(sys.argv) > 1 else 'writeup.md'
+md=open(src).read().split('\n')
 html=['<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css"></head><body>']
 def inline(t):
     t=re.sub(r'\*\*(.+?)\*\*',r'<strong>\1</strong>',t)
@@ -44,5 +45,5 @@ while i < len(md):
         buf.append(md[i]); i+=1
     html.append(f'<p>{inline(" ".join(buf))}</p>')
 html.append('</body></html>')
-open('writeup.html','w').write('\n'.join(html))
+open(src.replace('.md','.html'),'w').write('\n'.join(html))
 print("built")

@@ -67,7 +67,7 @@ delivered material stops.
 
 | if you want | read |
 | --- | --- |
-| the argument | `docs/writeup.md`, and `docs/writeup.pdf`, the built copy of it |
+| the argument | `docs/writeup.md`, and `docs/writeup.pdf`, the built copy of it; the short version is `docs/writeup-short.md` and `docs/writeup-short.pdf` |
 | to check a number | `claim_table.csv`, then the experiment README the table below names |
 | to run something without the data | `make check`, `make test`, `make data-status` |
 | to know what you cannot get | `docs/data-availability.md` |
@@ -121,10 +121,11 @@ The layout under it, one directory per experiment that needs working files:
 ## The tree
 
     README.md  LICENSE  CITATION.cff  requirements.txt  Makefile  CHANGES.md
-    claim_table.csv              143 rows: every number, its cohort, denominator, interval, source
+    claim_table.csv              152 rows: every number, its cohort, denominator, interval, source
     docs/                        writeup.md, the paper's markdown, the source of truth
                                  writeup.pdf, the built paper, seven pages, from that markdown
-                                 build.py, markdown to HTML for the PDF
+                                 writeup-short.md and writeup-short.pdf, the short version
+                                 build.py, markdown to HTML for the PDF, one file at a time
                                  style.css, the PDF's stylesheet and page margins
                                  claim-table.md, withheld.md, claim-check.md, input-schema.md,
                                  results.md, pipeline.md, data-availability.md,
