@@ -220,7 +220,7 @@ against the paper's own names for the table, figure or sentence.
     make data-status  which experiments have their inputs under the data root, and which do not
     make all          checks, tests, rebuilt PDFs and the hash-verified public-mirror
                       metadata check; prints what it skipped and why
-    make reproduce    the full 01 pipeline with the claim check against claim_table.csv
+    make reproduce    the full 01 pipeline with the claim check against claims/claim_table.csv
     make paper        rebuild the paper from docs/writeup.md into docs/build/. It is not
                       what ships: see the note under this list.
 

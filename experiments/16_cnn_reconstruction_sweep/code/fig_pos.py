@@ -31,7 +31,7 @@ def load(root):
         raise SystemExit("missing aggregate table: " + POS_CSV)
     with open(path, newline="") as fh:
         rows = list(csv.DictReader(fh))
-    with open(os.path.join(root, "claim_table.csv"), newline="") as fh:
+    with open(os.path.join(root, "claims", "claim_table.csv"), newline="") as fh:
         claims = {r["claim_id"]: r for r in csv.DictReader(fh)}
     return rows, claims
 

@@ -23,7 +23,7 @@ that a value cannot be carried under another one's label).
 | `feat.py`, `feat_v.py` | feature extraction from the release volumes, 16x16x32, and its variants | the input to all of the above |
 | `fig_inputs.py` | writes the two result files `fig.py` reads, by re-aggregating saved predictions; fits nothing and adds no number | the input to the figure |
 | `fig.py` | the wrong-label figure and its series CSV | the figure behind Table 2 |
-| `figure_wrong_label_transfer.png` | the figure as it stands, drawn from the corrected definition | the figure behind Table 2 |
+| `figure_wrong_label_transfer.png` | the figure as it stands, drawn from the corrected definition; its subtitle still reads "205 documented subjects" and cannot be redrawn in this checkout, see CHANGES.md | the figure behind Table 2 |
 | `export.py` | the five per-subject CSVs the later agents worked from; written to the export directory, not shipped | the export |
 | `definitions.md`, `panel_definition.md` | the quantities and the panel, as delivered | the paper's definitions |
 

@@ -2077,3 +2077,33 @@ the 06 README and the label-audit docstring, and in the two earlier sections of 
 that carried it. Documents that arrived with the runs keep their own words
 (`panel_definition.md`, `definitions.md`, `11/README_RUN.md`, `06/README_identity-205.md`),
 and the frozen pre-registration is not edited at all.
+
+The claim table has one copy again. The root `claim_table.csv` carried 152 rows and the
+`claims/` copy 181, the 29 extra being M01-M10 and P01-P19; the figure scripts and
+`experiments/01_four_cells/reproduce.py` read the root copy while the README and every
+checker read `claims/`. The root copy is deleted, its nine readers now open
+`claims/claim_table.csv`, and a subset is a filter over the canonical file rather than a
+second file that can drift. `docs/claim-table.md` and `claims/claim_table.md` are 152-row
+renders of the removed copy and lag the canonical table by the same 29 rows; re-rendering
+them needs whatever produced them, which is not in this tree.
+
+The delivered `experiments/03_wrong_label_adoption/panel_definition.md` states its
+exclusions as "231 excluded". That sentence needs the participant-level count: CDR 1.0 and
+2.0 account for 30 people and a blank CDR for 181, so 211 of the 416 participants sit
+outside the panel, and 231 is session-level arithmetic, 436 sessions minus the 205 in the
+panel. The delivered document is not edited; the slip is recorded here.
+
+The three frozen documents in `docs/pre-registration/` still say "205 documented". They are
+left exactly as sealed, because their value is the sha256 line that proves they were not
+altered after the run, and a correction would void them as a pre-registration record. The
+correction lives in the write-up and in both claim tables instead.
+
+`experiments/03_wrong_label_adoption/figure_wrong_label_transfer.png` is the one shipped
+image whose annotation still reads "205 documented participants (135 CDR 0, 70 CDR 0.5)".
+It cannot be rebuilt here: `fig.py` reads the gated wrong_label data root, and the committed
+image is a snapshot of a run on that root. The script is not edited either, because a script
+that disagrees with the image it ships is worse than a stale annotation. Redrawing it needs
+the data root, and the subtitle should then read "205 subjects at CDR 0 or 0.5". Redrawing
+`fig3_wrong_label` in the same sweep is blocked for a second reason: the script formats
+N17's full-precision 0.7385 as 0.739 where the table and the paper quote 0.738, so the
+redraw would move a number as well as the label.

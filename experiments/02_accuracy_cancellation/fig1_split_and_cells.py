@@ -27,7 +27,7 @@ import style as S  # noqa: E402
 
 
 def load_claims(root):
-    path = os.path.join(root, "claim_table.csv")
+    path = os.path.join(root, "claims", "claim_table.csv")
     with open(path, newline="") as fh:
         return {r["claim_id"]: r for r in csv.DictReader(fh)}
 

@@ -28,7 +28,7 @@ ROWS = [("N15", "1-NN"), ("N16", "MLP"), ("N17", "nearest centroid"),
 
 
 def load(root):
-    with open(os.path.join(root, "claim_table.csv"), newline="") as fh:
+    with open(os.path.join(root, "claims", "claim_table.csv"), newline="") as fh:
         return {r["claim_id"]: r for r in csv.DictReader(fh)}
 
 
