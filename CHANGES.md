@@ -2050,3 +2050,9 @@ Shipped the aggregate linear-arm position CSV and added it to the checksum
 manifest without tracking other generated results. Distinguished the linear
 61-position table from the CNN sweep's 16-position figure. The PDF renderer
 now handles inline Markdown code spans, so the artifact paths stay marked.
+
+The position CSV now carries the paired subject-level difference and intervals
+under mean-of-softmax aggregation. Updated P04 and the record against those
+columns, retained the original per-slice columns, and included the method notes
+in the checksum manifest. Clarified the limits of CNN saliency separately from
+the reported linear attribution.
