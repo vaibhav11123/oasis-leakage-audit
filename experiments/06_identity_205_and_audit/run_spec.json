@@ -4,7 +4,7 @@
   "claim_rows": "I01-I05, N27, N35, N36",
   "input": "the twelve OASIS-1 cross-sectional release discs (raw MPRAGE repeats) and the release clinical workbook",
   "input_hash": "out/inputs.sha256, delivered inside the run folder, records every disc, the workbook and the cohort",
-  "sampling_rule": "205 documented subjects with at least three raw MPRAGE repeats; gallery is one acquisition per person, probe is a different acquisition of the same person",
+  "sampling_rule": "205 subjects at CDR 0 or 0.5 with at least three raw MPRAGE repeats; gallery is one acquisition per person, probe is a different acquisition of the same person",
   "split_construction": "205-class gallery and probe: no training split for 1-NN; the learned readouts fit on the gallery and are scored on the probe",
   "split_seed": "derangement seeds 2000 to 2004, one row per seed",
   "fold_population": "no folds: a 205-class gallery, chance 1/205",

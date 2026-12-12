@@ -97,9 +97,9 @@ hold, then lose its majority, then take it back at five.</p>
 </div>
 
 <footer>
-  <p><b>What is measured.</b> The panel is 205 documented subjects, 70 same-sex nearest-age
+  <p><b>What is measured.</b> The panel is 205 subjects at CDR 0 or 0.5, 70 same-sex nearest-age
   pairs, 65 targeted. Each targeted subject's held-out scan is scored against the first two
-  scans of every documented subject, in the panel's own 16×32×32 feature space, standardised
+  scans of every subject in the panel, in the panel's own 16×32×32 feature space, standardised
   on the training rows and compared by cosine similarity. A subject is counted as adopting the
   wrong label when more than half of its k neighbours carry it; an exact tie goes to the
   recorded label.</p>
@@ -115,7 +115,7 @@ hold, then lose its majority, then take it back at five.</p>
 <script>
 const DATA = {
  "panel": {
-  "documented": 205,
+  "cdr0_or_cdr05": 205,
   "cdr0": 135,
   "cdr05": 70,
   "pairs": 70,

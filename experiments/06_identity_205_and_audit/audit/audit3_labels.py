@@ -1,7 +1,8 @@
 """Independent label check straight from the release's own spreadsheet.
 
-Produces: the claim's "205 subjects with documented CDR", the 135/70 split, and
-the duplicate-id check. Reads only oasis_cs.xlsx from the release site; no
+Produces: the 205-subject CDR 0 or 0.5 panel out of the 235 subjects with a documented
+CDR, the 135/70 split, the count excluded from the panel but documented, and the
+duplicate-id check. Reads only oasis_cs.xlsx from the release site; no
 intermediate file from any earlier work.
 """
 

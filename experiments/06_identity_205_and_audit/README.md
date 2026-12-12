@@ -1,4 +1,4 @@
-# 06 Identity on the documented 205-panel, and the independence audit
+# 06 Identity on the 205-panel at CDR 0 and 0.5, and the independence audit
 
 **Paper:** section 5, "The first identity numbers are measured on the easiest 20 people
 in the cohort". **Claim rows:** I01-I05, N27, N35, N36.
