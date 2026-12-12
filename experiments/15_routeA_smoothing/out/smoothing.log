@@ -1,0 +1,24 @@
+cache 706 acquisitions; 235 documented-CDR subjects with both acquisitions; panel 162
+2d sigma 0.0 | interior AUROC fit 0.5436 unt 0.6221 transfer fit +0.427 unt +0.452 | full AUROC fit 0.6516 unt 0.6117 transfer fit +0.387 unt +0.418
+2d sigma 0.5 | interior AUROC fit 0.5435 unt 0.6221 transfer fit +0.428 unt +0.449 | full AUROC fit 0.6494 unt 0.6119 transfer fit +0.386 unt +0.415
+2d sigma 1.0 | interior AUROC fit 0.5415 unt 0.6215 transfer fit +0.432 unt +0.450 | full AUROC fit 0.6474 unt 0.6119 transfer fit +0.385 unt +0.418
+2d sigma 1.5 | interior AUROC fit 0.5410 unt 0.6220 transfer fit +0.426 unt +0.449 | full AUROC fit 0.6485 unt 0.6129 transfer fit +0.384 unt +0.422
+2d sigma 2.0 | interior AUROC fit 0.5392 unt 0.6245 transfer fit +0.427 unt +0.448 | full AUROC fit 0.6470 unt 0.6103 transfer fit +0.393 unt +0.419
+2d sigma 2.5 | interior AUROC fit 0.5375 unt 0.6257 transfer fit +0.424 unt +0.445 | full AUROC fit 0.6453 unt 0.6104 transfer fit +0.388 unt +0.429
+2d sigma 3.0 | interior AUROC fit 0.5358 unt 0.6271 transfer fit +0.418 unt +0.447 | full AUROC fit 0.6448 unt 0.6090 transfer fit +0.389 unt +0.423
+2d sigma 3.5 | interior AUROC fit 0.5337 unt 0.6286 transfer fit +0.415 unt +0.448 | full AUROC fit 0.6438 unt 0.6074 transfer fit +0.395 unt +0.427
+2d sigma 4.0 | interior AUROC fit 0.5300 unt 0.6306 transfer fit +0.410 unt +0.443 | full AUROC fit 0.6424 unt 0.6056 transfer fit +0.393 unt +0.433
+3d sigma 0.0 | interior AUROC fit 0.5436 unt 0.6221 transfer fit +0.427 unt +0.452 | full AUROC fit 0.6516 unt 0.6117 transfer fit +0.387 unt +0.418
+3d sigma 0.5 | interior AUROC fit 0.5410 unt 0.6219 transfer fit +0.431 unt +0.451 | full AUROC fit 0.6493 unt 0.6129 transfer fit +0.385 unt +0.414
+3d sigma 1.0 | interior AUROC fit 0.5388 unt 0.6243 transfer fit +0.429 unt +0.453 | full AUROC fit 0.6485 unt 0.6113 transfer fit +0.393 unt +0.428
+3d sigma 1.5 | interior AUROC fit 0.5369 unt 0.6254 transfer fit +0.429 unt +0.451 | full AUROC fit 0.6472 unt 0.6094 transfer fit +0.391 unt +0.428
+3d sigma 2.0 | interior AUROC fit 0.5326 unt 0.6265 transfer fit +0.421 unt +0.452 | full AUROC fit 0.6490 unt 0.6044 transfer fit +0.393 unt +0.424
+3d sigma 2.5 | interior AUROC fit 0.5252 unt 0.6293 transfer fit +0.413 unt +0.458 | full AUROC fit 0.6485 unt 0.6032 transfer fit +0.387 unt +0.431
+3d sigma 3.0 | interior AUROC fit 0.5185 unt 0.6321 transfer fit +0.411 unt +0.461 | full AUROC fit 0.6487 unt 0.6003 transfer fit +0.394 unt +0.431
+3d sigma 3.5 | interior AUROC fit 0.5150 unt 0.6357 transfer fit +0.407 unt +0.459 | full AUROC fit 0.6507 unt 0.5996 transfer fit +0.391 unt +0.440
+3d sigma 4.0 | interior AUROC fit 0.5121 unt 0.6373 transfer fit +0.407 unt +0.469 | full AUROC fit 0.6484 unt 0.5988 transfer fit +0.386 unt +0.445
+VERDICT 2d|interior sigma 0.5 mm: smoothing explains the readout  dAUROC -0.0001 [-0.0034, 0.0034]  dTransfer -0.0025 [-0.0073, 0.002]
+VERDICT 2d|full sigma 0.5 mm: inconclusive  dAUROC +0.0002 [-0.0024, 0.0026]  dTransfer -0.0026 [-0.0126, 0.0066]
+VERDICT 3d|interior sigma 0.5 mm: smoothing explains the readout  dAUROC -0.0002 [-0.0034, 0.0032]  dTransfer -0.0001 [-0.0071, 0.0067]
+VERDICT 3d|full sigma 3.5 mm: inconclusive  dAUROC -0.0121 [-0.0382, 0.0115]  dTransfer +0.0218 [-0.0055, 0.0527]
+wrote /downloads/run/smoothing.json

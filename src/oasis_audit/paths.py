@@ -19,6 +19,7 @@ docs/data-availability.md:
     <root>/official_mlp       the 205-panel feature array and cohort, built by 11
     <root>/table2             the Table 2 re-run's sessions, volumes, features, outputs
     <root>/identity           the identity protocol's panel run, reliability features, outputs
+    <root>/smoothing          the Route A smoothing test's slice cache, scratch and outputs
 """
 import os
 

@@ -1,0 +1,19 @@
+{
+  "experiment": "15_routeA_smoothing",
+  "paper": "section 4, the smoothing test",
+  "claim_rows": "none: the run checks the readout chain rather than adding a row, and the row set is unchanged",
+  "input": "OASIS-1 cross-sectional release, twelve discs (an OASIS account): 235 documented-CDR subjects with both acquisitions for the AUROC arm, and the 162-person Route A panel for the transfer arm",
+  "input_hash": "inputs/disc_sha256.txt pins the twelve discs and inputs/cache_sha256.txt pins all 706 cached acquisitions; both lists ship",
+  "sampling_rule": "AUROC arm: every MR1 subject with mpr-1, mpr-2 and at least three repeats whose CDR is documented in the release workbook, CDR 0 against CDR 0.5 or worse. Transfer arm: the 162-person Route A panel with its A, B and held-out acquisitions",
+  "split_construction": "one split, stratified by class: each person goes to the fitting half or the untouched half, and panel pairs are assigned together by the pair's positive member so a pair never straddles the halves; sigma is fitted on the fitting half only",
+  "split_seed": "0, and it is the only seed in the run",
+  "fold_population": "patient-grouped 5-fold CV inside each half for the AUROC outcome; the transfer outcome fits on the panel's A and B rows and measures movement on the untouched half's panel people, per the published protocol",
+  "model": "logistic regression C = 1.0, max_iter 3000, on 1,728 features: native RAW slices at 24x24, 61 planes interpolated to 24, 12-cubed block mean, per-feature standardisation from the training rows with sd floored at 1e-6. The smoothing arm is the same chain on an image pre-smoothed with a Gaussian of width sigma at native resolution, with mask and crop taken from the unsmoothed image",
+  "init_seed": "not applicable: the readout is a logistic regression and is deterministic; seed 0 fixes the split, the fold permutation and the bootstrap",
+  "training_budget": "logistic max_iter 3000, to convergence",
+  "aggregation_rule": "AUROC over the untouched half's people, patient-grouped; transfer is the arm-10 movement toward the wrong label on the untouched half's panel people; the fitted-half value is reported beside each",
+  "evaluation_level": "subject level",
+  "metric_definitions": "AUROC and transfer with a paired bootstrap over the untouched half's people, 2,000 draws, judged against the pre-registered band of plus or minus 0.02 on AUROC and plus or minus 0.05 on transfer",
+  "bootstrap_seed": "0: the same seed drives the split, the fold permutation and the 2,000 paired draws",
+  "artefact": "out/smoothing.log ships with every sigma row and the four verdicts; out/smoothing.json and out/folds_smoothing.csv are withheld with the three per-person or restricted inputs, all named in out/checksums.sha256 and rebuilt by code/regenerate_smoothing.sh"
+}
