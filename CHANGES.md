@@ -2011,3 +2011,7 @@ script-path and syntax checks are not outcome reruns.
 
 Added the crossover similarity-test row to the results map. It records the
 reported result and the missing script; no reproduction is claimed.
+
+Updated the crossover similarity row to include its held-out split-half
+check, which overturns the primary mechanism interpretation. The result
+remains quoted and the code status is unchanged.
