@@ -70,13 +70,16 @@ which run to ask for.*
   (claim rows C01, C02, C05, C06, C07). The arm was run earlier and its per-slice
   predictions were not retained. Its patient-grouped cells (C03, C04) do regenerate,
   from the delivered subject-score export.
-- **The pre-registered magnitude test** (claim rows F01-F10, paper section 4): the run
-  itself arrived after this page first listed it, and its code is in
-  `experiments/12_routeA_predictive/` with the pre-registration as it was written at 07:10
-  and the fold assignments. Three of its files cannot ship: the 162-person panel table
-  with a diagnosis on every row, the frozen feature array, and the per-person held-out
-  predictions. The rows stay `quoted` until the claim-table revision maps them to that
-  directory, and the README there says what a reader has to restore to re-run it.
+- **F10, and only F10, of the magnitude test** (paper section 4): the row that records the
+  first version of the run refitting the logistic inside the held-out half before it was
+  fixed. The run package in `experiments/12_routeA_predictive/` does not record that first
+  version: it holds the leak-free run, the pre-registration and the fold assignments, and
+  nothing in it documents the refit. So F10 stays `quoted` and unbacked, and the paper
+  states it in its own voice rather than citing a file for it. F01 to F09 are backed by
+  that package and are `regenerated`; three of the package's files cannot ship (the
+  162-person panel table with a diagnosis on every row, the frozen feature array, and the
+  per-person held-out predictions), so the package itself is held outside the repository
+  and the run's README says what a reader has to restore to re-run it.
 The official-release arm (claim rows O01-O05) used to be listed here. It is not any more:
 `experiments/11_official_mlp_rebuild/` holds a rebuild of that run, made once from the
 public release on 2026-12-12. Read its README before quoting the numbers, because the

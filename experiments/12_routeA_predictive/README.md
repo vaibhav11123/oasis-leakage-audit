@@ -25,6 +25,21 @@ plus 0.030 per acquisition, with the median over twenty alternative pair-level s
 negative in every case. That is the failed hypothesis the paper reports: direction predicts
 who flips, magnitude does not.
 
+## What these rows are backed by, and what one of them is not
+F01 to F09 are `regenerated` in `claim_table.csv`, and the file that reproduces them is
+this package, held outside the repository rather than checked into it. F10, the note that
+the first version of the run refitted the logistic inside the held-out half, is `quoted`
+and unbacked: the package does not record that version, and nothing here should be read as
+documenting it.
+
+One sentence in the delivered documents is wrong and is left standing as delivered:
+`PRE_REGISTRATION_predictive.md` and `README_RUN.md` both say the split keeps "the 81/81
+class balance" in both halves, which is impossible when the halves are 80 and 82 people.
+What the run actually does, and what the paper and claim row F02 now say, is that each half
+keeps its own class balance: 40 pairs against 41, 80 people against 82. The frozen
+pre-registration is shipped as written, so the slip stays visible rather than being tidied
+after the fact.
+
 ## What is here
 
 | file | what it is |
