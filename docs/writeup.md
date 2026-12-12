@@ -5,8 +5,8 @@
 | her item | where it is answered | note |
 | --- | --- | --- |
 | task 1, leakage and evaluation audit | sections 1 and 2 | the count that needs no model, Table 1, the cancellation, and the 51-configuration sweep |
-| task 2, slice position | section 7 | accuracy by position for both splits, with the attribution half named as not done and why |
-| task 3, shortcut and confound probing | section 7 item by item, and section 4 | masking and mean intensity are answered inside section 4's magnitude and equivalence work, under other names; head position is untested and says so |
+| task 2, slice position | section 7 | Accuracy by slice position for both splits. The linear arm reports logit-contribution mass of 0.089 to 0.108 across slice deciles and leave-one-position-out sensitivity capped at 0.0015. No CNN saliency map: the weights are not held. |
+| task 3, shortcut and confound probing | section 7 item by item, and section 4 | Masking and mean intensity are covered. Head position and extent were tested: 0.35 to 0.42 balanced accuracy against 0.25 chance, with the splits differing by 0.004. |
 | the write-up | this document | the three-page version in the repository is the submission copy |
 | the repository, with reproduction instructions | section 6, and the repository README | what is shipped, what is deliberately not, and how to rebuild each table |
 | the AI-use note | the note on how this was produced, section 6 | it names the case where the tool was wrong: balanced accuracy claimed stable across model class, withdrawn on four readouts |
