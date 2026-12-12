@@ -34,7 +34,7 @@ b520bfb6f78fb21a385cac71bb8dc173c4faa879e204d2c703b04146c2b62203  docs/input-sch
 e5f37be3aa4d666b00f0d6a04a49c01d0b2b3271c0a0dbdd276877223009e241  docs/pages/task2-slice-position.md
 f1731dd77408e77ca9e5243606114b567bf136281774b3b1b7c087b078f417e8  docs/pages/task3-shortcuts.md
 7f6429e825c327386ba9b2cdb5f9c076aad02d47af936ee97fcb238afef79562  docs/pipeline.md
-931aec5da4a7d489c53212a25b8a31ea9912f9529db209a60a6fcf2b3c15d919  docs/pre-registration/HASHES.md
+1dcdb4b819715a07250af926d74c7055dc2a59ac9166fcc951171786ab745b0c  docs/pre-registration/HASHES.md
 96c7d998859439474e7bde80609d0792bae7d0dbfa8801f67302fee63bd2adb8  docs/pre-registration/README.md
 4753a419d88cff2dfcb84da1f582e1cebf23fce9ef32e789baafa90c4b729aa8  docs/pre-registration/README_checker.md
 aeeb1ceec3b1efec5b03980f3868182b92e5805d66fd4a9c61d35ecaa1bad14e  docs/pre-registration/appendix-a-d1-decision-2026-12-12.md
@@ -43,6 +43,7 @@ e5ba10caca7e4e412da5ce934c8e8b3831841bffa7ecd655d2ceb935f562458b  docs/pre-regis
 72e2daf5da13f6119cc9628dc6c0ce4ed33ab92d80639213aa3bb52573800c94  docs/pre-registration/appendix-d-panel-count-retraction-2026-12-12.md
 b6d8482b254a4b17d78a597703f0b7bc18b43e02f8252eec351763094db221a7  docs/pre-registration/check_preregistration_numbers.py
 273e8e320d0e6e008313e073be258ba8cb182f956776bda753cf65f780a52e75  docs/pre-registration/execution-addendum-mr-art-denominators-2026-12-12.md
+049022dae1109fd34936890f229a22148a6df3d99a7cf6f5bd518233430e7a99  docs/pre-registration/execution-addendum-mr-art-framing-locks-2026-12-12.md
 9eb4549799294eab600c51c8cb6e4d1216159d0f038d0130c1e15a7484a1ba3c  docs/pre-registration/pre-registration-adni1-scanner-2026-12-12.md
 b8c4fd7ead978690fb3b0a3e64c321c62f8e454b1ca305c09a5a9e4ca4683957  docs/pre-registration/pre-registration-cue-swap-2026-12-12.md
 4f8111fc399b986a3dac3aeb548ac27d45d5c4449ab2fbf517d4347e6ce28243  docs/pre-registration/pre-registration-dallas-magnitude-2026-12-12.md
