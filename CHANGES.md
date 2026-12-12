@@ -1978,3 +1978,13 @@ mild, 5,002 mild and 488 moderate images over 266, 58, 21 and 2 subjects.
 
 The provenance form is unchanged, `unverified:`, because what the row is a count of, the dump,
 still is not held here. What changed is that the count itself is now measured rather than quoted.
+
+## Results-to-code check
+
+`scripts/check_results_to_code.py` checks the six-column `RESULTS_TO_CODE.md`
+when it is present, accepts only the three declared statuses, and checks that
+every named script exists locally and is a regular file in Git HEAD. A
+`not_reconstructible` row can omit the script if it names the missing input or
+source. `make check` reports the map as pending until it first lands. The check
+needs a Git checkout and does not verify document coverage, accuracy of the
+commands or input hashes, or whether a script is original.
