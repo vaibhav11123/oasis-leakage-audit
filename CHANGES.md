@@ -1151,3 +1151,77 @@ rather than the file digest is the check.
 `make check` on the committed tree: 143 rows, 0 distinct numeric tokens with no row, 332 files
 verified against `runs/checksums.sha256`. `make test` passes. Both were re-run on a fresh
 extract of the commit, not only in the working tree.
+
+## 43. The reconstruction sweep ships, and C08-C12 move from quoted to regenerated
+
+The 51-construction CNN sweep arrived as a self-contained package and ships here as
+`experiments/16_cnn_reconstruction_sweep/`. It is what the paper's construction record and
+claim rows C08-C12 stand on: fold population, torch seed, training budget, capacity and
+aggregation, 51 constructions, every one reported rather than selected.
+
+Shipped: the run owner's own documents (`README_RUN.md`, `RUNBOOK.md`, `SWEEP.md`), his scripts
+in `code/` (16 files, including the scoring and comparison code), `regenerate.sh`,
+`commands.sh`, `inputs.sha256`, the package's `checksums.sha256`, and the thirteen aggregate
+files in `results/`, among them `all_combinations.csv`, one row per construction. Two files are
+mine rather than his: `README.md`, because every experiment directory in this tree carries one,
+and `run_spec.json`, because `scripts/check_run_specs.py` requires it and a reader rebuilding
+this arm needs the fields it holds. Both are labelled here so the run owner's files stay
+distinguishable from mine.
+
+Not shipped: `predictions/`, 6.2 MB of the package's 6.4 MB. It holds the per-fit arrays the
+scoring reads (`slices/run1.npz`, `slices/sweep.npz`, `slices/capacity.npz`,
+`slices/manifest.csv`), 30 per-fit subject-level probability files in `run2/`, and two per-slice
+exports, `run1_slice_predictions.csv.gz`
+(`7a4eb1e497cee0338fa48ec644f64e3d7600c9bc5dbbbc2c0e84ab43446de406`, 45,344 rows with subject,
+path, true label and predicted label) and `run1_subject_predictions.csv`
+(`236a20006c3fc9249df747948db6a7caa1a164669f0180d2cf3c9fa79c201c14`). Those are per-subject
+probability vectors keyed to OASIS subject IDs with the true label attached, which is
+identifiable clinical data joined to a diagnosis, and section 7's rule excludes them: no data,
+no derived arrays, no per-subject predictions, for any dataset. They stay in the run archive.
+`HELD_IN_RUN_ARCHIVE.sha256` lists all 36 held files with the hashes they had as delivered, so
+the omission is named rather than discovered; it is a record, not a check, and the package's
+own `checksums.sha256` names the same files, so `sha256sum -c` against either reports them
+missing and that is the correct answer.
+
+One edit inside the run owner's `README_RUN.md`: the `predictions/` line is gone from its
+"What is here" list and a section says what is held and why. Nothing else in his three
+documents changed. `RUNBOOK.md` still names `predictions/run1_slice_predictions.csv.gz` where
+it describes the export; that path is now the archive's, and the new section in `README_RUN.md`
+says so.
+
+`regenerate.sh` has not been executed here and both the sweep README and this file say it
+plainly. It rebuilds every table in `results/` from the public Kaggle export and refuses any
+file whose sha256 is not `441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1c3ecec5c9b3d0`;
+there is no 1.3 GB export in this environment, Kaggle's download endpoint refuses anonymous
+requests from it, and the script is the run owner's, tested from an empty directory in the full
+package. The copy here differs only by dropping `manifest/` and the one line that referenced
+it. Re-scoring with `REFIT=0` needs the held arrays; the shipped `results/` tables are the ones
+the rows cite.
+
+C08, C09, C10, C11 and C12 move from `quoted` to `regenerated`, each with the source now named
+as `results/all_combinations.csv` and a note saying when and on what evidence it moved. I
+checked the four numbers rather than taking the delivery's summary: 51 rows; accuracy inflation
+positive in all 51, 0.0317 to 0.4870; grouped accuracy 0.4323 to 0.7233, so never reaching the
+published 0.775; exactly one construction at the published balanced-accuracy inflation, 0.2858,
+which is capacity 16-32-64-128 with mean softmax at three epochs. The three cells C12 names
+check out as well: 0.7723 slice-random subject accuracy at two epochs with majority vote,
+0.0317 accuracy inflation at two epochs with mean logits, and the 0.2858 above. The table now
+reads 74 regenerated, 43 quoted, 9 derived, 6 cohort, 1 summary, 2 scope and 8 citation, and
+`README.md` and `docs/pipeline.md` carry those counts.
+
+`docs/claim-table.md` is regenerated from `claim_table.csv` by the same render the delivery
+used: id, where, cohort, outcome, estimate in bold, interval, source, kind, under the same
+eight-line legend. Checked before using it, by regenerating the delivered pair from the
+delivered table and diffing: byte-identical. Only the five rows above differ from the previous
+render.
+
+The paper is the write-up agent's rebuild at its commit c017597. Its construction row for the
+from-scratch CNN arm now ends "grouped cells regenerate; slice-random predictions not retained;
+the 51-construction sweep ships with the reconstruction package in this repository", which is
+true of this tree now that the package ships. The PDF was checked in its text layer: six pages
+on A4, text box x 57.000 to 537.248, Table 1 carrying 0.277 [0.254, 0.303] and 0.285
+[0.255, 0.323], md5 e55a5e6e81e35ca5111742dc9c2c2c94.
+
+`make check` on the committed tree: 143 rows, 0 distinct numeric tokens with no row, every
+file verified against `runs/checksums.sha256`. `make test` passes. Both were re-run on a fresh
+extract of the commit.
