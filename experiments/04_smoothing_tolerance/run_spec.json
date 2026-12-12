@@ -1,0 +1,25 @@
+{
+  "experiment": "04_smoothing_tolerance",
+  "paper": "section 4, from the smoothing question to the end of the section",
+  "claim_rows": "V01-V06, N25, N40, N41",
+  "input": "the Kaggle OASIS-1 JPEG slices extracted to 24^3 volumes in three representations: full, interior and aligned",
+  "input_hash": "runs/provenance records the extract's inputs; the JPEG tree itself is not shipped",
+  "sampling_rule": "all 347 subjects for the resolution work; the 58 matched pairs for the paired tests and the 81-pair Route A panel for the widened replication",
+  "split_construction": "a fixed patient-grouped 5-fold partition; fits and folds are held fixed inside the bootstrap, which resamples pairs",
+  "split_seed": "the fixed partition, not resampled",
+  "fold_population": "5 patient-grouped folds",
+  "model": "logistic readout on the fixed representation, MLP where the paper names it",
+  "init_seed": {
+    "unrecorded": true,
+    "note": "the README records the bootstrap and fold seeds but no model init seed for this run; the fits are deterministic given the fixed partition and representation"
+  },
+  "training_budget": {
+    "unrecorded": true,
+    "note": "the README does not state an epoch or iteration budget for this run"
+  },
+  "aggregation_rule": "transfer is the control-subtracted wrong-label transfer; unseen-person AUROC comes from the fixed out-of-fold predictions",
+  "evaluation_level": "subject level; unseen-person AUC",
+  "metric_definitions": "wrong-label transfer (arm 11 against arm 00), unseen-person AUROC, and the interaction S11 - S10 - S01 + S00 with the A/B asymmetry S10 - S01",
+  "bootstrap_seed": "default_rng(1), 2,000 draws, in boot.py (58 pairs) and route_a.py (81 pairs)",
+  "artefact": "claim_table.csv rows V01-V06, N25, N40, N41"
+}

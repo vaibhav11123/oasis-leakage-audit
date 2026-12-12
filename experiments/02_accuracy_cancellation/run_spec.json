@@ -1,0 +1,28 @@
+{
+  "experiment": "02_accuracy_cancellation",
+  "paper": "section 2, the accuracy cancellation",
+  "claim_rows": "C01-C07, N09-N11",
+  "input": "the delivered prediction exports through 01, and the run package of 11 for the official-release arm",
+  "input_hash": "not held here: 01's runs/provenance records the export hashes and 11's out/checksums.sha256 the run package's",
+  "sampling_rule": "as 01 and as 11",
+  "split_construction": "as 01 and as 11",
+  "split_seed": "20261212 in both",
+  "fold_population": "as 01 and as 11",
+  "model": {
+    "unrecorded": true,
+    "note": "the CNN arm's construction is under review: the choices that define it are being swept and none of them is settled, so this spec does not restate them. The arm's own account in this directory's README records what was run (64x64 input, three convolutional blocks, every fourth slice, no pretraining) and the sweep will decide whether that account is the construction. The linear arm's fields are 01's and are recorded there."
+  },
+  "init_seed": {
+    "unrecorded": true,
+    "note": "the CNN arm's construction is under review: the choices that define it are being swept and none of them is settled, so this spec does not restate them. The arm's own account in this directory's README records what was run (64x64 input, three convolutional blocks, every fourth slice, no pretraining) and the sweep will decide whether that account is the construction. The linear arm's fields are 01's and are recorded there."
+  },
+  "training_budget": {
+    "unrecorded": true,
+    "note": "the CNN arm's construction is under review: the choices that define it are being swept and none of them is settled, so this spec does not restate them. The arm's own account in this directory's README records what was run (64x64 input, three convolutional blocks, every fourth slice, no pretraining) and the sweep will decide whether that account is the construction. The linear arm's fields are 01's and are recorded there."
+  },
+  "aggregation_rule": "as 01 and as 11",
+  "evaluation_level": "subject level; the CNN's image-level cells are quoted and not regenerated",
+  "metric_definitions": "as 01",
+  "bootstrap_seed": "20261212 in both",
+  "artefact": "claim_table.csv rows C01-C07, N09-N11; no file in this directory produces them"
+}

@@ -1,0 +1,22 @@
+{
+  "experiment": "05_magnitude",
+  "paper": "section 4, the failed explanation",
+  "claim_rows": "S01, S02, N23, N24, N38, N39; F01-F10 belong to section 4 but are produced by 12",
+  "input": "wrong_label/out/scores_crossover.csv written by 04, then measures_per_subject.csv written by measures.py",
+  "input_hash": {
+    "unrecorded": true,
+    "note": "the per-subject input carries the diagnosis on every row and is not shipped; its producer and order are recorded in this directory's README"
+  },
+  "sampling_rule": "the 140-subject crossover panel, 70 matched pairs; rule.py applies its rule to all 280 subject-arm observations",
+  "split_construction": "held_out_graded.py permutes the 140 subjects with default_rng(42) and splits 70 and 70 by subject, then swaps the halves; analyse.py fits the two threshold rules on one half and scores the other",
+  "split_seed": "42 for the held-out split; 5 for the permutation tests; 11 for the paired contrasts",
+  "fold_population": "two folds of 70 subjects each, 140 subject-arm rows per fold",
+  "model": "an unregularised two-parameter logistic of flip probability, fitted by BFGS on mean log loss, on the signed similarity difference and separately on the magnitude of the gap",
+  "init_seed": "no initialisation is random: BFGS starts from zeros",
+  "training_budget": "BFGS to convergence, two parameters; no epochs",
+  "aggregation_rule": "per subject: one row per subject-arm, flip defined as a move toward the wrong label",
+  "evaluation_level": "subject level",
+  "metric_definitions": "held-out AUC and Brier per fold; rule accuracy, sensitivity, specificity and the confusion counts for the step rule; permutation p from 2,000 draws",
+  "bootstrap_seed": "0 with 2,000 draws for the magnitude probe; 11 with 2,000 draws for the paired contrasts",
+  "artefact": "claim_table.csv rows S01, S02, N23, N24, N38, N39; held_out_graded.py grades both the signed difference and the magnitude"
+}

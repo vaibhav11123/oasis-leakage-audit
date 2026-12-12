@@ -1,0 +1,19 @@
+{
+  "experiment": "11_official_mlp_rebuild",
+  "paper": "section 2, the official-release arm",
+  "claim_rows": "O06-O13; O01-O05 are the published cells and stay quoted",
+  "input": "the twelve OASIS-1 cross-sectional release discs (raw MPRAGE repeats) and the release clinical workbook",
+  "input_hash": "out/inputs.sha256 records the twelve disc hashes, the workbook, the cohort, the panel and the feature array",
+  "sampling_rule": "205 documented subjects with at least three raw MPRAGE repeats: 793 acquisitions, 178 subjects with four and 27 with three",
+  "split_construction": "make_splits.py rules: five folds, seed 20261212; patient-grouped assigns subjects stratified by class as i % 5, slice-random draws a fold per sample row",
+  "split_seed": "20261212",
+  "fold_population": "5 folds; realised overlap 127 subjects under the naive split, 0 under grouping",
+  "model": "MLPClassifier hidden_layer_sizes (256,), alpha 1e-3, max_iter 800, random_state 1000, on PCA 120 components fitted per fold on training rows only",
+  "init_seed": "MLP random_state 1000, PCA random_state 0",
+  "training_budget": "max_iter 800, one fit per fold",
+  "aggregation_rule": "acquisition probabilities averaged within subject, then cut at 0.5",
+  "evaluation_level": "subject level, with the sample-level accuracy also reported",
+  "metric_definitions": "accuracy; balanced accuracy as the mean of per-class recall over present classes; exact McNemar on paired subject-level correctness; intervals resample subjects",
+  "bootstrap_seed": "20261212, 2,000 draws",
+  "artefact": "claim_table.csv rows O06-O13; out/metrics.json and out/manifest.json; the per-subject prediction exports are withheld and regenerate.sh rebuilds them"
+}

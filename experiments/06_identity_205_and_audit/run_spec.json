@@ -1,0 +1,22 @@
+{
+  "experiment": "06_identity_205_and_audit",
+  "paper": "section 5, the identity paragraph",
+  "claim_rows": "I01-I05, N27, N35, N36",
+  "input": "the twelve OASIS-1 cross-sectional release discs (raw MPRAGE repeats) and the release clinical workbook",
+  "input_hash": "out/inputs.sha256, delivered inside the run folder, records every disc, the workbook and the cohort",
+  "sampling_rule": "205 documented subjects with at least three raw MPRAGE repeats; gallery is one acquisition per person, probe is a different acquisition of the same person",
+  "split_construction": "205-class gallery and probe: no training split for 1-NN; the learned readouts fit on the gallery and are scored on the probe",
+  "split_seed": "derangement seeds 2000 to 2004, one row per seed",
+  "fold_population": "no folds: a 205-class gallery, chance 1/205",
+  "model": "1-NN, nearest centroid, logistic and MLP; PCA random_state 0 and MLP random_state 1000",
+  "init_seed": "MLP random_state 1000, PCA random_state 0, derangement seeds 2000 to 2004; no seed averaging",
+  "training_budget": {
+    "unrecorded": true,
+    "note": "the run's own README_identity-205.md is the authority; no epoch budget is restated here"
+  },
+  "aggregation_rule": "one gallery acquisition against one probe acquisition per person; identification is the top-1 match",
+  "evaluation_level": "subject level",
+  "metric_definitions": "identification counts of people out of 205, with chance 1/205; the audit reports 1-NN retrieval, the single error and component and distance sweeps",
+  "bootstrap_seed": "not applicable: every number is a count of people; the audit uses SVD, percentiles, block means and 1-NN with no resampling",
+  "artefact": "claim_table.csv rows I01-I05, N27, N35, N36; out/inputs.sha256 and out/checksums.sha256 as delivered"
+}

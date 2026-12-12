@@ -37,6 +37,7 @@ Three things to know before reading further.
 | to check a number | `claim_table.csv`, then the experiment README the table below names |
 | to run something without the data | `make check`, `make test`, `make data-status` |
 | to know what you cannot get | `docs/data-availability.md` |
+| to know how an arm was built | `experiments/<dir>/run_spec.json`, then `docs/pipeline.md` |
 | to know what changed in the code | `CHANGES.md` |
 | what was withheld, and why | `docs/withheld.md` |
 | the row-by-row claim check on the delivered exports | `docs/claim-check.md` |
@@ -113,9 +114,10 @@ against the paper's own names for the table, figure or sentence.
 
 ## What `make` does
 
-    make check        the coverage check (every number in the paper has a row) and the
-                      checksum verification (every shipped file matches runs/checksums.sha256).
-                      The build fails on either.
+    make check        the coverage check (every number in the paper has a row), the run-spec
+                      check (every experiment directory carries its construction record with no
+                      empty field), and the checksum verification (every shipped file matches
+                      runs/checksums.sha256). The build fails on any of the three.
     make test         arithmetic on hand-computed rows, no data needed
     make data-status  which experiments have their inputs under the data root, and which do not
     make all          check, test, data-status, then Table 1 and Figure 1 if and only if the

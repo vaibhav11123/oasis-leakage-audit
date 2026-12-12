@@ -1,0 +1,22 @@
+{
+  "experiment": "09_exposure_control",
+  "paper": "section 2, the matched-exposure control",
+  "claim_rows": "E01-E04",
+  "input": "the matched-exposure panel under the exposure data root; the reconstruction's prep.py and build_folds.py write under <root>/exposure/work",
+  "input_hash": {
+    "unrecorded": true,
+    "note": "the inputs, fold arrays, weights and per-fit predictions were not in the archive; FROZEN.md fixes what the reconstruction had to reproduce"
+  },
+  "sampling_rule": "the matched-exposure panel, five subject-level folds stratified by class, each with a fixed 20% evaluation panel",
+  "split_construction": "build_folds.py: five subject-level folds stratified by class with seed 2026, and a fixed 20% evaluation panel per fold with seed 4242",
+  "split_seed": "2026 for the folds, 4242 for the evaluation panel, 1234 for torch, 1000 plus the fold for batch order",
+  "fold_population": "five folds, two arms, three seeds per fold per arm, so 30 fits",
+  "model": "the frozen 16/32/64 convolutional recipe at 64x64 input with batch norm and max pooling",
+  "init_seed": "torch seed 1234 and batch-order seed 1000 plus the fold, identical across arms",
+  "training_budget": "30 fits: five folds, two arms, three seeds; the frozen recipe in FROZEN.md",
+  "aggregation_rule": "paired A-B differences within fold, then seed-averaged",
+  "evaluation_level": "subject level",
+  "metric_definitions": "accuracy and balanced accuracy per fit; paired A-B differences with a subject bootstrap; per-class direction; the fold-seed and same-basin accounting",
+  "bootstrap_seed": "7, 1,000 resamples",
+  "artefact": "claim_table.csv rows E01-E04; the code is a reconstruction and has not been re-run"
+}
