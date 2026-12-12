@@ -354,3 +354,9 @@ where nobody can tell whether they are reading the same document. The committed 
 authoritative and the README says so. `docs/paper.pdf` was already excluded from
 `runs/checksums.sha256` for the same reason; `docs/paper.md` is in the manifest and was
 re-hashed.
+One thing that went wrong while cutting this revision, kept here because it is exactly the
+kind of thing a stranger would hit: the first attempt at this commit rewrote
+`runs/checksums.sha256` while a local `docs/build/paper-rebuilt.pdf` was sitting in the
+tree, so the manifest named a file that is not shipped and `make check` failed on a fresh
+extract with one missing file. The checksum script now skips `docs/build/` outright, and
+`make check` passes on a clean extract of this archive with a local rebuild present.

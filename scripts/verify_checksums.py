@@ -7,8 +7,10 @@ experiments/07_dallas/checksums.sha256) name derived arrays and per-subject file
 are deliberately not shipped; they are provenance, not a checkable manifest, and are
 not read here.
 
-docs/paper.pdf is a build product of `make paper`, so it is not in the manifest:
-regenerating the PDF must not break the check.
+docs/paper.pdf is the reviewed copy that ships, but it is a PDF and is left out of the
+manifest for the same reason as any build product: it is regenerated, not edited. The
+local rebuild `make paper` writes to docs/build/, which is not shipped at all, so a
+rebuild in one clone can never make another clone's check fail.
 
     python3 scripts/verify_checksums.py            # verify; exit 1 on any problem
     python3 scripts/verify_checksums.py --write    # rewrite the manifest
@@ -22,6 +24,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MANIFEST = os.path.join(ROOT, "runs", "checksums.sha256")
 SKIP_DIRS = {".git", "results", "__pycache__"}
 SKIP_FILES = {"checksums.sha256", "paper.pdf"}
+SKIP_PREFIXES = ("docs/build/",)
 
 
 def sha256(path):
@@ -39,7 +42,10 @@ def shipped():
         for name in sorted(files):
             if name in SKIP_FILES or name.endswith(".pyc"):
                 continue
-            out.append(os.path.relpath(os.path.join(base, name), ROOT))
+            rel = os.path.relpath(os.path.join(base, name), ROOT)
+            if rel.startswith(SKIP_PREFIXES):
+                continue
+            out.append(rel)
     return sorted(out)
 
 
