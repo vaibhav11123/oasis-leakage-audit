@@ -1,8 +1,10 @@
-# The five frozen documents, and how to check them
+# The seven frozen documents, and how to check them
 
-Each file here carries one added first line: its sha256, the freeze timestamp, the
-source file name and its status. Everything below that line is byte-identical to the
-frozen original. Check any of them with:
+Each file here carries one added first line. For the five Dallas documents that line
+holds the sha256, the freeze timestamp, the source file name and the status; the two
+documents added on 12 December carry the sha256 only, and their freeze timestamp comes from
+their own Freeze record section, which is quoted in the table below. Everything below the
+first line is byte-identical to the frozen original in every case. Check any of them with:
 
     tail -n +2 pre-registration-dallas-magnitude-2026-12-12.md | sha256sum
 
@@ -17,6 +19,15 @@ compute to.
 | `appendix-b-relabelled-run-spec-2026-12-12.md` | `416cd31d5fc530c0ebbdd06292dcc3077ee8f6036ef7a5abeb1a7b00d1668a8e` | 2026-12-12T06:06:02+05:30 | frozen |
 | `appendix-c-panel-count-correction-2026-12-12.md` | `487a9b62e22c679a398c8cc3613dcd7bb208b06a1caa288ec8316d7b4c9d7042` | 2026-12-12T06:44:24+05:30 | withdrawn-by-appendix-d |
 | `appendix-d-panel-count-retraction-2026-12-12.md` | `48fda1a48c0df29e29cca04ceb59e5d7577442004646f02bda687c27f198c1e6` | 2026-12-12T06:45:29+05:30 | frozen |
+| `pre-registration-adni1-scanner-2026-12-12.md` | `878b88c40dd45ca252f76ef5c397bd188e7af688662b17a126392991738c449b` | 2026-12-12T20:40:05+05:30 | sealed-draft |
+| `pre-registration-cue-swap-2026-12-12.md` | `4d5bb3acf60a73b6ec229ec8d109a8678a4d67713ca095e49fd747cddcacec77` | 2026-12-12T20:40:05+05:30 | sealed-draft |
+
+The two sealed drafts are protocols for tests that have not been registered and have not been
+run: no ADNI access was requested for the scanner arm, no dataset was accessed or panel
+reserved for the cue-swap, and neither has scored anything. Their own Freeze record sections
+say so, and each records that no repository commit or registration is claimed. Their hashes
+were verified the same way as the five above, and their entries were merged into this table
+from the HASHES.md that accompanied them.
 
 `appendix-c-panel-count-correction-2026-12-12.md` is **withdrawn by Appendix D** and
 stays in the directory anyway. That is deliberate. A frozen document that is wrong in a
