@@ -3,31 +3,43 @@
 # The one place the data root is set for make. Every script in this repository
 # reads the same variable, so overriding it here, or in the environment, moves
 # every input and output at once.
-DATA_ROOT ?= $(HOME)/oasis-audit-data
+DATA_ROOT ?= $(if $(OASIS_AUDIT_DATA_ROOT),$(OASIS_AUDIT_DATA_ROOT),$(HOME)/oasis-audit-data)
 export OASIS_AUDIT_DATA_ROOT := $(DATA_ROOT)
 
 PYTHON ?= python3
 SEED   ?= 20261212
 DRAWS  ?= 2000
-OUT    ?= results
+OUT    ?= $(DATA_ROOT)/results
+CLINICAL := $(DATA_ROOT)/oasis_release/oasis_cross-sectional.csv
+CLINICAL_SHA256 := 2091ee6b8edc0fe2b6d507794cc0e90f0a0b318da497f58a1d357f54a8a9720d
+CLINICAL_URL := https://raw.githubusercontent.com/jddunn/dementia-progression-analysis/master/oasis_cross-sectional.csv
 
 PRED_SUBJECT ?= $(DATA_ROOT)/predictions/subject_predictions.csv
 PRED_SLICES  ?= $(DATA_ROOT)/predictions/subject_from_slices.csv
 SLICES       ?= $(DATA_ROOT)/predictions/slice_predictions.csv
 
-.PHONY: manifest splits position slices all check test data-status reproduce table figure paper checksums clean
+.PHONY: manifest splits position slices all check test data-status clinical-mirror metadata-check reproduce table figure paper checksums clean
 
-# Honest about what it can regenerate without the data. The checks always run;
-# the table and the figure are built if and only if the prediction exports are
-# there, and the build says which of the two happened.
-all: check test data-status
-	@if [ -f "$(PRED_SUBJECT)" ] && [ -f "$(PRED_SLICES)" ] && [ -f "$(SLICES)" ]; then \
-	  echo "== prediction exports found under $(DATA_ROOT): building Table 1 and Figure 1"; \
-	  $(MAKE) table figure; \
-	else \
-	  echo "== no prediction exports under $(DATA_ROOT): Table 1 and Figure 1 are not built."; \
-	  echo "   Everything that does not need them has run. See docs/data-availability.md."; \
+# Run the guide's public-only checks, and report what still needs local inputs.
+all: check test paper metadata-check
+	@$(MAKE) --no-print-directory data-status
+	@printf '%s\n' 'Completed: checks, metric tests, regenerated PDFs, public-mirror metadata arithmetic.' \
+	  'Not run automatically: manifest/splits (Kaggle archive), tables/positions (prediction exports),' \
+	  'feature-based reconstructions (derived arrays), and training (image/clinical inputs and optional dependencies).' \
+	  'See REPRODUCE.md for input routes, hashes and runnable commands.'
+
+clinical-mirror:
+	@mkdir -p "$(dir $(CLINICAL))"
+	@if [ ! -f "$(CLINICAL)" ]; then \
+	  tmp=$$(mktemp "$(CLINICAL).XXXXXX") && trap 'rm -f "$$tmp"' EXIT && \
+	  curl --fail --silent --show-error --location -o "$$tmp" "$(CLINICAL_URL)" && \
+	  printf '%s  %s\n' "$(CLINICAL_SHA256)" "$$tmp" | sha256sum -c - && \
+	  mv "$$tmp" "$(CLINICAL)"; \
 	fi
+	@printf '%s  %s\n' "$(CLINICAL_SHA256)" "$(CLINICAL)" | sha256sum -c -
+
+metadata-check: clinical-mirror
+	$(PYTHON) experiments/21_reconstructions/recon_metadata_channel.py --clinical "$(CLINICAL)"
 
 # Fails the build on any check. Both write-ups are coverage-checked, and the
 # census row the paper and the short paper both quote is checked by name, because
@@ -52,20 +64,20 @@ data-status:
 # The whole 01 pipeline, with the claim check against claim_table.csv.
 reproduce:
 	$(PYTHON) experiments/01_four_cells/reproduce.py \
-	  --predictions $(PRED_SUBJECT),$(PRED_SLICES) \
-	  --slices $(SLICES) --out $(OUT) --seed $(SEED) --draws $(DRAWS) --check-claims
+	  --predictions "$(PRED_SUBJECT),$(PRED_SLICES)" \
+	  --slices "$(SLICES)" --out "$(OUT)" --seed $(SEED) --draws $(DRAWS) --check-claims
 
 table:
-	@mkdir -p $(OUT)
+	@mkdir -p "$(OUT)"
 	$(PYTHON) experiments/01_four_cells/make_main_table.py \
-	  --predictions $(PRED_SUBJECT) --predictions $(PRED_SLICES) \
-	  --slices $(SLICES) --out $(OUT) --seed $(SEED) --draws $(DRAWS)
+	  --predictions "$(PRED_SUBJECT)" --predictions "$(PRED_SLICES)" \
+	  --slices "$(SLICES)" --out "$(OUT)" --seed $(SEED) --draws $(DRAWS)
 
 figure:
-	@mkdir -p $(OUT)
+	@mkdir -p "$(OUT)"
 	$(PYTHON) experiments/01_four_cells/make_main_figure.py \
-	  --predictions $(PRED_SUBJECT) --predictions $(PRED_SLICES) \
-	  --out $(OUT) --seed $(SEED) --draws $(DRAWS)
+	  --predictions "$(PRED_SUBJECT)" --predictions "$(PRED_SLICES)" \
+	  --out "$(OUT)" --seed $(SEED) --draws $(DRAWS)
 
 # The papers as PDFs, from the same markdown the coverage check reads.
 #
@@ -77,17 +89,17 @@ paper: docs/build/writeup-rebuilt.pdf docs/build/writeup-short-rebuilt.pdf
 
 docs/build/writeup-rebuilt.pdf: docs/writeup.md docs/build.py docs/style.css
 	@mkdir -p docs/build
-	cd docs && python3 build.py writeup.md && \
-	  wkhtmltopdf --enable-local-file-access -q -s A4 -T 16 -B 16 -L 20 -R 20 \
-	    writeup.html ../docs/build/writeup-rebuilt.pdf
-	@rm -f docs/writeup.html
+	cp docs/style.css docs/build/style.css
+	$(PYTHON) docs/build.py docs/writeup.md docs/build/writeup.html
+	wkhtmltopdf --enable-local-file-access -q -s A4 -T 16 -B 16 -L 20 -R 20 \
+	    docs/build/writeup.html "$@"
 
 docs/build/writeup-short-rebuilt.pdf: docs/writeup-short.md docs/build.py docs/style.css
 	@mkdir -p docs/build
-	cd docs && python3 build.py writeup-short.md && \
-	  wkhtmltopdf --enable-local-file-access -q -s A4 -T 16 -B 16 -L 20 -R 20 \
-	    writeup-short.html ../docs/build/writeup-short-rebuilt.pdf
-	@rm -f docs/writeup-short.html
+	cp docs/style.css docs/build/style.css
+	$(PYTHON) docs/build.py docs/writeup-short.md docs/build/writeup-short.html
+	wkhtmltopdf --enable-local-file-access -q -s A4 -T 16 -B 16 -L 20 -R 20 \
+	    docs/build/writeup-short.html "$@"
 
 manifest:
 	OASIS_ZIP="$(DATA_ROOT)/imagesoasis.zip" $(PYTHON) scripts/manifest_from_zip.py
@@ -96,14 +108,17 @@ splits:
 	$(PYTHON) scripts/make_splits.py --manifest "$(DATA_ROOT)/images.csv" --out "$(DATA_ROOT)/splits" --seed $(SEED)
 
 slices:
-	$(PYTHON) scripts/aggregate_slices.py --slices "$(SLICES)" --model linear-16x16 --provenance-out runs/provenance/slice_aggregation.json
+	$(PYTHON) scripts/aggregate_slices.py --slices "$(SLICES)" --model linear-16x16 \
+	  --out-subject "$(DATA_ROOT)/derived/predictions/subject_from_slices.csv" \
+	  --out-slices "$(DATA_ROOT)/derived/predictions/slice_predictions.csv" \
+	  --provenance-out "$(DATA_ROOT)/derived/slice_aggregation.json"
 
 position:
-	$(PYTHON) scripts/slice_position.py --predictions "$(SLICES)"
+	$(PYTHON) scripts/slice_position.py --predictions "$(SLICES)" --out-dir "$(DATA_ROOT)"
 
 # Rewrite runs/checksums.sha256 after any change to a shipped file.
 checksums:
 	$(PYTHON) scripts/verify_checksums.py --write
 
 clean:
-	rm -rf $(OUT) docs/build
+	rm -rf docs/build

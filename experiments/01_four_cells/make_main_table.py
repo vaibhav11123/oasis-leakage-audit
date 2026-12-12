@@ -33,7 +33,7 @@ def load(paths) -> pd.DataFrame:
         path = Path(p)
         if not path.exists():
             sys.exit(f"missing input: {path}\n"
-                     "See data/README.md; the predictions are not shipped with this "
+                     "See REPRODUCE.md, step 2; the predictions are not shipped with this "
                      "repository.")
         df = pd.read_csv(path)
         missing = [c for c in REQUIRED if c not in df.columns]

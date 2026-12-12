@@ -1,9 +1,49 @@
 # OASIS-1 slice leakage: an audit, a cancellation, and a wrong label
 
-The code behind every number in `docs/writeup.md`. Nine agents wrote it in one night;
-this tree puts it in one place, normalises the one thing that could not travel (each
-run's hardcoded data root), and labels every script with the table, figure or sentence
-it produced.
+This repository holds the OASIS-1 slice-leakage audit, the code we can share, and a map of which results are reproduced, reconstructed, gated or missing their scripts.
+
+From a fresh checkout, follow [REPRODUCE.md](REPRODUCE.md) to install the dependencies, then run the checks, PDF builds and public-mirror metadata check:
+
+```sh
+make all
+```
+
+## AI use
+
+An AI assistant was used throughout: to run experiments, to write and refactor code, and to
+draft prose. Three cases where it was wrong, and how each was caught.
+
+First, it reported a result as holding that did not. A similarity test gave 0.931 on 58 matched
+pairs, and the assistant reported that similarity explains part of the model's behaviour. A
+held-out split-half check, run afterwards, put both readouts at chance, 30 of 58 and 26 of 58,
+because the original panel had each subject's own scans inside the training set that scored them.
+
+Second, it stated that accuracy goes blind while the leak persists. On the arm where that can be
+tested, the linear arm, accuracy moves ten points between the two splits, so the claim is false
+there; the arm it is about, the CNN, has no per-slice predictions anywhere in the census, so it
+cannot be tested at all. The section now says both.
+
+Third, it predicted that gradient-based attribution would recover which training scan drives a
+prediction. It did not: TracIn 0.474 and linear influence 0.517 on the near-duplicate panel, 0.500
+and 0.440 on the distinct-donor panel. Only the representer recovered it, at 0.931, and only on
+the distinct-donor panel.
+
+In each case the correction came from a check specified before the result was seen. Which of those
+checks have code in this repository, and which do not, is stated row by row in
+`RESULTS_TO_CODE.md`. The full record of what was withdrawn, and why, is in the claim table and in
+that results map.
+
+Three prediction exports are needed for Table 1, Figure 1 and the original slice analysis. None ships; the input table in [REPRODUCE.md](REPRODUCE.md) records the names, digests and access limits.
+
+If you have your own split and want to know whether it is leaking before you train
+anything, `docs/check-split.md` is the check the audit recommends: label-free, no model,
+and it exits non-zero when the split puts the same person or acquisition on both sides.
+
+## Where the AI-use requirement is answered
+
+| her item | where it is answered | note |
+| --- | --- | --- |
+| the AI-use note | the AI use section above, and section 6 of the record | names three cases where the tool was wrong and the checks that caught each |
 
 ## What the paper found
 
@@ -69,6 +109,7 @@ delivered material stops.
 | --- | --- |
 | the argument | `docs/writeup.md`, and `docs/writeup.pdf`, the built copy of it; the short version is `docs/writeup-short.md` and `docs/writeup-short.pdf` |
 | to check a number | `claims/claim_table.csv`, then the experiment README the table below names |
+| checking your own split before trusting a score | `docs/check-split.md`, and `scripts/check_split.py` | the remedy the audit recommends: label-free, no model, exit status gates a build |
 | to run something without the data | `make check`, `make test`, `make data-status` |
 | to know what you cannot get | `docs/data-availability.md` |
 | to know which cells regenerate, per arm | `docs/withheld.md`, the last section |
@@ -171,22 +212,13 @@ against the paper's own names for the table, figure or sentence.
                       file matches runs/checksums.sha256). The build fails on any of the four.
     make test         arithmetic on hand-computed rows, no data needed
     make data-status  which experiments have their inputs under the data root, and which do not
-    make all          check, test, data-status, then Table 1 and Figure 1 if and only if the
-                      prediction exports are present. It says what it did not build and why
-                      instead of failing or pretending.
+    make all          checks, tests, rebuilt PDFs and the hash-verified public-mirror
+                      metadata check; prints what it skipped and why
     make reproduce    the full 01 pipeline with the claim check against claim_table.csv
     make paper        rebuild the paper from docs/writeup.md into docs/build/. It is not
                       what ships: see the note under this list.
 
-The paper's PDF is built from the markdown rather than edited beside it: `cd docs &&
-python3 build.py && wkhtmltopdf --enable-local-file-access -q -s A4 -T 16 -B 16 -L 20
--R 20 writeup.html writeup.pdf`. The markdown is the source of truth and every number
-in it has a row in the claim table; the PDF is what the paper is read from, and
-rebuilding it from `docs/writeup.md` reproduces its text exactly. `make paper` runs the
-same build into `docs/build/` and leaves the committed file alone, so running make can
-never change the document a reader compares against. If the two ever disagree, the
-markdown is what the paper says and the PDF is the thing to rebuild; a PDF newer than its
-markdown means the markdown is stale, not the PDF.
+`make paper` builds both PDFs from their Markdown under ignored `docs/build/`. It does not overwrite the checked-in PDFs. Follow [REPRODUCE.md](REPRODUCE.md) for system dependencies and inputs.
 
 Every row of `claims/claim_table.csv` also carries a `provenance` column naming where its
 artefact lives: a path in this repository, a run package listed in
@@ -196,10 +228,6 @@ if a path does not resolve or an archive is not listed, and prints every unverif
 so the count cannot grow quietly. `docs/spec-provenance.md` is the spec. What it proves
 is that a named path exists, and nothing about whether the numbers in the row came from
 it.
-
-`make all` on a fresh clone with no data will pass `check`, pass `test`, print the
-status table, and stop there with a message. That is the honest result: most of this
-paper needs images that cannot be redistributed.
 
 ## What is not here, and why
 

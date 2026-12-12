@@ -43,6 +43,8 @@ def main() -> None:
     args = ap.parse_args()
 
     path = Path(args.slices)
+    if not path.is_file():
+        sys.exit(f"missing input: {path}; see REPRODUCE.md, step 2")
     df = pd.read_csv(path)
     # Two schemas reach this script: the delivered Kaggle export (partition, subject,
     # true_label, pred_label) and this repository's own canonical slice file (split,

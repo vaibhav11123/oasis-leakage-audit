@@ -2024,3 +2024,19 @@ Added seven separately labelled Kaggle notebook reconstructions and their
 aggregate outputs. Removed the clinical cohort identifier list from its
 JSON and writer; cohort size and reported aggregates are unchanged. The
 map distinguishes this batch from exact reproduction of the original arms.
+
+## Fresh-checkout reproduction commands
+
+Aligned the guide and Makefile on one data root. Kept derived outputs out of
+the recorded inputs and routed PDF builds to the ignored build directory.
+The default environment pins Pillow and does not install optional PyTorch.
+`make all` runs checks, tests, PDF builds and the public-mirror metadata
+arithmetic check; the mirror is verified before use. The guide lists exact
+digests, input access limits and commands for the notebook reconstructions.
+
+Added the label-free split check, its guide, and section 9 of the record.
+Recovered the JPEG-to-258-feature and label builders, kept their computation
+and row ordering, parameterized paths and made alignment failures fatal.
+Imported the delivered metric battery (source SHA-256
+`84df2a68c6a3609240251d8b1a445c17e92d4f5971b726ce80c5f5b608b32122`),
+changing its input path to the documented predictions directory.

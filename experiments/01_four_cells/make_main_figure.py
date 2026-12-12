@@ -57,7 +57,7 @@ def main() -> None:
     for pth in paths:
         path = Path(pth)
         if not path.exists():
-            sys.exit(f"missing input: {path}\nSee data/README.md; the predictions are "
+            sys.exit(f"missing input: {path}\nSee REPRODUCE.md, step 2; the predictions are "
                      "not shipped.")
         frames.append(pd.read_csv(path))
     df = pd.concat(frames, ignore_index=True)
