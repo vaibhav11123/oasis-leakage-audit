@@ -35,6 +35,26 @@ from s3.amazonaws.com/openneuro.org (CC0, no account). `manifest_sessions.csv` i
 because it is the scanner table the results are read against. No images or derived
 arrays are shipped.
 
+## Verified from a fresh clone, 2026-12-12
+
+This is the one experiment in the repository that runs end to end without asking anyone
+for access, so it is the one the smoke test uses. From a fresh `git clone` of this
+repository, with `OASIS_AUDIT_DATA_ROOT` pointing at an empty directory:
+
+| stage | wall clock | result |
+| --- | --- | --- |
+| download 165 T1w volumes and sidecars (1.5 GB, public S3) | 34 s | 165 of 165 |
+| `scripts/extract.py` | 32 s | 165 feature files |
+| `scripts/register3.py` | 163 s | 165 of 165 registered, template from 20 reference volumes |
+| `scripts/analysis.py` | 35 s | `results.json`, `predictions.csv`, `predictions_repeats.csv` |
+
+The numbers that came out match this run's own README to the digit: the paired
+cross-scanner arm at 0.500 [0.381, 0.607], the drop at +0.189 [0.011, 0.352], the
+shuffled-label control at 0.044 and the derangement at 0.033 against chance 0.050, and
+the discriminative readouts at 0.90 / 0.92 logistic and 0.90 / 0.90 MLP against chance
+0.10. That is a reproduction of the run's published table from the public dataset, not a
+new result.
+
 ## Running it
 
     OASIS_AUDIT_DATA_ROOT=/path/to/root bash experiments/08_onharmony/regenerate.sh
