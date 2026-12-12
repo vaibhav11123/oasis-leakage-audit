@@ -702,3 +702,22 @@ rows stay `quoted` until the claim-table revision moves them, because committing
 `regenerated` claim before the table says so would put the page ahead of the artefact it
 describes. The next commit flips it with the table.
 
+## 30. The Dallas rows move to regenerated
+
+The table revision arrived and is committed with the withheld-page flip that was being held:
+129 rows, 57 regenerated, 54 quoted, 9 derived, 6 cohort, 1 summary, 1 scope, 1 citation. The
+eighteen rows that moved are D02 to D12, D14 to D18, D20 and D21. D01 stays `cohort`, D13
+`scope`, D19 `citation`, and D22 and D23, the OASIS intensity rows, did not move.
+
+Two checks before committing, because the notes carry facts about this tree rather than about
+the write-up agent's copy:
+
+- Every path the Dallas notes cite was resolved inside `experiments/13_dallas_rerun/`. All of
+  them exist in the committed run folder; none was missing.
+- The notes open with the regeneration check, and the run folder supports it line for line:
+  `regeneration_check.txt` reads 31 OK and no failure, and `inputs/inputs_sha256.txt` pins 660
+  volumes.
+
+`docs/withheld.md` now reads "Dallas. Regenerated" with the eighteen row ids named, and
+`docs/pipeline.md`'s counts move with the table, from 39 and 72 to 57 and 54.
+
