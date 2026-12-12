@@ -39,17 +39,63 @@ with the hash each one had in the delivered package. It is a record, not a check
 The two per-slice exports and the arrays are named there, and the package's own
 `checksums.sha256` names them too, because it was written before the subset was assembled.
 
-## regenerate.sh has not been run here
+## regenerate.sh, run end to end
 
-The script rebuilds every table in `results/` from the public Kaggle export and refuses any
-file whose sha256 is not `441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1c3ecec5c9b3d0`.
-It has not been executed in this repository. There is no 1.3 GB export in the environment that
-assembled the tree, and Kaggle's download endpoint refuses anonymous requests from it. The
-script is the run owner's and was tested from an empty directory in the full package; the copy
-here differs only by dropping `manifest/` and the one line in `regenerate.sh` that referenced
-it. Fits are not re-run by default: the script re-scores every table from the per-fit arrays
-and diffs the result against `results/all_combinations.csv`, and `REFIT=1` also re-runs the
-165 fits. Re-scoring needs the archive, because the arrays are held there.
+The script has been run from an empty directory against the verified export, with `REFIT`
+unset so the default re-scoring path ran:
+
+    OASIS_ZIP=/downloads/imagesoasis.zip ./regenerate.sh /tmp/regen-sweep
+
+What it printed, quoted from its own output rather than summarised:
+
+```
+== input: /downloads/imagesoasis.zip
+-rw-r--r-- 1 sandbox sandbox 1322017985 Dec 12 14:33 /downloads/imagesoasis.zip
+   sha256 ok, 1,322,017,985 bytes expected
+== fresh directory: /tmp/regen-sweep
+== rebuild the derived arrays from the zip
+{"slices": 86437, "subjects": 347, "class_slices": [67222, 13725, 5002, 488], "class_subjects": [266, 58, 21, 2], "series": 1417}
+decode complete: 22672 images in 19s total; mean 41.86 std 42.05
+== compare against the shipped tables
+rows 51; subject-level max abs difference 0.00e+00 over 4 columns
+slice-level max abs difference 3.00e-04 over 4 columns (float16 exports, tolerance 1e-3)
+PASS: tables reproduce
+real	1m0.085s
+user	0m57.889s
+sys	0m0.974s
+```
+
+What a reader diffing the tables will see, stated so the diff does not have to be read as
+drift:
+
+- Subject level: 0 of the 204 printed values differ.
+- Slice level: 63 of the 204 printed values differ, none by more than 3.00e-04, which is the
+  tolerance the run reports. The shipped slice cells come from float16 exports.
+- One per-class predicted count differs by one subject, at population `sample`, seed 7, three
+  epochs, capacity 16-32-64, majority vote: `very_mild` 63 becomes 64 and `mild` 26 becomes 25,
+  with accuracy identical at 0.8703. That is a float16 rounding flip between two adjacent
+  classes that leaves the subject right. The script's own comparison covers the four numeric
+  columns per level and not the count dicts, which is why it reports a clean subject level.
+- `results/run1_cells.json`: eleven fields differ between the shipped file and the regenerated
+  one. Nine are the `.npz` input hashes, which change because `np.savez_compressed` writes a
+  fresh archive each time. The other two are the export hashes, explained next.
+
+The two export hashes are not drift and the fields identify the files the regenerating run
+wrote, not the shipped copies. `slice_export_sha256` hashes a gzip file that pandas writes, and
+its header carries the write time, so the bytes change on every run even when the rows do not:
+two runs gave `e8f0b95c` and then `3f20d8f9` for that reason alone. Its decompressed content is
+6,596,803 bytes against 6,596,800 shipped, because the rows come from float16 arrays restored
+to float32 and formatted at six decimals. `subject_export_sha256` hashes an uncompressed CSV,
+so it is stable across runs and both runs printed `c1569b30`; it differs from the shipped
+`236a2000` only because the probabilities are the float16 copies restored to float32 at six
+decimals rather than the run owner's original float32 arrays. The shipped exports are still
+`7a4eb1e4` and `236a2000`, exactly as the section above says.
+
+`REFIT=1` is not feasible in this environment, and this is the record of that rather than an
+excuse: there is no torch installed, the machine is 1 vCPU with about 2 GB of RAM, the 165 fits
+take about four hours on one CPU, and the sandbox terminates a process when the shell call that
+started it returns. `REFIT=0`, the path that re-scores every table from the held arrays and
+diffs the result against `results/all_combinations.csv`, is demonstrated above.
 
 ## Where the paper names it
 
