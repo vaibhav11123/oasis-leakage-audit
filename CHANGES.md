@@ -1893,3 +1893,27 @@ that owns those pointers. And `path:claim_table.csv` is used by nine rows, not t
 N22, N29, N31, N33, O13 and N42. `scripts/check_provenance.py` resolves a path value against the
 repository root, so all nine resolve to the table at the root, and the census row is not a special
 case; `make check` prints that every provenance form resolves.
+
+## 59. Two sealed protocol drafts, and the two things a reader needs to know about them
+
+`docs/pre-registration/` gains the ADNI1 scanner-penalty protocol and the cue-swap protocol,
+both sealed at 20:40:05 IST on 12 December 2026, with their entries merged into `HASHES.md`
+rather than replacing it. Both were checked against the convention before they were committed:
+each carries its body's sha256 on the first line, `tail -n +2` recomputes to the same value, and
+both values match the HASHES.md entries that came with them. The bodies are sealed and were not
+touched, here or anywhere else.
+
+Two things a reader needs. These are sealed protocol drafts: neither is registered, neither has
+run, no ADNI access was requested for the scanner arm, no dataset was accessed and no panel
+reserved for the cue-swap, and nothing has been scored. And the PIN pose test is not its own arm:
+it sits inside the cue-swap document as an independent check, using the same baseline gallery
+against neutral repositioning and an instructed 10-degree tilt, with the ordinary repeat as the
+noise check.
+
+Two deviations from the Dallas convention, recorded rather than fixed, because the bodies are
+hashed and an edit would break the seal. Their first line carries the sha256 and nothing else: no
+freeze timestamp, no source filename, no status, and none of the self-check instruction the five
+Dallas documents carry, so their freeze time comes from their own Freeze record section and is
+quoted in `HASHES.md` from there. And where the Dallas document says "the user's call" these two
+say "Vaibhav's call"; if this tree is ever shared outside its author's hands that difference is
+worth a re-seal rather than an edit.

@@ -1,6 +1,6 @@
 # Pre-registration
 
-Five frozen documents, the checker that reproduces their arithmetic, and the hashes that
+Seven frozen documents, the checker that reproduces their arithmetic, and the hashes that
 tie the two together.
 
 | file | what it is |
@@ -10,9 +10,15 @@ tie the two together.
 | `appendix-b-relabelled-run-spec-2026-12-12.md` | the relabelled run's specification |
 | `appendix-c-panel-count-correction-2026-12-12.md` | a panel-count correction, **withdrawn by Appendix D**, kept as evidence |
 | `appendix-d-panel-count-retraction-2026-12-12.md` | the retraction of Appendix C |
+| `pre-registration-adni1-scanner-2026-12-12.md` | the ADNI1 scanner-penalty protocol: sealed draft, not registered, no ADNI access requested |
+| `pre-registration-cue-swap-2026-12-12.md` | the cue-swap protocol, with the PIN pose test as an independent check inside it: sealed draft, not registered, nothing scored |
 | `check_preregistration_numbers.py` | reproduces the counts and the arithmetic; produces no number in the paper |
 | `README_checker.md` | the checker's own README, as delivered |
 | `HASHES.md` | the five hashes, the check command, and why a Google Docs export will not match |
+
+The two sealed drafts are newer than the rest and were written to this convention rather than
+delivered with it: their first line carries the body's sha256 and nothing else, and the freeze
+timestamp is in their own Freeze record. They are protocols for tests that have not run.
 
 ## Read them as the state of the record, not as the current result
 
