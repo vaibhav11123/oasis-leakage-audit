@@ -183,7 +183,9 @@ python3 build.py && wkhtmltopdf --enable-local-file-access -q -s A4 -T 16 -B 16 
 in it has a row in the claim table; the PDF is what the paper is read from, and
 rebuilding it from `docs/writeup.md` reproduces its text exactly. `make paper` runs the
 same build into `docs/build/` and leaves the committed file alone, so running make can
-never change the document a reader compares against.
+never change the document a reader compares against. If the two ever disagree, the
+markdown is what the paper says and the PDF is the thing to rebuild; a PDF newer than its
+markdown means the markdown is stale, not the PDF.
 
 Every row of `claim_table.csv` also carries a `provenance` column naming where its
 artefact lives: a path in this repository, a run package listed in

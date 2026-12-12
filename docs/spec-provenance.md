@@ -49,17 +49,27 @@ stops the build rather than being noticed later by someone drawing a chart.
     	python3 scripts/check_coverage.py
     	python3 scripts/check_provenance.py
 
-## Current state, in my tree at the commit this ships with
+## Current state
 
-151 rows: 31 `path:`, 67 `archive:`, 52 `unverified:`, 1 `unsupported`. The one unsupported
-row is N24, the two covariate-rule accuracies that nothing computes.
+At the commit this spec shipped with, the tree had 151 rows: 31 `path:`, 67 `archive:`, 52
+`unverified:`, 1 `unsupported`. The one unsupported row is N24, the two covariate-rule
+accuracies that nothing computes.
+
+The repository has since moved that split, and this paragraph is the one to trust: 152 rows, 38
+`path:`, 69 `archive:`, 44 `unverified:`, 1 `unsupported`, counting the census row N42 with the
+rest. The three rows this spec named as
+upgradeable are upgraded, N23, S01 and S02, to `experiments/05_magnitude/rule.py` and
+`held_out_graded.py`. Five rows left `unverified:` in the batch that checked their packages
+against this tree: C13 to a shipped archive, N14, N21 and N28 to the run specs that carry their
+counts, and T04 to the table2 archive. `make check` prints the live split, so a reader who wants
+the current numbers can run it rather than trust this paragraph.
 
 Rows marked `unverified:` that the tree can upgrade to `path:` once the checker runs against
 it, because the script does ship there: N23 (`experiments/05_magnitude/rule.py`), S01 and S02
 (`experiments/05_magnitude/held_out_graded.py`). I left them unverified because they do not
 exist in my tree and a path I cannot test is a path I will not write.
 
-The 52 unverified rows are the other agents' runs: the CNN cancellation arm, the identity
+The `unverified:` rows are the other agents' runs: the CNN cancellation arm, the identity
 cross-session run, the crossover and widened-panel mechanism runs, the donor arm, the
 readout comparison, the embedding dump and the four cited publications. If any of those
 packages lands in the tree, its rows move to `archive:` and its name goes into
