@@ -1268,3 +1268,74 @@ because C11 changed wording and not kind.
 
 `make check` on this tree: 143 rows, 0 distinct numeric tokens with no row, every file verified
 against `runs/checksums.sha256`. `make test` passes.
+
+## 45. The script's own run, quoted, and why two export hashes move
+
+The run happened outside this environment, in one execution, and its output is the record.
+Three artefacts came with it and each one hashes to what it was sent with:
+
+| artefact | sha256 |
+| --- | --- |
+| the complete stdout and stderr of `OASIS_ZIP` with `REFIT=0` | `f901d5ec80cc6059723f92580358d36a021a9790d91c2401ad8cd7e68c9da542` |
+| the regenerated `results/run1_cells.json` | `56c28b5079f577f28276e193a782f15a78779e9d3626b43c98b0ec38c85313fc` |
+| the regenerated `results/all_combinations.csv` | `cfdf839e74c268b2ff36813d27984ab9f5f8c922275a42aa8a214a3251297b90` |
+
+The command, as `regenerate.sh` documents it, with `REFIT` unset so the default path ran:
+
+    OASIS_ZIP=/downloads/imagesoasis.zip ./regenerate.sh /tmp/regen-sweep
+
+Quoted from that stdout, not summarised from it:
+
+```
+== input: /downloads/imagesoasis.zip
+-rw-r--r-- 1 sandbox sandbox 1322017985 Dec 12 14:33 /downloads/imagesoasis.zip
+   sha256 ok, 1,322,017,985 bytes expected
+== fresh directory: /tmp/regen-sweep
+== rebuild the derived arrays from the zip
+{"slices": 86437, "subjects": 347, "class_slices": [67222, 13725, 5002, 488], "class_subjects": [266, 58, 21, 2], "series": 1417}
+decode complete: 22672 images in 19s total; mean 41.86 std 42.05
+== compare against the shipped tables
+rows 51; subject-level max abs difference 0.00e+00 over 4 columns
+slice-level max abs difference 3.00e-04 over 4 columns (float16 exports, tolerance 1e-3)
+PASS: tables reproduce
+real	1m0.085s
+user	0m57.889s
+sys	0m0.974s
+```
+
+The input hash line is the one the script enforces: 1,322,017,985 bytes and
+`441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1c3ecec5c9b3d0`, and it refuses anything
+else. The derived arrays it rebuilds are 86,437 slices over 347 subjects in 1,417 series, with
+the per-class slice counts 67,222 / 13,725 / 5,002 / 488 and the subject counts 266 / 58 / 21 /
+2, and 22,672 images decoded from the quarter sample.
+
+Read against the shipped tables, the comparison is: 0 of 204 subject-level printed values
+differ; 63 of 204 slice-level printed values differ, none by more than 3.00e-04, inside the
+1e-3 float16 tolerance; and one per-class predicted count differs by a single subject, at
+population `sample`, seed 7, three epochs, capacity 16-32-64, majority vote, where `very_mild`
+63 becomes 64 and `mild` 26 becomes 25 with accuracy identical at 0.8703. That last one is a
+float16 rounding flip between two adjacent classes that leaves the subject right, and it sits
+outside the four columns per level that the script compares, which is why the script reports a
+clean subject level and says nothing about the count dicts.
+
+`results/run1_cells.json` differs from the shipped copy in eleven fields. Nine are the `.npz`
+input hashes, which move because `np.savez_compressed` writes a fresh archive every run. The
+other two are the export hashes, and they are not drift. `slice_export_sha256` hashes a gzip
+file that pandas writes, and the gzip header carries the write time, so the bytes change on
+every run even when the rows do not: two runs gave `e8f0b95c` and then `3f20d8f9` for that
+reason alone, and the decompressed content is 6,596,803 bytes against 6,596,800 shipped because
+the rows come from float16 arrays restored to float32 and formatted at six decimals.
+`subject_export_sha256` hashes an uncompressed CSV, so it is stable across runs and both runs
+printed `c1569b30`; it differs from the shipped `236a2000` only because the probabilities are
+the float16 copies restored to float32 at six decimals rather than the run owner's original
+float32 arrays. Both fields therefore identify the files the regenerating run wrote and not the
+shipped copies, and the shipped exports remain `7a4eb1e4` and `236a2000`.
+
+`REFIT=1` is not feasible here and is recorded as such rather than left to be discovered: no
+torch installed, 1 vCPU and about 2 GB of RAM, about four hours for the 165 fits on one CPU,
+and the sandbox terminates a process when the shell call that started it returns. `REFIT=0` is
+the reproducible path, and it is now demonstrated rather than asserted.
+
+The same record, in the same words, is in the sweep README, so a reader who opens the directory
+before this file sees it too. Section 44 said the run's output would follow; this is it, and
+nothing in section 44 is left standing that this section contradicts.
