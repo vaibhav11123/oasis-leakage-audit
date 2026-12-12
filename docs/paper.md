@@ -206,16 +206,15 @@ Whether the cue can be weakened without destroying the representation depends on
 you smooth. On the full-frame
 representation the logistic readout starts at 0.946 control-subtracted transfer, and at
 sigma 8 it falls to 0.411 while unseen-person AUC moves from 0.834 to 0.830. The
-endpoint is 0.411, not the 0.343 an earlier draft carried: a search of every delivered file finds that
-number only inside an unrelated interval, so 0.411 is the value with a record behind it
-and the one used here. That is not a free repair; the thresholds are record entries SM-02 and SM-03, dated 12
+endpoint is 0.411, not the 0.343 an earlier draft carried, which a search of every delivered file
+finds only inside an unrelated interval. That is not a free repair; the thresholds are record entries SM-02 and SM-03, dated 12
 December. At sigma 4 the AUROC
 cost is detected, minus 0.064 and minus 0.066 with intervals excluding zero, so moderate
 smoothing trades utility for the cue. At sigma 6 transfer falls by 0.336 and 0.446 with
 intervals clearing the 0.20 bar, while the AUROC drop is bounded rather than absent:
 the point estimates, minus 0.02 and minus 0.00, sit inside the tolerance, and the
-equivalence test fails on interval width rather than on the estimate, upper bounds plus
-0.026 and plus 0.060 against a 0.02 tolerance that 58 pairs cannot resolve. So heavy smoothing
+equivalence test fails on interval width, upper bounds plus 0.026 and plus 0.060 against a 0.02
+tolerance 58 pairs cannot resolve. Heavy smoothing
 removes most of the cue with an AUROC cost not detectable here: a bounded absence within
 about 0.06, not a demonstration that the cost is zero.
 
@@ -345,32 +344,6 @@ network, and I have not tested one.
 fitting the threshold on out-of-fold predictions from the same subjects. The argmax
 metrics and the McNemar are unaffected; no sensitivity figure is quoted from that arm.
 
-**The reproduction covers one model completely and the other in part.** Every number the
-linear model contributes, at both levels and both splits, reproduces from the delivered slice-level
-export, oasis_slice_predictions_kaggle-4505ee3e.csv, which carries both partitions at
-86,437 rows each: its slice-random cells come out at 0.859 and 0.606 and its grouped
-cells at 0.755 and 0.277, and so do both inflation figures: 10.4 points of accuracy and 32.9 of balanced
-accuracy, with intervals. The CNN's grouped cells reproduce
-from the same deliveries. Its slice-random arm was run earlier and its per-slice
-predictions were not retained, so its two cells, and the minus 0.3 and 28.2 points that
-follow from them, are quoted from that run and cannot be regenerated from anything
-delivered; Figure 1 in the repository marks the omission on its own canvas. Closing them
-would need the arm retrained and re-exported, not re-aggregated, and nothing here can do
-that. It cannot retrain anything either: the images are not redistributable
-and a per-subject predictions file is a row per person with a diagnosis on it. What a
-reader can check is the arithmetic, the conventions and the claim-to-run mapping, not the
-training. The claim table carries every number this argument rests on, with its cohort,
-denominator, interval and source, and names the source of each row: a delivered file
-that regenerates it, a run that is not in them, a cohort count, or arithmetic over other
-rows. scripts/check_coverage.py fails if a number in this document appears in no row.
-Six provenance records sit beside the pipeline, one per result, named for what they cover
-and all under provenance/: table1_four_cells, table1_mcnemar, fig1_inflation,
-predictions_adapter, slice_aggregation and claim_table. Each carries the
-command, the script version, the git commit, the Python version and platform, and the
-sha256 of every input and output, with a null hash meaning the file was absent on that
-run. The three that resample, Table 1, the McNemar and Figure 1, also carry the bootstrap
-seed, 20261212; the other three resample nothing and carry none.
-
 **What would settle what is left.** The identity result now has an older cohort, so what
 it still lacks is an impaired one: ds004856 is cognitively normal throughout, and this
 release's impaired people have no rescan. The magnitude of movement
@@ -387,6 +360,20 @@ error is across the literature, it does not re-run anyone's training, and its sl
 descriptive only: 249 slices per subject put the design effect near 249, and only the
 subject-level test carries the claim.
 
+## 6. Construction record
+
+Every choice a stranger needs to rerun an arm and land on the same cells. Where the original run never recorded a choice, the cell says unrecorded rather than supplying one.
+
+<!--table:construction-->
+| arm | input | split, seed | model, seed | aggregation | level | metric, bootstrap | artefact |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| linear 16x16, Kaggle export | slice export, 86,437 rows per partition; sha256 in the provenance record | slice-random and patient-grouped, 5 folds, seed 20261212 | linear 16x16; initialisation and training budget unrecorded | mean slice probability within subject, argmax | slice and subject | accuracy, balanced accuracy, macro F1, AUC; 2,000 subject resamples, seed 20261212 | table1_four_cells.csv in results/ |
+| from-scratch CNN, same export | same export | same folds, seed 20261212 | architecture, initialisation seed and training budget unrecorded; four choices under sweep, so this row stays unrecorded pending that result | same | slice and subject | same | grouped cells regenerate from the delivery; slice-random predictions not retained |
+| MLP-3D, official release | 205-subject workbook, 12 release discs by sha256, feature array 95b2ac16 | 5 folds, seed 20261212 | MLP(256), alpha 1e-3, max_iter 800, random_state 1000; PCA 120, random_state 0 | mean acquisition probability within subject, argmax at 0.5 | acquisition and subject | accuracy, balanced accuracy, recall, exact McNemar; 2,000 resamples, seed 20261212 | official_mlp_20261212 archive, out/metrics.json |
+| wrong-label transfer, Route A | 162 people, 70 matched pairs, 12-cubed features | pair-level, seeds 0 and 100 to 119 | 1-NN, 5-NN, nearest centroid, logistic, MLP-256; initialisation seeds and training budget unrecorded | acquisition to subject | subject | adoption share, movement, control-adjusted movement; bootstrap seed 20261212 | not in the delivered files |
+| identity, OASIS and Dallas | 20-person reliability subset; ds004856, 162 people | held-out people, 25 seeds; waves 1 to 2 and 1 to 3 | 1-NN, nearest centroid, logistic, MLP | within subject | subject | rank-1 recovery, median rank, top-ten count; chance from gallery size | not in the delivered files |
+| magnitude test | export 12-cubed features and the RAW rebuild; 162 people | pair-level, seeds 0 and 100 to 119 | least squares on m = a + b s | person-level | person | out-of-sample R squared and MAE; 2,000 resamples, seed 20261212 | routeA-predictive package, out/predictive.json |
+
 *A note on how this was produced.* The audit, the experiment design and the write-up
 were developed with an AI assistant working from my direction, and every number here is
 regenerated from saved outputs rather than carried forward from prose. That process
@@ -394,4 +381,6 @@ produced errors that a check caught and reading did not, and one is worth naming
 early version reported that balanced accuracy is the stable parameter across model class,
 0.455 against 0.394, on two readouts from one pipeline. Widening to four readouts gave a
 spread of 0.936 against 0.911, so neither is stable, and the claim was withdrawn. What replaced it is what section 2 uses: the
-ordering AUC at or above accuracy, eleven of twelve configurations across two datasets.
+ordering AUC at or above accuracy, eleven of twelve configurations across two datasets. Which cells
+regenerate and which cannot is listed per arm in the repository's withheld page, and the arm under
+reconstruction is marked as such there rather than here.

@@ -37,6 +37,7 @@ Three things to know before reading further.
 | to check a number | `claim_table.csv`, then the experiment README the table below names |
 | to run something without the data | `make check`, `make test`, `make data-status` |
 | to know what you cannot get | `docs/data-availability.md` |
+| to know which cells regenerate, per arm | `docs/withheld.md`, the last section |
 | to know how an arm was built | `experiments/<dir>/run_spec.json`, then `docs/pipeline.md` |
 | to know what changed in the code | `CHANGES.md` |
 | what was withheld, and why | `docs/withheld.md` |
