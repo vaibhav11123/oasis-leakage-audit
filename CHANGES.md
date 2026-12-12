@@ -1791,3 +1791,45 @@ One weakness the episode exposes: `scripts/check_coverage.py` compares whole num
 34 and 49 had passed for months because other rows happen to contain them as values. That is
 luck, not coverage. The census row makes this sentence honest; the general point is worth a
 stricter check than a token lookup, and that is a bigger change than this commit.
+
+## 56. The coverage check asks a row to carry the number, and the census rule is written down
+
+`scripts/check_coverage.py` used to search every field of every row for the paper's numbers,
+notes included. That is how the production note's stale counts passed for a while: 34 and 49
+occur inside other rows' notes, so the check found them and moved on. A number appearing
+somewhere in a row is not that row carrying it.
+
+It now looks only at the fields that carry a row's own values, `estimate`, `interval`,
+`denominator`, `cohort` and `outcome`. A number that lives only in a note is commentary. Proved
+by emptying the census row's estimate and running both versions against the same table: the old
+one passes with zero missing, the new one fails on 44 and 69, which is the sentence it should
+have been failing on.
+
+Tightening it turned up twenty-seven numbers the paper uses that no row carried as a value, and
+almost all of them were already sitting in that row's note. Each was moved into the row's value
+fields, not invented: the four wrong-label adoption cells to four decimals on N16-N19 with the
+three-decimal quoted forms the paper's Table 2 uses, the mirror rerun's +0.954 and its 0.019 on
+N16, the 270 person-queries and chance levels on H06, the sign-test p on E02, the smoothing
+intervals on V07, the fold split's 40 and 41 pairs and 80 and 82 people on F02, the brain-interior
+range down to minus 240,000 on F07, the two sweep constructions' accuracies +45.0 and +48.7 on
+C11, which are `inflation_accuracy` 0.4495 and 0.4870 in `results/all_combinations.csv`, the
+top-ten count on D02, and the re-seeded bootstrap's 0.005 on L01.
+
+Two numbers are exempt by name, with reasons in the script, because the paper names them in order
+not to claim them: 0.343, the endpoint an earlier draft carried that no delivered file supports,
+and 0.99, a qualitative reference to the published slice-level accuracies. A row would assert
+them, so they are not rows.
+
+Identifiers and dates are blanked before tokenising now, which they were not: ISO and written-out
+dates, `experiments/03_...` path segments, commit hashes, pre-registration ids like SM-02, and a
+grid size written 24-cubed. Those digits were never claims and were only ever going to be noise.
+
+What this does not fix, and it should be said in the same breath: a paper number can still be
+matched by another row's value. D16's estimate carries "MLP 34", so a sentence saying 34 rows
+name a path would pass on D16's 34. Token equality cannot tell the two apart, and the census row
+is what makes that particular sentence true rather than the check.
+
+The census rule is now written where the next person will meet it, in the claim table's own
+legend: a `summary` row counts the table and is inside its own count, N42 is one of the 38 path
+rows it reports, and a recount gets the paper's numbers rather than one fewer. Stated as
+deliberate, so nobody corrects it to 37.

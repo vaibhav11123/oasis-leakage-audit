@@ -1,15 +1,26 @@
 #!/usr/bin/env python3
-"""Check that every number in the paper has a row in claim_table.csv.
+"""Check that every number in the paper is carried by a row in claim_table.csv.
 
 Extracts numeric tokens from the write-up, normalises them (commas dropped,
-leading '+', trailing punctuation), and looks each one up in the table's
-estimate, interval, denominator, cohort and note fields. Prints any token with
-no row behind it and exits non-zero if there is one.
+leading '+', trailing punctuation), and looks each one up in a row's value
+fields: estimate, interval, denominator, cohort, outcome. A row carries a number
+when the number is one of the row's own values. A note is commentary, so a
+number that appears only there does not count, and neither does a number that
+merely occurs somewhere in a row's prose: matching those would let a paper number
+ride on a row that says something else. Prints any token with no row behind it
+and exits non-zero if there is one.
 
-Numbers that belong to a citation are not claims and are not looked up: DOI
-strings, a volume(issue):pages reference, and the year that follows one are
-blanked before the body is tokenised. That is why 10.1038/s41598-026-77108-1
-contributes nothing to the count.
+Numbers that belong to a citation, an identifier or a date are not claims and are
+not looked up. DOI strings, a volume(issue):pages reference and the year that
+follows one, an OpenNeuro accession, an ISO or written-out date, a path segment
+like experiments/03_wrong_label_adoption, a commit hash, a pre-registration entry
+id and a grid size like 24-cubed are blanked before the body is tokenised. That
+is why 10.1038/s41598-026-77108-1 contributes nothing to the count.
+
+Two numbers in the paper are named in order not to be claimed: 0.343, the endpoint
+an earlier draft carried and no delivered file supports, and 0.99, a qualitative
+reference to the published slice-level accuracies. They are listed in EXEMPT with
+their reasons rather than given rows, because a row would assert them.
 
     python scripts/check_coverage.py [--writeup PATH] [--table PATH]
 """
@@ -23,6 +34,10 @@ def norm(t):
 
 SKIP = re.compile(r'(?:arXiv\s*|sha|v|V)(\d+(?:[.,]\d+)*)')
 
+# The fields that carry a row's own values. A note is commentary and is not one of
+# them: that is the whole tightening. Anything that is a claim lives in these.
+VALUE_FIELDS = ('estimate', 'interval', 'denominator', 'cohort', 'outcome')
+
 # Numbers that belong to a citation or an identifier rather than to the argument: a
 # DOI string, a volume(issue):pages reference and its trailing year, and an OpenNeuro
 # accession. No claim row should ever carry one of these, so the body pass blanks them
@@ -34,6 +49,31 @@ CITE = re.compile(r'''
     | \b\d{1,3}:\d{3,}(?:\s*,\s*\d{4})?              # vol:pages[, year]
     | \bds\d{6}\b                                  # OpenNeuro accession, ds + six digits
 ''', re.I | re.X)
+
+# Identifiers and dates carry digits that are not claims about the data: a path
+# segment, a commit hash, an ISO or written-out date, a pre-registration entry id,
+# and a grid size written as 24-cubed. Blanking them is what keeps the check from
+# asking for a claim row behind a filename.
+IDENT = re.compile(r'''
+      \b\d{4}-\d{2}-\d{2}\b                                       # ISO date
+    | \b\d{1,2}\s+(?:January|February|March|April|May|June|July
+        |August|September|October|November|December)\s+\d{4}\b        # 14 November 2026
+    | \bexperiments/\d+[A-Za-z0-9_]*                                 # experiment path
+    | \b\d{2}_[a-z0-9_]+                                             # 03_wrong_label_adoption
+    | \b[0-9a-f]{7,40}\b                                            # commit hash
+    | \bSM-\d+\b                                                    # pre-registration entry
+    | \b\d+-cubed\b                                                 # 24-cubed grid
+''', re.I | re.X)
+
+# Numbers the paper names in order not to claim them. A row would assert these, so
+# they are exempt with a reason instead. Nothing else belongs in this dict: if a
+# number is a claim, it gets a row.
+EXEMPT = {
+    '0.343': 'the endpoint an earlier draft carried; V01 records that no delivered '
+             'file supports it, and the paper names it only to disown it',
+    '0.99':  'a qualitative reference to the published slice-level accuracies, not a '
+             'number this paper computes',
+}
 
 def tokens(text, drop_citations=False):
     out = []
@@ -57,18 +97,23 @@ def main():
     a = p.parse_args()
     text = open(a.writeup, encoding='utf-8').read()
     rows = list(csv.DictReader(open(a.table, encoding='utf-8')))
-    blob = ' '.join(' '.join(r.values()) for r in rows)
+    blob = ' '.join(' '.join(r.get(f, '') or '' for f in VALUE_FIELDS) for r in rows)
     have = set(norm(t) for t in tokens(blob))
     # a value like 86,437 is also written 86437 in the table
     have |= set(h.replace(',', '') for h in have)
+    text = IDENT.sub(lambda m: ' ' * len(m.group(0)), text)
     missing = []
     for t in tokens(text, drop_citations=True):
         n = norm(t)
+        if n in EXEMPT:
+            continue
         if n not in have and n.replace(',', '') not in have:
             missing.append(t)
     print(f'{len(rows)} rows; {len(set(missing))} distinct numeric tokens with no row')
     for t in sorted(set(missing), key=lambda x: -len(x))[:40]:
         print('  MISSING', t)
+    if EXEMPT:
+        print(f'  {len(EXEMPT)} numbers exempt by name: ' + ', '.join(sorted(EXEMPT)))
     return 1 if missing else 0
 
 if __name__ == '__main__':
