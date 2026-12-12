@@ -1001,3 +1001,34 @@ touched, and `<root>/smoothing` joins the layout list in `paths.py` and `README.
 empty-directory pass is running and the README carries a line saying so, to be replaced
 with the result when it lands.
 
+## 39. The smoothing JSON ships as an aggregate redaction, and the bound is stated wide
+
+Entry 38 left `out/smoothing.json` out of the tree because it carries per-person held-out
+scores and their labels. That left the directory's numbers uncheckable in place, so the
+file now ships as `out/smoothing_aggregate.json`: the delivered JSON with three keys
+removed, `p_untouched`, `y_untouched` and `m_untouched`, each 36 times, once per sigma,
+representation and mode. Nothing else is touched and no value is rounded; the per-sigma
+fitted-half and untouched-half AUROC and transfer, the population counts, the grid, the
+tolerances and the four `verdicts` blocks with their paired intervals are the delivered
+values.
+
+Both hashes are recorded in the directory README, with the one-line command that rebuilds
+the redaction from the delivered file, so a reader can see it is a redaction rather than
+the original: `cc00f1a3...3d140` for the delivered file, `9937b969...f4d02` for the
+redaction that ships. `out/checksums.sha256` still ships unmodified and names all fourteen
+delivered files, so `sha256sum -c` reports six unchanged, three normalised scripts and five
+missing, which the README now spells out line by line instead of summarising.
+
+**The tolerance sentence is corrected in the tree and the wide version is the one used.**
+Plus or minus 0.02 on AUROC and plus or minus 0.05 on transfer, both pre-registered, are
+the bounds; plus or minus 0.015 holds on AUROC only. The AUROC gap runs minus 0.013 to plus
+0.015 across the grid, the transfer gap runs minus 0.009 to plus 0.027, and the README now
+says both rather than the narrower figure.
+
+**One line added for the other direction, because it is the stronger claim.** The gap is
+already zero at the smallest sigma: at 0.5 mm every arm sits within 0.004 of the model on
+both outcomes, and the largest departure anywhere on the grid, the 3D full arm's transfer
+at 4 mm, is plus 0.027 against a band of 0.05. So the grid contains no width at which the
+smoothed chain is meaningfully worse or better than the model, which is what makes this a
+negative result about smoothing rather than an unidentified parameter.
+

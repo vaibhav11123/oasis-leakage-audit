@@ -1,0 +1,398 @@
+{
+ "sigmas": [
+  0.5,
+  1.0,
+  1.5,
+  2.0,
+  2.5,
+  3.0,
+  3.5,
+  4.0
+ ],
+ "row_mm": 1.25,
+ "col_mm": 1.0,
+ "seed": 0,
+ "tol_auroc": 0.02,
+ "tol_transfer": 0.05,
+ "n_auc_subjects": 235,
+ "n_auc_fit": 117,
+ "n_panel_untouched": 60,
+ "modes": {
+  "2d": [
+   {
+    "sigma_mm": 0.0,
+    "interior": {
+     "auroc_fitted_half": 0.5435820895522387,
+     "auroc_untouched": 0.6221323529411765,
+     "transfer_fitted_half": 0.42687618886570944,
+     "transfer_untouched": 0.45157300634048153
+    },
+    "full": {
+     "auroc_fitted_half": 0.6515671641791045,
+     "auroc_untouched": 0.6116911764705882,
+     "transfer_fitted_half": 0.3869165809813332,
+     "transfer_untouched": 0.41801223974095925
+    }
+   },
+   {
+    "sigma_mm": 0.5,
+    "interior": {
+     "auroc_fitted_half": 0.5435074626865671,
+     "auroc_untouched": 0.6220588235294118,
+     "transfer_fitted_half": 0.42790096534633026,
+     "transfer_untouched": 0.44905058358159
+    },
+    "full": {
+     "auroc_fitted_half": 0.6494029850746269,
+     "auroc_untouched": 0.6119117647058825,
+     "transfer_fitted_half": 0.38581888754018595,
+     "transfer_untouched": 0.4154462756308728
+    }
+   },
+   {
+    "sigma_mm": 1.0,
+    "interior": {
+     "auroc_fitted_half": 0.5414925373134328,
+     "auroc_untouched": 0.6214705882352941,
+     "transfer_fitted_half": 0.4323686098717943,
+     "transfer_untouched": 0.4497438422977105
+    },
+    "full": {
+     "auroc_fitted_half": 0.6473880597014924,
+     "auroc_untouched": 0.6119117647058824,
+     "transfer_fitted_half": 0.3851966370967898,
+     "transfer_untouched": 0.418090088338786
+    }
+   },
+   {
+    "sigma_mm": 1.5,
+    "interior": {
+     "auroc_fitted_half": 0.5409701492537313,
+     "auroc_untouched": 0.6219852941176471,
+     "transfer_fitted_half": 0.42630096030178993,
+     "transfer_untouched": 0.44889200370416027
+    },
+    "full": {
+     "auroc_fitted_half": 0.6485074626865672,
+     "auroc_untouched": 0.6128676470588236,
+     "transfer_fitted_half": 0.3837250459283082,
+     "transfer_untouched": 0.4224009964281858
+    }
+   },
+   {
+    "sigma_mm": 2.0,
+    "interior": {
+     "auroc_fitted_half": 0.539179104477612,
+     "auroc_untouched": 0.6244852941176471,
+     "transfer_fitted_half": 0.4272423137033959,
+     "transfer_untouched": 0.4478840567299613
+    },
+    "full": {
+     "auroc_fitted_half": 0.6470149253731343,
+     "auroc_untouched": 0.6102941176470589,
+     "transfer_fitted_half": 0.3931002845055663,
+     "transfer_untouched": 0.4194207582410402
+    }
+   },
+   {
+    "sigma_mm": 2.5,
+    "interior": {
+     "auroc_fitted_half": 0.5375373134328358,
+     "auroc_untouched": 0.6257352941176471,
+     "transfer_fitted_half": 0.42397445645644755,
+     "transfer_untouched": 0.44456408910662576
+    },
+    "full": {
+     "auroc_fitted_half": 0.6452985074626866,
+     "auroc_untouched": 0.6103676470588235,
+     "transfer_fitted_half": 0.38759241400527883,
+     "transfer_untouched": 0.42927119877044695
+    }
+   },
+   {
+    "sigma_mm": 3.0,
+    "interior": {
+     "auroc_fitted_half": 0.535820895522388,
+     "auroc_untouched": 0.6270588235294118,
+     "transfer_fitted_half": 0.4175970440646963,
+     "transfer_untouched": 0.4470673621979116
+    },
+    "full": {
+     "auroc_fitted_half": 0.6447761194029851,
+     "auroc_untouched": 0.6089705882352942,
+     "transfer_fitted_half": 0.3891471169121908,
+     "transfer_untouched": 0.42288917545889837
+    }
+   },
+   {
+    "sigma_mm": 3.5,
+    "interior": {
+     "auroc_fitted_half": 0.5336567164179103,
+     "auroc_untouched": 0.6286029411764706,
+     "transfer_fitted_half": 0.41474639188839746,
+     "transfer_untouched": 0.4484025581111499
+    },
+    "full": {
+     "auroc_fitted_half": 0.6438059701492537,
+     "auroc_untouched": 0.6074264705882353,
+     "transfer_fitted_half": 0.3948190743851198,
+     "transfer_untouched": 0.4268905500872439
+    }
+   },
+   {
+    "sigma_mm": 4.0,
+    "interior": {
+     "auroc_fitted_half": 0.53,
+     "auroc_untouched": 0.6305882352941177,
+     "transfer_fitted_half": 0.4102656557713973,
+     "transfer_untouched": 0.44314107293687255
+    },
+    "full": {
+     "auroc_fitted_half": 0.6423880597014924,
+     "auroc_untouched": 0.6055882352941178,
+     "transfer_fitted_half": 0.393355995219908,
+     "transfer_untouched": 0.4327620690369386
+    }
+   }
+  ],
+  "3d": [
+   {
+    "sigma_mm": 0.0,
+    "interior": {
+     "auroc_fitted_half": 0.5435820895522387,
+     "auroc_untouched": 0.6221323529411765,
+     "transfer_fitted_half": 0.42687618886570944,
+     "transfer_untouched": 0.45157300634048153
+    },
+    "full": {
+     "auroc_fitted_half": 0.6515671641791045,
+     "auroc_untouched": 0.6116911764705882,
+     "transfer_fitted_half": 0.3869165809813332,
+     "transfer_untouched": 0.41801223974095925
+    }
+   },
+   {
+    "sigma_mm": 0.5,
+    "interior": {
+     "auroc_fitted_half": 0.5410447761194029,
+     "auroc_untouched": 0.6219117647058823,
+     "transfer_fitted_half": 0.43140094346574587,
+     "transfer_untouched": 0.45149047185998115
+    },
+    "full": {
+     "auroc_fitted_half": 0.6493283582089552,
+     "auroc_untouched": 0.6129411764705882,
+     "transfer_fitted_half": 0.38548149588103936,
+     "transfer_untouched": 0.41380177933512186
+    }
+   },
+   {
+    "sigma_mm": 1.0,
+    "interior": {
+     "auroc_fitted_half": 0.5388059701492538,
+     "auroc_untouched": 0.6243382352941177,
+     "transfer_fitted_half": 0.42860648056507794,
+     "transfer_untouched": 0.4525621792902991
+    },
+    "full": {
+     "auroc_fitted_half": 0.6485074626865671,
+     "auroc_untouched": 0.6113235294117647,
+     "transfer_fitted_half": 0.39282763051569813,
+     "transfer_untouched": 0.427694899033484
+    }
+   },
+   {
+    "sigma_mm": 1.5,
+    "interior": {
+     "auroc_fitted_half": 0.5368656716417911,
+     "auroc_untouched": 0.6253676470588235,
+     "transfer_fitted_half": 0.42853685336610975,
+     "transfer_untouched": 0.4509573425217753
+    },
+    "full": {
+     "auroc_fitted_half": 0.6471641791044775,
+     "auroc_untouched": 0.6094117647058824,
+     "transfer_fitted_half": 0.391396402738467,
+     "transfer_untouched": 0.4280062894721219
+    }
+   },
+   {
+    "sigma_mm": 2.0,
+    "interior": {
+     "auroc_fitted_half": 0.5326119402985074,
+     "auroc_untouched": 0.6264705882352941,
+     "transfer_fitted_half": 0.42097386002728615,
+     "transfer_untouched": 0.45209190820017864
+    },
+    "full": {
+     "auroc_fitted_half": 0.6490298507462686,
+     "auroc_untouched": 0.6044117647058823,
+     "transfer_fitted_half": 0.3929973396423098,
+     "transfer_untouched": 0.4237929557591443
+    }
+   },
+   {
+    "sigma_mm": 2.5,
+    "interior": {
+     "auroc_fitted_half": 0.525223880597015,
+     "auroc_untouched": 0.6293382352941176,
+     "transfer_fitted_half": 0.413138122829423,
+     "transfer_untouched": 0.45798233054520804
+    },
+    "full": {
+     "auroc_fitted_half": 0.6485074626865671,
+     "auroc_untouched": 0.6031617647058823,
+     "transfer_fitted_half": 0.38665406561339677,
+     "transfer_untouched": 0.43146365326778396
+    }
+   },
+   {
+    "sigma_mm": 3.0,
+    "interior": {
+     "auroc_fitted_half": 0.5185074626865672,
+     "auroc_untouched": 0.6320588235294118,
+     "transfer_fitted_half": 0.4108559619078392,
+     "transfer_untouched": 0.4614768229557961
+    },
+    "full": {
+     "auroc_fitted_half": 0.6487313432835822,
+     "auroc_untouched": 0.6002941176470589,
+     "transfer_fitted_half": 0.39364386244624283,
+     "transfer_untouched": 0.4312280319122292
+    }
+   },
+   {
+    "sigma_mm": 3.5,
+    "interior": {
+     "auroc_fitted_half": 0.515,
+     "auroc_untouched": 0.6356617647058824,
+     "transfer_fitted_half": 0.4066820557476928,
+     "transfer_untouched": 0.45904041880886315
+    },
+    "full": {
+     "auroc_fitted_half": 0.6507462686567165,
+     "auroc_untouched": 0.5996323529411764,
+     "transfer_fitted_half": 0.3913327946401391,
+     "transfer_untouched": 0.4398294370057115
+    }
+   },
+   {
+    "sigma_mm": 4.0,
+    "interior": {
+     "auroc_fitted_half": 0.5120895522388059,
+     "auroc_untouched": 0.6372794117647059,
+     "transfer_fitted_half": 0.4067233438709134,
+     "transfer_untouched": 0.4688116926185825
+    },
+    "full": {
+     "auroc_fitted_half": 0.6484328358208955,
+     "auroc_untouched": 0.59875,
+     "transfer_fitted_half": 0.38602769566816364,
+     "transfer_untouched": 0.4448929439644462
+    }
+   }
+  ]
+ },
+ "verdicts": {
+  "2d|interior": {
+   "sigma_mm": 0.5,
+   "sigma_at_edge": true,
+   "sigma_px_rows": 0.4,
+   "sigma_px_cols": 0.5,
+   "auroc_model": 0.6221323529411765,
+   "auroc_smoothed": 0.6220588235294118,
+   "auroc_diff": -7.352941176475003e-05,
+   "auroc_diff_ci": [
+    -0.003408056127956002,
+    0.003423684620174325
+   ],
+   "auroc_fitted_half_model": 0.5435820895522387,
+   "auroc_fitted_half_smoothed": 0.5435074626865671,
+   "transfer_model": 0.45157300634048153,
+   "transfer_smoothed": 0.44905058358159,
+   "transfer_diff": -0.0025224227588915293,
+   "transfer_diff_ci": [
+    -0.007281869636556732,
+    0.0020296306766106826
+   ],
+   "transfer_fitted_half_model": 0.42687618886570944,
+   "transfer_fitted_half_smoothed": 0.42790096534633026,
+   "verdict": "smoothing explains the readout"
+  },
+  "2d|full": {
+   "sigma_mm": 0.5,
+   "sigma_at_edge": true,
+   "sigma_px_rows": 0.4,
+   "sigma_px_cols": 0.5,
+   "auroc_model": 0.6116911764705882,
+   "auroc_smoothed": 0.6119117647058825,
+   "auroc_diff": 0.0002205882352942501,
+   "auroc_diff_ci": [
+    -0.0023508175311668434,
+    0.0026470588235294468
+   ],
+   "auroc_fitted_half_model": 0.6515671641791045,
+   "auroc_fitted_half_smoothed": 0.6494029850746269,
+   "transfer_model": 0.41801223974095925,
+   "transfer_smoothed": 0.4154462756308728,
+   "transfer_diff": -0.0025659641100864716,
+   "transfer_diff_ci": [
+    -0.012594939821489601,
+    0.0065987458889662015
+   ],
+   "transfer_fitted_half_model": 0.3869165809813332,
+   "transfer_fitted_half_smoothed": 0.38581888754018595,
+   "verdict": "inconclusive"
+  },
+  "3d|interior": {
+   "sigma_mm": 0.5,
+   "sigma_at_edge": true,
+   "sigma_px_rows": 0.4,
+   "sigma_px_cols": 0.5,
+   "auroc_model": 0.6221323529411765,
+   "auroc_smoothed": 0.6219117647058823,
+   "auroc_diff": -0.0002205882352942501,
+   "auroc_diff_ci": [
+    -0.0033979758814217664,
+    0.0032058189655173367
+   ],
+   "auroc_fitted_half_model": 0.5435820895522387,
+   "auroc_fitted_half_smoothed": 0.5410447761194029,
+   "transfer_model": 0.45157300634048153,
+   "transfer_smoothed": 0.45149047185998115,
+   "transfer_diff": -8.25344805003847e-05,
+   "transfer_diff_ci": [
+    -0.007116864463091724,
+    0.006741758386379542
+   ],
+   "transfer_fitted_half_model": 0.42687618886570944,
+   "transfer_fitted_half_smoothed": 0.43140094346574587,
+   "verdict": "smoothing explains the readout"
+  },
+  "3d|full": {
+   "sigma_mm": 3.5,
+   "sigma_at_edge": false,
+   "sigma_px_rows": 2.8,
+   "sigma_px_cols": 3.5,
+   "auroc_model": 0.6116911764705882,
+   "auroc_smoothed": 0.5996323529411764,
+   "auroc_diff": -0.012058823529411788,
+   "auroc_diff_ci": [
+    -0.03822929600206644,
+    0.011495357855197542
+   ],
+   "auroc_fitted_half_model": 0.6515671641791045,
+   "auroc_fitted_half_smoothed": 0.6507462686567165,
+   "transfer_model": 0.41801223974095925,
+   "transfer_smoothed": 0.4398294370057115,
+   "transfer_diff": 0.02181719726475223,
+   "transfer_diff_ci": [
+    -0.0055208727087112585,
+    0.05268164888025277
+   ],
+   "transfer_fitted_half_model": 0.3869165809813332,
+   "transfer_fitted_half_smoothed": 0.3913327946401391,
+   "verdict": "inconclusive"
+  }
+ }
+}
