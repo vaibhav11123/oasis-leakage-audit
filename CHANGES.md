@@ -60,6 +60,8 @@ of this table is `runs/path-normalisation.tsv`.
 | `experiments/03_wrong_label_adoption/variant.py` | `'/tmp/oas/exp2.py'` x1; `f'/tmp/oas` x1; `'/tmp/oas` x4 |
 | `experiments/04_smoothing_tolerance/analyze.py` | `'/downloads/wl` x2 |
 | `experiments/04_smoothing_tolerance/boot.py` | `sys.path.insert(0, '/downloads/wl')` x1; `'/downloads/wl` x2 |
+| `experiments/04_smoothing_tolerance/crossover.py` | `sys.path.insert(0, '/downloads/wl')` x1; `'/downloads/wl` x2 |
+| `experiments/04_smoothing_tolerance/donor.py` | `sys.path.insert(0, '/downloads/wl')` x1; `'/downloads/wl` x2 |
 | `experiments/04_smoothing_tolerance/exp4.py` | `'/tmp/oas/exp2.py'` x1; `'/tmp/oas` x3 |
 | `experiments/04_smoothing_tolerance/export.py` | `sys.path.insert(0, '/downloads/wl')` x1; `'/downloads/wl` x2 |
 | `experiments/04_smoothing_tolerance/extract.py` | `ROOT = "/downloads/oasis/Data"` x1; `'/downloads/wl` x1 |
@@ -145,6 +147,7 @@ Nothing was rewritten, but files moved into the tree the paper's shape asks for.
 | the ON-Harmony run | `experiments/08_onharmony/` |
 | the age-matched pair test | `experiments/10_age_matched_pair_test/` |
 | the reconstructed exposure-control bundle | `experiments/09_exposure_control/` |
+| the crossover source (`crossover.py`, `donor.py`, `NOTES_tolerance.md`) | `experiments/04_smoothing_tolerance/` |
 | the pre-registration checker | `docs/pre-registration/` |
 
 Two files were renamed so that each directory's own README stays readable beside the
@@ -252,7 +255,22 @@ root substitutions as everywhere else: `/downloads/work` became
 `$OASIS_AUDIT_DATA_ROOT/kaggle/imagesoasis.zip`. `FROZEN.md` and `NOTE.md` are the run's
 own frozen documents and are shipped unedited.
 
-## 12. The wrong-label figure
+## 12. The crossover source
+
+Four files of the crossover source arrived late: `crossover.py`, `donor.py`,
+`NOTES_tolerance.md` as individual attachments, and `boot.py` and `route_a.py` again. The
+two that were already here from the export tar matched the new copies byte for byte before
+the data-root substitution, so nothing was replaced. The three new files carry the same
+one substitution as everything else: `/downloads/wl` became
+`$OASIS_AUDIT_DATA_ROOT/crossover`. The directory's README states which file came from
+which bundle.
+
+One dependency is worth recording because the file names do not show it: `route_a.py`
+imports `auc` from `boot.py`, and all four scripts import `analyze.py`, so all three must
+sit in the same directory. They do. No script in this directory imports
+`05_magnitude/magnitude.py`.
+
+## 13. The wrong-label figure
 
 Two files arrived last for `experiments/03_wrong_label_adoption/`:
 
@@ -267,7 +285,7 @@ Two files arrived last for `experiments/03_wrong_label_adoption/`:
   intervals differ from an earlier version while its point estimates do not. The earlier
   version is not in this repository and should not be presented anywhere.
 
-## 13. The pre-registration documents
+## 14. The pre-registration documents
 
 Five frozen documents arrived last, each with one added first line carrying its
 sha256, freeze timestamp, source name and status. The body below that line is

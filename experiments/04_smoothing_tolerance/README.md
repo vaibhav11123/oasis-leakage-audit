@@ -11,6 +11,9 @@
 | `analyze.py` | the measurement: wrong-label transfer (arm 11 against arm 00) and unseen-person AUROC, per representation, resolution and readout, with an optional Gaussian blur sweep (`--blur`) | V01, V02 (sigma 8 endpoints), the machinery behind V03-V06 |
 | `boot.py` | the paired bootstrap on the 58 matched pairs, sigma 6 primary and sigma 4 secondary: transfer and the panel AUROC recomputed inside the same resample, fits and folds held fixed | V03, V04, N25 (58-pair baseline AUROC) |
 | `route_a.py` | the same measurement on the 81-pair widened panel, positive class CDR 0.5 or worse, blur 0, 4 and 6, paired bootstrap over the pairs | V05, V06, N40, N41 (81-pair baseline AUROC) |
+| `crossover.py` | the two-by-two crossover table: cells 00, 10, 01 and 11, the excess over the 00 baseline, the interaction S11 - S10 - S01 + S00 with a paired bootstrap over matched pairs, the A/B asymmetry S10 - S01, and the unrelated-swap conflict control | the crossover table the sigma work is built on |
+| `donor.py` | the donor arm in leave-one-person-out form: the person's own two acquisitions removed and nothing added, reporting the flip rate and mean confidence next to the in-training numbers | the donor arm, N26 and N37 |
+| `NOTES_tolerance.md` | the tolerance arithmetic: measured half-widths at 58 and 81 pairs, the sqrt scaling check, and the pair counts each tolerance would need | the 0.02 and 0.045 bars in V03-V06 and N40 |
 | `exp4.py` | the 58-pair crossover arms from the wrong-label run: both-correct, both-wrong, A-wrong, B-wrong, unrelated-swap, over five readouts; writes `scores_crossover.csv` | the substrate 05's rules are fitted on |
 | `export.py` | the per-subject Route A export, not shipped | the export |
 | `README_export.md` | the Route A export's own README, as delivered | it records that the two file names it was asked to match are not its files, and gives its own |
@@ -20,12 +23,23 @@
 | file | bundle it arrived in |
 | --- | --- |
 | `extract.py`, `analyze.py`, `route_a.py`, `boot.py`, `export.py`, `README_export.md` | the Route A export tar, delivered with its own README |
+| `crossover.py`, `donor.py`, `NOTES_tolerance.md` | the crossover source, which arrived later as individual files |
 | `exp4.py` | the wrong-label and crossover bundle, the same one that carried 03's scripts |
 | `README.md` | written for this repository |
 
-The pure crossover source, which produced the sigma sweep inside `analyze.py`, is a
-separate bundle that has not arrived. When it does, its files join the first row of this
-table and nothing already here is replaced without an entry in `CHANGES.md`.
+`boot.py` and `route_a.py` arrived twice: once in the export tar and once as individual
+files. The two copies are identical apart from the data-root substitution recorded in
+`CHANGES.md`, and the copy here is the export tar's, which is the one that was checked
+first.
+
+## Dependencies a reader will hit at once
+
+- Every script here imports `analyze.py` as a module, from its own directory. `analyze.py`
+  must stay beside them, and it does.
+- `route_a.py` imports `auc` from `boot.py`, so `boot.py` must sit in the same directory as
+  `route_a.py`. It does.
+- `05_magnitude/magnitude.py` is not imported by anything here, and nothing here needs to
+  be beside it.
 
 ## Seeds and resampling
 
