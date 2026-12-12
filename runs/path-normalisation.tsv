@@ -1,4 +1,9 @@
 file	original_literal	substitutions
+claim_table.csv	T04 interval +0.903 to +0.962 -> +0.901 to +0.963	1
+claim_table.csv	N16 interval [+0.903, +0.962] -> [+0.901, +0.963]	1
+claim_table.csv	N17 interval [+0.297, +0.523] -> [+0.303, +0.523]	1
+claim_table.csv	N18 interval [+0.321, +0.485] -> [+0.324, +0.486]	1
+claim_table.csv	N19 interval [+0.316, +0.466] -> [+0.323, +0.464]	1
 experiments/01_four_cells/reproduce.py	"scripts/selftest.py"	1
 experiments/01_four_cells/reproduce.py	"scripts/make_main_table.py"	1
 experiments/01_four_cells/reproduce.py	"scripts/make_main_figure.py"	1

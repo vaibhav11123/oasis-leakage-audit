@@ -105,7 +105,7 @@ separates a person-specific effect from generic label noise.
 Result. Wrong-label adoption on the 65 targeted subjects is 1.000 for 1-NN against
 0.000 on the 75 untouched subjects, and 0.738 to 0.985 against 0.040 to 0.227 across
 the learned readouts. On the targeted subjects the MLP's control-adjusted movement toward the wrong
-label is +0.935 [+0.903, +0.962], against a ten-point threshold specified before the run. The untouched group has its
+label is +0.935 [+0.901, +0.963], against a ten-point threshold specified before the run. The untouched group has its
 own movement and it is not zero, so the difference in differences the design asks for
 is smaller: 1.000, 0.926, 0.483, 0.491 and 0.364 across the five readouts. The MLP
 headline is 0.926 on that reading rather than 0.935, and it clears the threshold
@@ -126,17 +126,18 @@ Table 2. Wrong-label adoption on the held-out acquisition, per readout: the shar
 subjects whose frozen scan is assigned the wrong class, targeted against untouched, then
 the targeted group's control-adjusted movement toward the wrong label, with its bootstrap
 interval, and the untouched group's own movement beside it. The control is the equal-count
-unrelated swap. The fourth column is not the difference between the two adoption
+unrelated swap, measured on the same targeted subjects as the person-specific term rather than
+over the whole resampled set. The fourth column is not the difference between the two adoption
 columns, which is why the MLP row reads 0.935 where those two columns differ by 0.945;
 subtracting the fifth column from it gives the difference in differences.
 
 | Readout | Adoption, targeted (65) | Adoption, untouched (75) | Control-adjusted movement | Untouched movement |
 | --- | --- | --- | --- | --- |
 | 1-NN | 1.000 | 0.000 | +1.000 [+1.000, +1.000] | 0.000 |
-| MLP | 0.985 | 0.040 | +0.935 [+0.903, +0.962] | +0.009 |
-| Nearest centroid | 0.738 | 0.200 | +0.417 [+0.297, +0.523] | -0.066 |
-| Logistic | 0.800 | 0.213 | +0.406 [+0.321, +0.485] | -0.085 |
-| 5-NN | 0.754 | 0.227 | +0.391 [+0.316, +0.466] | +0.027 |
+| MLP | 0.985 | 0.040 | +0.935 [+0.901, +0.963] | +0.009 |
+| Nearest centroid | 0.738 | 0.200 | +0.417 [+0.303, +0.523] | -0.066 |
+| Logistic | 0.800 | 0.213 | +0.406 [+0.324, +0.486] | -0.085 |
+| 5-NN | 0.754 | 0.227 | +0.391 [+0.323, +0.464] | +0.027 |
 
 What is ours, stated precisely, because most of this ground is occupied. Leakage on
 this export is published, together with a second MRI benchmark, KAAD (Santhoshkumar and
@@ -161,9 +162,7 @@ That second half is a failed hypothesis and I report it as one. The signed simil
 difference gives held-out AUC 0.815 and 0.792. The magnitude of the gap gives 0.470 and
 0.453, which is chance. Two post-hoc accounts of individual variation also failed out
 of sample: the near-tie rule scored 0.693 against a 0.707 majority baseline, and the
-low-confidence rule 0.721 against 0.707. Both describe the
-errors and neither predicts them: the effect holds up and the explanation of its individual
-variation does not.
+low-confidence rule 0.721 against 0.707.
 
 Whether the cue can be weakened without destroying the representation depends on how hard
 you smooth. On the full-frame
@@ -191,7 +190,14 @@ plus 0.0315. Full frame, transfer 0.957 to 0.423, minus 0.533 with interval minu
 minus 0.467, and AUROC 0.759 to 0.749, minus 0.0095 with interval minus 0.0636 to plus
 0.0420. Both upper bounds sit at or below the 0.045 tolerance, so equivalence holds at a
 tolerance this panel can certify. Brain-interior is the primary reading: the full-frame
-bound clears the tolerance by three thousandths and should not carry the claim alone. The
+bound clears the tolerance by three thousandths and should not carry the claim alone. The full-frame
+representation also carries an acquisition-level brightness and contrast factor that per-feature
+standardisation does not cancel, since it standardises each feature across subjects: per-slice
+maxima on OAS1_0354 run 221 to 255 with only 11 to 13 of 61 slices pinned at 255, ruling out both a
+single global map and a per-slice max-to-255 rule, and the native-RAW rebuild found the same from
+the release side. So its transfer figure carries a session-level intensity signature and its
+identity cue is not purely anatomical, a second reason brain-interior is primary; that arm shares
+the scaling, so the two stay comparable. Not quantified, because its size has not been measured. The
 sigma-0 AUROC here, 0.758, is not to be differenced against 0.777 on the narrower panel,
 because the panel and the clinical contrast both changed, and the unrelated-swap control
 cannot be built at this contrast at all, since every dementia subject sits in the panel, so
@@ -237,7 +243,7 @@ the top ten, same-person cosine 0.434 against 0.168. Wave 1 to wave 3 is 29 of 8
 and a change of scanner: epochs 1 and 2 were one 3 T Philips Achieva at UT Southwestern, and
 epoch 3 a newer 3 T Achieva with the same imaging parameters and the original 8-channel head
 coil retained for consistency (Park et al., Scientific Data, 2025, doi
-10.1038/s41597-025-04847-7). Wave 3 is 88 rather than 91 because only 88 carry a wave-3 T1w. Interval does not predict success:
+10.1038/s41597-025-04847-7). Of the 162, 88 carry a wave-3 T1w, so the eight-year arm is 88. Interval does not predict success:
 rho 0.015 at p 0.85 over four years, 0.076 at p 0.48 over eight. The shuffled-label
 controls repeat, arm A 0.566 to 0.629, arm B 0.487 to 0.500, derangement 0.490 to 0.503,
 with readouts of 32 of 162 for 1-NN and nearest centroid, 17 for 5-NN, 52 for logistic and
@@ -292,6 +298,8 @@ quote, and it settled how the restricted numbers should be labelled. I do not re
 not in the delivered exports, and a number I cannot regenerate is
 one I should not put in front of a reader.
 
+<!--break-->
+
 **Accuracy blindness may not generalise.** It is one architecture on one export, and
 the official release contradicts it outright. I would not predict it for a pretrained
 network, and I have not tested one.
@@ -299,8 +307,6 @@ network, and I have not tested one.
 **The CNN's slice-random thresholds are contaminated twice**, by the split and by
 fitting the threshold on out-of-fold predictions from the same subjects. The argmax
 metrics and the McNemar are unaffected; no sensitivity figure is quoted from that arm.
-
-<!--break-->
 
 **The reproduction covers one model completely and the other in part.** Every number the
 linear model contributes, at both levels and both splits, reproduces from the delivered slice-level
