@@ -955,3 +955,49 @@ exactly as delivered and the note moved. The directory README's wording note now
 this entry instead of flagging a live disagreement, and entry 36's paragraph about that
 disagreement stands as the record of how it was found.
 
+## 38. The Route A smoothing test as its own experiment directory
+
+`experiments/15_routeA_smoothing/` holds the run: pre-registration, run README, four
+scripts, two hash lists, the log and the run's checksums. Nine files of fourteen ship.
+
+**What the directory says the run establishes**, in its own words and not softer: on
+untouched people, with AUROC and transfer produced by one script in one run and the
+tolerance fixed at 09:00 before any number, the readout's AUROC and its transfer are
+preserved under Gaussian smoothing out to 4 mm in both representations and both kernel
+dimensionalities, and at every sigma in the grid both gaps stay inside the pre-registered
+band of plus or minus 0.02 (AUROC) and plus or minus 0.05 (transfer). So the chain is
+using coarse structure rather than fine detail.
+
+One number in the summary that came with the package does not survive the log, and the
+directory README states the log's version: the AUROC gap never leaves minus 0.013 to plus
+0.015, but the transfer gap reaches plus 0.027 in the 3D full arm at 4 mm, so "the gap
+never leaves plus or minus 0.015" holds for AUROC and not for transfer. Both gaps stay
+inside the pre-registered band, which is the claim the test was built to make.
+
+**The three limits travel with it, in the README and not only in the paper.** Sigma is not
+identified: the fit lands on the grid edge in three of four arms, so the grid was not
+extended and the fit gives no answer. The producer's code implements one clause of its own
+pre-registered rule with the sign reversed, so two arms read "smoothing explains the
+readout" as computed and all four are inconclusive read against the wording; both readings
+are reported. And the smoothing arm shares the model's architecture, so the test cannot
+carry a claim that a smoothing-only classifier reproduces the model.
+
+**Five files are withheld** on the same rule as everywhere else: `out/smoothing.json`
+(per-person held-out scores and their labels for every sigma, representation and mode),
+`out/folds_smoothing.csv` (one row per subject with the CDR label and the role), the
+162-person panel manifest with a diagnosis on every row, the parsed CDR column, and the
+OASIS clinical workbook, which the agreement does not allow to be redistributed. The log
+keeps every sigma row and all four verdicts in the tree, `out/checksums.sha256` ships
+unmodified naming all fourteen, and `docs/withheld.md` records the set.
+
+**Path normalisation.** The scripts carried absolute run paths as environment-variable
+defaults. Eight literals became `OASIS_AUDIT_DATA_ROOT` paths (`<root>/smoothing/...`) and
+two became paths inside this directory's own `inputs/`; the substitutions are in
+`runs/path-normalisation.tsv`. No expression, seed, sigma, threshold or hyperparameter was
+touched, and `<root>/smoothing` joins the layout list in `paths.py` and `README.md`.
+
+**Regeneration is not yet verified end to end.** The checksum half of
+`code/regenerate_smoothing.sh` was exercised on the producer's machine; the full
+empty-directory pass is running and the README carries a line saying so, to be replaced
+with the result when it lands.
+
