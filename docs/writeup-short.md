@@ -1,8 +1,19 @@
 # Leakage in the OASIS-1 slice benchmark: an audit, an unreproduced cancellation, and a wrong label
 
+## What this document answers, in her numbering
+
+| her item | where it is answered | note |
+| --- | --- | --- |
+| task 1, leakage and evaluation audit | sections 1 and 2 | the count that needs no model, Table 1, the cancellation, the sweep |
+| task 2, slice position | the nine-page record, section 7 | not in this shorter document; accuracy by position for both splits, attribution named as not done |
+| task 3, shortcut and confound probing | the record, section 7, and section 4 here | masking and mean intensity sit inside the magnitude and equivalence work under other names; head position is untested |
+| the write-up | this document | |
+| the repository, with reproduction instructions | the record, section 6, and the repository README | what ships, what does not, how to rebuild each table |
+| the AI-use note | the note on how this was produced, in the record | names the case where the tool was wrong: balanced accuracy claimed stable across model class, withdrawn on four readouts |
+
 ## 1. The assigned audit
 
-The starter notebook ships the fault. Its split is a plain `train_test_split` over images at
+The starter notebook ships the fault. Its split is a plain train_test_split over images at
 70/15/15, stratified on class, seed 0, and she has labelled that cell herself: "NAIVE DEFAULT:
 random split over images. Is this ok? (TODO)". Directly beneath it is a TODO to count the
 subjects that appear in more than one split. So task 1 is the answer to a question she wrote
@@ -12,7 +23,9 @@ The number that decides everything needs no model, no training and no split. Com
 embedding dump, which pins one series per subject: 347 subjects times 61 slices gives 21,167
 slices, and 95.65 percent of them have another slice of the same person as their nearest
 neighbour in that gallery. At five neighbours the rate is 0.9918. A gallery grouped by patient
-returns 0.0 at every k by construction. A slice-level split is therefore barely a split at all.
+returns 0.0 at every k by construction, and the split ships as a file whose realised subject overlap
+the script computes and prints for both arms rather than asserting it for the grouped one. A slice-level
+split is therefore barely a split at all.
 
 Table 1 is four cells, two models, one seed set, only the split changing. Subject level, 347
 subjects, four CDR classes:
@@ -113,13 +126,24 @@ What survives is narrower and more useful. Heavy smoothing removes most of the c
 full-frame representation the logistic readout starts at 0.946 control-subtracted transfer and at
 sigma 8 it falls to 0.411, while unseen-person AUC moves from 0.834 to 0.830. A pre-registered
 test on 60 people held out of the fit finds the readout survives up to 4 mm of smoothing, so it
-is carried by coarse structure, and sigma itself is not identified because the fit lands on the
-grid edge. With the tolerance fixed at 0.045 before it ran, on 81 pairs and 162 evaluation
+is carried by coarse structure; it is pre-registered rather than one of the two post-hoc rules that
+had already failed out of sample. Sigma is one stated parameter on a fixed grid in physical units
+rather than a value fitted per arm, the choice that stops the smoothing from choosing itself, and it
+is not identified because the fit lands on the grid edge. With the tolerance fixed at 0.045 before it ran, on 81 pairs and 162 evaluation
 subjects, brain-interior transfer falls from 0.950 to 0.495 and full frame from 0.957 to 0.423,
 both upper bounds at or below the tolerance, so equivalence holds at a tolerance this panel can
 certify.
 
 ## 5. What I am unsure about
+
+**The claim most likely to fall is section 2's, and one run would settle it.** The original CNN
+arm's configuration is unsourced rather than merely unrecorded: no code, run record or log stands
+behind any field of it, and the description that circulated traces back to the claim table's own
+note, which cited nothing. So its cancellation is unverified rather than refuted, and no analysis of
+the delivered files can move it. The only run that can be made honestly from here is the starter
+notebook's own configuration, as a comparability arm and never as the original, because it is not the
+run that produced the cancellation; if that configuration cancels, the central negative result falls.
+It is the only unknown in this section that can invert a result rather than bound one.
 
 The identity result is an existence proof, not a population estimate: on the 20 reliability
 people, who are young and non-demented because that is what the release provides, 1-NN recovers
@@ -140,13 +164,11 @@ twenty gallery rows, since fitting it on all 165 volumes takes the contrast to 0
 
 Accuracy blindness may not generalise: it is one architecture on one export, and the official
 release contradicts it outright. The CNN's slice-random thresholds are contaminated twice, by
-the split and by fitting the threshold on out-of-fold predictions from the same subjects. And
-the original CNN arm's code, torch seed, widths, epoch count and naive-fold manifest were never
-recorded, which is why the cancellation above is unverified rather than refuted.
+the split and by fitting the threshold on out-of-fold predictions from the same subjects.
 
 ## 6. What ships with this
 
-The repository holds the seven-page version of this document, the full construction record for
+The repository holds the nine-page version of this document, the full construction record for
 every arm, and a claim table with one row per number, each row naming the script, run package or
 path its value was read from and whether that artefact is in the tree. Where this paper is
 shorter than the record, the record is where the detail lives: the donor arm, the restricted
@@ -154,8 +176,8 @@ cohort, the intensity signature, the sigma fit, the threshold contamination and 
 construction record are all there, each with its row.
 
 Every number in this paper resolves to a row in that table, and every row carries where its
-value came from. The table's own census row puts the split as 38 path, 69 archive, 44 unverified, 1 unsupported: 38 rows
-name a file in the repository, 69 a run package that ships with the record, 44 a run nobody has
+value came from. The table's own census row puts the split as 54 path, 69 archive, 55 unverified, 1 unsupported: 54 rows
+name a file in the repository, 69 a run package that ships with the record, 55 a run nobody has
 re-run here and are marked as such, and one, N24, names nothing at all. Two scripts guard the gap
 between text and table: one re-extracts the numeric tokens from the paper and fails if any has no
 row, the other fails if either document stops quoting that census row, so a stale census cannot

@@ -22,7 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 # This tree keeps the table at the root rather than under claims/, so the two paths
 # below differ from the spec's and nothing else does.
-TABLE = ROOT / "claim_table.csv"
+TABLE = ROOT / "claims/claim_table.csv"
 ARCHIVES = ROOT / "provenance" / "archives.txt"
 
 FORMS = ("path", "archive", "unverified", "unsupported")

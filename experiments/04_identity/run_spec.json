@@ -1,0 +1,22 @@
+{
+  "experiment": "04_identity",
+  "split_seed": "No new split is claimed by this import; see the runnable scripts.",
+  "training_budget": "See entrypoint; not independently rerun in this checkout.",
+  "bootstrap_seed": "No new interval estimated by this import.",
+  "paper": "Identity recovery and shuffled labels",
+  "claim_rows": "Identity section of RESULTS_TO_CODE.md",
+  "input": "Reliability features, matched-panel features and session metadata",
+  "input_hash": {
+    "unrecorded": true,
+    "note": "No runtime input files are held in the clean checkout."
+  },
+  "sampling_rule": "Reliability and matched panels defined by identity_2afc.py",
+  "split_construction": "MR1 gallery and MR2 probe; see script for controls",
+  "fold_population": "Gallery and probe defined by identity_2afc.py",
+  "model": "Nearest neighbours, centroid, logistic and MLP readouts; see script",
+  "init_seed": "See identity_2afc.py and identity_sweep.py",
+  "aggregation_rule": "See identity_2afc.py",
+  "evaluation_level": "Subject",
+  "metric_definitions": "Two-alternative identity choices; see script",
+  "artefact": "RESULTS_TO_CODE.md and README.md; gated run not repeated here"
+}

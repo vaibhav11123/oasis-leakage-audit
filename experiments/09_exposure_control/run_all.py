@@ -8,6 +8,11 @@ EXP = _root("exposure")
 KG = _root("kaggle")
 # --- end shim ---
 
+if '--print-paths' in _sys.argv:
+    for name, path in [('root', _os.environ.get('OASIS_AUDIT_DATA_ROOT') or _os.path.expanduser('~/oasis-audit-data')), ('work', EXP + '/work'), ('images', EXP + '/work/X.npy'), ('index', EXP + '/work/idx.npz'), ('folds', EXP + '/work/folds.npz'), ('output', EXP + '/work/state')]:
+        print(f'{name}: {path}')
+    _sys.exit(0)
+
 import argparse, json, os, time, numpy as np, torch, torch.nn as nn
 torch.set_num_threads(1)
 p = argparse.ArgumentParser()

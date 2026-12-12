@@ -26,7 +26,7 @@ Three things to know before reading further.
    how to obtain it, and says which of them need an account.
 2. **The code is as it ran.** The only edit is the data root, and `CHANGES.md` lists
    every substitution, file by file, with counts.
-3. **`claim_table.csv` is the map.** Every number in the paper has a row there, and the
+3. **`claims/claim_table.csv` is the map.** Every number in the paper has a row there, and the
    table below says which experiment directory produced each row's quantity.
 
 ## Four things to look at
@@ -68,7 +68,7 @@ delivered material stops.
 | if you want | read |
 | --- | --- |
 | the argument | `docs/writeup.md`, and `docs/writeup.pdf`, the built copy of it; the short version is `docs/writeup-short.md` and `docs/writeup-short.pdf` |
-| to check a number | `claim_table.csv`, then the experiment README the table below names |
+| to check a number | `claims/claim_table.csv`, then the experiment README the table below names |
 | to run something without the data | `make check`, `make test`, `make data-status` |
 | to know what you cannot get | `docs/data-availability.md` |
 | to know which cells regenerate, per arm | `docs/withheld.md`, the last section |
@@ -121,7 +121,7 @@ The layout under it, one directory per experiment that needs working files:
 ## The tree
 
     README.md  LICENSE  CITATION.cff  requirements.txt  Makefile  CHANGES.md
-    claim_table.csv              152 rows: every number, its cohort, denominator, interval, source
+    claims/claim_table.csv       179 rows: every number, its cohort, denominator, interval, source
     docs/                        writeup.md, the paper's markdown, the source of truth
                                  writeup.pdf, the built paper, seven pages, from that markdown
                                  writeup-short.md and writeup-short.pdf, the short version
@@ -140,7 +140,7 @@ The layout under it, one directory per experiment that needs working files:
 
 ## From a number in the paper to the script that made it
 
-One hop: find the number in `claim_table.csv`, read its `where` column for the paper
+One hop: find the number in `claims/claim_table.csv`, read its `where` column for the paper
 section, then open the directory below. Each experiment README names its scripts
 against the paper's own names for the table, figure or sentence.
 
@@ -188,7 +188,7 @@ never change the document a reader compares against. If the two ever disagree, t
 markdown is what the paper says and the PDF is the thing to rebuild; a PDF newer than its
 markdown means the markdown is stale, not the PDF.
 
-Every row of `claim_table.csv` also carries a `provenance` column naming where its
+Every row of `claims/claim_table.csv` also carries a `provenance` column naming where its
 artefact lives: a path in this repository, a run package listed in
 `provenance/archives.txt`, a run reported by another agent and not held here, or
 `unsupported` for a number with nothing behind it. `scripts/check_provenance.py` fails
@@ -260,3 +260,11 @@ Code: MIT (`LICENSE`). Data: not included, not redistributable. If you use OASIS
 cite Marcus et al. 2007, *Journal of Cognitive Neuroscience* 19(9):1498-1508,
 doi 10.1162/jocn.2007.19.9.1498. If you use ds004856, cite Park et al., *Scientific
 Data* 12, 846 (2025), doi 10.1038/s41597-025-04847-7. `CITATION.cff` has both.
+
+## Release and data handling
+
+The private working repository is not the artifact for public release. When
+a release is approved, build and inspect a clean export of the reviewed tip
+without `.git`; do not make this repository or its history public. Exclude
+clinical tables, subject- or slice-level outcomes, and derived arrays. See
+[the results map](RESULTS_TO_CODE.md) and [reproduction instructions](REPRODUCE.md).

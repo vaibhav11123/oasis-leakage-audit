@@ -42,3 +42,8 @@ docs/build/
 !docs/figures/*.png
 docs/writeup.html
 docs/writeup-short.html
+
+# Run output containing person-, acquisition-, or slice-level scores or labels.
+/experiments/11_official_mlp_rebuild/out/predictions_*.csv
+/experiments/18_mrart/predictions.csv
+/splits/

@@ -1,90 +1,45 @@
-# 11 The official-release arm, rebuilt
+# 11 Official-release MLP rebuild: the one run whose code was never delivered
 
-**Paper:** section 2, the sentence that begins "On the official OASIS-1 release the same
-leak does not hide from accuracy at all". **Claim rows:** O01-O05.
+**Produces:** the official-release cells the record cites in the CNN-arm section. Published
+there: slice-random accuracy 0.937 and balanced accuracy 0.924, recalls 0.967 and 0.881;
+patient-grouped accuracy 0.607 and balanced 0.549, recalls 0.733 and 0.364; 33 accuracy points
+and 38 balanced-accuracy points of leak. This directory is a rebuild of that run, not the run.
+It prints its own numbers beside the published ones and they are not the same numbers:
+slice-random 0.9951 [0.9854, 1.0000] and 0.9929 [0.9766, 1.0000], grouped 0.6488 [0.5805,
+0.7122] and 0.5820 [0.5166, 0.6485], leak 34.6 and 41.1 points, McNemar 71 against 0 on paired
+subject correctness, exact p = 8.5e-22. All eight cells land on the same side as the published
+values and every one is higher; the two leak gaps are 1.6 and 3.1 points wider. One recipe,
+one run, nothing tuned to the published numbers.
 
-One run, `official_mlp_2026-12-12`, rebuilt on 2026-12-12 from the public release because
-its original code was never delivered. `README_RUN.md` is the run's own account, written by
-the agent that ran it, and it comes first: read it before quoting any number from here.
+**Read this before quoting a number from here.** These are the rebuild's cells, not the
+record's. Where the record states 0.937 and 0.607, a sentence sourced to this directory has to
+say so and give 0.9951 and 0.6488 beside it. The record's cells stay as published.
 
-## This is a rebuild, not a reproduction
+**Naming.** The sample unit is the raw acquisition: the documented feature construction emits
+one 32x32x16 volume per acquisition, and results are aggregated to the subject by averaging
+acquisition probabilities and cutting at 0.5. "Slice-random" is the inherited name for folds
+dealt per sample row. This is an acquisition-level result, not a per-slice one.
 
-Stated first because it decides how the numbers may be used. The recipe was fixed from what
-this repository already documents, the run was made once, and nothing was tuned to the
-published values. The result lands **above** the published figure in all eight cells, with
-the same sign in every one:
+**Run:** `python3 train_mlp.py --feat data/feat.dat --cohort data/cohort.json --out out` is the
+model stage. `bash regenerate.sh RUN_DIR` is the whole chain from an empty directory: fetch the
+twelve release discs, build the workbook-derived panel, build the feature array, train. Stage
+names `fetch`, `clinical`, `features`, `train` restart from a partial run.
 
-| cell | published | rebuilt | interval |
-| --- | --- | --- | --- |
-| accuracy, naive split | 0.937 | 0.9951 | 0.9854-1.0000 |
-| balanced accuracy, naive split | 0.924 | 0.9929 | 0.9766-1.0000 |
-| accuracy, patient-grouped | 0.607 | 0.6488 | 0.5805-0.7122 |
-| balanced accuracy, patient-grouped | 0.549 | 0.5820 | 0.5166-0.6485 |
-| recall control, naive split | 0.967 | 1.0000 | |
-| recall impaired, naive split | 0.881 | 0.9857 | |
-| recall control, patient-grouped | 0.733 | 0.7926 | |
-| recall impaired, patient-grouped | 0.364 | 0.3714 | |
+**Not shipped, and why:** the twelve OASIS-1 discs, the release workbook, the derived cohort and
+panel, and `feat.dat` (32x32x16 uint8 per acquisition). The data use agreement forbids
+redistribution. `out/inputs.sha256` carries the hash of every one of them, so a rebuild can be
+checked against this one without the bytes changing hands. `fetch.sh` downloads the discs from
+the release and `regenerate.sh` rebuilds everything downstream.
 
-The published grouped cells sit inside the rebuilt intervals. The published naive cells sit
-**below** the rebuilt naive intervals, so the naive half of the gap is larger here than in
-the original run rather than merely noisier: the leak costs 34.6 accuracy points and 41.1
-balanced-accuracy points in this rebuild against the 33 and 38 the paper reports. The
-McNemar between the two splits is 71 against 0, exact p = 8.5e-22: every subject the grouped
-split gets right the naive split also gets right.
+**What is shipped:** the model stage, the chain, the run's metrics and manifest, and
+`README_RUN.md`, the run's own account, shipped unedited.
 
-So nothing here says the published numbers are wrong, and nothing here reproduces them.
-What it says is that the direction and the size of the effect survive a rebuild on the same
-release by an independent recipe, and that the rebuild is more optimistic than the original
-in the leaky half.
-
-## The unit, since the paper had it wrong once
-
-The sample row is one raw acquisition, aggregated to the subject by averaging acquisition
-probabilities and cutting at 0.5: 793 acquisitions over 205 documented subjects, 178 with
-four and 27 with three. It is not a per-2D-slice model. The claim table's model column says
-`mlp-3d`, and the only feature construction the repository documents for this panel emits one
-32x32x16 volume per raw acquisition. "Slice-random" is the inherited name for folds dealt per
-sample row, and it is kept because the published arm used it.
-
-## What it reuses, unmodified
-
-`clinical.py` and `features.py` are byte-identical to the copies in
-`experiments/06_identity_205_and_audit/scripts/` (sha256 `0a5be1e3...` and `d75b900b...`).
-The splits follow `experiments/01_four_cells/make_splits.py` and the metrics follow
-`experiments/01_four_cells/metrics.py`, both stated in `README_RUN.md` and in the run's
-`out/manifest.json`. The feature array hashes to
-`95b2ac16a3e701c0ea93d8d4ae2534fff64f050996bc3f3d19a47f92cfb4aa9a`, the same value
-`README_identity-205.md` records for its own build, which is an independent check that this
-run reads the same panel through the same feature chain.
-
-## What is not here
-
-The run wrote four prediction exports: one row per subject and one row per acquisition, each
-carrying the subject's diagnosis next to its probability. They are not in this repository,
-for the same reason no other per-subject file is: OASIS-1 is under a data use agreement that
-forbids redistribution, and a row per person with their diagnosis on it is what the agreement
-covers. `out/checksums.sha256` is the run's own manifest and names all four, so it is
-provenance rather than a checkable manifest, exactly as `06/out` and `07`'s are. Running
-`regenerate.sh` rebuilds them from the discs.
-
-The raw acquisitions (27 GB) and the workbook are also not here; the workbook is regenerated
-from the URL in `docs/data-availability.md` and its sha256 is recorded in
-`out/inputs.sha256`.
-
-What that means for the word `regenerated` in `claim_table.csv`: a row is `regenerated`
-when a delivered file reproduces its number, and for O06 to O12 that delivered file is
-this run archive, not an output checked into the repository. The archive carries the
-recipe, the exports that can be shipped and the hashes of the ones that cannot, so a
-reader can rebuild the per-subject files with `regenerate.sh` and check them against
-`out/checksums.sha256`. The repository does not itself contain the number's producing
-file, and saying it did would overstate what it reproduces.
-
-## Running it
-
-    bash experiments/11_official_mlp_rebuild/regenerate.sh "$OASIS_AUDIT_DATA_ROOT/official_mlp"
-
-That is the whole chain into a directory of your choosing: twelve discs fetched one at a time
-and deleted after extraction, the workbook, the clinical panel, the feature array, then the
-training run. `bash regenerate.sh RUN_DIR train` restarts from an existing `data/feat.dat`.
-An OASIS account is required for the discs and the workbook; `docs/data-availability.md` has
-the request route and the hashes.
+**Kept out of the repository, and why:** the run's four prediction files. They pair a subject
+identifier with the CDR label and with the model's prediction, which is what the release's data
+use agreement forbids redistributing, and it is the same rule that keeps the volumes out. They
+stay in the run tree. Their hashes are recorded here so a rebuild can be compared with this run
+without the rows changing hands: predictions_subjects_patient_grouped.csv sha256
+25ce7ea9d9bb189a6d7747678e35b57f21334341d8ec1513f170b8242d6ff056,
+predictions_subjects_slice_random.csv a58bb4a87464df1ed2589cf4e84b386a02e431841981567621257cda6106041e,
+predictions_samples_patient_grouped.csv 7b8c72ff794758c104b9bc470342caf65b4a76144b9e77ec80891aefbcbd51d1,
+predictions_samples_slice_random.csv 7a2b1583fbd97c4397a2cfe67448e704210684abfe1829a955608e12ae9133ee.

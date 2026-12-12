@@ -24,7 +24,7 @@ DEFAULT_WRITEUPS = ("docs/writeup.md", "docs/writeup-short.md")
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--table", default=str(ROOT / "claim_table.csv"))
+    ap.add_argument("--table", default=str(ROOT / "claims/claim_table.csv"))
     ap.add_argument("--writeup", nargs="*", default=None)
     a = ap.parse_args()
 
