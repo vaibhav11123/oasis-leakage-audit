@@ -43,6 +43,10 @@ experiments/04_smoothing_tolerance/export.py	sys.path.insert(0, '/downloads/wl')
 experiments/04_smoothing_tolerance/export.py	'/downloads/wl	2
 experiments/04_smoothing_tolerance/exp4.py	'/tmp/oas/exp2.py'	1
 experiments/04_smoothing_tolerance/exp4.py	'/tmp/oas	3
+experiments/04_smoothing_tolerance/crossover.py	sys.path.insert(0, '/downloads/wl')	1
+experiments/04_smoothing_tolerance/crossover.py	'/downloads/wl	2
+experiments/04_smoothing_tolerance/donor.py	sys.path.insert(0, '/downloads/wl')	1
+experiments/04_smoothing_tolerance/donor.py	'/downloads/wl	2
 experiments/05_magnitude/magnitude.py	sys.path.insert(0, '/downloads/wl')	1
 experiments/05_magnitude/magnitude.py	'/downloads/wl	2
 experiments/05_magnitude/rule.py	'/tmp/oas	5

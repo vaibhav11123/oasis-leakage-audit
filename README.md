@@ -5,6 +5,20 @@ this tree puts it in one place, normalises the one thing that could not travel (
 run's hardcoded data root), and labels every script with the table, figure or sentence
 it produced.
 
+## What the paper found
+
+On the Kaggle OASIS-1 slice export, a from-scratch CNN shows **no accuracy inflation at
+all** between a slice-random and a patient-grouped split (-0.3 points, McNemar 49 against
+50, p = 1.0) while showing **28.2 points of balanced-accuracy inflation on the same
+folds**. A linear model on the same export shows 10.4 points of accuracy inflation and
+32.9 of balanced accuracy, McNemar 36 against 0. So whether a leaky benchmark looks
+inflated depends on the metric and on the model, and accuracy is the reading most likely
+to go blind. The other half of the paper asks what travels with the person rather than
+the image: a deliberately wrong label on a held-out acquisition of the same person is
+adopted at 1.000 by 1-NN and 0.985 by the MLP, against 0.000 and 0.040 on untouched
+people, and the movement is toward that person's own wrong label rather than toward
+label noise in general.
+
 Three things to know before reading further.
 
 1. **No data is here.** Not a volume, not a derived array, not a per-subject prediction.
@@ -26,6 +40,22 @@ Three things to know before reading further.
 | to know what changed in the code | `CHANGES.md` |
 | what was withheld, and why | `docs/withheld.md` |
 | the row-by-row claim check on the delivered exports | `docs/claim-check.md` |
+
+## What you need before you run anything
+
+Python 3.10 and `pip install -r requirements.txt` (numpy, pandas, matplotlib, scipy,
+scikit-learn, nibabel, openpyxl; torch only for two CNN scripts). Then a data root with
+something in it, because none of the data ships:
+
+- to rebuild Table 1 and Figure 1: three prediction CSVs under `<root>/predictions/`,
+  described in `docs/input-schema.md`;
+- to run any other experiment: the datasets in `docs/data-availability.md`, of which two
+  need an account;
+- to run something with no data at all: `make check`, `make test`, `make data-status`.
+
+The one experiment a stranger can run end to end today is ON-Harmony, from public CC0
+data, in about five minutes; `experiments/08_onharmony/README.md` records a fresh-clone
+run of it that reproduced that run's own numbers.
 
 ## The one edit: the data root
 
