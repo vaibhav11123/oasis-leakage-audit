@@ -1733,3 +1733,27 @@ sentence above the block says it is the original pipeline's layout and that the 
 the layout that ships, because the block was stale in three other ways as well.
 
 The counts are 37 `path`, 69 `archive`, 44 `unverified` and 1 `unsupported`.
+
+## 54. The ON-Harmony n=20 interval: in the log, not in the JSON
+
+An audit of the paper's cross-scanner interval, 0.429 to 0.629 for the twenty-person arm,
+reported it as having no computed backing: `results.json` carries `cross_ci` 0.381 to 0.607 and
+`same_ci` 0.422 to 0.933, and neither is that interval. Both of those readings are right, and
+the interval is still backed. `experiments/17_onharmony_cross_scanner/analysis.log` line 6, in
+the X4 block, prints `1-NN mean person rate 0.529  CI(0.4291666666666667, 0.6291666666666667)`,
+and the shipped log is byte-identical to the run package's, sha256 a60dd3b5.
+
+The reason it is in the log and not the JSON is in `scripts/analysis.py`: `same_ci` and
+`cross_ci` are assigned, and both come from the nine-person repeat arm, while the four arms
+X4, XA, XB and X4_allfit have their interval computed inside the final print statement. So the
+n=20 interval was never a field of the output. Recomputed from the rerun's own per-query
+predictions, held in the run archive at sha256 1e0e69c1: per-person rate over 240 person-queries,
+20 people, 12 ordered pairs, then `boot_mean` at 10,000 resamples and seed 7, which returns
+0.4291666666666667 to 0.6291666666666667 exactly, with the mean rate 0.5291666666666667 matching
+`X4.mean_rate`. The interval reproduces; it is not an unsupported number.
+
+What was actually missing is a sentence saying where it lives, and `17_onharmony_cross_scanner`'s
+README now carries one: the four arms' intervals with their exact bounds, the bootstrap settings,
+and the fact that recomputing needs `predictions.csv` from the archive, so a reader can check the
+interval against the log line but cannot rebuild it from the shipped files alone. `08_onharmony`'s
+README already named `analysis.log` line 6 for the same interval.

@@ -57,6 +57,21 @@ summaries and the raw per-query predictions.
 No images and no derived arrays are in this directory, as the folder was delivered: no NIfTI, no
 `.npy`, no `.npz`. The volumes are public under CC0 and the downloader fetches them.
 
+## Where the arms' bootstrap intervals live
+
+They are in `analysis.log`, not in `results.json`, and that trips up anyone reading the JSON.
+`scripts/analysis.py` stores `same_ci` and `cross_ci`, and both of those are the nine-person
+repeat arm. For X4, XA, XB and X4_allfit the interval is computed inside the print statement at
+the end of the script rather than assigned, so it exists only as the printed line: X4
+0.4291666666666667 to 0.6291666666666667, XA 0.3966666666666666 to 0.5533333333333335, XB
+0.4666666666666667 to 0.6433333333333333, X4_allfit 0.12916666666666668 to 0.2958333333333334.
+Each is `boot_mean` on that arm's per-person rates, 10,000 resamples, seed 7, the same function
+that produces `same_ci` and `cross_ci`. Recomputing X4's from the run's own per-query predictions
+returns the same pair to the last digit: a per-person rate from `predictions.csv`, 240
+person-queries over 20 people and 12 ordered pairs, then that bootstrap. `predictions.csv` is in
+the run archive rather than this directory, so a reader can check the interval against the log
+line but cannot rebuild it from the shipped files alone.
+
 ## Regenerate
 
     export OASIS_AUDIT_DATA_ROOT=/path/to/root     # images under $ROOT/onharmony/img
