@@ -2008,3 +2008,6 @@ The next write-up snapshot adds gallery, identity and near-duplication
 reconstruction scripts to `21_reconstructions/`. The map now has 32 rows.
 These additional outcomes need the locally held image/feature inputs;
 script-path and syntax checks are not outcome reruns.
+
+Added the crossover similarity-test row to the results map. It records the
+reported result and the missing script; no reproduction is claimed.
