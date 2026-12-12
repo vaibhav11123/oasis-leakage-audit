@@ -1,0 +1,149 @@
+{
+  "probe": "declared capacity sweep",
+  "population": "full",
+  "seed": 1234,
+  "epochs": 3,
+  "cells": {
+    "16-32-64": {
+      "random": {
+        "accuracy": 0.8703,
+        "accuracy_ci": [
+          0.8357,
+          0.9049
+        ],
+        "balanced_accuracy": 0.514,
+        "balanced_accuracy_ci": [
+          0.4542,
+          0.7243
+        ],
+        "predicted_counts": {
+          "non_demented": 298,
+          "very_mild": 31,
+          "mild": 18,
+          "moderate": 0
+        }
+      },
+      "grouped": {
+        "accuracy": 0.6744,
+        "accuracy_ci": [
+          0.6254,
+          0.7233
+        ],
+        "balanced_accuracy": 0.3312,
+        "balanced_accuracy_ci": [
+          0.2974,
+          0.4623
+        ],
+        "predicted_counts": {
+          "non_demented": 234,
+          "very_mild": 111,
+          "mild": 2,
+          "moderate": 0
+        }
+      },
+      "mcnemar": {
+        "random_only": 84,
+        "grouped_only": 16,
+        "p": 2.6059358186561008e-12
+      },
+      "inflation": {
+        "accuracy": 0.1959,
+        "balanced_accuracy": 0.1828
+      }
+    },
+    "32-64-128": {
+      "random": {
+        "accuracy": 0.8127,
+        "accuracy_ci": [
+          0.7695,
+          0.853
+        ],
+        "balanced_accuracy": 0.5071,
+        "balanced_accuracy_ci": [
+          0.4662,
+          0.7005
+        ],
+        "predicted_counts": {
+          "non_demented": 282,
+          "very_mild": 11,
+          "mild": 54,
+          "moderate": 0
+        }
+      },
+      "grouped": {
+        "accuracy": 0.4726,
+        "accuracy_ci": [
+          0.4207,
+          0.5245
+        ],
+        "balanced_accuracy": 0.3547,
+        "balanced_accuracy_ci": [
+          0.3187,
+          0.4936
+        ],
+        "predicted_counts": {
+          "non_demented": 114,
+          "very_mild": 229,
+          "mild": 4,
+          "moderate": 0
+        }
+      },
+      "mcnemar": {
+        "random_only": 162,
+        "grouped_only": 44,
+        "p": 4.546026656904749e-17
+      },
+      "inflation": {
+        "accuracy": 0.3401,
+        "balanced_accuracy": 0.1524
+      }
+    },
+    "16-32-64-128": {
+      "random": {
+        "accuracy": 0.8818,
+        "accuracy_ci": [
+          0.8501,
+          0.9135
+        ],
+        "balanced_accuracy": 0.5954,
+        "balanced_accuracy_ci": [
+          0.5639,
+          0.811
+        ],
+        "predicted_counts": {
+          "non_demented": 273,
+          "very_mild": 23,
+          "mild": 51,
+          "moderate": 0
+        }
+      },
+      "grouped": {
+        "accuracy": 0.4323,
+        "accuracy_ci": [
+          0.3833,
+          0.487
+        ],
+        "balanced_accuracy": 0.3096,
+        "balanced_accuracy_ci": [
+          0.2533,
+          0.4481
+        ],
+        "predicted_counts": {
+          "non_demented": 149,
+          "very_mild": 62,
+          "mild": 136,
+          "moderate": 0
+        }
+      },
+      "mcnemar": {
+        "random_only": 165,
+        "grouped_only": 9,
+        "p": 2.881919066573092e-38
+      },
+      "inflation": {
+        "accuracy": 0.4495,
+        "balanced_accuracy": 0.2858
+      }
+    }
+  }
+}

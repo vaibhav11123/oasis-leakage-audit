@@ -1487,3 +1487,42 @@ Every other claim id the page names matches its row's kind today: C01, C02, C05,
 I01 to I05 quoted, C03 and C04 regenerated, D02-D12, D14-D18, D20 and D21 regenerated with D01
 cohort, D13 scope and D19 citation, L01-L08, L10 and L11 regenerated, O01-O05 quoted and O06-O12
 regenerated with O13 derived. Nothing in it needed retiring.
+
+## 49. The sweep's results directory was never committed, and a third copy of the wrong uniqueness claim
+
+Two defects, both found by the figures agent reading the pushed tree rather than the working one.
+
+`.gitignore` has ignored a bare `results/` since the tree was assembled, and the reconstruction
+sweep's thirteen aggregate tables live in `experiments/16_cnn_reconstruction_sweep/results/`. So
+they were silently dropped by every `git add`, and the commit that shipped the sweep carried 26
+files where it should have carried 39. The paper's construction record says the 51-construction
+sweep ships with the reconstruction package in this repository, and until this section it did
+not: `results/all_combinations.csv` was not in the tree at HEAD, and claim rows C08-C12 named a
+file that was not there. The file itself was authentic and unchanged all along, sha256
+`bb8547dd6439de4775433c495bdac674e133da6e5bb688f776e73b3f79d2bdf7`, the same hash the package's
+own `checksums.sha256` records for it.
+
+The fix is a negation by full path rather than a change to the general rule:
+
+    !experiments/16_cnn_reconstruction_sweep/results/
+    !experiments/16_cnn_reconstruction_sweep/results/**
+
+with a comment saying why, and that comment names the earlier instance of the same mistake: a
+bare `wrong_label/` once swallowed `14_table2_and_identity/table2_oasis/wrong_label/out/`. The
+rule that outputs are not committed stays for every other directory, and this is the only
+`results/` directory in the tree, so nothing else moves. All thirteen tables are committed now,
+and `results/` is the only directory the exception covers.
+
+The same false uniqueness claim the write-up agent corrected in the paper, in claim row C11 and in
+the reissued package README had a third copy in this tree: the sweep directory's own `README.md`,
+which I wrote before the correction arrived, still said "exactly one construction at the published
+balanced-accuracy inflation, 0.2858". It now says two, at 0.2858 with accuracy inflation 0.4495
+and at 0.3418 with 0.4870, both at capacity 16-32-64-128 with three epochs and both at grouped
+accuracy 0.4323, which is what the table says and what C11 says. Three places, one claim, and the
+lesson recorded here is that a correction has to be swept for rather than waited for.
+
+Neither defect would have been caught by `make check`: the checksums manifest is written from the
+files on disk and walks past `results/` by its own rule, and the README line was prose. The
+catch came from fetching the pushed tree and reading it. That is worth recording as the check
+this repository does not have, and it is the reason the tree is now read back from the remote
+rather than assumed from the working copy.

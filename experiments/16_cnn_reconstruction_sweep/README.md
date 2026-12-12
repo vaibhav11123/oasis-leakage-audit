@@ -14,9 +14,11 @@ Both are the run owner's files, unedited.
 `results/all_combinations.csv` is the table, one row per construction, with both arms' cells,
 intervals, McNemar counts and per-class predictions. Checked against it here rather than taken
 from the summary: 51 rows; accuracy inflation positive in all 51, from 0.0317 to 0.4870;
-grouped accuracy from 0.4323 to 0.7233, so never reaching the published 0.775; and exactly one
-construction at the published balanced-accuracy inflation, 0.2858, which is capacity
-16-32-64-128 with mean softmax at three epochs.
+grouped accuracy from 0.4323 to 0.7233, so never reaching the published 0.775; and two
+constructions at or above the published balanced-accuracy inflation of 28.2 points, both at
+capacity 16-32-64-128 with three epochs: mean softmax at 0.2858 with accuracy inflation 0.4495,
+and mean logits at 0.3418 with accuracy inflation 0.4870, the sweep's largest. Both sit at
+grouped accuracy 0.4323, the sweep's minimum.
 
 ## What ships, and what does not
 

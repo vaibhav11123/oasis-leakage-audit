@@ -2,6 +2,11 @@
 # experiments/06_identity_205_and_audit/out/ is a delivered run folder and IS shipped,
 # so nothing here ignores a bare "out/".
 results/
+# except the reconstruction sweep's aggregate tables, which are the deliverable its claim
+# rows cite. Negated by full path, because a bare "results/" would otherwise swallow it,
+# the way a bare "wrong_label/" once swallowed a run folder's own out/.
+!experiments/16_cnn_reconstruction_sweep/results/
+!experiments/16_cnn_reconstruction_sweep/results/**
 *.pyc
 __pycache__/
 .venv/

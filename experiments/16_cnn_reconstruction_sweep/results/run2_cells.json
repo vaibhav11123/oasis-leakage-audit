@@ -1,0 +1,588 @@
+{
+  "run": "rebuild-run2-matched-exposure",
+  "fits": 30,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "folds": 5,
+  "per_seed": {
+    "0": {
+      "A": {
+        "acc": 0.7003,
+        "bal": 0.3768,
+        "rec": [
+          0.38095238095238093,
+          0.0,
+          0.8157894736842105,
+          0.3103448275862069
+        ],
+        "pred": [
+          61,
+          0,
+          247,
+          39
+        ]
+      },
+      "B": {
+        "acc": 0.5879,
+        "bal": 0.3266,
+        "rec": [
+          0.19047619047619047,
+          0.0,
+          0.650375939849624,
+          0.46551724137931033
+        ],
+        "pred": [
+          34,
+          0,
+          199,
+          114
+        ]
+      }
+    },
+    "1": {
+      "A": {
+        "acc": 0.6311,
+        "bal": 0.3643,
+        "rec": [
+          0.38095238095238093,
+          0.0,
+          0.7142857142857143,
+          0.3620689655172414
+        ],
+        "pred": [
+          54,
+          0,
+          220,
+          73
+        ]
+      },
+      "B": {
+        "acc": 0.755,
+        "bal": 0.2732,
+        "rec": [
+          0.0,
+          0.0,
+          0.9548872180451128,
+          0.13793103448275862
+        ],
+        "pred": [
+          0,
+          0,
+          323,
+          24
+        ]
+      }
+    },
+    "2": {
+      "A": {
+        "acc": 0.8156,
+        "bal": 0.3671,
+        "rec": [
+          0.19047619047619047,
+          0.0,
+          0.9849624060150376,
+          0.29310344827586204
+        ],
+        "pred": [
+          14,
+          0,
+          305,
+          28
+        ]
+      },
+      "B": {
+        "acc": 0.7925,
+        "bal": 0.3487,
+        "rec": [
+          0.14285714285714285,
+          0.0,
+          0.9586466165413534,
+          0.29310344827586204
+        ],
+        "pred": [
+          8,
+          0,
+          303,
+          36
+        ]
+      }
+    }
+  },
+  "seed_averaged": {
+    "accuracy": 0.0041,
+    "accuracy_t95": [
+      -0.0173,
+      0.0259
+    ],
+    "balanced_accuracy": 0.056,
+    "balanced_accuracy_t95": [
+      0.0298,
+      0.0876
+    ]
+  },
+  "fold_seed_pairs": {
+    "0_0": {
+      "dacc": 0.15714285714285714,
+      "dbal": -0.16719077568134172,
+      "same_basin": false,
+      "modal_A": "NonDemented",
+      "modal_B": "VeryMild"
+    },
+    "0_1": {
+      "dacc": 0.5714285714285714,
+      "dbal": 0.22641509433962265,
+      "same_basin": false,
+      "modal_A": "NonDemented",
+      "modal_B": "VeryMild"
+    },
+    "0_2": {
+      "dacc": -0.2028985507246377,
+      "dbal": -0.06603773584905659,
+      "same_basin": false,
+      "modal_A": "Mild",
+      "modal_B": "NonDemented"
+    },
+    "0_3": {
+      "dacc": 0.05797101449275355,
+      "dbal": 0.1694725028058361,
+      "same_basin": true,
+      "modal_A": "NonDemented",
+      "modal_B": "NonDemented"
+    },
+    "0_4": {
+      "dacc": -0.02898550724637683,
+      "dbal": 0.15932914046121593,
+      "same_basin": true,
+      "modal_A": "NonDemented",
+      "modal_B": "NonDemented"
+    },
+    "1_0": {
+      "dacc": -0.014285714285714346,
+      "dbal": -0.04926624737945495,
+      "same_basin": true,
+      "modal_A": "NonDemented",
+      "modal_B": "NonDemented"
+    },
+    "1_1": {
+      "dacc": -0.3571428571428571,
+      "dbal": 0.07547169811320753,
+      "same_basin": false,
+      "modal_A": "VeryMild",
+      "modal_B": "NonDemented"
+    },
+    "1_2": {
+      "dacc": -0.05797101449275355,
+      "dbal": 0.266295025728988,
+      "same_basin": true,
+      "modal_A": "NonDemented",
+      "modal_B": "NonDemented"
+    },
+    "1_3": {
+      "dacc": -0.23188405797101452,
+      "dbal": 0.1374859708193042,
+      "same_basin": false,
+      "modal_A": "Mild",
+      "modal_B": "NonDemented"
+    },
+    "1_4": {
+      "dacc": 0.0434782608695653,
+      "dbal": 0.08333333333333337,
+      "same_basin": true,
+      "modal_A": "NonDemented",
+      "modal_B": "NonDemented"
+    },
+    "2_0": {
+      "dacc": 0.08571428571428574,
+      "dbal": 0.23113207547169817,
+      "same_basin": true,
+      "modal_A": "NonDemented",
+      "modal_B": "NonDemented"
+    },
+    "2_1": {
+      "dacc": 0.014285714285714235,
+      "dbal": -0.04363207547169812,
+      "same_basin": true,
+      "modal_A": "NonDemented",
+      "modal_B": "NonDemented"
+    },
+    "2_2": {
+      "dacc": 0.0434782608695653,
+      "dbal": 0.032161234991423704,
+      "same_basin": true,
+      "modal_A": "NonDemented",
+      "modal_B": "NonDemented"
+    },
+    "2_3": {
+      "dacc": -0.02898550724637683,
+      "dbal": -0.15712682379349052,
+      "same_basin": true,
+      "modal_A": "NonDemented",
+      "modal_B": "NonDemented"
+    },
+    "2_4": {
+      "dacc": 0.0,
+      "dbal": 0.05555555555555558,
+      "same_basin": true,
+      "modal_A": "NonDemented",
+      "modal_B": "NonDemented"
+    }
+  },
+  "same_basin": {
+    "n": 10,
+    "balanced_accuracy_mean": 0.0747,
+    "balanced_accuracy_sd": 0.1344,
+    "balanced_accuracy_t95": [
+      -0.0215,
+      0.1709
+    ],
+    "balanced_accuracy_positive": 7,
+    "accuracy_mean": 0.0115,
+    "accuracy_sd": 0.0455,
+    "accuracy_t95": [
+      -0.0211,
+      0.044
+    ],
+    "difference_mean": 0.0633,
+    "difference_t95": [
+      -0.0321,
+      0.1586
+    ]
+  },
+  "collapse": {
+    "modal_class_counts": {
+      "NonDemented": 25,
+      "Mild": 2,
+      "VeryMild": 3
+    },
+    "fits_collapsing_to_non_demented": 25,
+    "fits": 30,
+    "modal_class_agrees_between_arms": 10,
+    "fold_seed_pairs": 15,
+    "per_fit": {
+      "0_0_A": [
+        "NonDemented",
+        1.0,
+        [
+          0,
+          0,
+          70,
+          0
+        ]
+      ],
+      "0_0_B": [
+        "VeryMild",
+        0.5428571428571428,
+        [
+          0,
+          0,
+          32,
+          38
+        ]
+      ],
+      "0_1_A": [
+        "NonDemented",
+        0.8,
+        [
+          14,
+          0,
+          56,
+          0
+        ]
+      ],
+      "0_1_B": [
+        "VeryMild",
+        0.9571428571428572,
+        [
+          0,
+          0,
+          3,
+          67
+        ]
+      ],
+      "0_2_A": [
+        "Mild",
+        0.6811594202898551,
+        [
+          47,
+          0,
+          20,
+          2
+        ]
+      ],
+      "0_2_B": [
+        "NonDemented",
+        0.5072463768115942,
+        [
+          34,
+          0,
+          35,
+          0
+        ]
+      ],
+      "0_3_A": [
+        "NonDemented",
+        0.8695652173913043,
+        [
+          0,
+          0,
+          60,
+          9
+        ]
+      ],
+      "0_3_B": [
+        "NonDemented",
+        1.0,
+        [
+          0,
+          0,
+          69,
+          0
+        ]
+      ],
+      "0_4_A": [
+        "NonDemented",
+        0.5942028985507246,
+        [
+          0,
+          0,
+          41,
+          28
+        ]
+      ],
+      "0_4_B": [
+        "NonDemented",
+        0.8695652173913043,
+        [
+          0,
+          0,
+          60,
+          9
+        ]
+      ],
+      "1_0_A": [
+        "NonDemented",
+        1.0,
+        [
+          0,
+          0,
+          70,
+          0
+        ]
+      ],
+      "1_0_B": [
+        "NonDemented",
+        0.9428571428571428,
+        [
+          0,
+          0,
+          66,
+          4
+        ]
+      ],
+      "1_1_A": [
+        "VeryMild",
+        0.7714285714285715,
+        [
+          0,
+          0,
+          16,
+          54
+        ]
+      ],
+      "1_1_B": [
+        "NonDemented",
+        1.0,
+        [
+          0,
+          0,
+          70,
+          0
+        ]
+      ],
+      "1_2_A": [
+        "NonDemented",
+        0.6376811594202898,
+        [
+          21,
+          0,
+          44,
+          4
+        ]
+      ],
+      "1_2_B": [
+        "NonDemented",
+        1.0,
+        [
+          0,
+          0,
+          69,
+          0
+        ]
+      ],
+      "1_3_A": [
+        "Mild",
+        0.4782608695652174,
+        [
+          33,
+          0,
+          26,
+          10
+        ]
+      ],
+      "1_3_B": [
+        "NonDemented",
+        0.7101449275362319,
+        [
+          0,
+          0,
+          49,
+          20
+        ]
+      ],
+      "1_4_A": [
+        "NonDemented",
+        0.927536231884058,
+        [
+          0,
+          0,
+          64,
+          5
+        ]
+      ],
+      "1_4_B": [
+        "NonDemented",
+        1.0,
+        [
+          0,
+          0,
+          69,
+          0
+        ]
+      ],
+      "2_0_A": [
+        "NonDemented",
+        0.8,
+        [
+          0,
+          0,
+          56,
+          14
+        ]
+      ],
+      "2_0_B": [
+        "NonDemented",
+        1.0,
+        [
+          0,
+          0,
+          70,
+          0
+        ]
+      ],
+      "2_1_A": [
+        "NonDemented",
+        0.8571428571428571,
+        [
+          0,
+          0,
+          60,
+          10
+        ]
+      ],
+      "2_1_B": [
+        "NonDemented",
+        0.7428571428571429,
+        [
+          0,
+          0,
+          52,
+          18
+        ]
+      ],
+      "2_2_A": [
+        "NonDemented",
+        0.9420289855072463,
+        [
+          0,
+          0,
+          65,
+          4
+        ]
+      ],
+      "2_2_B": [
+        "NonDemented",
+        0.927536231884058,
+        [
+          0,
+          0,
+          64,
+          5
+        ]
+      ],
+      "2_3_A": [
+        "NonDemented",
+        1.0,
+        [
+          0,
+          0,
+          69,
+          0
+        ]
+      ],
+      "2_3_B": [
+        "NonDemented",
+        0.8260869565217391,
+        [
+          0,
+          0,
+          57,
+          12
+        ]
+      ],
+      "2_4_A": [
+        "NonDemented",
+        0.7971014492753623,
+        [
+          14,
+          0,
+          55,
+          0
+        ]
+      ],
+      "2_4_B": [
+        "NonDemented",
+        0.8695652173913043,
+        [
+          8,
+          0,
+          60,
+          1
+        ]
+      ]
+    }
+  },
+  "per_class_recall_change": {
+    "seed_averaged": [
+      0.2063,
+      0.0,
+      -0.0163,
+      0.023
+    ],
+    "audit_image_random_minus_grouped": [
+      0.762,
+      0.0,
+      -0.184,
+      0.551
+    ],
+    "class_order": [
+      "Mild",
+      "Moderate",
+      "NonDemented",
+      "VeryMild"
+    ],
+    "pearson_r": 0.814
+  }
+}
