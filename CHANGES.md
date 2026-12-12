@@ -1339,3 +1339,91 @@ the reproducible path, and it is now demonstrated rather than asserted.
 The same record, in the same words, is in the sweep README, so a reader who opens the directory
 before this file sees it too. Section 44 said the run's output would follow; this is it, and
 nothing in section 44 is left standing that this section contradicts.
+
+## 46. ON-Harmony, shipped at the line the precedent draws
+
+A new arm arrived and ships as `experiments/17_onharmony_cross_scanner/`. It re-runs the frozen
+`08_onharmony` pipeline on a fresh download of OpenNeuro ds004712 v2.0.1 and gets the published
+table back to the digit, cross-scanner 1-NN 0.5292 at n=20 against chance 0.05, which is the
+check that the pipeline here is the frozen one. On top of that it adds one readout, ordered
+scanner pairs scored by same-person against different-person cosine in the same frozen feature
+space.
+
+Shipped: the run owner's `README_RUN.md`, `commands.sh`, `environment.txt`, `inputs_sha256.txt`
+covering all 165 volumes and 165 sidecars, `manifest_sessions.csv`, `analysis.log`, the package's
+`checksums.sha256`, the seven scripts including the frozen three, and `results.json` and
+`pair_sim.json`. Two files are mine rather than his, for the same reasons as in section 43: a
+`README.md`, because every experiment directory carries one, and a `run_spec.json`, because
+`scripts/check_run_specs.py` requires it.
+
+Held in the run archive: `predictions.csv`
+(`1e0e69c1953a415fa1f3ea2c3346d85362a70c68500dae87d6cfad0d93343669`, 1,080 rows, one per person
+per gallery and query session with the predicted match, whether it was correct and the rank of
+the true match) and `predictions_repeats.csv`
+(`0ab6dc194592efc6d41741a0f724c7f5d6b97a33f0fa63dadd9d1dabcd0a3d86`, 315 rows).
+`HELD_IN_RUN_ARCHIVE.sha256` names both, and the package's own `checksums.sha256` names them
+too, so `sha256sum -c` reports those two missing. That is the record of what is held, not a
+corrupt package.
+
+The line is where `07_dallas` drew it: per-person rates and cosine summaries ship, per-query
+match predictions and ranks do not. `results.json` and `pair_sim.json` carry the per-person
+rates the README reports, and they stay in for that reason.
+
+Why this is worth writing down rather than leaving as a judgement a reader has to infer. The
+argument for shipping everything here is real and it is not the one that applied to the sweep:
+ds004712 is CC0, no clinical label is attached to anything in it, and which public subject
+attended which scanner session is in the dataset itself. So the held files disclose nothing a
+reader cannot get from OpenNeuro. They are held anyway, because a rule that reads no per-subject
+predictions and then makes an exception for whichever arm happens to be permissive is worth less
+than the files it releases, and this paper exists partly to say what an audit has to hold itself
+to. `08_onharmony`, this arm's predecessor, ships neither the predictions nor `results.json`;
+the difference here is only that the summaries carry the numbers the arm reports, not that the
+rule moved.
+
+Two things in the run owner's account are recorded rather than restated, because a reader will
+trip over both otherwise. `scripts/register3_resumable.py` is the frozen `register3.py` with two
+execution changes only, temporary-name-then-rename and a wall-clock budget that stops between
+volumes, the registration itself untouched. And the frozen PCA is fitted on the gallery rows;
+fitted on all 165 volumes instead the cross-scanner contrast is 0.000 and the AUC 0.505, with
+both variants in `pair_sim.json`.
+
+Regeneration needs no account and no archive, unlike section 45's sweep: the bucket at
+`https://s3.amazonaws.com/openneuro.org/ds004712/` is public, the downloader's paths are in
+`commands.sh`, and the whole route is download, extract, register, analyse, pair readout.
+
+`run_spec.json` names H01 to H08, the rows the write-up agent's table carries for this arm, and
+they are regenerated against `results.json` and `pair_sim.json` from the moment that table
+arrived with the paper. Section 47 records the swap and the one change to the coverage check
+that came with it.
+
+## 47. The table with the ON-Harmony rows, and the identifier skip beside the DOI one
+
+`claim_table.csv` and `docs/claim-table.md` are the table from the write-up agent's commit
+e4d6652, and the paper in `docs/` is that commit's. 151 rows: 81 regenerated, 43 quoted, 9
+derived, 8 citation, 7 cohort, 2 scope and 1 summary. The render is the same one as before and
+was checked the same way, by regenerating the delivered pair from the delivered table and
+diffing to zero.
+
+The ON-Harmony group lands as H01 to H08. H01 is the cohort definition, 20 participants and 165
+T1w volumes at eight scanner instances, and it is the only row in the group that is not
+regenerated. H02 to H08 are regenerated against the files this repository now ships, each row
+naming its own source: `results.json` for the rank-1 and same-scanner cells and the vendor
+groups, `pair_sim.json` for the cosine contrast, the AUCs and the gallery-fit sensitivity, and
+`README_RUN.md` for the confounding statement, which is a reading of the design rather than a
+number.
+
+`scripts/check_coverage.py` also learned one identifier class. It blanks `\bds\d{6}\b`, an
+OpenNeuro accession, in the same masking block as the DOI and volume:pages patterns, with a
+comment saying what it matches and why: `ds004712` names a dataset, and a claim row asserting
+its digits would be nonsense rather than a claim. Measured on the paper in this tree, the mask
+drops 004712 and 004856 and nothing else, and adds no token. 004856 is the Dallas accession in
+the same body text and goes for the same reason.
+
+The row wins if a row ever carries an accession: the table as delivered carries none, in either
+accession, so the pattern stays. That is the test to repeat if this check is ever widened again,
+because the difference between teaching the checker about identifiers and quietly lowering the
+bar is a row that should have existed and did not.
+
+`make check` on this tree: 151 rows, 0 distinct numeric tokens with no row, 375 files verified
+against `runs/checksums.sha256`, 17 experiment directories all carrying a spec. `make test`
+passes.

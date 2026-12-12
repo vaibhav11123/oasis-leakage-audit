@@ -23,14 +23,17 @@ def norm(t):
 
 SKIP = re.compile(r'(?:arXiv\s*|sha|v|V)(\d+(?:[.,]\d+)*)')
 
-# Numbers that belong to a citation rather than to the argument: a DOI string, a
-# volume(issue):pages reference and its trailing year. No claim row should ever
-# carry one of these, so the body pass blanks them before tokenising.
+# Numbers that belong to a citation or an identifier rather than to the argument: a
+# DOI string, a volume(issue):pages reference and its trailing year, and an OpenNeuro
+# accession. No claim row should ever carry one of these, so the body pass blanks them
+# before tokenising. The accession is here because `ds004712` names a dataset and a row
+# asserting its digits would be nonsense, not because the digits are inconvenient.
 CITE = re.compile(r'''
       10\.\d{4,}/[^\s,;)]+                          # DOI
     | \b\d+\s*\(\d+\)\s*:\s*\d+(?:\s*,\s*\d{4})?    # vol(issue):pages[, year]
     | \b\d{1,3}:\d{3,}(?:\s*,\s*\d{4})?              # vol:pages[, year]
-''', re.X)
+    | \bds\d{6}\b                                  # OpenNeuro accession, ds + six digits
+''', re.I | re.X)
 
 def tokens(text, drop_citations=False):
     out = []

@@ -341,6 +341,42 @@ against the T1 arm's 120, an asymmetry left uncorrected because correcting it wo
 recomputing the T1 space. The claim this document makes is about identity leakage within a
 single-modality benchmark.
 
+**A third site changes the scanner, and the feature space is vendor-locked.** ON-Harmony
+(OpenNeuro ds004712) gives 20 participants and 165 T1w volumes across eight scanner instances
+at five sites and three vendors, regenerated from the public data through the repository's own
+scripts and reproducing the published table to the digit. Cross-scanner 1-NN recovers the
+person at 0.5292 against chance 0.05: closed-set rank-1 over the twelve ordered pairs of the
+four scanners that scanned all twenty people, each pair a gallery of 20 images and 20 queries,
+240 person-queries in all. On the frozen features the same-person cosine is +0.328 [0.250,
+0.408] across scanners against -0.232 between people, a contrast of +0.560 [0.495, 0.623] and
+AUC 0.925 [0.892, 0.955], with the shuffled control at 0.494. Identity travels; the feature
+space is vendor-locked. The degradation has a shape worth more than its size: same-vendor pairs
+reach AUC 0.984 at a mean same-person cosine of +0.790, different-vendor pairs 0.896 at +0.097,
+so similarity collapses at the vendor change while the rank order survives it. Vendor and
+institution are perfectly confounded across the twelve ordered pairs, so the two cannot be
+separated here.
+
+Three limits belong with that number rather than beside it. The paired comparison rests on nine
+people with genuine repeats, five acquisitions each. Their same-scanner reference is 0.6889 and
+their matched cross-scanner rate 0.500, a drop of 0.189 [0.011, 0.352]; that 0.500 exists only
+as the cross-scanner side of this pairing and is not a second cross-scanner estimate, since it
+averages thirty ordered pairs per person, galleries of 20 images where the scanner is one of
+the four shared ones and 10 where it is phase-specific, 270 person-queries at a mean chance of
+0.0667. Three of the nine repeat on scanners only ten people visited, so their reference has a
+10-image gallery and a chance of 0.10, and two of the five gallery scanners in their cross
+condition are also 10-image; the drop is paired per person so this does not bias it, but the
+reference is not measured against one gallery size across the nine. The same-scanner advantage
+is positive on every measure and only the coarsest one's interval excludes zero: the rank-1
+drop 0.189 [0.011, 0.352], the cosine contrast drop 0.219 [-0.023, 0.458], the AUC drop 0.067
+[-0.079, 0.249]. A rate is a thresholded reading of the same similarities and nine people is a
+thin base for an interval, so the direction holds and the size does not. The GE arms sit at n=10
+and are where the match nearly fails, AUC 0.556 to 0.844 depending on direction. And the
+condition that matters most: the frozen feature step fits PCA on the twenty gallery rows,
+nineteen components, and fitting it on all 165 volumes instead takes the cross-scanner contrast
+to 0.000 and AUC to 0.505. The person signal in this feature space lives entirely in the
+low-rank subspace the gallery defines. That is the recipe OASIS and Dallas used, so the
+comparison is like for like, and it is stated here as a condition on the number.
+
 **The restricted-cohort rerun is done**, on the 22,672-slice quarter sample, and its table is the
 version to quote; I do not restate its numbers, since they are not in the delivered exports.
 
