@@ -1526,3 +1526,51 @@ files on disk and walks past `results/` by its own rule, and the README line was
 catch came from fetching the pushed tree and reading it. That is worth recording as the check
 this repository does not have, and it is the reason the tree is now read back from the remote
 rather than assumed from the working copy.
+
+## 50. The slice-position page, and its table regenerated rather than quoted
+
+`docs/pages/task2-slice-position.md` is the page, with its two canvases at
+`docs/figures/fig_pos_curve.png` and `docs/figures/fig_pos_drift.png`. The table they read is
+`experiments/16_cnn_reconstruction_sweep/results/position_curve.csv` and the script that writes
+it is that experiment's `code/position_table.py`.
+
+The table ships under the rule rather than as an exception to it: 32 rows, one per slice position
+and split, with slices, subjects, accuracy, balanced accuracy and mean confidence, and no subject
+identifier, no per-slice label and no image. It is the only thing that leaves the archive's
+45,344-row per-slice export, which stays out and is hashed in `HELD_IN_RUN_ARCHIVE.sha256`. The
+experiment's README says so in its own line, next to the thirteen tables the package delivered.
+
+It is a regeneration, and it was checked as one rather than taken on trust: running
+`code/position_table.py` against the archive's `run1_slice_predictions.csv.gz` writes 32 rows
+over 45,344 slices and 347 subjects, and the result is byte-identical to the delivered
+`position_curve.csv`. The page's numbers were then read back out of the table: grouped accuracy
+0.625 at index 104 and 0.716 at 132, a 9.1-point spread; slice-random 0.740 at 100 and 0.805 at
+132, 6.4 points; 1,417 slices and 347 subjects at every one of the 16 positions, at a step of 4
+across a 61-slice span. All of it matches the page and both canvases.
+
+`.gitignore`'s exception for the visuals was four file names and is now `!docs/figures/*.png`,
+because the position canvases are the fifth and sixth and a list of names is the same trap as the
+bare `results/` of section 49, one file later. The new `results/position_curve.csv` lands in the
+commit through section 49's negation and was confirmed present rather than assumed: `git
+ls-tree -r HEAD experiments/16_cnn_reconstruction_sweep/` is the check, and it is run below.
+
+Two things in the page are true of the write-up agent's tree and not of this one, and both are
+recorded where a reader meets them instead of here alone.
+
+- The page says the canvas script asserts its inputs: that the table exists, that both splits
+  carry the same 16 positions, that every position has the same slice count, and that the step is
+  4 across a 61-slice span. That script is `fig_pos.py`, and it is not in this repository. The
+  page now says so, and says what a reader can actually run instead: `code/position_table.py`,
+  which carries no assertions of its own. I checked that last claim rather than inferring it, by
+  reading the script for `assert`, `raise` and `sys.exit`, and there are none; what stands in
+  their place is the rerun and the byte-identical diff recorded above.
+- `fig_pos_curve` says on its face that it is a schematic and not a scan, and that no patient
+  image is shown. `fig_pos_drift` says that the side-by-side it would need is withheld under the
+  data-availability rule and that the anatomical check needs the Kaggle JPEG tree and is not
+  reproducible from this repository by design, but the word schematic is not on that canvas; the
+  page's own text says both stacks are schematic and drawn to no subject's anatomy. Fixing that
+  means redrawing the canvas, so it is recorded rather than changed.
+
+`docs/figures/README.md` lists the two new canvases with the others and says that their script is
+not in this tree either, so the directory's two rules, committed visuals with uncommitted drawing
+code and uncommitted figures with committed drawing code, stay distinguishable.

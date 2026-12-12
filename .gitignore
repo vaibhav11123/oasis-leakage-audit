@@ -37,9 +37,6 @@ __pycache__/
 !docs/writeup.pdf
 docs/build/
 !experiments/03_wrong_label_adoption/figure_wrong_label_transfer.png
-# the four README visuals are committed, unlike every other png here
-!docs/figures/fig1_split_and_cells.png
-!docs/figures/fig2_sweep_accuracy.png
-!docs/figures/fig3_wrong_label.png
-!docs/figures/fig4_trace.png
+# the visuals under docs/figures are committed, unlike every other png here
+!docs/figures/*.png
 docs/writeup.html
