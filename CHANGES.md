@@ -2015,3 +2015,7 @@ reported result and the missing script; no reproduction is claimed.
 Updated the crossover similarity row to include its held-out split-half
 check, which overturns the primary mechanism interpretation. The result
 remains quoted and the code status is unchanged.
+
+Added the within-panel similarity-rule row (N23). The portable script
+already ships; its required subject-level inputs and aggregate output are
+not held here. The historical result remains quoted and is not a held-out test.
