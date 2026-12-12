@@ -1,0 +1,19 @@
+{
+  "experiment": "18_mrart",
+  "paper": "none yet; the motion endpoint of the MR-ART pre-registration in docs/pre-registration/pre-registration-mr-art-2026-12-12.md",
+  "claim_rows": "none yet: no row in claim_table.csv, because no number here is in the paper",
+  "input": "OpenNeuro ds004173 v1.0.2 (MR-ART), CC0, no account, declared in dataset_description.json with no LICENSE object in the bucket; 148 adults, one Siemens Prisma 3 T, 3D MPRAGE at 1 mm isotropic, three acquisitions per person in one session: STAND, HM1 low motion, HM2 high motion, defaced",
+  "input_hash": "sha256 of every downloaded volume and sidecar, written by the run to <data root>/inputs_sha256.txt; 436 T1w volumes and 436 sidecars",
+  "sampling_rule": "every T1w volume in the release: 436 volumes across 148 participants, 148 with STAND, 141 with HM1 and 147 with HM2",
+  "split_construction": "no split: a closed-set identity gallery of 148 STAND acquisitions, the person's own STAND included as the target and every other person's as a distractor, held fixed across all three conditions; each person's STAND, HM1 and HM2 are queries against it",
+  "split_seed": "not applicable: the gallery is deterministic given the volumes",
+  "fold_population": "148 participants for the STAND row, 141 for the HM1 comparison and 147 for the HM2 comparison",
+  "model": "the frozen 08/17 readout: 4 mm grid in a moment-normalised frame, 6-parameter rigid registration to a template built from the STAND acquisitions, then PCA 120 fitted on the gallery rows, cosine similarity, 1-NN primary with 5-NN and nearest centroid secondary",
+  "init_seed": "none in the identity readout; PCA random_state 0 as in the frozen analysis.py",
+  "training_budget": "not applicable: nothing is trained; PCA is closed-form and the readout is a nearest-neighbour search",
+  "aggregation_rule": "per-person rank-1 correctness, then a person-level mean per condition; the paired comparison resamples people",
+  "evaluation_level": "person",
+  "metric_definitions": "rank-1 recovery in a 148-image closed-set gallery, chance 1/148 = 0.0068; the paired drop is the person-level mean of STAND correctness minus motion correctness in percentage points, with a percentile bootstrap over people, 10,000 draws, seed 7, the same boot_mean the frozen analysis.py uses",
+  "bootstrap_seed": "7, 10,000 draws, as the frozen boot_mean defaults",
+  "artefact": "results.json carries the panel counts, per-condition rates and paired statistics; predictions.csv is a per-subject file and is held in the run archive, hashed in HELD_IN_RUN_ARCHIVE.sha256; build/register3_mrart.py is the patched registration that ran"
+}
