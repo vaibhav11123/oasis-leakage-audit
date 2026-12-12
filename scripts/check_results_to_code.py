@@ -42,9 +42,12 @@ def head_files():
 
 def check_rows(text, committed, root):
     lines = [(number, cells(line)) for number, line in enumerate(text.splitlines(), 1) if line.strip()]
-    if not lines or lines[0][1] != HEADER:
+    headers = [i for i, (_, row) in enumerate(lines) if row == HEADER]
+    if not headers:
         return 0, ['expected header: ' + ' | '.join(HEADER)]
-    rows = lines[1:]
+    if len(headers) != 1:
+        return 0, ['expected exactly one header row']
+    rows = lines[headers[0] + 1:]
     if rows and len(rows[0][1]) == len(HEADER) and all(re.fullmatch(r':?-{3,}:?', cell) for cell in rows[0][1]):
         rows = rows[1:]
     if not rows:
@@ -63,8 +66,8 @@ def check_rows(text, committed, root):
             continue
         path = value(script)
         if status in ('code_absent', 'not_applicable'):
-            if path not in ('', '-'):
-                errors.append(prefix + f'{status} requires a blank or dash script_path')
+            if path not in ('', '-', 'none'):
+                errors.append(prefix + f'{status} requires a blank, dash, or none script_path')
             continue
         if status == 'needs_gated_input' and placeholder(inputs):
             errors.append(prefix + 'inputs_with_hashes must name the gated input')
