@@ -20,8 +20,7 @@ the same way.
 | `recon_gallery.py` | the count behind the opening 95.65 percent: same-person nearest neighbours in the 21,167-slice gallery, with and without the query's own index and its neighbours | the 258-feature dump |
 
 Every input is read from `OASIS_AUDIT_DATA_ROOT`, or passed explicitly with `--slices` and
-`--clinical`, never from an absolute path. There is no `src/oasis_audit/paths.py` in this
-repository, so the environment variable is the way in:
+`--clinical`, never from an absolute path. The shared repository helper is `src/oasis_audit/paths.py`. These scripts also accept the environment variable directly:
 
     export OASIS_AUDIT_DATA_ROOT=/path/to/oasis-audit-data
     python3 experiments/21_reconstructions/recon_metadata_channel.py
