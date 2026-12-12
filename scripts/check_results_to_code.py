@@ -10,7 +10,7 @@ import subprocess
 ROOT = Path(__file__).resolve().parents[1]
 MAP = 'RESULTS_TO_CODE.md'
 HEADER = ('section', 'doc_number', 'script_path', 'command', 'inputs_with_hashes', 'status')
-STATUSES = {'original', 'reconstruction', 'needs_gated_input', 'code_absent'}
+STATUSES = {'original', 'reconstruction', 'needs_gated_input', 'code_absent', 'not_applicable'}
 EMPTY = {'', '-', 'n/a', 'na', 'none', 'unknown', 'missing', 'tbd'}
 
 
@@ -62,9 +62,9 @@ def check_rows(text, committed, root):
             errors.append(prefix + f'invalid status {status!r}')
             continue
         path = value(script)
-        if status == 'code_absent':
+        if status in ('code_absent', 'not_applicable'):
             if path not in ('', '-'):
-                errors.append(prefix + 'code_absent requires a blank or dash script_path')
+                errors.append(prefix + f'{status} requires a blank or dash script_path')
             continue
         if status == 'needs_gated_input' and placeholder(inputs):
             errors.append(prefix + 'inputs_with_hashes must name the gated input')
