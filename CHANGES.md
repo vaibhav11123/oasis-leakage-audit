@@ -834,3 +834,49 @@ column's description in the claim table ("movement toward the wrong label in the
 group") is still accurate. Recorded here so it is not re-litigated: the fifth column is
 control-adjusted, the spillover quantity is a smaller number the paper does not print, and the
 own-swap quantity is large and positive because it flips those 75 people's own labels.
+
+## 35. The table and paper revision: T01 to T03 regenerated, the fifth column renamed
+
+Two delivered files arrived together and were swapped in whole, not patched:
+`claim_table-e40325e9.csv` (129 rows) and the writeup pair
+`writeup-611b94b7.md` / `writeup-54ecde9d.pdf`. No row was edited here and no number was
+retouched; what the delivered table says is what the tree says.
+
+**The table.** Still 129 rows, and the split moves from 57 regenerated / 54 quoted to
+**60 regenerated / 51 quoted**, with 9 derived, 6 cohort, 1 summary, 1 scope and 1 citation
+unchanged.
+
+- **T01, T02, T03 are regenerated**, on a re-run of `experiments/03_wrong_label_adoption/exp2.py`
+  and `feat.py`, unmodified, against the Hugging Face mirror's own volumes. The notes carry the
+  reproduction to three decimals: adoption 1.000 targeted and 0.000 untouched for 1-NN; 0.7385,
+  0.7538, 0.8000 and 0.9846 against the quoted 0.738, 0.754, 0.800 and 0.985; untouched 0.0400,
+  0.2000, 0.2133 and 0.2267 against 0.040, 0.200, 0.213 and 0.227.
+- **T04 stays quoted**, and its note now records why: a fresh run gives plus 0.954 with
+  overlapping intervals, which is within noise rather than a contradiction, so the row carries
+  the original estimate and is not claimed as reproduced. The estimate itself is unchanged.
+- **N33's note** now reads "targeted movement minus the untouched control-adjusted movement",
+  which is the wording entry 34 established.
+- `docs/claim-table.md` is regenerated from the CSV by the same mapping as before (id, where,
+  cohort, outcome, bold estimate, interval, source, kind); run against the previous CSV that
+  mapping reproduces the previous page byte for byte, so the page differs only where the table
+  does.
+
+**The paper.** Three changes, all of them wording, and none of them a number:
+
+- Table 2's caption and its fifth column header now read control-adjusted movement on the
+  untouched subjects, with the estimator spelled out (sign times the 65-swap arm minus the
+  unrelated arm, on people whose own labels were never flipped).
+- The result paragraph's "the untouched group has its own movement" becomes "the untouched
+  group's control-adjusted movement is not zero either". That sentence and the caption were the
+  two places entry 34 flagged as colliding with the own-swap term; both are now consistent with
+  `definitions.md`.
+- The production note gains one clause: the 205-subject identity protocol regenerates cell for
+  cell in the repository, and it is not in the paper's body.
+
+`docs/paper.pdf` is the new render. Checked in its text layer rather than assumed: the string
+"Untouched, control-adjusted" is present in the new PDF and absent from the old one.
+
+**One doc line follows from the new rows.** `docs/data-availability.md` said a reader with the
+discs alone cannot rebuild Table 2; it now also records that the mirror route has been taken,
+naming `feat.py` and `exp2.py` and the three rows it reproduces.
+

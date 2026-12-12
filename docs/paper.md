@@ -113,9 +113,8 @@ separates a person-specific effect from generic label noise.
 Result. Wrong-label adoption on the 65 targeted subjects is 1.000 for 1-NN against
 0.000 on the 75 untouched subjects, and 0.738 to 0.985 against 0.040 to 0.227 across
 the learned readouts. On the targeted subjects the MLP's control-adjusted movement toward the wrong
-label is +0.935 [+0.901, +0.963], against a ten-point threshold specified before the run. The untouched group has its
-own movement and it is not zero, so the difference in differences the design asks for
-is smaller: 1.000, 0.926, 0.483, 0.491 and 0.364 across the five readouts. The MLP
+label is +0.935 [+0.901, +0.963], against a ten-point threshold specified before the run. The untouched group's control-adjusted
+movement is not zero either, so the difference in differences the design asks for is smaller: 1.000, 0.926, 0.483, 0.491 and 0.364 across the five readouts. The MLP
 headline is 0.926 on that reading rather than 0.935, and it clears the threshold
 either way. The partial-swap evidence is what makes this about the person rather than about
 relabelling: under a 65-label swap the targeted subjects move fully while the untouched
@@ -133,13 +132,15 @@ is the primary statement; the adjusted one is the secondary reading.
 Table 2. Wrong-label adoption on the held-out acquisition, per readout: the share of
 subjects whose frozen scan is assigned the wrong class, targeted against untouched, then
 the targeted group's control-adjusted movement toward the wrong label, with its bootstrap
-interval, and the untouched group's own movement beside it. The control is the equal-count
+interval, and beside it the same estimator applied to the untouched group, sign times the
+65-swap arm minus the unrelated arm, on people whose own labels were never flipped. The control
+is the equal-count
 unrelated swap, measured on the same targeted subjects as the person-specific term rather than
 over the whole resampled set. The fourth column is not the difference between the two adoption
 columns, which is why the MLP row reads 0.935 where those two columns differ by 0.945;
 subtracting the fifth column from it gives the difference in differences.
 
-| Readout | Adoption, targeted (65) | Adoption, untouched (75) | Control-adjusted movement | Untouched movement |
+| Readout | Adoption, targeted (65) | Adoption, untouched (75) | Control-adjusted movement | Untouched, control-adjusted |
 | --- | --- | --- | --- | --- |
 | 1-NN | 1.000 | 0.000 | +1.000 [+1.000, +1.000] | 0.000 |
 | MLP | 0.985 | 0.040 | +0.935 [+0.901, +0.963] | +0.009 |
@@ -383,4 +384,5 @@ early version reported that balanced accuracy is the stable parameter across mod
 spread of 0.936 against 0.911, so neither is stable, and the claim was withdrawn. What replaced it is what section 2 uses: the
 ordering AUC at or above accuracy, eleven of twelve configurations across two datasets. Which cells
 regenerate and which cannot is listed per arm in the repository's withheld page, and the arm under
-reconstruction is marked as such there rather than here.
+reconstruction is marked as such there rather than here. The 205-subject identity protocol regenerates
+cell for cell in the repository, the strongest reproducibility result here, and it is not in this paper's body.
