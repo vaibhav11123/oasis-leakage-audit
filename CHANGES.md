@@ -1694,3 +1694,42 @@ results live in the re-run.
 `docs/claim-table.md` is regenerated with the new column. The delivered render's separator row
 was one cell short of its header; the regenerated one is not, and that is the only difference
 between the two beyond the column itself.
+
+## 53. The four rows that should never have been unverified, T04, and the 0.019 miss
+
+The first batch of the reproduction standard. C13 moves to `archive:oasis-reconstruction-sweep`,
+because the sweep it describes ships. N14, N21 and N28 move to paths, because the cohort and
+design counts they carry are written down in shipped files: 205 documented subjects to 70 pairs
+with 65 targeted and 75 untouched in `experiments/03_wrong_label_adoption/run_spec.json` and
+`panel_definition.md`, and the CNN's 86,437 slices against the 22,672-slice sample in
+`experiments/02_accuracy_cancellation/run_spec.json`. Those four were a mislabel and three path
+rewrites, and none of them should have been sitting in the unverified list.
+
+T04 moves to `archive:table2_oasis_2026-12-12`: the shipped package's `results_final.json`
+carries `positive_control/mlp/diff` = 0.9346 with its interval, which is the +0.935
+[+0.901, +0.963] the row states.
+
+Then the part that is a finding rather than bookkeeping. The same package settles the adoption
+half of N16 to N19 to three decimals and does not settle the movement half. The MLP's
+control-adjusted movement is published at +0.935 and the rerun's `main/mlp/diff` is +0.954, which
+is 0.019 higher with overlapping intervals. The other three movements have no counterpart in that
+file at all: it reports one movement row. N38 reproduces two cells, 5-NN 0.375 against
+`main/5nn/d3m` = 0.3754 and nearest centroid 0.441 against `main/centroid/d3m` = 0.4411, and the
+rest of its pairs have no column in the file. N39 has no counterpart anywhere in it, because its
+control-adjusted numbers are the 140-swap reading and the package carries the 65-flip one.
+
+All of that is in the row notes, and the same statement is in `docs/withheld.md` so a reader who
+never opens the CSV still meets it. The four rows stay `unverified`, with the split named in each
+note rather than the row being called partial and left there.
+
+The paper states these four numbers, in its table and in the sentence about the MLP's movement,
+and as far as I can find it does not disclose that the mirror rerun lands 0.019 higher on the one
+movement cell that rerun reports. That is a paper-side question and it is reported rather than
+edited here.
+
+`docs/pipeline.md`'s tree block said `results/` is "outputs; regenerated, not committed", which
+stopped being true when the sweep's results landed. The line now names the exception, and a
+sentence above the block says it is the original pipeline's layout and that the root README is
+the layout that ships, because the block was stale in three other ways as well.
+
+The counts are 37 `path`, 69 `archive`, 44 `unverified` and 1 `unsupported`.
