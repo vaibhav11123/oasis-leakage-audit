@@ -1,0 +1,24 @@
+# outputs, never committed: a result that is checked in drifts from the code
+results/
+out/
+*.pyc
+__pycache__/
+.venv/
+.DS_Store
+
+# data root, if someone points OASIS_AUDIT_DATA_ROOT at the repository
+data/
+predictions/
+kaggle/
+oasis_release/
+wrong_label/
+crossover/
+dallas/
+onharmony/
+
+# derived arrays and figures
+*.npy
+*.npz
+*.png
+*.pdf
+!docs/paper.pdf

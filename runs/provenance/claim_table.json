@@ -1,0 +1,15 @@
+{
+  "result_id": "claim_table",
+  "command": "python3 scripts/build_claim_table.py  (curated by hand from the runs named in the source_run column)",
+  "seed": null,
+  "script_version": null,
+  "git_commit": null,
+  "created_utc": "2026-12-12T00:00:00+00:00",
+  "inputs": {
+    "claims/claim_table.csv": "see file; hashed by scripts/record_provenance.py on regeneration"
+  },
+  "outputs": {
+    "claims/claim_table.csv": null
+  },
+  "note": "The claim table is curated, not generated: each row names the run that produced its estimate. Its provenance is the source_run column plus the per-result records beside this file. Estimates were copied from the saved outputs of those runs, not from prose."
+}

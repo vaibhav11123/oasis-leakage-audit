@@ -1,0 +1,18 @@
+{
+  "result_id": "table1_mcnemar",
+  "command": "python3 scripts/reproduce.py --predictions data/predictions/subject_predictions.csv,data/predictions/subject_from_slices.csv",
+  "seed": 20261212,
+  "script_version": "7b5e62776cde7d52",
+  "git_commit": "8df6dc8aaea894161e10c27efbcd514daeefaab1",
+  "created_utc": "2026-12-12T00:31:22+00:00",
+  "python": "3.10.12",
+  "platform": "Linux-7.3.4-x86_64-with-glibc2.35",
+  "inputs": {
+    "data/predictions/subject_predictions.csv": "3c31134d9af95edd3c9074a5c4cce914c799d61225462cb1c122d5ecf9709f8a",
+    "data/predictions/subject_from_slices.csv": "c8dc9a35d0540c0f070a763b93588b7605da3f4ce79228eb33f081d3c6735c3b"
+  },
+  "outputs": {
+    "results/table1_mcnemar.csv": "29744ceb6df5d6610f57fdfabfc396b01d06f513f076e7ffc62ab0f067a428b7"
+  },
+  "note": "sha256 null means the file was not present on this run"
+}

@@ -1,0 +1,153 @@
+# OASIS-1 slice leakage: does a metric still show it when a CNN does not?
+
+One command reproduces Table 1 and Figure 1:
+
+```
+make
+```
+
+Three inputs, all documented in `data/README.md` and none of them shipped:
+a subject-level predictions file, a slice-level predictions file, and the same
+subject-level file aggregated from the slices (`scripts/aggregate_slices.py`). Or
+point it at your own:
+
+```
+python3 scripts/reproduce.py --predictions a.csv --predictions b.csv --slices c.csv
+```
+
+Output: `results/table1_four_cells.csv`, `results/table1_mcnemar.csv`,
+`results/fig1_inflation_by_metric.png`, and a provenance record per result.
+
+## The claim this repository reproduces
+
+On the Kaggle OASIS-1 2D slice export, a from-scratch CNN shows **no accuracy
+inflation at all** between a slice-random and a patient-grouped split (-0.3 points,
+McNemar 49 against 50, p = 1.0) while showing **28.2 points of balanced-accuracy
+inflation on the same folds**. A linear model on the same export shows 10.4 points
+of accuracy inflation and 32.9 of balanced accuracy, McNemar 36 against 0.
+
+So whether a leaky benchmark looks inflated depends on the metric *and* on the
+model, and accuracy is the reading most likely to go blind. Table 1 is the four
+cells behind that; Figure 1 is the same thing as a picture, with paired intervals.
+
+Every number in the write-up has a row in `claims/claim_table.csv`, with its cohort,
+denominator, interval and source, and every row says what stands behind it:
+`regenerated` (a delivered file reproduces it, 18 rows), `quoted` (a run
+that is not in this repository, 41), `derived` (arithmetic over other rows,
+7), `cohort` (5) or `summary` (1).
+`scripts/check_coverage.py` fails if a number in the write-up appears in no row.
+
+## What is not here, and why
+
+- **No images, no subject identifiers, no per-subject predictions.** OASIS-1 is
+  under a data use agreement (non-commercial, no redistribution, request-based
+  access). The Kaggle redistribution's Apache-2.0 label does not override it. See
+  `data/README.md`.
+- **No retraining.** This repository starts from exported predictions. It does not
+  train a CNN and cannot: that needs the images and the GPU budget.
+- **No ds004856 replication data.** The Dallas Lifespan Brain Study numbers in the
+  write-up come from a separate cohort and a separate run, and no per-subject scores from
+  it are shipped. Those rows are marked `quoted` in the claim table.
+- **No donor-arm or matched-pair numbers that regenerate.** Both are reported in the
+  write-up from the earlier run: the donor arm's balanced accuracy is 0.500 because the
+  arm collapses onto one class, and the matched-pair disagreement was three cohorts
+  rather than one cohort measured three ways. Neither can be recomputed from the
+  delivered exports, and `claims/withheld.md` says what that costs.
+
+Consequence, stated plainly: `make` on a checkout of this repository will stop and
+tell you the predictions file is missing. That is the designed behaviour, not a
+broken build. The unit tests run without any data: `make test`.
+
+## What reproduces today
+
+Against the exports this project holds, all 18 rows marked `regenerated`
+reproduce: every cell the linear model contributes at both levels and both splits, the
+CNN's grouped cells, the McNemar of 36 against 0, both inflation figures (10.4 points of
+accuracy, 32.9 of balanced accuracy), and the export's own row counts, per-class recalls
+and bootstrap seed. The 41 `quoted` rows are not re-derivable here, and the
+7 `derived` rows are arithmetic over rows of either kind.
+
+The two that do not are the CNN's slice-random cells: that arm was run earlier and its
+per-slice predictions were not retained, so no delivered file carries the CNN scored under
+the image-level split and those cells are permanently quoted rather than pending. The figure draws the linear panel
+and names the omission on the canvas instead of leaving a blank. `claims/check_on_delivered_export.md`
+is the row-by-row record.
+
+## What the pipeline does
+
+```
+scripts/adapt_predictions.py   wide subject-score export -> the canonical long CSV
+scripts/aggregate_slices.py    slice predictions -> subject predictions, mean softmax then argmax
+scripts/selftest.py            arithmetic on hand-computed rows, no data needed
+scripts/make_splits.py         both splits from an image manifest, prints realised overlap
+scripts/metrics.py             accuracy, balanced accuracy, macro F1, macro AUC, bootstrap, McNemar
+scripts/make_main_table.py     Table 1: four cells plus intervals, paired McNemar
+scripts/make_main_figure.py    Figure 1: paired inflation by metric, per model
+scripts/record_provenance.py   command, seed, input hashes, script version per result
+scripts/reproduce.py           all of the above in order, with a claim check
+scripts/check_coverage.py      every number in the write-up has a row in the claim table
+```
+
+Conventions that change numbers, all enforced in `scripts/metrics.py`:
+
+- Intervals resample **subjects**, never slices. 249 slices of one person are not
+  249 independent observations; that is the assumption the audit prices.
+- Balanced accuracy averages per-class recall over all four classes, so the
+  two-subject Moderate class enters at recall 0 rather than being dropped.
+- Macro F1 keeps a never-predicted class at F1 = 0. Dropping it turns a collapsed
+  four-class model into a good one, which is a mistake this project made once.
+- AUC is macro one-vs-rest with ties counted half. The first pass counted ties as
+  zero; the difference is small and is reported rather than hidden.
+
+## Reading the table
+
+| cell | what it is |
+| --- | --- |
+| `slice_random` | the naive default: slices dealt to folds at random, so a person appears on both sides |
+| `patient_grouped` | no slice of a test subject in training, from any acquisition |
+| image level | one prediction per slice |
+| subject level | slice probabilities averaged within subject, argmax at 0.5 |
+
+The gap between the first two rows is the leakage. On this export it is 10.4 points
+of accuracy and 32.9 of balanced accuracy for the linear model, and -0.3 and 28.2
+for the CNN.
+
+## Tree
+
+```
+README.md                  this file
+data/README.md             input schema, what is excluded, how the splits are built
+claims/claim_table.csv     71 rows: cohort, outcome, denominator, estimate, interval, source, source kind
+claims/withheld.md         what is contested or withdrawn, and why it is not reported
+provenance/*.json          one record per result: command, seed, input hashes, script version
+scripts/                   pipeline (see above)
+results/                   outputs; regenerated, not committed
+```
+
+## Environment
+
+Python 3.10, `numpy`, `pandas`, `matplotlib` only. The versions the results were
+produced with are in `requirements.txt`. Runtime for Table 1 and Figure 1 on 347
+subjects: about 20 seconds, almost all of it the 2,000-draw bootstrap.
+
+## Known issues
+
+- The CNN's slice-random decision thresholds were fitted on out-of-fold predictions
+  from the same subjects they are then scored on, so that arm's sensitivity at fixed
+  specificity is contaminated twice. The argmax metrics and the McNemar are not
+  affected, and no sensitivity figure is quoted from that arm.
+- The four-class restricted-cohort numbers are structurally broken: both Moderate
+  subjects fall in two of five folds and the other three contain no Moderate slice
+  in training. Three-class is the publishable restriction.
+- `lambda`, the fraction of a metric's headroom a leak captures, is not
+  cohort-invariant (0.203 full, 0.312 restricted). The relation is claimed within a
+  fixed cohort only.
+- The identity result is measured on 20 people aged 19 to 34, all non-demented: an
+  existence proof in the easiest population, not a population estimate. The caveat
+  travels with the number everywhere it appears.
+
+## Data statement and licence
+
+Code: MIT (`LICENSE`). Data: not included, not redistributable. If you use the
+dataset, cite Marcus et al. 2007, *Journal of Cognitive Neuroscience*
+19(9):1498-1508, doi 10.1162/jocn.2007.19.9.1498.

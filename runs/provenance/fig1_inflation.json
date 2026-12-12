@@ -1,0 +1,18 @@
+{
+  "result_id": "fig1_inflation",
+  "command": "python3 scripts/reproduce.py --predictions data/predictions/subject_predictions.csv,data/predictions/subject_from_slices.csv",
+  "seed": 20261212,
+  "script_version": "dd4531e912e79904",
+  "git_commit": "8b7947770449049da4098c031f9971067f748d1b",
+  "created_utc": "2026-12-12T00:50:53+00:00",
+  "python": "3.10.12",
+  "platform": "Linux-7.3.4-x86_64-with-glibc2.35",
+  "inputs": {
+    "data/predictions/subject_predictions.csv": "3c31134d9af95edd3c9074a5c4cce914c799d61225462cb1c122d5ecf9709f8a",
+    "data/predictions/subject_from_slices.csv": "c8dc9a35d0540c0f070a763b93588b7605da3f4ce79228eb33f081d3c6735c3b"
+  },
+  "outputs": {
+    "results/fig1_inflation_by_metric.png": "e1ec3ea90fb5980e2056970630e4cce6a76a3ac7b60bc67911aa08829cf86b80"
+  },
+  "note": "sha256 null means the file was not present on this run"
+}

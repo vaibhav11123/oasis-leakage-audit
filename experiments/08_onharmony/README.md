@@ -1,0 +1,36 @@
+# 08 ON-Harmony: does the match travel with the person across scanners
+
+**Paper:** none. ON-Harmony is not in the paper and has no row in `claim_table.csv`.
+It is part of the same night's work and is included because it ran, with its own
+README as the record.
+
+`README_onharmony.md` is the run's own account: 20 participants, 165 T1w sessions, 8
+scanner codes at 5 sites and 3 vendors, OpenNeuro ds004712 (CC0, no account). Its
+headline: cross-scanner 1-NN identification 0.529 [0.429, 0.629] against chance 0.050;
+same-scanner reference 0.689 on the nine people with repeats; the paired drop +0.189
+[0.011, 0.352]; shuffled-label control 0.044 and derangement 0.033.
+
+## Scripts
+
+| script | what it produces |
+| --- | --- |
+| `scripts/extract.py` | defaced whole-head T1w to a fixed 4 mm grid (48x48x42) in a moment-normalised frame |
+| `scripts/register3.py` | 6-parameter rigid registration of every volume to a study-specific mean template |
+| `scripts/analysis.py` | the identity arms: 1-NN primary, 5-NN, nearest centroid, logistic and MLP leave-one-scanner-out; Clopper-Pearson and bootstrap intervals; the shuffled-label and derangement controls |
+| `scripts/sens.py` | the pre-declared sensitivity analysis: drop volumes with registration NCC below 0.25 or rotation above 30 degrees |
+| `scripts/montage2.py` | the registration check montage |
+| `regenerate.sh` | the whole run from the public dataset |
+
+## Seeds
+
+25 shuffled-label seeds per ordered scanner pair, recorded individually; PCA
+`random_state` 0; MLP `random_state` per seed; bootstrap 10,000 draws with seed 7. At
+n=20 the PCA rank is 19, so the cross-scanner arm uses 19 components, declared in the
+run's README.
+
+## Inputs
+
+ds004712 T1w images and sidecars, 165 volumes, 1.5 GB, downloaded by `regenerate.sh`
+from s3.amazonaws.com/openneuro.org (CC0, no account). `manifest_sessions.csv` is kept
+because it is the scanner table the results are read against. No images or derived
+arrays are shipped.

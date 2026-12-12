@@ -1,0 +1,35 @@
+# Pre-registration
+
+Five frozen documents, the checker that reproduces their arithmetic, and the hashes that
+tie the two together.
+
+| file | what it is |
+| --- | --- |
+| `pre-registration-dallas-magnitude-2026-12-12.md` | the pre-registration: the Dallas panel counts, the magnitude probe, the tolerance table |
+| `appendix-a-d1-decision-2026-12-12.md` | the D1 decision, recorded before the run |
+| `appendix-b-relabelled-run-spec-2026-12-12.md` | the relabelled run's specification |
+| `appendix-c-panel-count-correction-2026-12-12.md` | a panel-count correction, **withdrawn by Appendix D**, kept as evidence |
+| `appendix-d-panel-count-retraction-2026-12-12.md` | the retraction of Appendix C |
+| `check_preregistration_numbers.py` | reproduces the counts and the arithmetic; produces no number in the paper |
+| `README_checker.md` | the checker's own README, as delivered |
+| `HASHES.md` | the five hashes, the check command, and why a Google Docs export will not match |
+
+## Check a document rather than trust it
+
+Each document's first line carries its sha256. The body below that line is byte-identical
+to the frozen original, so:
+
+    tail -n +2 appendix-a-d1-decision-2026-12-12.md | sha256sum
+    # expect f9034ac17ab85c0e9a8e3c295f2404b3e30a594e9e8bdb2ebb2337dbdddcfc1b
+
+Do that for all five; `HASHES.md` lists the expected value for each. All five were
+verified that way before this directory was committed.
+
+## Check the counts
+
+    curl -O https://s3.amazonaws.com/openneuro.org/ds004856/participants.tsv
+    python3 check_preregistration_numbers.py participants.tsv
+
+ds004856 is CC0 and public, so no account is needed. The checker cannot check the prose,
+only the counts and the arithmetic; and it produces no result that appears in the paper,
+which is why it sits here rather than in an experiment directory.

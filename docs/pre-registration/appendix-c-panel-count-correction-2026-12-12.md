@@ -1,0 +1,16 @@
+sha256=487a9b62e22c679a398c8cc3613dcd7bb208b06a1caa288ec8316d7b4c9d7042 frozen=2026-12-12T06:44:24+05:30 source=appendix-c-panel-count-correction-2026-12-12.md status=withdrawn-by-appendix-d | the line above this one is the only addition; everything below is byte-identical to source, check with: tail -n +2 appendix-c-panel-count-correction-2026-12-12.md | sha256sum
+Appendix C. Correction to the panel count, and what it does not change
+
+Added 06:44:24 IST on Saturday, 12 December 2026 (01:14:24 UTC), outside the hashed text, on the same terms as Appendices A and B: the freeze block's SHA-256 still covers only the original .md file, which does not contain this. The appendix has its own hash, recorded in the appendix header of the covering document and in the standalone file appendix-c-panel-count-correction-2026-12-12.md.
+
+What was wrong. Section 5, and the last paragraph of Appendix A, explain the drop from 91 to 88 as the participant table over-reporting wave-3 MRI. They say that 88 carry a wave-3 MRI age in the table, that 88 hold wave-3 T1w files on the server, that 103 carry some wave-3 record, and that the 91 is the table's over-report. Checked against the public bucket, none of those four statements holds.
+
+What is actually there. The participant table records a wave-3 MRI age for 91 people aged 60 or over at wave 1, and all 91 hold a wave-3 T1w image. The panel is 88 because three of those 91 have no T1w at wave 1 or wave 2: sub-1402, sub-3537 and sub-361 each hold ses-wave1 and ses-wave3 and no ses-wave2 T1w. The design needs three acquisitions per person, so those three cannot enter. The table is accurate; it was my explanation of the arithmetic that was wrong, not the table.
+
+What is unchanged. The panel size, 88. The inclusion criteria as written, which already require a T1 at wave 1, wave 2 and wave 3, so the rule that produced 88 is the rule the document states and only the account of how it was reached was wrong. The tolerance, 0.05: the derivation gives 0.0487 at 88 and 0.0479 at 91, and both round up to 0.05, so no threshold moves. The sex balance in Appendix A, 57 female and 34 male among the 91, stands. Every other number in sections 5 and 7 stands.
+
+How it was checked, and how a reader repeats it. check_preregistration_numbers.py in the code bundle, run with --check-files against the release's participants.tsv. It prints 91 people with a wave-3 MRI age, 91 of them holding a wave-3 T1w image, 88 holding a T1w at all three waves, names the three who fall out with the sessions they do hold, and prints the tolerance table. Source: the public bucket at s3.amazonaws.com/openneuro.org, sessions ses-wave1, ses-wave2 and ses-wave3, keys ending _T1w.nii.gz, dataset DOI 10.18112/openneuro.ds004856.v1.3.0.
+
+What this correction does not settle. The "103 carry some wave-3 record" figure in Appendix A did not reproduce either: among people aged 60 or over at wave 1, 92 carry any wave-3 file. Where 103 came from is unknown to me and nothing in the document depends on it, so it is withdrawn rather than replaced by a number I have not verified against the same filter. The 88 is verified and is the number the panel uses.
+
+This appendix text was frozen at 06:44:24 IST on Saturday, 12 December 2026 (01:14:24 UTC). Its SHA-256 is recorded in the appendix header of the covering document.

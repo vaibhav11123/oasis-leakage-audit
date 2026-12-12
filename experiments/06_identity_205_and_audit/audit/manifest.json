@@ -1,0 +1,47 @@
+{
+ "release": "OASIS-1 cross-sectional (Marcus et al. 2007), download.nrg.wustl.edu",
+ "inputs": {
+  "volumes": [
+   "https://download.nrg.wustl.edu/data/oasis_cross-sectional_disc1.tar.gz",
+   "https://download.nrg.wustl.edu/data/oasis_cross-sectional_disc2.tar.gz",
+   "https://download.nrg.wustl.edu/data/oasis_cross-sectional_disc3.tar.gz",
+   "https://download.nrg.wustl.edu/data/oasis_cross-sectional_disc4.tar.gz",
+   "https://download.nrg.wustl.edu/data/oasis_cross-sectional_disc5.tar.gz",
+   "https://download.nrg.wustl.edu/data/oasis_cross-sectional_disc6.tar.gz",
+   "https://download.nrg.wustl.edu/data/oasis_cross-sectional_disc7.tar.gz",
+   "https://download.nrg.wustl.edu/data/oasis_cross-sectional_disc8.tar.gz",
+   "https://download.nrg.wustl.edu/data/oasis_cross-sectional_disc9.tar.gz",
+   "https://download.nrg.wustl.edu/data/oasis_cross-sectional_disc10.tar.gz",
+   "https://download.nrg.wustl.edu/data/oasis_cross-sectional_disc11.tar.gz",
+   "https://download.nrg.wustl.edu/data/oasis_cross-sectional_disc12.tar.gz"
+  ],
+  "demographics": "https://sites.wustl.edu/oasisbrains/files/2024/04/oasis_cross-sectional-5708aa0a98d82080.xlsx",
+  "reliability": "https://sites.wustl.edu/oasisbrains/files/2024/04/oasis_cross-sectional-reliability-063c8642b909ee76.xlsx",
+  "facts_pdf": "https://sites.wustl.edu/oasisbrains/files/2024/03/oasis_cross-sectional_facts-bcc7a002dfb104f4.pdf"
+ },
+ "sha256": {
+  "/downloads/oasis_cs.xlsx": "e603a8fd45e10acd83371291784bcc2d7d4f183e58fc5fae724b3f62753c54d9",
+  "/downloads/oasis_cs_reliability.xlsx": "a6c8d71025046dbc03f4c3463a5268475c35538ed86d4dbc94f91b1ab6f78a3d",
+  "/downloads/oasis_facts.pdf": "6c792f2db944e7610557fb5bb5689dc2430d0d5c9550ba597adaf9e7a01a4d2d"
+ },
+ "seeds": "none used: SVD, percentiles, block means and 1-NN are deterministic",
+ "folds": "none: single fixed gallery (mpr-1) / probe (mpr-2) split",
+ "hyperparameters": {
+  "normalisation_percentile": 99.5,
+  "block_mean": [
+   8,
+   8,
+   8
+  ],
+  "downsampled_shape": [
+   32,
+   32,
+   16
+  ],
+  "log1p": true,
+  "pca_components": 120,
+  "nearest_neighbours": 1,
+  "distance": "euclidean"
+ },
+ "subjects_redacted": "per-subject block removed for the public tree (205 subjects: subject id, CDR, repeat list, header md5); rebuild it with build_manifest.py"
+}

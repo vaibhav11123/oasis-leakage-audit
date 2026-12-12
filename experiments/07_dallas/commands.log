@@ -1,0 +1,13 @@
+# Commands run, in order. Times are IST, 2026-12-12. Compute box: 1 vCPU, 2 GB RAM, no GPU.
+05:57  curl S3 list-type=2 prefix=ds004856/ (paginated) -> keys.tsv, 29008 keys, 242.6 GB, 967 T1w
+05:57  curl participants.tsv, README, dataset_description.json
+05:58  curl 412 T1w files (need.txt: wave1+wave2 for the 162, wave3 where present), 2.9 GB, 43 s
+06:01  code/extract1.py x5 passes: world-grid resample (1 mm 176x208x176), head mask, block-mean 4 -> blk/*.npy
+06:09  code/extract2.py x5 passes: template from wave-1 blocks, 12-parameter affine refinement (Powell, NCC) -> feat/*.npy
+06:16  sha256 of all 412 inputs, duplicate check, manifest.csv (QC metrics per volume)
+06:17  SPEC.md written and hashed BEFORE any experiment (sha256 ee33c627...)
+06:17  code/prep.py: QC gate -> 162 people (0 excluded), PCA(120) fit on 162 wave-1 rows, evr 0.9337
+06:17  code/exp_e1e2.py: rank-1 recovery and identity readouts, wave1->wave2 and wave1->wave3
+06:19  code/exp_e3.py w1w2: shuffled-label control, 25 seeds, arms A/B/D
+06:21  code/exp_e3.py w1w3: same on the 88 with wave 3
+06:22  code/exp_e5.py: descriptives (cosine distributions, age bands, gap correlation)
