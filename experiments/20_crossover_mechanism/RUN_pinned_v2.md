@@ -16,7 +16,26 @@ scikit-learn 1.7.2, pillow 12.3.0.
   pinned environment is a private dataset, `oasis-py310-pinned-env`, because internet is disabled
   on the account pending phone verification.
 
-## What the two files in this directory do and do not share
+## The three files, and what differs between them
+
+Three files now sit in this directory, and the comparisons below were run here rather than taken
+on trust. `crossover_pinned_v1.jsonl` is the accepted pinned run, produced from the pre-pinning
+shards; `crossover_pinned_v2.jsonl` is the pinned run from shards freshly extracted under the same
+stack; `crossover_unpinned_kaggle.jsonl` is the earlier run on the Kaggle default image.
+
+| comparison | differing fields, timing excluded | rows | largest difference |
+| --- | --- | --- | --- |
+| v1 against v2, both pinned | 0 | none | 0.0 |
+| v1 against the unpinned run | 18, all MLP | `full - mlp`, `interior - mlp`, `aligned - mlp` | 0.0172 |
+
+Two things follow, and they are the point of the exercise. Extraction reproduces end to end: the
+same stack on freshly extracted shards returns the accepted pinned rows to the last digit, with
+nothing differing anywhere. And the MLP is stable when the environment is held fixed, so the 18
+fields are the pinned-against-unpinned difference, which is the difference already reported, not a
+reproducibility failure. If v1 and v2 had disagreed on the MLP rows the finding would have been
+that the MLP is not reproducible even pinned; they do not, and that is the answer recorded here.
+
+## What the pinned and unpinned files do and do not share
 
 Checked here, row by row, against `crossover_unpinned_kaggle.jsonl` rather than taken on trust:
 same 15 rows, same keys in the same order, and identical values everywhere except three rows, the

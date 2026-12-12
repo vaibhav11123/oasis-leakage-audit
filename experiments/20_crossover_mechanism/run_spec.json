@@ -15,5 +15,5 @@
  "evaluation_level": "scan, paired within person",
  "metric_definitions": "identity recovery per cell, the interaction contrast S11 - S10 - S01 + S00 in percentage points, the unrelated-swap control, and the movement terms; intervals are the scripts' own paired bootstrap",
  "bootstrap_seed": "the scripts' own, not restated here",
- "artefact": "crossover_pinned_v2.jsonl, 15 rows from the pinned stack (python 3.10.22, numpy 2.2.6, scipy 1.15.3, scikit-learn 1.7.2, pillow 12.3.0), and crossover_unpinned_kaggle.jsonl, the same 15 rows from the Kaggle default image; both rebuilt from the notebook's cat of the session file rather than downloaded. The two agree on every field except the three MLP rows, largest difference 0.0172; RUN_pinned_v2.md records the comparison"
+ "artefact": "crossover_pinned_v1.jsonl (the accepted pinned run, pre-pinning shards), crossover_pinned_v2.jsonl (pinned, freshly extracted shards) and crossover_unpinned_kaggle.jsonl (Kaggle default image). v1 and v2 are identical on every field, timing excluded; v1 against unpinned differs in 18 MLP fields, largest 0.0172. All three were rebuilt from the notebook's cat of the session file rather than downloaded, and RUN_pinned_v2.md records the comparisons"
 }
