@@ -1833,3 +1833,23 @@ The census rule is now written where the next person will meet it, in the claim 
 legend: a `summary` row counts the table and is inside its own count, N42 is one of the 38 path
 rows it reports, and a recount gets the paper's numbers rather than one fewer. Stated as
 deliberate, so nobody corrects it to 37.
+
+## 57. The census page leads with the line a reader can run
+
+`docs/spec-provenance.md` opened its current-state section with the delivery snapshot, 151 rows,
+31 `path:`, 67 `archive:`, 52 `unverified:`, 1 `unsupported`. It was labelled as the commit the
+spec shipped with, but it is the first thing a reader meets, and the README points at that file as
+the spec, so anyone following the pointer found it disagreeing with the paper it explains.
+
+It now opens with the instruction that settles it: run `scripts/check_provenance.py` and read its
+line, which is the census, because a file cannot be the authority for a count its own checker
+computes, and where the page and the line disagree the line is right. Then the live figures, 152
+rows, 38 `path:`, 69 `archive:`, 44 `unverified:`, 1 `unsupported`, with the sentence that the
+paper's production note quotes those four numbers from this table. The delivery snapshot follows,
+marked as a snapshot, with the five reclassifications named.
+
+The census row N42 is in the table, its estimate carries the four numbers, and it counts itself:
+it is one of the 38 path rows, which is why 38 and not 37, and the claim table's legend says so.
+The paper's numbers are a count of the table, not arithmetic done beside it, and emptying N42's
+estimate makes the coverage check fail on 44 and 69, which is the demonstration that they come
+from that row.
