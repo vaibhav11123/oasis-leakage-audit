@@ -172,8 +172,8 @@ rather than a post-hoc one. The signed similarity difference gives held-out AUC 
 out-of-sample R squared at least 0.05 in both directions, bootstrap lower bound above zero,
 and out-of-sample MAE below the training-mean baseline, failing if R squared is at or below
 zero in either direction. Pairs split together, so both members of a matched pair stay in one
-half and the 81/81 class balance holds in both, and nothing from the held-out half enters the
-fit, standardisation statistics included. On the full-frame export the two directions give
+half and each half keeps its own class balance, 40 pairs against 41 and 80 people against 82,
+and nothing from the held-out half enters the fit, standardisation statistics included. On the full-frame export the two directions give
 R squared minus 0.170 [-0.320, -0.064] with MAE 0.534 against a baseline of 0.503, and plus
 0.046 [-0.057, +0.156] with MAE 0.532 against 0.546. Twenty alternative pair-level splits put
 the median at minus 0.079 and the range at minus 0.459 to plus 0.046; the native RAW full
@@ -181,14 +181,15 @@ frame gives minus 0.166 and plus 0.028 with a median of minus 0.058; the per-acq
 full frame gives minus 0.219 and plus 0.030 with a median of minus 0.056. The brain-interior
 arm cannot be evaluated as a linear relation at all: at 80 training people the logistic
 saturates, the training-half movement becomes near-constant, the slope explodes, and held-out
-R squared runs from minus ten to minus a hundred thousand. The magnitude hypothesis fails on
+R squared runs from minus 41 to minus 240,000 across the six brain-interior cells. The magnitude hypothesis fails on
 every representation that can be tested, and two post-hoc accounts of the same variation had
 already failed out of sample: the near-tie rule scored 0.693 against a 0.707 majority
 baseline, and the low-confidence rule 0.721 against 0.707.
 
 The mechanism is worth more than the failure, because it explains all three. The movement is
-fit-dependent rather than a person-level quantity: mean movement among the people a model was
-fitted on is 0.40 to 0.45, and among people that same model never saw it is 0.05 to 0.25. The
+fit-dependent rather than a person-level quantity: on the full-frame arms, mean movement among
+the people a model was fitted on is 0.40 to 0.45, and among people that same model never saw it
+is 0.05 to 0.25. The
 association does not reappear inside a held-out half either, plus 0.19 one way and minus 0.12
 the other on the export's full frame. So the association is real, but it describes the fitting
 regime rather than an individual's susceptibility to a wrong label: a rule fitted on one half

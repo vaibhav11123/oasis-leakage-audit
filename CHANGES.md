@@ -507,3 +507,31 @@ guessing it here would put wrong ids on real numbers. `docs/withheld.md` was cor
 than left saying the run's code was never delivered, and `05_magnitude`'s README now points
 at 12 for the pre-registered test instead of claiming nothing in the tree computes it.
 
+## 22. The F-row revision: the paper corrected in three places, the table's split moved
+
+`docs/paper.md` and `docs/paper.pdf` are the revision the magnitude package forced, and
+`claim_table.csv` is the matching table at the same 126 rows with a different split: 36
+regenerated, 72 quoted, 9 derived, 6 cohort, 1 summary, 1 scope, 1 citation. The delivered
+file reads 34 and 74; the difference is S01 and S02, which arrive `quoted` again and are set
+to `regenerated` here, the same deviation as in sections 18 and 20, recorded here so the
+counts can be reconciled by anyone holding both files.
+
+F01 to F09 move from `quoted` to `regenerated` and are backed by the package in
+`12_routeA_predictive`, held outside the repository on the same treatment as the
+official-release arm. F10 stays `quoted`, and this time because it is genuinely unbacked:
+the row records that the first version of the run refitted the logistic inside the held-out
+half, and the package does not contain that version. `docs/withheld.md` now names F10 alone
+rather than the whole block, so the one unbacked row is visible instead of hiding inside a
+group.
+
+Three corrections in the paper, and the tree follows rather than keeps the old wording:
+
+- The split sentence no longer claims an impossible 81/81 class balance in both halves. Each
+  half keeps its own balance: 40 pairs against 41, 80 people against 82. The slip survives in
+  the frozen pre-registration and in the delivered `README_RUN.md`, both shipped as written,
+  and `12`'s README says which sentence is wrong and what the run actually does.
+- The brain-interior range reads minus 41 to minus 240,000 across the six cells, which is
+  the same warning as before in the paper's own numbers: not an effect, a saturated fit.
+- The fitted-against-unseen sentence is scoped to the full-frame arms, 0.40 to 0.45 fitted
+  against 0.05 to 0.25 unseen, because the interior arms sit higher on the fitted side.
+

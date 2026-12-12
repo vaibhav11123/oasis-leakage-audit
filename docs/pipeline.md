@@ -37,12 +37,14 @@ cells behind that; Figure 1 is the same thing as a picture, with paired interval
 
 Every number in the write-up has a row in `claim_table.csv`, with its cohort,
 denominator, interval and source, and every row says what stands behind it:
-`regenerated` (a delivered file reproduces it, 27 rows), `quoted` (a run that is not in
-this repository, 81), `derived` (arithmetic over other rows, 9), `cohort` (6), `summary`
-(1), `scope` (1) or `citation` (1). For the official-release arm the delivered file is
-the run archive in `experiments/11_official_mlp_rebuild/`, not the repository's own
-output: its per-subject predictions cannot ship under the data use agreement, so what
-reproduces the number is that archive plus `regenerate.sh`.
+`regenerated` (a delivered file reproduces it, 36 rows), `quoted` (a run that is not in
+this repository, 72), `derived` (arithmetic over other rows, 9), `cohort` (6), `summary`
+(1), `scope` (1) or `citation` (1). For two arms the delivered file is a run package held
+outside the repository rather than an output checked into it: the official-release rebuild
+in `experiments/11_official_mlp_rebuild/` and the pre-registered magnitude test in
+`experiments/12_routeA_predictive/`. Both packages carry the recipe and the hashes of the
+files that cannot ship under the data use agreement, and each directory's README says what
+a reader has to restore to re-run it.
 `scripts/check_coverage.py` fails if a number in the write-up appears in no row.
 
 ## What is not here, and why
@@ -71,13 +73,14 @@ broken build. The unit tests run without any data: `make test`.
 
 ## What reproduces today
 
-Against the exports this project holds, all 27 rows marked `regenerated`
+Against the exports this project holds, all 36 rows marked `regenerated`
 reproduce: every cell the linear model contributes at both levels and both splits, the
 CNN's grouped cells, the two held-out graded models, the McNemar of 36 against 0, both
 inflation figures (10.4 points of accuracy, 32.9 of balanced accuracy), the export's own
-row counts, per-class recalls and bootstrap seed, and the rebuilt official-release cells
-(O06-O12) from the run archive in `11_official_mlp_rebuild`. The 81 `quoted` rows are not
-re-derivable here, and the 9 `derived` rows are arithmetic over rows of either kind.
+row counts, per-class recalls and bootstrap seed, the rebuilt official-release cells
+(O06-O12) from the run package in `11_official_mlp_rebuild`, and the magnitude test's
+readings (F01-F09) from the package in `12_routeA_predictive`. The 72 `quoted` rows are
+not re-derivable here, and the 9 `derived` rows are arithmetic over rows of either kind.
 
 The two that do not are the CNN's slice-random cells: that arm was run earlier and its
 per-slice predictions were not retained, so no delivered file carries the CNN scored under
