@@ -1,4 +1,4 @@
-SHA-256 (body): 878b88c40dd45ca252f76ef5c397bd188e7af688662b17a126392991738c449b
+SHA-256 (body): 408694040df8b85e6bdd3d6ca33ebe2714ad5d4d9163e7d184972858c69fce39
 # Pre-registration: ADNI1 scanner penalty
 
 ## 1. What this is and is not
@@ -46,11 +46,12 @@ At n = 111 the approximation reaches 10 points at about 28.9% discordance. Reali
 
 - **Maximum cross-field lag and visit priority, Vaibhav's call.** A ≤30-day window uses Liu's precedent. A longer window may preserve more participants but admits more time-related change. Lock the window and deterministic triplet-selection rule, including which field anchors the gallery and how ties are resolved, before inspecting the eligibility count. Do not widen the window to reach 97.
 - **Execution addendum:** exact readout/commit, quality-gate identifier, bootstrap specification and sparse-case interval. Freeze these without retrieval results; no execution until recorded.
+- **Verification without holding the data, Vaibhav's route.** An approved ADNI holder running this frozen audit in their own environment, returning permitted aggregate outputs and a run log, could verify the sixteen OASIS-1 figures the repository reports without this project holding participant data. The caveat travels with the route: a substitute cohort can test the mechanism but cannot verify those exact numbers, so a holder-run result is reported as a mechanism check and never as verification of the sixteen.
 - **Unverified:** the release-level intersection of the 111 and 44, actual cross-field lags, complete device/site/protocol metadata and usable triplet count. **Design-changing check:** if site tracks scanner condition perfectly, the scanner attribution collapses to description. If protocol tracks device but site does not, the combined-change claim is the limit.
 
 ## Freeze record
 
-Protocol draft sealed 2026-12-12 20:40:05 IST (+0530), before any eligibility check or scoring. SHA-256 of the untouched body is recorded in the first line and the accompanying HASHES.md. No repository commit or registration is claimed. Fill outstanding execution locks in a separately dated and hashed addendum; do not edit the sealed body.
+Protocol draft sealed 2026-12-12 20:49:05 IST (+0530), before any eligibility check or scoring. SHA-256 of the untouched body is recorded in the first line and the accompanying HASHES.md. No repository commit or registration is claimed. Fill outstanding execution locks in a separately dated and hashed addendum; do not edit the sealed body.
 
 **Source record for §2 and the corresponding checks above**
 

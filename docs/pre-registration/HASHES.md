@@ -19,15 +19,30 @@ compute to.
 | `appendix-b-relabelled-run-spec-2026-12-12.md` | `416cd31d5fc530c0ebbdd06292dcc3077ee8f6036ef7a5abeb1a7b00d1668a8e` | 2026-12-12T06:06:02+05:30 | frozen |
 | `appendix-c-panel-count-correction-2026-12-12.md` | `487a9b62e22c679a398c8cc3613dcd7bb208b06a1caa288ec8316d7b4c9d7042` | 2026-12-12T06:44:24+05:30 | withdrawn-by-appendix-d |
 | `appendix-d-panel-count-retraction-2026-12-12.md` | `48fda1a48c0df29e29cca04ceb59e5d7577442004646f02bda687c27f198c1e6` | 2026-12-12T06:45:29+05:30 | frozen |
-| `pre-registration-adni1-scanner-2026-12-12.md` | `878b88c40dd45ca252f76ef5c397bd188e7af688662b17a126392991738c449b` | 2026-12-12T20:40:05+05:30 | sealed-draft |
+| `pre-registration-adni1-scanner-2026-12-12.md` | `408694040df8b85e6bdd3d6ca33ebe2714ad5d4d9163e7d184972858c69fce39` | 2026-12-12T20:40:05+05:30 | sealed-draft, re-sealed before any run |
 | `pre-registration-cue-swap-2026-12-12.md` | `4d5bb3acf60a73b6ec229ec8d109a8678a4d67713ca095e49fd747cddcacec77` | 2026-12-12T20:40:05+05:30 | sealed-draft |
+| `pre-registration-mr-art-2026-12-12.md` | `f6539d20925d7ff6d736dab3001f5fb8c06287c18f249aad8aca1f4d85d42aad` | 2026-12-12T20:40:05+05:30 | sealed-draft |
 
-The two sealed drafts are protocols for tests that have not been registered and have not been
+The ADNI document was re-sealed before any execution, to add the holder-run route in its
+section 8: an approved data holder runs the frozen audit in their own environment and returns
+permitted aggregate outputs and a run log, which is a way to verify those numbers without this
+repository holding the data. Its earlier seal, hash
+`878b88c40dd45ca252f76ef5c397bd188e7af688662b17a126392991738c449b`, is superseded and is
+recorded here rather than dropped, because the record should show the change rather than the fact
+that a change happened. Nothing had run under the earlier seal.
+
+The sealed drafts are protocols for tests that have not been registered and have not been
 run: no ADNI access was requested for the scanner arm, no dataset was accessed or panel
 reserved for the cue-swap, and neither has scored anything. Their own Freeze record sections
 say so, and each records that no repository commit or registration is claimed. Their hashes
 were verified the same way as the five above, and their entries were merged into this table
 from the HASHES.md that accompanied them.
+
+The MR-ART release has 148 adults, but eight are missing one of the two motion conditions, so the
+panel with all three acquisitions is 140 before any quality gate and the release carries 436 T1w
+volumes, not 444. There is no repeated still acquisition in it, so the panel cannot measure the
+pipeline's own repeat variability, which is why the framing arm takes its equivalence band from a
+within-panel sham round trip instead of importing a tolerance.
 
 `appendix-c-panel-count-correction-2026-12-12.md` is **withdrawn by Appendix D** and
 stays in the directory anyway. That is deliberate. A frozen document that is wrong in a
