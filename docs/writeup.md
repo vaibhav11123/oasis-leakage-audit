@@ -489,11 +489,10 @@ document that states an older census, stops the build.
 
 Task 2 asks for accuracy and attribution as a function of slice index within the volume, and a
 statement about which anatomical levels carry the signal. Numbers attributed to the research map
-in this section come from generation 32, revision 01M9KPEBCM1GNTYPBK1VCBXJ6B. The delivered export answers the
-accuracy half at slice resolution. The attribution half cannot be answered from anything held
-here, and the section says so rather than substituting a different quantity for it. Task 3 asks
-for shortcut and confound probing by name, and its four items are answered at the end of this
-section, including the one that was never tested.
+in this section come from generation 32, revision 01M9KPEBCM1GNTYPBK1VCBXJ6B. The delivered export gives
+accuracy by slice position, and the linear arm has a reported attribution analysis. The CNN
+weights are not held, so this record cannot produce a CNN saliency map. Task 3's shortcut and
+confound probes are reported at the end of this section.
 
 The export is 86,437 slices per split in 1,417 series of 61, so every one of the 61 positions
 carries 1,417 slices from 347 subjects. No position rests on a handful of subjects, so none of
@@ -504,8 +503,8 @@ lowest at the last position and highest at 121. Under grouping it runs 0.714 to 
 103 and highest at 151. Both fall away at the two ends of the series; the image-level curve peaks
 early-middle, the grouped curve late.
 
-**The leak is not localised.** Scoring each position on its own slices and pairing the two
-splits over subjects, the difference runs from +0.050 at the last position to +0.142 at 118, and
+**The leak is not localised.** With mean-of-softmax aggregation, the paired subject-level
+difference runs from +0.055 at the last position to +0.147 at 120, and
 all 61 intervals exclude zero. There is no band of the volume where grouping costs nothing, so
 this is not a leak carried by one anatomical region that a reader could excise.
 
@@ -540,8 +539,8 @@ subject's average. It never exceeds 0.0015 in absolute value at any position
 under the image-level split, 0.0011 under grouping, with a median of 0.0003. That is not a
 statement that anatomy is irrelevant. It is a statement that under a mean over 61 positions no
 single position is decisive, so this aggregation cannot rank levels for attribution at all. The
-attribution half needs a saliency map on a model whose weights are held, which is the
-comparability arm's work and not this one's.
+separate CNN saliency analysis needs model weights that are not held; it is outside this
+linear-arm result.
 
 **What the data supports about levels.** Positions 115 to 152 carry the most signal in both
 splits, the first eight positions the least, and the gap between the splits is widest in the
