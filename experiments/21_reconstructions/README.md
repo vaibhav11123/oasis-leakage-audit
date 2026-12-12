@@ -15,6 +15,9 @@ the same way.
 | `recon_metadata_channel.py` | The metadata channel: missingness is the label — AUC 1.000 for a single MMSE-blank indicator on 436 rows | the public-mirror clinical table only |
 | `recon_aggregation.py` | The toolbox: aggregation rules 0.744 to 0.764 | the delivered per-slice export only |
 | `recon_age_signal.py` | The age signal lives entirely in the young controls — AUC 0.839 full export, 0.496 on the assessed cohort aged 60+ | the delivered per-slice export and the public-mirror clinical table |
+| `recon_identity.py` | The identity experiment: a shuffled label still predicts the person — 1-NN 1.000, MLP 1.000, logistic 0.758, centroid 0.700 against chance 0.500 | the 258-feature dump and its label table |
+| `recon_neardup.py` | The mechanism, corrected: near-duplication — per-subject agreement between two series of the same person, and the redundancy count | the 258-feature dump |
+| `recon_gallery.py` | the count behind the opening 95.65 percent: same-person nearest neighbours in the 21,167-slice gallery, with and without the query's own index and its neighbours | the 258-feature dump |
 
 Every input is read from `OASIS_AUDIT_DATA_ROOT`, or passed explicitly with `--slices` and
 `--clinical`, never from an absolute path. There is no `src/oasis_audit/paths.py` in this
@@ -24,6 +27,10 @@ repository, so the environment variable is the way in:
     python3 experiments/21_reconstructions/recon_metadata_channel.py
     python3 experiments/21_reconstructions/recon_aggregation.py
     python3 experiments/21_reconstructions/recon_age_signal.py
+
+The three 258-dump scripts cannot run in this repository as it stands: `feat258_compact.npz` and
+`feat258_labels.npz` are not shipped, and each of them exits naming the file it wanted. Their
+numbers are recorded in `RESULTS_TO_CODE.md` as `needs_gated_input`, not as reconstruction.
 
 ## What each one found
 

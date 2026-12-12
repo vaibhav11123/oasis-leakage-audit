@@ -2003,3 +2003,8 @@ validated structurally from outcomes requiring data not in a clean checkout.
 The MR-ART result file and its writer now retain only aggregates in the tracked
 JSON. Its per-person CSV remains local and ignored. Existing Git history stays
 private; any later public release starts from a separately reviewed clean export.
+
+The next write-up snapshot adds gallery, identity and near-duplication
+reconstruction scripts to `21_reconstructions/`. The map now has 32 rows.
+These additional outcomes need the locally held image/feature inputs;
+script-path and syntax checks are not outcome reruns.
