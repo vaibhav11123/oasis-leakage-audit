@@ -1427,3 +1427,63 @@ bar is a row that should have existed and did not.
 `make check` on this tree: 151 rows, 0 distinct numeric tokens with no row, 375 files verified
 against `runs/checksums.sha256`, 17 experiment directories all carrying a spec. `make test`
 passes.
+
+## 48. Four README visuals, the interactive, and the withheld page brought up to date
+
+The root README now opens with a "Four things to look at" section, and the four visuals behind it
+are committed: `docs/figures/fig1_split_and_cells`, `fig2_sweep_accuracy`, `fig3_wrong_label` and
+`fig4_trace`, each as `.png` and `.svg`. The interactive is `docs/interactive/vote_trace.html`,
+self-contained with its data embedded, and the same data sits beside it in `vote_trace.json`. The
+block is the write-up agent's, applied in its words.
+
+Two things about it are deviations and are named rather than smoothed over. Three files the block
+refers to were not delivered with the rest: `fig2_sweep_paired.png`, `fig2_sweep_balanced.png` and
+the still `vote_trace_k1.png`. Rather than link to files that do not exist, the block's two links
+and that one image are left out, and the sentence around them goes with them; the README says
+nothing about those panels until they arrive. And one sentence is added, not his: the sweep's own
+table in this repository is `experiments/16_cnn_reconstruction_sweep/results/all_combinations.csv`,
+while `fig2_sweep_accuracy`'s canvas footer names the write-up agent's path for the same file,
+`experiments/02_accuracy_cancellation/sweep/all_combinations.csv`, which does not exist here. The
+added sentence says so, so a reader who reads the footer and greps for it is not sent to nothing.
+The block carried no note about OASIS redistribution, so nothing was dropped for that reason.
+
+The visuals were checked at full size rather than trusted, and against the table rather than
+against the message that carried them. `fig1` shows 0.859 [0.821, 0.896], 0.606 [0.441, 0.771],
+0.755 [0.712, 0.801] and 0.277 [0.254, 0.303], which are L01 to L04, and the retired L04 interval
+0.254-0.385 appears nowhere in it. `fig3` shows the five readouts at 1.000, 0.935, 0.417, 0.406 and
+0.391 with adoptions 1.000/0.000, 0.985/0.040, 0.738/0.200, 0.800/0.213 and 0.754/0.227, which are
+N15 to N19. `fig4` shows 0.859 against 0.755 with +10.4, and 0.772 against 0.775 with -0.3, which
+are L01, L03, L10, C01, C03 and C06, and the predictions hash it prints, 3c31134d9af95edd…, is the
+one in `runs/provenance/table1_four_cells.json`. `fig2` states 51 rows and +3.2 to +48.7 points,
+which are C09 to C11.
+
+`docs/figures/README.md` said no figure file is committed. That is now true only of the paper's
+own figures, so it says both: the four README visuals are here, their drawing scripts are the
+write-up agent's and are not in this tree, and each canvas names the rows and files it was drawn
+from so the numbers can be checked even though the drawing cannot be reproduced. The rule that a
+figure checked in can drift from the code that drew it is kept where it still applies, for the
+paper's figures, which stay uncommitted.
+
+`docs/withheld.md` was audited against the 151-row table, every claim id it names, and updated
+rather than retired, because all but two of its statements were still true and the page is pointed
+at by the root README and by `experiments/02_accuracy_cancellation/README.md`. What changed:
+
+- Its opening rule said nothing it lists appears in `claim_table.csv`. The section on runs whose
+  code was never delivered lists rows that do exist, by design, so the opening now names that
+  section as the exception instead of contradicting it four paragraphs later.
+- The CNN arm's paragraph said the arm was under reconstruction and that no verdict on the rebuild
+  appeared in the write-up or on the page. The sweep has since run and ships in
+  `experiments/16_cnn_reconstruction_sweep/`, C08-C12 are `regenerated` against it, and the paper
+  reports that no construction reproduces the pair. The paragraph now says that and keeps what is
+  still true: the earlier arm's four cells and its McNemar stay quoted.
+- The per-arm list gained the two arms that are newer than it, the 51-construction sweep and
+  ON-Harmony, with the rows and the files each regenerates against, so the list the paper's
+  production note points at still covers every arm.
+- The matched-exposure sentence said E01 to E04 sat in the same position as the runs with no
+  delivered code. Their rows are `regenerated`, from shipped outputs that reproduce them across 30
+  fits, so the sentence now says that what is reconstructed there is the code and not the numbers.
+
+Every other claim id the page names matches its row's kind today: C01, C02, C05, C06, C07, F10 and
+I01 to I05 quoted, C03 and C04 regenerated, D02-D12, D14-D18, D20 and D21 regenerated with D01
+cohort, D13 scope and D19 citation, L01-L08, L10 and L11 regenerated, O01-O05 quoted and O06-O12
+regenerated with O13 derived. Nothing in it needed retiring.

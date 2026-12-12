@@ -29,6 +29,40 @@ Three things to know before reading further.
 3. **`claim_table.csv` is the map.** Every number in the paper has a row there, and the
    table below says which experiment directory produced each row's quantity.
 
+## Four things to look at
+
+![The two split assignments and the four cells](docs/figures/fig1_split_and_cells.png)
+**1 · The assignment comes before the score.** Slices drawn one at a time put every person
+on both sides of a fold (127 of 347 people do). People assigned first put none. Under both:
+the four cells for the linear readout, 10.4 points of accuracy inflation and 32.9 of
+balanced-accuracy inflation on the same folds. The from-scratch CNN's pair is −0.3 and
++28.2.
+
+![51 reconstruction constructions on one scale](docs/figures/fig2_sweep_accuracy.png)
+**2 · What the earlier run's near-zero gap costs to reconstruct.** All 51 constructions of
+the CNN arm's unrecorded choices produce a positive accuracy gap, +3.2 to +48.7 points;
+none reproduces the pair the earlier run reported. The sweep's own table in this repository
+is `experiments/16_cnn_reconstruction_sweep/results/all_combinations.csv`; the figure's
+footer names the write-up agent's path for the same file.
+
+![The wrong-label design and its paired effects](docs/figures/fig3_wrong_label.png)
+**3 · A wrong label on a scan the model never saw.** One label moved, one frozen scan,
+five readouts. 1-NN adopts the wrong label on every targeted subject; the learned readouts
+move +0.391 to +0.935; the untouched group does not. This is the part that is not the
+standard split comparison.
+
+**Interactive · The vote, one neighbour at a time.** Add neighbours and watch the wrong label
+hold at one, two and three, then tie at four (39 of 65 favour it, 26 tie, so no strict
+majority), then take a five-neighbour majority for 49 of the 65 targeted subjects. Open
+`docs/interactive/vote_trace.html`; every count on it is an aggregate over the 65 and
+reproduces the panel's 1-NN and 5-NN adoption exactly.
+
+![One result traced back to its run](docs/figures/fig4_trace.png)
+**4 · One number, all the way back.** From the plotted point to the claim row, the metric
+output, the predictions and their hash, the configuration, the input manifest, and the
+command that re-runs it. The earlier CNN's pair is drawn beside it, stopping where the
+delivered material stops.
+
 ## Start here
 
 | if you want | read |

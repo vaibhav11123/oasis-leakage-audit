@@ -1,0 +1,96 @@
+{
+ "panel": {
+  "documented": 205,
+  "cdr0": 135,
+  "cdr05": 70,
+  "pairs": 70,
+  "evaluation_subjects": 140,
+  "targeted": 65,
+  "training_rows": 410
+ },
+ "neighbour_space": "16x32x32 features, standardised on the training rows, rows L2-normalised, cosine similarity",
+ "arms": "same-person swap: both training scans of every paired subject carry the partner's label; the evaluation scan is frozen",
+ "curves": {
+  "1": {
+   "k": 1,
+   "wrong_vote_histogram": {
+    "0": 0,
+    "1": 65
+   },
+   "adoption_share": 1.0,
+   "adopted": 65,
+   "tied": 0,
+   "n": 65
+  },
+  "2": {
+   "k": 2,
+   "wrong_vote_histogram": {
+    "0": 0,
+    "1": 0,
+    "2": 65
+   },
+   "adoption_share": 1.0,
+   "adopted": 65,
+   "tied": 0,
+   "n": 65
+  },
+  "3": {
+   "k": 3,
+   "wrong_vote_histogram": {
+    "0": 0,
+    "1": 0,
+    "2": 33,
+    "3": 32
+   },
+   "adoption_share": 1.0,
+   "adopted": 65,
+   "tied": 0,
+   "n": 65
+  },
+  "4": {
+   "k": 4,
+   "wrong_vote_histogram": {
+    "0": 0,
+    "1": 0,
+    "2": 26,
+    "3": 11,
+    "4": 28
+   },
+   "adoption_share": 0.6,
+   "adopted": 39,
+   "tied": 26,
+   "n": 65
+  },
+  "5": {
+   "k": 5,
+   "wrong_vote_histogram": {
+    "0": 0,
+    "1": 0,
+    "2": 16,
+    "3": 16,
+    "4": 17,
+    "5": 16
+   },
+   "adoption_share": 0.7538461538461538,
+   "adopted": 49,
+   "tied": 0,
+   "n": 65
+  }
+ },
+ "rank_wrong": [
+  65,
+  65,
+  32,
+  35,
+  31
+ ],
+ "rank_same_person": [
+  65,
+  65,
+  0,
+  0,
+  0
+ ],
+ "same_person_top1": 1.0,
+ "same_person_in5": 1.0
+}

@@ -1,6 +1,33 @@
 # Figures
 
-No figure file is committed. Every figure is an output of a script, and a figure that
+## The four README visuals, committed here
+
+`fig1_split_and_cells`, `fig2_sweep_accuracy`, `fig3_wrong_label` and `fig4_trace` are in this
+directory as `.png` and `.svg`, and the interactive they introduce is
+`docs/interactive/vote_trace.html` with its data in `vote_trace.json` beside it. The root
+README shows them.
+
+Their drawing scripts are not in this tree. They are the write-up agent's, they run against its
+layout, and nothing here reproduces the images; what each one draws is stated on its own canvas
+and its footer names the claim rows and files the numbers were read from, so a reader can check
+every value against `claim_table.csv` even though the drawing cannot be repeated from this
+repository. That is the trade this directory makes, and it is the opposite of the rule below,
+which is why both are written down: a figure that is committed can drift from the code that drew
+it, so the four here are checked against the table by hand rather than regenerated.
+
+One path inside `fig2_sweep_accuracy`'s footer is the write-up agent's and not this tree's: it
+names `experiments/02_accuracy_cancellation/sweep/all_combinations.csv`, and in this repository
+the sweep's table is `experiments/16_cnn_reconstruction_sweep/results/all_combinations.csv`. The
+rows and the 51-row count are the same file's contents; only the path differs.
+
+Two companion panels the write-up agent's README block links to, `fig2_sweep_paired.png` and
+`fig2_sweep_balanced.png`, and the still `vote_trace_k1.png`, were not delivered with the rest
+and are not in this directory. The README says nothing about them until they arrive, rather than
+linking to files that do not exist.
+
+## The paper's own figures, not committed
+
+No other figure file is committed. Every one of those is an output of a script, and a figure that
 is checked in can drift from the code that drew it.
 
 | figure | script | writes |
