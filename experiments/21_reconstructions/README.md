@@ -18,6 +18,7 @@ the same way.
 | `recon_identity.py` | The identity experiment: a shuffled label still predicts the person — 1-NN 1.000, MLP 1.000, logistic 0.758, centroid 0.700 against chance 0.500 | the 258-feature dump and its label table |
 | `recon_neardup.py` | The mechanism, corrected: near-duplication — per-subject agreement between two series of the same person, and the redundancy count | the 258-feature dump |
 | `recon_gallery.py` | the count behind the opening 95.65 percent: same-person nearest neighbours in the 21,167-slice gallery, with and without the query's own index and its neighbours | the 258-feature dump |
+| `position_curve_61.py` | the 61-position accuracy table section 7 quotes, `results/slice_position.csv`, 17 columns, sha256 `8c24678a9152d53616a2aa51d8f2709918d8b23b9f5af07dbf32fe22f1725e36`. A writer rather than a comparison print: run on the export it writes that table, and its `paired_difference` is the mean per-subject difference of subject-level correctness, not the difference of the slice-level columns | the delivered per-slice export only, sha256 `777f0d56f43276530f59df58e5cc8072229541bd426201a0bf3176afe1513586` |
 
 Every input is read from `OASIS_AUDIT_DATA_ROOT`, or passed explicitly with `--slices` and
 `--clinical`. These scripts accept the environment variable directly; the shared repository helper is `src/oasis_audit/paths.py`.
