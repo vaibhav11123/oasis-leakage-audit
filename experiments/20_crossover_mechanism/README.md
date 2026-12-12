@@ -6,7 +6,12 @@ directory does not change that: it holds one artefact from one run, not the run 
 
 ## What is here
 
-Two files, both 15 rows, one per representation by readout.
+Three files, all 15 rows, one per representation by readout.
+
+`crossover_pinned_v1.jsonl` is the accepted pinned run from the pre-pinning shards and
+`crossover_pinned_v2.jsonl` the pinned run from freshly extracted shards; the two are identical on
+every field, timing excluded, which is what shows extraction reproduces end to end and that the
+MLP is stable when the environment is held fixed.
 
 `crossover_pinned_v2.jsonl` is the pinned run: python 3.10.22, numpy 2.2.6, scipy 1.15.3,
 scikit-learn 1.7.2, pillow 12.3.0, with the notebook asserting all five before either script runs.
