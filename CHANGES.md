@@ -41,6 +41,7 @@ of this table is `runs/path-normalisation.tsv`.
 
 | file | substitutions |
 | --- | --- |
+| `claim_table.csv` | `T04 interval +0.903 to +0.962 -> +0.901 to +0.963` x1; `N16 interval [+0.903, +0.962] -> [+0.901, +0.963]` x1; `N17 interval [+0.297, +0.523] -> [+0.303, +0.523]` x1; `N18 interval [+0.321, +0.485] -> [+0.324, +0.486]` x1; `N19 interval [+0.316, +0.466] -> [+0.323, +0.464]` x1 |
 | `experiments/01_four_cells/reproduce.py` | `scripts/selftest.py` x1; `scripts/make_main_table.py` x1; `scripts/make_main_figure.py` x1; `scripts/record_provenance.py` x1; `ROOT / "claims" / "claim_table.csv"` x1 |
 | `experiments/03_wrong_label_adoption/cnn.py` | `f'/tmp/oas` x2; `'/tmp/oas` x2 |
 | `experiments/03_wrong_label_adoption/exp.py` | `'/tmp/oas` x5 |
@@ -295,7 +296,24 @@ One thing fell out of re-rendering the markdown: the delivered `docs/claim-table
 stale, carrying 93 rows against the CSV's 106. It is now generated from the CSV by the
 same build step that edits it, so the two cannot drift apart again.
 
-## 14. The wrong-label figure
+## 14. The paper replaced, and five intervals with it
+
+The paper in this tree was the copy cut at 06:41. Two later revisions had changed it: the
+control in Table 2 is now measured on the targeted 65 subjects rather than over all 140,
+which moved four of the five intervals, and a paragraph on acquisition-level intensity was
+added. `docs/paper.md` is now the current source and `docs/paper.pdf` is rendered from it
+by `make paper`, not the binary that came with it. Same text, 4,413 words either way.
+
+Five claim rows carried the old intervals and now carry the corrected ones, because they
+are the same quantity the paper's Table 2 reports: T04, N16, N17, N18 and N19. Nothing
+else in those rows changed.
+
+After that, `make check` fails on three numbers the claim table has no row for: the
+subject OAS1_0354 and the per-slice maxima 221 and 255, all three from the new intensity
+paragraph. Those need a row that only the run's owner can supply, since the row has to
+name the run that measured them.
+
+## 15. The wrong-label figure
 
 Two files arrived last for `experiments/03_wrong_label_adoption/`:
 
@@ -310,7 +328,7 @@ Two files arrived last for `experiments/03_wrong_label_adoption/`:
   intervals differ from an earlier version while its point estimates do not. The earlier
   version is not in this repository and should not be presented anywhere.
 
-## 15. The pre-registration documents
+## 16. The pre-registration documents
 
 Five frozen documents arrived last, each with one added first line carrying its
 sha256, freeze timestamp, source name and status. The body below that line is
