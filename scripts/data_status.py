@@ -38,6 +38,8 @@ EXPERIMENTS = [
       "predictions/oasis_subject_scores_kaggle-9d892b4f.csv"]),
     ("11_official_mlp_rebuild", "section 2, the official-release arm, rebuilt",
      ["oasis_release/oasis_cs.xlsx", "oasis_release/disc1"]),
+    ("12_routeA_predictive", "section 4, the pre-registered magnitude test",
+     ["oasis_release/disc1", "crossover/vol"]),
 ]
 
 
