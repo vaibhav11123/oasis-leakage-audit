@@ -1,0 +1,19 @@
+{
+  "experiment": "16_cnn_reconstruction_sweep",
+  "paper": "section 6, the construction record, and the sweep reported at the end of it",
+  "claim_rows": "C08-C12",
+  "input": "ninadaithal/imagesoasis version 1, fetched from the public Kaggle download endpoint; 1,322,017,985 bytes; not shipped, regenerate.sh takes it as OASIS_ZIP and refuses any other hash",
+  "input_hash": "441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1c3ecec5c9b3d0",
+  "sampling_rule": "every fourth slice of each series: 22,672 of 86,437 images over 347 subjects, from 1,417 series of 61 slices; the export's slice-level classes are 67,222 / 13,725 / 5,002 / 488 and its subjects 266 / 58 / 21 / 2",
+  "split_construction": "the repository's make_splits.py at seed 20261212; patient-grouped folds overlap 0 subjects and naive folds overlap 347; the naive folds are drawn on the full 86,437-row manifest for population full and on the 22,672-slice sample for population sample",
+  "split_seed": "20261212",
+  "fold_population": "swept: full and sample, the first of the four choices the original arm never recorded",
+  "model": "64x64 grayscale; Conv 16/32/64 with batch norm, ReLU and max pool, global average pooling, linear to 4 classes; Adam 1e-3, batch 64, unweighted cross-entropy, no pretraining; capacity swept to 32-64-128 and to 16-32-64-128",
+  "init_seed": "swept: 1234, 20261212, 7, 4242 and 9001 for the torch seed, with batch order seed 1000+fold",
+  "training_budget": "swept: 1, 2, 3 and 5 epochs, everything else identical; three epochs is the rebuild's default and is recorded nowhere for the original arm",
+  "aggregation_rule": "swept: mean softmax, majority vote and mean logits, computed post hoc from the stored per-slice probabilities",
+  "evaluation_level": "subject level is the published comparison and the primary cells; slice level is reported for every construction as a secondary cell",
+  "metric_definitions": "the repository's metrics.py: 2,000-draw subject bootstrap at seed 20261212 for intervals, exact McNemar for the paired counts",
+  "bootstrap_seed": "20261212",
+  "artefact": "results/all_combinations.csv, one row per construction of 51; results/run1_cells.json, run2_cells.json, budget_probe.json, capacity_probe.json and seed_sweep.json; the per-fit arrays and the per-slice predictions the scoring reads are held in the run archive and hashed in HELD_IN_RUN_ARCHIVE.sha256"
+}

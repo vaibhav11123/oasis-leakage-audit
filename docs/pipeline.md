@@ -37,8 +37,8 @@ cells behind that; Figure 1 is the same thing as a picture, with paired interval
 
 Every number in the write-up has a row in `claim_table.csv`, with its cohort,
 denominator, interval and source, and every row says what stands behind it:
-`regenerated` (a delivered file reproduces it, 69 rows), `quoted` (a run that is not in
-this repository, 48), `derived` (arithmetic over other rows, 9), `cohort` (6), `summary`
+`regenerated` (a delivered file reproduces it, 74 rows), `quoted` (a run that is not in
+this repository, 43), `derived` (arithmetic over other rows, 9), `cohort` (6), `summary`
 (1), `scope` (2) or `citation` (8). For two arms the delivered file is a run package held
 outside the repository rather than an output checked into it: the official-release rebuild
 in `experiments/11_official_mlp_rebuild/` and the pre-registered magnitude test in
@@ -88,15 +88,16 @@ broken build. The unit tests run without any data: `make test`.
 
 ## What reproduces today
 
-Against the exports this project holds, all 69 rows marked `regenerated`
+Against the exports this project holds, all 74 rows marked `regenerated`
 reproduce: every cell the linear model contributes at both levels and both splits, the
 CNN's grouped cells, the two held-out graded models, the McNemar of 36 against 0, both
 inflation figures (10.4 points of accuracy, 32.9 of balanced accuracy), the export's own
 row counts, per-class recalls and bootstrap seed, the rebuilt official-release cells
 (O06-O12) from the run package in `11_official_mlp_rebuild`, and the magnitude test's
 readings (F01-F09) from the package in `12_routeA_predictive`, the smoothing readings
-(V07-V09) from the run in `15_routeA_smoothing`, and the whole Dallas
-cohort (D02-D12, D14-D18, D20, D21) from the run in `13_dallas_rerun`. The 48 `quoted` rows are
+(V07-V09) from the run in `15_routeA_smoothing`, the 51-construction sweep (C08-C12) from
+`16_cnn_reconstruction_sweep`, and the whole Dallas
+cohort (D02-D12, D14-D18, D20, D21) from the run in `13_dallas_rerun`. The 43 `quoted` rows are
 not re-derivable here, and the 9 `derived` rows are arithmetic over rows of either kind.
 
 The two that do not are the CNN's slice-random cells: that arm was run earlier and its
