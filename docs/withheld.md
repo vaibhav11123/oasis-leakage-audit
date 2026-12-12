@@ -70,13 +70,13 @@ which run to ask for.*
   (claim rows C01, C02, C05, C06, C07). The arm was run earlier and its per-slice
   predictions were not retained. Its patient-grouped cells (C03, C04) do regenerate,
   from the delivered subject-score export.
-- **The pre-registered magnitude test** (claim rows F01-F10, paper section 4): the
-  out-of-sample R squared and MAE in both directions, the twenty pair-level splits, the
-  two RAW representations, the saturated brain-interior arm, and the fit-dependence
-  figures that explain them. Fixed at 07:10 on 12 December before any number existed, run
-  once, failed on every representation that could be tested. No script in this repository
-  computes those numbers and the run's code was not delivered, so they are quoted rather
-  than regenerated, and this page names them rather than implying otherwise.
+- **The pre-registered magnitude test** (claim rows F01-F10, paper section 4): the run
+  itself arrived after this page first listed it, and its code is in
+  `experiments/12_routeA_predictive/` with the pre-registration as it was written at 07:10
+  and the fold assignments. Three of its files cannot ship: the 162-person panel table
+  with a diagnosis on every row, the frozen feature array, and the per-person held-out
+  predictions. The rows stay `quoted` until the claim-table revision maps them to that
+  directory, and the README there says what a reader has to restore to re-run it.
 The official-release arm (claim rows O01-O05) used to be listed here. It is not any more:
 `experiments/11_official_mlp_rebuild/` holds a rebuild of that run, made once from the
 public release on 2026-12-12. Read its README before quoting the numbers, because the

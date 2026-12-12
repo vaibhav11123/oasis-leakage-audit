@@ -473,3 +473,37 @@ regenerated, 81 quoted, 9 derived, 6 cohort, 1 summary, 1 scope, 1 citation.
 with rows F01 to F10 named, because nothing in this repository computes those numbers. Its
 official-release bullet stays replaced by the paragraph pointing at the rebuild.
 
+## 21. The pre-registered magnitude test, integrated
+
+The run behind rows F01 to F10 arrived as a package and is now
+`experiments/12_routeA_predictive/`: the test script as it ran, the RAW extract and driver,
+the end-to-end regenerate script, the pre-registration as written at 07:10 before any number
+existed, the fold assignments, the aggregate metrics, the log, the disc and RAW-feature
+hashes, and the run's own checksums.
+
+**Three files are withheld, and the run's README says so before it says anything else.**
+`inputs/manifest_routeA_162.csv` is the 162-person panel with a diagnosis class on every row,
+`inputs/features_12cubed_routeA.npz` is 5.3 MB of frozen derived features, and
+`out/predictions_oos.csv` is the per-person held-out predictions with the label on each row.
+This repository ships no per-subject table and no derived feature array for any dataset, and
+OASIS-1's agreement forbids redistributing them. That has a cost worth stating plainly: the
+delivered `README_RUN.md` answers "can it re-run from this package alone?" with yes, and in
+this directory the answer is no, because `regenerate_predictive.sh` reads both withheld
+inputs. The tree's README says that in those words rather than leaving the delivered claim
+standing, and `out/checksums.sha256` ships unmodified as provenance, naming the three.
+
+**Two facts the tree carries rather than hides.** The RAW arms rebuild from the twelve
+OASIS-1 release discs, about 18 GB, hash-pinned in `inputs/disc_sha256.txt` and fetched by
+`regenerate_predictive.sh`; that is an external dependency and it is stated in the run's
+README and in `docs/data-availability.md`, which already lists the discs and their hashes.
+And the six brain-interior figures are large negatives because the relation is not estimable
+at 80 training people, with the logistic saturating and the slope exploding: the run's README
+opens with that, so nothing in the tree can present minus 41 or minus 240,000 as a clean
+negative effect.
+
+The claim rows are untouched. F01 to F10 stay `quoted` until the revision that maps them to
+this directory arrives, because the mapping is being settled with the write-up agent and
+guessing it here would put wrong ids on real numbers. `docs/withheld.md` was corrected rather
+than left saying the run's code was never delivered, and `05_magnitude`'s README now points
+at 12 for the pre-registered test instead of claiming nothing in the tree computes it.
+

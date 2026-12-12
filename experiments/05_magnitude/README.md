@@ -3,7 +3,7 @@
 **Paper:** section 4, from "I specified a rule before computing any per-subject
 outcome" to "worse than one that reports the failure". **Claim rows:** S01, S02, N23,
 N24, the person-specific movement rows N38 and N39, and F01-F10 for the pre-registered
-magnitude test reported in the same section and not computed by anything here.
+magnitude test, whose run is in `experiments/12_routeA_predictive/` rather than here.
 
 Section 4 also reports a magnitude test that no script here computes: out-of-sample R
 squared and MAE against the training-mean baseline, fixed at 07:10 before any number
