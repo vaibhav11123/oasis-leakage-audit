@@ -1,0 +1,4420 @@
+{
+ "panel": {
+  "participants": 148,
+  "volumes": 436,
+  "with_standard": 148,
+  "with_headmotion1": 141,
+  "with_headmotion2": 147
+ },
+ "readout": "frozen 08/17 readout: PCA 120 fitted on the gallery rows of the registered 4 mm volumes, 1-NN primary",
+ "gallery": "closed-set over the STAND acquisition of every panel member, the person's own included as the target and everyone else's as distractors, held fixed across conditions",
+ "rates": {
+  "standard": {
+   "knn1": 1.0,
+   "knn5": 1.0,
+   "centroid": 1.0
+  },
+  "headmotion1": {
+   "knn1": 0.14184397163120568,
+   "knn5": 0.14184397163120568,
+   "centroid": 0.14184397163120568
+  },
+  "headmotion2": {
+   "knn1": 0.11564625850340136,
+   "knn5": 0.11564625850340136,
+   "centroid": 0.11564625850340136
+  }
+ },
+ "paired": {
+  "headmotion1": {
+   "n": 141,
+   "stand_rate": 1.0,
+   "condition_rate": 0.14184397163120568,
+   "both": 20,
+   "stand_only": 121,
+   "condition_only": 0,
+   "neither": 0,
+   "drop_points": 85.81560283687944,
+   "ci_points": [
+    80.1418439716312,
+    91.48936170212765
+   ]
+  },
+  "headmotion2": {
+   "n": 147,
+   "stand_rate": 1.0,
+   "condition_rate": 0.11564625850340136,
+   "both": 17,
+   "stand_only": 130,
+   "condition_only": 0,
+   "neither": 0,
+   "drop_points": 88.43537414965986,
+   "ci_points": [
+    82.99319727891157,
+    93.19727891156462
+   ]
+  }
+ },
+ "rows": [
+  {
+   "person": "sub-000103",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.9999999403953552
+  },
+  {
+   "person": "sub-000103",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 112,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.038357943296432495
+  },
+  {
+   "person": "sub-000103",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 106,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.018937569111585617
+  },
+  {
+   "person": "sub-000148",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.9999999403953552
+  },
+  {
+   "person": "sub-000148",
+   "condition": "headmotion1",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.07734008133411407
+  },
+  {
+   "person": "sub-000148",
+   "condition": "headmotion2",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.8680618405342102
+  },
+  {
+   "person": "sub-000149",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0
+  },
+  {
+   "person": "sub-000149",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 84,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.006384793668985367
+  },
+  {
+   "person": "sub-000149",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 117,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.09198665618896484
+  },
+  {
+   "person": "sub-000159",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0
+  },
+  {
+   "person": "sub-000159",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 98,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.15721555054187775
+  },
+  {
+   "person": "sub-000159",
+   "condition": "headmotion2",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.9163988828659058
+  },
+  {
+   "person": "sub-000175",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.9999998807907104
+  },
+  {
+   "person": "sub-000175",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 98,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.13290506601333618
+  },
+  {
+   "person": "sub-000175",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 40,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.11490466445684433
+  },
+  {
+   "person": "sub-000179",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0000001192092896
+  },
+  {
+   "person": "sub-000179",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 90,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.04583817720413208
+  },
+  {
+   "person": "sub-000179",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 84,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.011050757952034473
+  },
+  {
+   "person": "sub-000183",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.9999999403953552
+  },
+  {
+   "person": "sub-000183",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 87,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.07538292557001114
+  },
+  {
+   "person": "sub-000183",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 118,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.028538698330521584
+  },
+  {
+   "person": "sub-003617",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.9999999403953552
+  },
+  {
+   "person": "sub-003617",
+   "condition": "headmotion1",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.8402626514434814
+  },
+  {
+   "person": "sub-003617",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 27,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.5129029750823975
+  },
+  {
+   "person": "sub-009673",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.9999999403953552
+  },
+  {
+   "person": "sub-009673",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 114,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.018018515780568123
+  },
+  {
+   "person": "sub-009673",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 84,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.05320948362350464
+  },
+  {
+   "person": "sub-010769",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0
+  },
+  {
+   "person": "sub-010769",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 95,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.082421213388443
+  },
+  {
+   "person": "sub-010769",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 57,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.11169235408306122
+  },
+  {
+   "person": "sub-012059",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.9999999403953552
+  },
+  {
+   "person": "sub-012059",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 66,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.10460466891527176
+  },
+  {
+   "person": "sub-012059",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 23,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.3788262605667114
+  },
+  {
+   "person": "sub-012322",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0000001192092896
+  },
+  {
+   "person": "sub-012322",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 135,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.0678912028670311
+  },
+  {
+   "person": "sub-012322",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 96,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.029269596561789513
+  },
+  {
+   "person": "sub-016504",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0000001192092896
+  },
+  {
+   "person": "sub-016504",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 60,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.18309752643108368
+  },
+  {
+   "person": "sub-016504",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 135,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.11098212003707886
+  },
+  {
+   "person": "sub-067018",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0000001192092896
+  },
+  {
+   "person": "sub-067018",
+   "condition": "headmotion1",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.9862146377563477
+  },
+  {
+   "person": "sub-067018",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 64,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.0073817428201437
+  },
+  {
+   "person": "sub-089207",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.9999998807907104
+  },
+  {
+   "person": "sub-089207",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 46,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.14840035140514374
+  },
+  {
+   "person": "sub-089207",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 45,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.11126948893070221
+  },
+  {
+   "person": "sub-105822",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0
+  },
+  {
+   "person": "sub-105822",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 65,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.1038963794708252
+  },
+  {
+   "person": "sub-107738",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0
+  },
+  {
+   "person": "sub-107738",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 40,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.03347628936171532
+  },
+  {
+   "person": "sub-107738",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 46,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.017650103196501732
+  },
+  {
+   "person": "sub-108142",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0000001192092896
+  },
+  {
+   "person": "sub-108142",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 101,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.013899478130042553
+  },
+  {
+   "person": "sub-108142",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 94,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.030994096770882607
+  },
+  {
+   "person": "sub-118003",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0
+  },
+  {
+   "person": "sub-118003",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 7,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.06756288558244705
+  },
+  {
+   "person": "sub-118003",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 10,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.015349531546235085
+  },
+  {
+   "person": "sub-122916",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0
+  },
+  {
+   "person": "sub-122916",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 14,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.04544028639793396
+  },
+  {
+   "person": "sub-122916",
+   "condition": "headmotion2",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.7591541409492493
+  },
+  {
+   "person": "sub-125171",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0
+  },
+  {
+   "person": "sub-125171",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 11,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.07326893508434296
+  },
+  {
+   "person": "sub-125171",
+   "condition": "headmotion2",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.988278865814209
+  },
+  {
+   "person": "sub-127867",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0000001192092896
+  },
+  {
+   "person": "sub-127867",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 10,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.7074133157730103
+  },
+  {
+   "person": "sub-127867",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 73,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.09065112471580505
+  },
+  {
+   "person": "sub-132674",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0
+  },
+  {
+   "person": "sub-132674",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 46,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.08269960433244705
+  },
+  {
+   "person": "sub-132674",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 46,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.12369978427886963
+  },
+  {
+   "person": "sub-136038",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0000001192092896
+  },
+  {
+   "person": "sub-136038",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 105,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.00016253581270575523
+  },
+  {
+   "person": "sub-143104",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.9999999403953552
+  },
+  {
+   "person": "sub-143104",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 116,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.054371681064367294
+  },
+  {
+   "person": "sub-143104",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 2,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.2678869962692261
+  },
+  {
+   "person": "sub-149050",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0000001192092896
+  },
+  {
+   "person": "sub-149050",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 77,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.014523380436003208
+  },
+  {
+   "person": "sub-149050",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 107,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.09169668704271317
+  },
+  {
+   "person": "sub-152686",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0
+  },
+  {
+   "person": "sub-152686",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 6,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.6869637370109558
+  },
+  {
+   "person": "sub-152686",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 28,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.22015859186649323
+  },
+  {
+   "person": "sub-153486",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0
+  },
+  {
+   "person": "sub-153486",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 5,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.3927838206291199
+  },
+  {
+   "person": "sub-153486",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 23,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.025130495429039
+  },
+  {
+   "person": "sub-169618",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.9999998807907104
+  },
+  {
+   "person": "sub-169618",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 43,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.021962575614452362
+  },
+  {
+   "person": "sub-169618",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 16,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.46203017234802246
+  },
+  {
+   "person": "sub-171967",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0000001192092896
+  },
+  {
+   "person": "sub-171967",
+   "condition": "headmotion1",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.7895729541778564
+  },
+  {
+   "person": "sub-171967",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 91,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.0038864645175635815
+  },
+  {
+   "person": "sub-177856",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0000001192092896
+  },
+  {
+   "person": "sub-177856",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 104,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.03806743025779724
+  },
+  {
+   "person": "sub-177856",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 135,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.0800631195306778
+  },
+  {
+   "person": "sub-182744",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.9999999403953552
+  },
+  {
+   "person": "sub-182744",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 70,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.0006833907100372016
+  },
+  {
+   "person": "sub-182744",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 134,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.18647468090057373
+  },
+  {
+   "person": "sub-185823",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0
+  },
+  {
+   "person": "sub-185823",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 111,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.01546313427388668
+  },
+  {
+   "person": "sub-195765",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0
+  },
+  {
+   "person": "sub-195765",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 144,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.20575983822345734
+  },
+  {
+   "person": "sub-195765",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 46,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.1533529907464981
+  },
+  {
+   "person": "sub-196711",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0000001192092896
+  },
+  {
+   "person": "sub-196711",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 19,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.216633602976799
+  },
+  {
+   "person": "sub-196711",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 23,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.12012939155101776
+  },
+  {
+   "person": "sub-212152",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0000001192092896
+  },
+  {
+   "person": "sub-212152",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 66,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.09746595472097397
+  },
+  {
+   "person": "sub-212152",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 73,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.08748424798250198
+  },
+  {
+   "person": "sub-217720",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.9999999403953552
+  },
+  {
+   "person": "sub-217720",
+   "condition": "headmotion1",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.9216616749763489
+  },
+  {
+   "person": "sub-217720",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 138,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.13916172087192535
+  },
+  {
+   "person": "sub-219843",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0
+  },
+  {
+   "person": "sub-219843",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 14,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.02533012069761753
+  },
+  {
+   "person": "sub-219843",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 3,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.3554621636867523
+  },
+  {
+   "person": "sub-228373",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.9999999403953552
+  },
+  {
+   "person": "sub-228373",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 67,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.056353021413087845
+  },
+  {
+   "person": "sub-228373",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 88,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.023181144148111343
+  },
+  {
+   "person": "sub-253306",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0
+  },
+  {
+   "person": "sub-253306",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 34,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.03709937259554863
+  },
+  {
+   "person": "sub-253306",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 13,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.4162597358226776
+  },
+  {
+   "person": "sub-253493",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0
+  },
+  {
+   "person": "sub-253493",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 32,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.11534707248210907
+  },
+  {
+   "person": "sub-253493",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 29,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.11531462520360947
+  },
+  {
+   "person": "sub-257563",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0
+  },
+  {
+   "person": "sub-257563",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 23,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.07757135480642319
+  },
+  {
+   "person": "sub-257563",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 19,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.1105971485376358
+  },
+  {
+   "person": "sub-258056",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0
+  },
+  {
+   "person": "sub-258056",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 138,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.017910577356815338
+  },
+  {
+   "person": "sub-258056",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 120,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.005251079332083464
+  },
+  {
+   "person": "sub-261051",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0
+  },
+  {
+   "person": "sub-261051",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 101,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.0408814363181591
+  },
+  {
+   "person": "sub-261051",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 96,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.0436505563557148
+  },
+  {
+   "person": "sub-262577",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0000001192092896
+  },
+  {
+   "person": "sub-262577",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 129,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.052275706082582474
+  },
+  {
+   "person": "sub-262577",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 119,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.03969830274581909
+  },
+  {
+   "person": "sub-275147",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0
+  },
+  {
+   "person": "sub-275147",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 71,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.057476844638586044
+  },
+  {
+   "person": "sub-275147",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 122,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.10970263183116913
+  },
+  {
+   "person": "sub-275211",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0
+  },
+  {
+   "person": "sub-275211",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 47,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.12574893236160278
+  },
+  {
+   "person": "sub-275211",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 78,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.07301276922225952
+  },
+  {
+   "person": "sub-278729",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.9999999403953552
+  },
+  {
+   "person": "sub-278729",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 114,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.0978812500834465
+  },
+  {
+   "person": "sub-278729",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 140,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.01335710659623146
+  },
+  {
+   "person": "sub-279373",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0
+  },
+  {
+   "person": "sub-279373",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 2,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.3629383146762848
+  },
+  {
+   "person": "sub-281888",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.9999999403953552
+  },
+  {
+   "person": "sub-281888",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 24,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.005615910515189171
+  },
+  {
+   "person": "sub-281888",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 58,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.16308458149433136
+  },
+  {
+   "person": "sub-282628",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0000001192092896
+  },
+  {
+   "person": "sub-282628",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 79,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.03996673598885536
+  },
+  {
+   "person": "sub-282628",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 72,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.043678756803274155
+  },
+  {
+   "person": "sub-292060",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0000001192092896
+  },
+  {
+   "person": "sub-292060",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 65,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.05719464644789696
+  },
+  {
+   "person": "sub-292060",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 35,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.3329169452190399
+  },
+  {
+   "person": "sub-292213",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0000001192092896
+  },
+  {
+   "person": "sub-292213",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 20,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.021369406953454018
+  },
+  {
+   "person": "sub-292213",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 5,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.2737252414226532
+  },
+  {
+   "person": "sub-307592",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0000001192092896
+  },
+  {
+   "person": "sub-307592",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 141,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.07598541676998138
+  },
+  {
+   "person": "sub-307592",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 129,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.043610043823719025
+  },
+  {
+   "person": "sub-313623",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.9999998807907104
+  },
+  {
+   "person": "sub-313623",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 42,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.07028692215681076
+  },
+  {
+   "person": "sub-313623",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 44,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.029882384464144707
+  },
+  {
+   "person": "sub-335448",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0000001192092896
+  },
+  {
+   "person": "sub-335448",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 118,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.02413988672196865
+  },
+  {
+   "person": "sub-335448",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 36,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.33749404549598694
+  },
+  {
+   "person": "sub-337488",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.9999998807907104
+  },
+  {
+   "person": "sub-337488",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 55,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.049280114471912384
+  },
+  {
+   "person": "sub-337488",
+   "condition": "headmotion2",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.8658180236816406
+  },
+  {
+   "person": "sub-351288",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0
+  },
+  {
+   "person": "sub-351288",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 64,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.16513030230998993
+  },
+  {
+   "person": "sub-351288",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 42,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.3319198787212372
+  },
+  {
+   "person": "sub-365622",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0000001192092896
+  },
+  {
+   "person": "sub-365622",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 58,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.16523101925849915
+  },
+  {
+   "person": "sub-365622",
+   "condition": "headmotion2",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.9066274166107178
+  },
+  {
+   "person": "sub-367500",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.9999999403953552
+  },
+  {
+   "person": "sub-367500",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 85,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.0894601121544838
+  },
+  {
+   "person": "sub-367500",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 141,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.023395659402012825
+  },
+  {
+   "person": "sub-401697",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0
+  },
+  {
+   "person": "sub-401697",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 127,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.04039696976542473
+  },
+  {
+   "person": "sub-401697",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 145,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.14893613755702972
+  },
+  {
+   "person": "sub-402511",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0000001192092896
+  },
+  {
+   "person": "sub-402511",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 77,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.029277775436639786
+  },
+  {
+   "person": "sub-402511",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 90,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.01062061544507742
+  },
+  {
+   "person": "sub-407309",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.9999998807907104
+  },
+  {
+   "person": "sub-407309",
+   "condition": "headmotion1",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.9826077222824097
+  },
+  {
+   "person": "sub-407309",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 5,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.13229693472385406
+  },
+  {
+   "person": "sub-409228",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.9999998807907104
+  },
+  {
+   "person": "sub-409228",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 92,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.09681465476751328
+  },
+  {
+   "person": "sub-409228",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 3,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.1704074740409851
+  },
+  {
+   "person": "sub-424015",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0000001192092896
+  },
+  {
+   "person": "sub-424015",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 38,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.027587709948420525
+  },
+  {
+   "person": "sub-436999",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0
+  },
+  {
+   "person": "sub-436999",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 46,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.23549580574035645
+  },
+  {
+   "person": "sub-436999",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 102,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.0943259745836258
+  },
+  {
+   "person": "sub-440735",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0000001192092896
+  },
+  {
+   "person": "sub-440735",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 86,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.06845521926879883
+  },
+  {
+   "person": "sub-440735",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 103,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.022417500615119934
+  },
+  {
+   "person": "sub-441269",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0000001192092896
+  },
+  {
+   "person": "sub-441269",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 3,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.1008894145488739
+  },
+  {
+   "person": "sub-441269",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 5,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.05575820058584213
+  },
+  {
+   "person": "sub-453666",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.9999999403953552
+  },
+  {
+   "person": "sub-453666",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 109,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.06748301535844803
+  },
+  {
+   "person": "sub-453666",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 109,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.09321756660938263
+  },
+  {
+   "person": "sub-460834",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0
+  },
+  {
+   "person": "sub-460834",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 43,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.30599623918533325
+  },
+  {
+   "person": "sub-460834",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 16,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.008006809279322624
+  },
+  {
+   "person": "sub-468609",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0
+  },
+  {
+   "person": "sub-468609",
+   "condition": "headmotion1",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.6584137678146362
+  },
+  {
+   "person": "sub-468609",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 6,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.5306633710861206
+  },
+  {
+   "person": "sub-502250",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0
+  },
+  {
+   "person": "sub-502250",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 13,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.18243485689163208
+  },
+  {
+   "person": "sub-502250",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 64,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.0295229721814394
+  },
+  {
+   "person": "sub-508037",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.9999999403953552
+  },
+  {
+   "person": "sub-508037",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 104,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.10571131855249405
+  },
+  {
+   "person": "sub-508037",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 137,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.17942872643470764
+  },
+  {
+   "person": "sub-513281",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.9999998807907104
+  },
+  {
+   "person": "sub-513281",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 59,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.005953648593276739
+  },
+  {
+   "person": "sub-513281",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 51,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.09314290434122086
+  },
+  {
+   "person": "sub-517724",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0
+  },
+  {
+   "person": "sub-517724",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 4,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.08542364835739136
+  },
+  {
+   "person": "sub-517724",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 5,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.02793874964118004
+  },
+  {
+   "person": "sub-519991",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0000001192092896
+  },
+  {
+   "person": "sub-519991",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 89,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.046271827071905136
+  },
+  {
+   "person": "sub-519991",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 52,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.15619200468063354
+  },
+  {
+   "person": "sub-535925",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0
+  },
+  {
+   "person": "sub-535925",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 84,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.09816373884677887
+  },
+  {
+   "person": "sub-535925",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 75,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.019044937565922737
+  },
+  {
+   "person": "sub-549056",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0000001192092896
+  },
+  {
+   "person": "sub-549056",
+   "condition": "headmotion1",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.9063243269920349
+  },
+  {
+   "person": "sub-549056",
+   "condition": "headmotion2",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.5128073692321777
+  },
+  {
+   "person": "sub-561646",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.9999999403953552
+  },
+  {
+   "person": "sub-561646",
+   "condition": "headmotion1",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.8312608003616333
+  },
+  {
+   "person": "sub-561646",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 141,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.1290455311536789
+  },
+  {
+   "person": "sub-567551",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0
+  },
+  {
+   "person": "sub-567551",
+   "condition": "headmotion1",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.8172033429145813
+  },
+  {
+   "person": "sub-567551",
+   "condition": "headmotion2",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.5296595096588135
+  },
+  {
+   "person": "sub-567742",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0
+  },
+  {
+   "person": "sub-567742",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 142,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.04310212656855583
+  },
+  {
+   "person": "sub-567742",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 144,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.028063161298632622
+  },
+  {
+   "person": "sub-570379",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0
+  },
+  {
+   "person": "sub-570379",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 75,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.044269707053899765
+  },
+  {
+   "person": "sub-570379",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 6,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.5372480154037476
+  },
+  {
+   "person": "sub-579247",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0
+  },
+  {
+   "person": "sub-579247",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 16,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.003911685664206743
+  },
+  {
+   "person": "sub-579247",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 17,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.02855069935321808
+  },
+  {
+   "person": "sub-581638",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0000001192092896
+  },
+  {
+   "person": "sub-581638",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 73,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.05702020227909088
+  },
+  {
+   "person": "sub-581638",
+   "condition": "headmotion2",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.9318989515304565
+  },
+  {
+   "person": "sub-584264",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.9999999403953552
+  },
+  {
+   "person": "sub-584264",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 28,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.4265657961368561
+  },
+  {
+   "person": "sub-584264",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 101,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.03180662915110588
+  },
+  {
+   "person": "sub-593354",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.9999999403953552
+  },
+  {
+   "person": "sub-593354",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 81,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.16828598082065582
+  },
+  {
+   "person": "sub-593354",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 63,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.21487554907798767
+  },
+  {
+   "person": "sub-597083",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0000001192092896
+  },
+  {
+   "person": "sub-597083",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 73,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.06982100009918213
+  },
+  {
+   "person": "sub-597083",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 39,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.09572143852710724
+  },
+  {
+   "person": "sub-598630",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.9999999403953552
+  },
+  {
+   "person": "sub-598630",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 46,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.2084464728832245
+  },
+  {
+   "person": "sub-599619",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.9999998807907104
+  },
+  {
+   "person": "sub-599619",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 3,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.12899158895015717
+  },
+  {
+   "person": "sub-599619",
+   "condition": "headmotion2",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.8913262486457825
+  },
+  {
+   "person": "sub-602346",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0
+  },
+  {
+   "person": "sub-602346",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 16,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.019038913771510124
+  },
+  {
+   "person": "sub-602346",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 16,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.002915599150583148
+  },
+  {
+   "person": "sub-603309",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0000001192092896
+  },
+  {
+   "person": "sub-603309",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 110,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.04274744912981987
+  },
+  {
+   "person": "sub-603309",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 103,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.03804496303200722
+  },
+  {
+   "person": "sub-607339",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0
+  },
+  {
+   "person": "sub-607339",
+   "condition": "headmotion1",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.9498838186264038
+  },
+  {
+   "person": "sub-607339",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 7,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.5380564332008362
+  },
+  {
+   "person": "sub-607974",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0
+  },
+  {
+   "person": "sub-607974",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 116,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.04525323212146759
+  },
+  {
+   "person": "sub-607974",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 114,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.010070557706058025
+  },
+  {
+   "person": "sub-611047",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.9999999403953552
+  },
+  {
+   "person": "sub-611047",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 134,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.03318793699145317
+  },
+  {
+   "person": "sub-611047",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 123,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.12078434973955154
+  },
+  {
+   "person": "sub-613957",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0
+  },
+  {
+   "person": "sub-613957",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 15,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.05171728506684303
+  },
+  {
+   "person": "sub-630780",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0000001192092896
+  },
+  {
+   "person": "sub-630780",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 54,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.30015990138053894
+  },
+  {
+   "person": "sub-630780",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 116,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.009631200693547726
+  },
+  {
+   "person": "sub-645865",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0000001192092896
+  },
+  {
+   "person": "sub-645865",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 100,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.13437138497829437
+  },
+  {
+   "person": "sub-645865",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 107,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.13125137984752655
+  },
+  {
+   "person": "sub-652881",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0000001192092896
+  },
+  {
+   "person": "sub-652881",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 19,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.06093980744481087
+  },
+  {
+   "person": "sub-652881",
+   "condition": "headmotion2",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.8418529033660889
+  },
+  {
+   "person": "sub-654178",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0
+  },
+  {
+   "person": "sub-654178",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 48,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.029923494905233383
+  },
+  {
+   "person": "sub-654178",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 33,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.27649131417274475
+  },
+  {
+   "person": "sub-654601",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0000001192092896
+  },
+  {
+   "person": "sub-654601",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 98,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.02071523666381836
+  },
+  {
+   "person": "sub-654601",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 23,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.3620466887950897
+  },
+  {
+   "person": "sub-664050",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.9999998807907104
+  },
+  {
+   "person": "sub-664050",
+   "condition": "headmotion1",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.9644922614097595
+  },
+  {
+   "person": "sub-664050",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 5,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.046832259744405746
+  },
+  {
+   "person": "sub-669067",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0000001192092896
+  },
+  {
+   "person": "sub-669067",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 20,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.5559408664703369
+  },
+  {
+   "person": "sub-669067",
+   "condition": "headmotion2",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.6936371922492981
+  },
+  {
+   "person": "sub-672229",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0
+  },
+  {
+   "person": "sub-672229",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 2,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.71976238489151
+  },
+  {
+   "person": "sub-672229",
+   "condition": "headmotion2",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.7903387546539307
+  },
+  {
+   "person": "sub-678878",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.9999998807907104
+  },
+  {
+   "person": "sub-678878",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 25,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.24245764315128326
+  },
+  {
+   "person": "sub-678878",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 29,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.1740196943283081
+  },
+  {
+   "person": "sub-680990",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0
+  },
+  {
+   "person": "sub-680990",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 40,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.1794334501028061
+  },
+  {
+   "person": "sub-680990",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 57,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.04788966476917267
+  },
+  {
+   "person": "sub-687508",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0
+  },
+  {
+   "person": "sub-687508",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 78,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.005283887963742018
+  },
+  {
+   "person": "sub-687508",
+   "condition": "headmotion2",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.746894121170044
+  },
+  {
+   "person": "sub-691641",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0000001192092896
+  },
+  {
+   "person": "sub-691641",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 84,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.09602672606706619
+  },
+  {
+   "person": "sub-691641",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 86,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.15611721575260162
+  },
+  {
+   "person": "sub-691777",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.9999999403953552
+  },
+  {
+   "person": "sub-691777",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 130,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.06257963925600052
+  },
+  {
+   "person": "sub-691777",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 135,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.032288383692502975
+  },
+  {
+   "person": "sub-694330",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.9999999403953552
+  },
+  {
+   "person": "sub-694330",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 41,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.4301885962486267
+  },
+  {
+   "person": "sub-697441",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0
+  },
+  {
+   "person": "sub-697441",
+   "condition": "headmotion1",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.7690853476524353
+  },
+  {
+   "person": "sub-697441",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 42,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.09350085258483887
+  },
+  {
+   "person": "sub-707576",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0
+  },
+  {
+   "person": "sub-707576",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 72,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.10800328105688095
+  },
+  {
+   "person": "sub-707576",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 103,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.010356977581977844
+  },
+  {
+   "person": "sub-714347",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0
+  },
+  {
+   "person": "sub-714347",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 109,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.02274448052048683
+  },
+  {
+   "person": "sub-714347",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 51,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.21875281631946564
+  },
+  {
+   "person": "sub-723372",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.9999998807907104
+  },
+  {
+   "person": "sub-723372",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 29,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.07792503386735916
+  },
+  {
+   "person": "sub-723372",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 60,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.04705781117081642
+  },
+  {
+   "person": "sub-740606",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0
+  },
+  {
+   "person": "sub-740606",
+   "condition": "headmotion1",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.9856887459754944
+  },
+  {
+   "person": "sub-740606",
+   "condition": "headmotion2",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.13345037400722504
+  },
+  {
+   "person": "sub-750675",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0
+  },
+  {
+   "person": "sub-750675",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 115,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.1006537452340126
+  },
+  {
+   "person": "sub-750675",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 132,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.02721705660223961
+  },
+  {
+   "person": "sub-754006",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.9999999403953552
+  },
+  {
+   "person": "sub-754006",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 19,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.12342087924480438
+  },
+  {
+   "person": "sub-754006",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 27,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.016023078933358192
+  },
+  {
+   "person": "sub-754183",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.9999998807907104
+  },
+  {
+   "person": "sub-754183",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 45,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.059623729437589645
+  },
+  {
+   "person": "sub-754183",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 45,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.015426455065608025
+  },
+  {
+   "person": "sub-757271",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0
+  },
+  {
+   "person": "sub-757271",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 26,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.06623926758766174
+  },
+  {
+   "person": "sub-757271",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 33,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.057196203619241714
+  },
+  {
+   "person": "sub-764976",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0
+  },
+  {
+   "person": "sub-764976",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 3,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.7695630788803101
+  },
+  {
+   "person": "sub-764976",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 31,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.18119825422763824
+  },
+  {
+   "person": "sub-772389",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0000001192092896
+  },
+  {
+   "person": "sub-772389",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 59,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.047147855162620544
+  },
+  {
+   "person": "sub-772389",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 58,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.0015009776689112186
+  },
+  {
+   "person": "sub-778481",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0
+  },
+  {
+   "person": "sub-778481",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 42,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.03538009524345398
+  },
+  {
+   "person": "sub-778481",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 19,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.32173389196395874
+  },
+  {
+   "person": "sub-780660",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0
+  },
+  {
+   "person": "sub-780660",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 65,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.09967107325792313
+  },
+  {
+   "person": "sub-780660",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 77,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.13444702327251434
+  },
+  {
+   "person": "sub-788339",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0000001192092896
+  },
+  {
+   "person": "sub-788339",
+   "condition": "headmotion1",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.3912923038005829
+  },
+  {
+   "person": "sub-788339",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 36,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.14682534337043762
+  },
+  {
+   "person": "sub-791907",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.9999999403953552
+  },
+  {
+   "person": "sub-791907",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 60,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.18417426943778992
+  },
+  {
+   "person": "sub-791907",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 110,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.01577364094555378
+  },
+  {
+   "person": "sub-802945",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.9999998807907104
+  },
+  {
+   "person": "sub-802945",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 33,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.41441962122917175
+  },
+  {
+   "person": "sub-802945",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 62,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.06915678828954697
+  },
+  {
+   "person": "sub-809320",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0
+  },
+  {
+   "person": "sub-809320",
+   "condition": "headmotion1",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.9623242020606995
+  },
+  {
+   "person": "sub-809320",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 97,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.013642056845128536
+  },
+  {
+   "person": "sub-811563",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0
+  },
+  {
+   "person": "sub-811563",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 3,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.2916005253791809
+  },
+  {
+   "person": "sub-811563",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 11,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.07990920543670654
+  },
+  {
+   "person": "sub-830976",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0
+  },
+  {
+   "person": "sub-830976",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 30,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.0019449759274721146
+  },
+  {
+   "person": "sub-830976",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 33,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.050031449645757675
+  },
+  {
+   "person": "sub-848092",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0000001192092896
+  },
+  {
+   "person": "sub-848092",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 130,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.05888708308339119
+  },
+  {
+   "person": "sub-848092",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 125,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.0260488148778677
+  },
+  {
+   "person": "sub-862915",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0000001192092896
+  },
+  {
+   "person": "sub-862915",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 19,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.10645503550767899
+  },
+  {
+   "person": "sub-862915",
+   "condition": "headmotion2",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.4212241768836975
+  },
+  {
+   "person": "sub-865293",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0000001192092896
+  },
+  {
+   "person": "sub-865293",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 139,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.1407744288444519
+  },
+  {
+   "person": "sub-865293",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 148,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.09063369035720825
+  },
+  {
+   "person": "sub-886764",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.9999999403953552
+  },
+  {
+   "person": "sub-886764",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 92,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.056201983243227005
+  },
+  {
+   "person": "sub-886764",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 75,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.017582831904292107
+  },
+  {
+   "person": "sub-890465",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0000001192092896
+  },
+  {
+   "person": "sub-890465",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 75,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.08034990727901459
+  },
+  {
+   "person": "sub-890465",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 131,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.14370746910572052
+  },
+  {
+   "person": "sub-914102",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0
+  },
+  {
+   "person": "sub-914102",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 98,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.013089409098029137
+  },
+  {
+   "person": "sub-914102",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 61,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.10678630322217941
+  },
+  {
+   "person": "sub-923660",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0
+  },
+  {
+   "person": "sub-923660",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 35,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.3935179114341736
+  },
+  {
+   "person": "sub-923660",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 51,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.21909192204475403
+  },
+  {
+   "person": "sub-926536",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.9999999403953552
+  },
+  {
+   "person": "sub-926536",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 30,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.016311541199684143
+  },
+  {
+   "person": "sub-926536",
+   "condition": "headmotion2",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.9661118984222412
+  },
+  {
+   "person": "sub-927452",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0
+  },
+  {
+   "person": "sub-927452",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 3,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.5465390086174011
+  },
+  {
+   "person": "sub-927452",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 38,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.01156887412071228
+  },
+  {
+   "person": "sub-938344",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0
+  },
+  {
+   "person": "sub-938344",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 33,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.0518142394721508
+  },
+  {
+   "person": "sub-938344",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 35,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.017139416188001633
+  },
+  {
+   "person": "sub-945122",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0000001192092896
+  },
+  {
+   "person": "sub-945122",
+   "condition": "headmotion1",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.8596206903457642
+  },
+  {
+   "person": "sub-945122",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 22,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.11145390570163727
+  },
+  {
+   "person": "sub-945652",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0000001192092896
+  },
+  {
+   "person": "sub-945652",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 118,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.09006081521511078
+  },
+  {
+   "person": "sub-945652",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 124,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.0783102959394455
+  },
+  {
+   "person": "sub-946200",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0
+  },
+  {
+   "person": "sub-946200",
+   "condition": "headmotion1",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.7638905644416809
+  },
+  {
+   "person": "sub-946200",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 56,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.12210649996995926
+  },
+  {
+   "person": "sub-966788",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.9999999403953552
+  },
+  {
+   "person": "sub-966788",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 61,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.08982180058956146
+  },
+  {
+   "person": "sub-966788",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 105,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.03716874495148659
+  },
+  {
+   "person": "sub-986786",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0
+  },
+  {
+   "person": "sub-986786",
+   "condition": "headmotion1",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.9522411823272705
+  },
+  {
+   "person": "sub-986786",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 36,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.27390778064727783
+  },
+  {
+   "person": "sub-987325",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.9999999403953552
+  },
+  {
+   "person": "sub-987325",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 22,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.16458378732204437
+  },
+  {
+   "person": "sub-987325",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 35,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.045967910438776016
+  },
+  {
+   "person": "sub-988484",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.9999999403953552
+  },
+  {
+   "person": "sub-988484",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 134,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.01350692193955183
+  },
+  {
+   "person": "sub-988484",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 80,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.04372130334377289
+  },
+  {
+   "person": "sub-988653",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 1.0
+  },
+  {
+   "person": "sub-988653",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 78,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.11411953717470169
+  },
+  {
+   "person": "sub-988653",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 42,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.3708254396915436
+  },
+  {
+   "person": "sub-992121",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.9999998807907104
+  },
+  {
+   "person": "sub-992121",
+   "condition": "headmotion1",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.9956985116004944
+  },
+  {
+   "person": "sub-992121",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 114,
+   "n_gallery": 148,
+   "cos_to_own_standard": -0.12773936986923218
+  },
+  {
+   "person": "sub-992238",
+   "condition": "standard",
+   "correct_knn1": 1,
+   "correct_knn5": 1,
+   "correct_centroid": 1,
+   "rank_true": 1,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.9999999403953552
+  },
+  {
+   "person": "sub-992238",
+   "condition": "headmotion1",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 89,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.04019935056567192
+  },
+  {
+   "person": "sub-992238",
+   "condition": "headmotion2",
+   "correct_knn1": 0,
+   "correct_knn5": 0,
+   "correct_centroid": 0,
+   "rank_true": 2,
+   "n_gallery": 148,
+   "cos_to_own_standard": 0.6495785713195801
+  }
+ ]
+}
