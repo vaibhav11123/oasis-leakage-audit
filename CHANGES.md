@@ -650,3 +650,20 @@ cells held as they are. The paper's pointer sentence now lands on a section that
 `## What regenerates, per arm` at the end of `docs/withheld.md`, and `README.md`'s start-here
 table points at it too.
 
+## 28. The four swept choices, named correctly
+
+Section 27 named the wrong four. The 64x64 input, the three blocks, the every-fourth-slice
+subsample and no pretraining are the CNN arm's recorded construction, not its unrecorded
+choices, so naming them as the sweep described the arm backwards: it made the recorded part
+look open and left the genuinely open part unnamed.
+
+The line now separates the two. Recorded and not in question: the architecture and input
+pipeline, as above. Unrecorded and under sweep, four of them: the naive fold population, the
+full 86,437-slice manifest against the 22,672-slice sample; the initialisation seed; the
+slice-to-subject aggregation rule, mean softmax against majority vote against mean logits; and
+the training budget, since three epochs is recorded nowhere and the published arm behaves
+like a near-majority predictor. `02_accuracy_cancellation/run_spec.json` carries the same
+wording in its three `unrecorded` fields, so the spec and the withheld page cannot drift.
+
+Still a hold, still no verdict, still every C cell quoted and no number moved.
+

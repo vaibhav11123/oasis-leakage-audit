@@ -10,15 +10,15 @@
   "fold_population": "as 01 and as 11",
   "model": {
     "unrecorded": true,
-    "note": "the CNN arm's construction is under review: the choices that define it are being swept and none of them is settled, so this spec does not restate them. The arm's own account in this directory's README records what was run (64x64 input, three convolutional blocks, every fourth slice, no pretraining) and the sweep will decide whether that account is the construction. The linear arm's fields are 01's and are recorded there."
+    "note": "the CNN arm is under reconstruction. Its architecture and input pipeline are recorded (64x64 input, three convolutional blocks, every fourth slice, no pretraining) and are not in question. Four choices are unrecorded and are the four under sweep: the naive fold population, the full 86,437-slice manifest against the 22,672-slice sample; the initialisation seed; the slice-to-subject aggregation rule, mean softmax against majority vote against mean logits; and the training budget, since three epochs is recorded nowhere. No verdict on the rebuild exists and no number in this tree depends on one. The linear arm's fields are 01's and are recorded there."
   },
   "init_seed": {
     "unrecorded": true,
-    "note": "the CNN arm's construction is under review: the choices that define it are being swept and none of them is settled, so this spec does not restate them. The arm's own account in this directory's README records what was run (64x64 input, three convolutional blocks, every fourth slice, no pretraining) and the sweep will decide whether that account is the construction. The linear arm's fields are 01's and are recorded there."
+    "note": "the CNN arm is under reconstruction. Its architecture and input pipeline are recorded (64x64 input, three convolutional blocks, every fourth slice, no pretraining) and are not in question. Four choices are unrecorded and are the four under sweep: the naive fold population, the full 86,437-slice manifest against the 22,672-slice sample; the initialisation seed; the slice-to-subject aggregation rule, mean softmax against majority vote against mean logits; and the training budget, since three epochs is recorded nowhere. No verdict on the rebuild exists and no number in this tree depends on one. The linear arm's fields are 01's and are recorded there."
   },
   "training_budget": {
     "unrecorded": true,
-    "note": "the CNN arm's construction is under review: the choices that define it are being swept and none of them is settled, so this spec does not restate them. The arm's own account in this directory's README records what was run (64x64 input, three convolutional blocks, every fourth slice, no pretraining) and the sweep will decide whether that account is the construction. The linear arm's fields are 01's and are recorded there."
+    "note": "the CNN arm is under reconstruction. Its architecture and input pipeline are recorded (64x64 input, three convolutional blocks, every fourth slice, no pretraining) and are not in question. Four choices are unrecorded and are the four under sweep: the naive fold population, the full 86,437-slice manifest against the 22,672-slice sample; the initialisation seed; the slice-to-subject aggregation rule, mean softmax against majority vote against mean logits; and the training budget, since three epochs is recorded nowhere. No verdict on the rebuild exists and no number in this tree depends on one. The linear arm's fields are 01's and are recorded there."
   },
   "aggregation_rule": "as 01 and as 11",
   "evaluation_level": "subject level; the CNN's image-level cells are quoted and not regenerated",

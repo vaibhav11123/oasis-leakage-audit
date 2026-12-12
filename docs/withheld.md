@@ -102,12 +102,16 @@ paper's construction record gives them.
 - **From-scratch CNN, same export.** The two grouped cells regenerate from the delivery
   (C03, C04). The two slice-random cells cannot: their per-slice predictions were not
   retained, so they are quoted from the earlier run and no sensitivity figure is drawn from
-  that arm (C01, C02, C05, C06, C07). This arm is under reconstruction: its architecture,
-  initialisation seed and training budget were never recorded, and four construction choices
-  are being swept, the four this repository records for the arm: the 64x64 input, the three
-  convolutional blocks, the every-fourth-slice subsample, and the absence of pretraining. No
-  verdict on the rebuild appears in the write-up or here, and the cells stay as they are
-  until that result lands.
+  that arm (C01, C02, C05, C06, C07). This arm is under reconstruction. Its architecture and
+  input pipeline are recorded, and are not in question: 64x64 input, three convolutional
+  blocks, every fourth slice, no pretraining. Four choices are not recorded, and they are the
+  four under sweep: the naive fold population, the full 86,437-slice manifest against the
+  22,672-slice sample; the initialisation seed; the slice-to-subject aggregation rule, mean
+  softmax against majority vote against mean logits; and the training budget, since three
+  epochs is recorded nowhere and the published arm behaves like a near-majority predictor.
+  That distinction is the point of the construction record: what is fixed is written down,
+  what is not is named rather than assumed. No verdict on the rebuild appears in the write-up
+  or here, and the cells stay as they are until that result lands.
 - **MLP-3D, official release.** Every rebuilt cell regenerates from the run archive in
   `experiments/11_official_mlp_rebuild/` (O06-O13); the published cells stay quoted
   (O01-O05). The archive is held outside this repository because its per-subject predictions
