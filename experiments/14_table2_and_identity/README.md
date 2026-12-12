@@ -74,12 +74,12 @@ What the sweep shows about the four choices:
   twenty of its cells. That is a degenerate readout, not a chance result, and it is not
   evidence in either direction.
 
-One wording note, because the tree has to be checkable against itself: the I03 and I04
-claim-row notes carry the clause "the brain-only mask moves nothing beyond about 0.02
-either way". That holds for the one-scan cells and does not hold for the four-scan cells,
-where the same CSV puts the mask effect at 0.12 and 0.23. The numbers above are the ones
-the shipped sweep supports; the note is delivered text and is flagged rather than edited
-here.
+The I03 and I04 claim-row notes used to say the brain-only mask "moves nothing beyond
+about 0.02 either way". The shipped CSV contradicted that for the four-scan cells, where
+the same comparison runs to 0.12 and 0.23, and I01's four-scan range read 0.70 to 0.82
+where the CSV has 0.70 to 0.85. Both were corrected in the table rather than smoothed
+over here, so the notes and this directory now state the same numbers; `CHANGES.md` entry
+37 records the correction and the direction it went.
 
 ## The N32 check
 

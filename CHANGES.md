@@ -936,3 +936,22 @@ hold `scores_per_subject.csv`, `label_swaps.csv`, `split_manifest.csv`, the 796 
 feature arrays and the 160 reliability arrays; none of those is in the tree, each folder's
 `checksums.sha256` names only what shipped, and `docs/withheld.md` carries the statement.
 
+## 37. The I-row notes corrected to the sweep's own numbers
+
+Three claim-row notes changed and nothing else: 129 rows, 60 regenerated and 51 quoted
+unchanged, no estimate, interval or status touched.
+
+- **I03 and I04** carried "the brain-only mask moves nothing beyond about 0.02 either way",
+  which held only for the one-scan gallery cells. They now say the mask moves nothing beyond
+  about 0.02 with a one-scan gallery and up to 0.12 for 1-NN and 0.23 for the MLP with four
+  scans, where it is the largest lever and still leaves the best cell at 0.84, short of
+  1.000.
+- **I01** read a four-scan 1-NN range of 0.70 to 0.82; the shipped `identity_sweep.csv` has
+  0.70 to 0.85, and the note now says so.
+
+The direction of the correction is worth recording: the sweep table in
+`experiments/14_table2_and_identity/` was right and the note was wrong, so the table stays
+exactly as delivered and the note moved. The directory README's wording note now points at
+this entry instead of flagging a live disagreement, and entry 36's paragraph about that
+disagreement stands as the record of how it was found.
+
