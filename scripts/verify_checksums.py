@@ -29,7 +29,8 @@ SKIP_FILES = {"checksums.sha256", "writeup.pdf", "writeup-short.pdf",
               "writeup.html", "writeup-short.html", "predictions.csv"}
 SKIP_PREFIXES = ("docs/build/",)
 # Reviewed aggregate artifact; other files under results/ are still ignored.
-REQUIRED_AGGREGATES = ("results/slice_position.csv", "results/slice_position.NOTES.md")
+REQUIRED_AGGREGATES = ("results/slice_position.csv", "results/slice_position.NOTES.md",
+                       "results/slice_position_bands.csv")
 
 
 def sha256(path):

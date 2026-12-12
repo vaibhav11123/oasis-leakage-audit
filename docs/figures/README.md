@@ -56,3 +56,5 @@ Figure 1 is drawn from the prediction exports and cannot be drawn without them; 
 names the CNN's missing slice-random row on its own canvas rather than leaving a
 blank. The wrong-label figure needs `results_paired_targ.json` and
 `results_paired.json`, which no delivered script writes (see `CHANGES.md`, section 9).
+
+| `fig_linear_slice_position` | `scripts/plot_linear_slice_position.py` | `results/slice_position.csv`; slice accuracy above, corrected paired subject gap below |

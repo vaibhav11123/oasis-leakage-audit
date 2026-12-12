@@ -19,7 +19,7 @@ is what "which levels carry the signal" can be answered with on this export.
 
 Outputs: runs/provenance/slice_position.json (the record the claim table points at),
 results/slice_position.csv, results/slice_position_bands.csv,
-results/fig2_slice_position.png/.pdf.
+results/fig_linear_slice_position.png/.pdf.
 """
 from __future__ import annotations
 
@@ -27,6 +27,7 @@ import argparse
 import hashlib
 import json
 import subprocess
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -107,9 +108,17 @@ def main() -> int:
             margin=("margin", "mean"),
         ).reindex(positions)
 
-    # per-subject per-position correctness, for the paired bootstrap
-    subj_acc = {s: df[df["split"] == s].pivot_table(
-        index="subject_id", columns="pos", values="correct", aggfunc="mean") for s in SPLITS}
+    # One decision per subject and position: mean probabilities, then argmax.
+    single = {}
+    prob_cols = [f"p_{c}" for c in CLASSES]
+    for split in SPLITS:
+        grouped = df[df["split"] == split].groupby(["subject_id", "pos"])
+        sub = grouped[prob_cols].mean().join(grouped["y_true"].first()).reset_index()
+        pred = sub[prob_cols].to_numpy().argmax(1)
+        sub["correct"] = (np.array(CLASSES)[pred] == sub["y_true"].to_numpy()).astype(float)
+        single[split] = sub
+    subj_acc = {split: sub.pivot(index="subject_id", columns="pos", values="correct")
+                for split, sub in single.items()}
 
     rows = []
     for p in positions:
@@ -126,24 +135,15 @@ def main() -> int:
             "n_subjects_grouped": int(per_pos["patient_grouped"].loc[p, "n_subjects"]),
             "accuracy_random": round(float(per_pos["slice_random"].loc[p, "accuracy"]), 4),
             "accuracy_grouped": round(float(per_pos["patient_grouped"].loc[p, "accuracy"]), 4),
-            "difference": round(float(d.mean()), 4),
-            "difference_lo": round(lo, 4),
-            "difference_hi": round(hi, 4),
+            "difference": float(d.mean()),
+            "difference_lo": lo,
+            "difference_hi": hi,
             "margin_random": round(float(per_pos["slice_random"].loc[p, "margin"]), 4),
             "margin_grouped": round(float(per_pos["patient_grouped"].loc[p, "margin"]), 4),
         })
     table = pd.DataFrame(rows)
 
     # ---- per position: the subject decision taken from that position alone --------
-    single = {}
-    for split in SPLITS:
-        g = df[df["split"] == split]
-        sub = g.groupby(["subject_id", "pos"]).agg(
-            **{f"p_{c}": (f"p_{c}", "mean") for c in CLASSES},
-            y_true=("y_true", "first")).reset_index()
-        pred = sub[[f"p_{c}" for c in CLASSES]].to_numpy().argmax(1)
-        sub["correct"] = (np.array(CLASSES)[pred] == sub["y_true"].to_numpy()).astype(float)
-        single[split] = sub
     for split, tag in (("slice_random", "random"), ("patient_grouped", "grouped")):
         accs, los, his = [], [], []
         for p in positions:
@@ -155,7 +155,10 @@ def main() -> int:
         table[f"single_position_accuracy_{tag}"] = accs
         table[f"single_position_lo_{tag}"] = los
         table[f"single_position_hi_{tag}"] = his
-    table.to_csv(out / "results/slice_position.csv", index=False)
+    # The companion writer owns the canonical 17-column schema and serialization.
+    writer = ROOT / "experiments/21_reconstructions/position_curve_61.py"
+    subprocess.run([sys.executable, str(writer), "--slices", str(pred_path),
+                    "--out", str(out / "results/slice_position.csv")], check=True)
 
     # ---- per band: subject-level decision from that band alone --------------------
     band_rows = []
@@ -170,10 +173,10 @@ def main() -> int:
             correct = (np.array(CLASSES)[pred] == truth).astype(float)
             recalls = [correct[truth == c].mean() if (truth == c).any() else np.nan for c in CLASSES]
             lo, hi = subject_bootstrap(correct, sub.index.to_numpy(), rng)
-            rec[f"accuracy_{split}"] = round(float(correct.mean()), 4)
-            rec[f"balanced_{split}"] = round(float(np.nanmean(recalls)), 4)
-            rec[f"accuracy_lo_{split}"] = round(lo, 4)
-            rec[f"accuracy_hi_{split}"] = round(hi, 4)
+            rec[f"accuracy_subject_{split}"] = round(float(correct.mean()), 4)
+            rec[f"balanced_subject_{split}"] = round(float(np.nanmean(recalls)), 4)
+            rec[f"accuracy_lo_subject_{split}"] = round(lo, 4)
+            rec[f"accuracy_hi_subject_{split}"] = round(hi, 4)
             rec[f"n_slices_{split}"] = int(len(g))
         band_rows.append(rec)
     bands = pd.DataFrame(band_rows)
@@ -209,35 +212,10 @@ def main() -> int:
                             "lo": round(lo, 4), "hi": round(hi, 4)})
         sensitivity[split] = summary
 
-    # ---- figure ------------------------------------------------------------------
-    import matplotlib
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
-
-    fig, axes = plt.subplots(2, 1, figsize=(6.4, 5.0), sharex=True,
-                             gridspec_kw={"height_ratios": [2.2, 1.4], "hspace": 0.12})
-    ax = axes[0]
-    ax.plot(table["position"], table["accuracy_random"], color="#c0392b", lw=1.4,
-            label="slice-random (image-level split)")
-    ax.plot(table["position"], table["accuracy_grouped"], color="#2c3e50", lw=1.4,
-            label="patient-grouped")
-    ax.set_ylabel("slice accuracy", fontsize=8)
-    ax.tick_params(labelsize=7)
-    ax.legend(fontsize=7, frameon=False, loc="lower center", ncol=2)
-    ax.set_title("Accuracy and paired difference by slice position within the series",
-                 fontsize=9, loc="left")
-    ax2 = axes[1]
-    ax2.fill_between(table["position"], table["difference_lo"], table["difference_hi"],
-                     color="#7f8c8d", alpha=0.35, lw=0, label="95% subject bootstrap")
-    ax2.plot(table["position"], table["difference"], color="#111", lw=1.2, label="difference")
-    ax2.axhline(0, color="#999", lw=0.6)
-    ax2.set_xlabel("slice position in the series (1 of 61)", fontsize=8)
-    ax2.set_ylabel("random minus\ngrouped", fontsize=8)
-    ax2.tick_params(labelsize=7)
-    ax2.legend(fontsize=7, frameon=False, loc="upper left")
-    for ext in ("png", "pdf"):
-        fig.savefig(out / f"results/fig2_slice_position.{ext}", dpi=200, bbox_inches="tight")
-    plt.close(fig)
+    subprocess.run([sys.executable, str(ROOT / "scripts/plot_linear_slice_position.py"),
+                    "--table", str(out / "results/slice_position.csv"),
+                    "--output-prefix", str(out / "results/fig_linear_slice_position")],
+                   check=True)
 
     # ---- provenance record -------------------------------------------------------
     try:
@@ -253,12 +231,13 @@ def main() -> int:
         "rows": int(len(df)),
         "splits": list(SPLITS),
         "positions": [int(positions[0]), int(positions[-1]), len(positions)],
-        "slices_per_position": int(df.groupby("pos").size().min()),
-        "subjects_per_position": int(df.groupby("pos")["subject_id"].nunique().min()),
+        "slices_per_position": int(df.groupby(["split", "pos"]).size().min()),
+        "subjects_per_position": int(df.groupby(["split", "pos"])["subject_id"].nunique().min()),
         "bootstrap_draws": BOOTSTRAP,
         "bootstrap_seed": SEED,
         "bootstrap_unit": "subject",
         "aggregation": "mean of per-slice probabilities within subject, argmax",
+        "paired_difference": "paired subject-level correctness difference after averaging probabilities within position",
         "sensitivity_definition": ("change in the subject-level decision margin when that "
                                    "position's slices are removed from the subject's average; "
                                    "a sensitivity of the delivered decisions, not a saliency map"),
@@ -281,9 +260,9 @@ def main() -> int:
         json.dumps(record, indent=2, default=_clean) + "\n")
 
     print(f"positions {positions[0]}-{positions[-1]} ({len(positions)}), "
-          f"{record['slices_per_position']} slices and {record['subjects_per_position']} subjects each")
-    print(bands[["band", "accuracy_slice_random", "accuracy_patient_grouped",
-                 "balanced_slice_random", "balanced_patient_grouped"]].to_string(index=False))
+          f"{record['slices_per_position']} slices and {record['subjects_per_position']} subjects per split at each position")
+    print(bands[["band", "accuracy_subject_slice_random", "accuracy_subject_patient_grouped",
+                 "balanced_subject_slice_random", "balanced_subject_patient_grouped"]].to_string(index=False))
     for tag in ("random", "grouped"):
         col = f"single_position_accuracy_{tag}"
         print(f"{tag}: single-position subject accuracy {table[col].min():.3f} to "
@@ -299,7 +278,7 @@ def main() -> int:
         top = sorted(sensitivity[split], key=lambda r: -abs(r["mean_delta_margin"]))[:5]
         print(f"{split}: largest |delta margin| at " +
               ", ".join(f"{r['position']} ({r['mean_delta_margin']:+.3f})" for r in top))
-    print("wrote runs/provenance/slice_position.json, results/slice_position*.csv, results/fig2_slice_position.*")
+    print("wrote runs/provenance/slice_position.json, results/slice_position*.csv, results/fig_linear_slice_position.*")
     return 0
 
 

@@ -480,8 +480,8 @@ process produced errors a check caught and reading did not: an early version cla
 accuracy was stable across model class, and four readouts gave a spread that withdrew the claim.
 Which cells regenerate is listed per arm in the claim table, one row per number with the run that
 carries it and a provenance field saying where each artefact lives. The table's own census row puts the split as
-54 path, 69 archive, 55 unverified, 1 unsupported: 54 rows name a path in the repository, 69 a
-run package that ships with it, 55 a run nobody has re-run here, and one, N24, names nothing at
+55 path, 69 archive, 56 unverified, 1 unsupported: 55 rows name a path in the repository, 69 a
+run package that ships with it, 56 a run nobody has re-run here, and one, N24, names nothing at
 all. The field is machine-checked, and so is that sentence, so a row that points nowhere, or a
 document that states an older census, stops the build.
 
@@ -520,7 +520,7 @@ arm runs 0.821 to 0.873.
 
 | position band | accuracy, image-level | accuracy, grouped | balanced, image-level | balanced, grouped |
 | --- | --- | --- | --- | --- |
-| 100-107 | 0.821 | 0.718 | 0.517 | 0.297 |
+| 100-107 | 0.821 | 0.718 | 0.518 | 0.297 |
 | 108-114 | 0.856 | 0.741 | 0.593 | 0.286 |
 | 115-122 | 0.867 | 0.732 | 0.645 | 0.294 |
 | 123-129 | 0.873 | 0.749 | 0.655 | 0.324 |
@@ -553,7 +553,17 @@ this document can make is about positions in this export, not about ventricles.
 The position figure in the repository, `docs/figures/fig_pos_curve.png`, shows the CNN
 reconstruction sweep's curve at the 16 sampled positions. Its source is
 `experiments/16_cnn_reconstruction_sweep/results/position_curve.csv`. For the linear arm's
-curve at all 61 positions and both splits, see `results/slice_position.csv`.
+curve at all 61 positions and both splits, see `results/slice_position.csv` and
+`docs/figures/fig_linear_slice_position.png`. Table 3's source is `results/slice_position_bands.csv`.
+
+**Native-slice interpretation.** Across the 40 panel subjects, median mask bounds were j 43
+and j 214. The declared midpoint rule maps export 115 to 152 to median j 111 to j 148,
+or 0.41 to 0.63 of the masked extent. This is consistent with the ventricular-level
+hypothesis, not a test of it: the mapping centres each export window on its mask midpoint,
+and no ventricular segmentation was validated. The bands' nearest edges are eight indices
+apart under the mapping. The research map's reported 30 to 35 index spread affects absolute
+placement, not that fixed gap. We do not distinguish the bands anatomically or report
+Talairach coordinates.
 
 ### Task 3, item by item
 

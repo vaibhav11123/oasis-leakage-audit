@@ -123,7 +123,7 @@ and its run record under `runs/provenance/`, both under the data root.
 make check
 ```
 
-This passes before any gated input is supplied. It checks coverage and provenance for 179
+This passes before any gated input is supplied. It checks coverage and provenance for 181
 claims, the census in both write-ups, 35 result-map rows, run specs and the checksum manifest.
 The checksum line reflects the current manifest.
 A structural check does not rerun a model or verify that a quoted outcome can be regenerated.
