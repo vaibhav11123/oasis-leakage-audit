@@ -5,7 +5,9 @@
 `fig1_split_and_cells`, `fig2_sweep_accuracy`, `fig3_wrong_label` and `fig4_trace` are in this
 directory as `.png` and `.svg`, and the interactive they introduce is
 `docs/interactive/vote_trace.html` with its data in `vote_trace.json` beside it. The root
-README shows them.
+README shows them. `fig_pos_curve` and `fig_pos_drift` are here as `.png` for
+`docs/pages/task2-slice-position.md`; their script, `fig_pos.py`, is the write-up agent's and is
+not in this tree either.
 
 Their drawing scripts are not in this tree. They are the write-up agent's, they run against its
 layout, and nothing here reproduces the images; what each one draws is stated on its own canvas

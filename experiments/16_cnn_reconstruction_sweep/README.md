@@ -26,6 +26,13 @@ Shipped: the run's own documents, its scripts in `code/`, `regenerate.sh`, `comm
 `inputs.sha256`, the package's `checksums.sha256`, and the thirteen aggregate files in
 `results/`.
 
+`results/position_curve.csv` is the fourteenth, added after the package was delivered and
+written by `code/position_table.py` from the archive's per-slice export. It is 32 rows, one per
+slice position and split, with slices, subjects, accuracy, balanced accuracy and mean
+confidence, and it carries no subject identifier, no per-slice label and no image, so it goes in
+under the same rule as the run1 cells and not as an exception to it. `docs/pages/task2-slice-position.md`
+is the page that reads it.
+
 Not shipped: `predictions/`. That directory holds the per-fit arrays the scoring reads
 (`slices/run1.npz`, `slices/sweep.npz`, `slices/capacity.npz`, `slices/manifest.csv`), 30
 per-fit subject-level probability files in `run2/`, and two per-slice exports,
