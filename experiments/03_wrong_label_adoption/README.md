@@ -5,8 +5,8 @@ N37, N38, N39.
 
 The design is the contribution and it is written down in two documents delivered with
 the code: `panel_definition.md` (205 documented subjects to 70 pairs, 65 targeted, 75
-untouched) and `definitions.md` (the four movement quantities, named so that a value
-cannot be carried under another one's label).
+untouched) and `definitions.md` (every movement quantity, on the targeted and the untouched group, named so
+that a value cannot be carried under another one's label).
 
 ## Scripts
 

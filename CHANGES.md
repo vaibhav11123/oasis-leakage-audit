@@ -789,3 +789,48 @@ difference in differences, and the paper's five values (1.000, 0.926, 0.483, 0.4
 reproduce to the digit against the published columns. N32 stays as it is until the re-run's
 owner prints both quantities from its saved predictions.
 
+**Corrected in entry 34.** The attribution of the fifth column to spillover in the first bullet
+above is wrong: the column is the control-adjusted quantity, and the identity described here is
+satisfied by that quantity rather than by spillover. The two definitions themselves stand, with
+the unrelated-arm term now named in `definitions.md` as the control for the untouched group.
+
+## 34. Resolved: the fifth column is control-adjusted, not spillover
+
+Entry 33 named the two untouched-group quantities correctly and then attached the wrong one to
+Table 2's fifth column. The column is the control-adjusted quantity, mean over the 75 untouched
+subjects of `sign_i * (p_i(65-swap) - p_i(unrelated-swap))`: the same estimator as the targeted
+group's column, applied to the people whose own labels were never flipped. The unrelated-swap arm
+flips the 65 unpaired donor controls, so for the untouched 75 that term is a control, not a
+movement of their own.
+
+The check that settles it was run on the saved per-subject predictions from the same 75 subjects,
+one value per candidate definition, against the published fifth column:
+
+| readout | published | spillover | control-adjusted |
+| --- | --- | --- | --- |
+| 1-NN | 0.000 | 0.0000 | 0.0000 |
+| 5-NN | +0.027 | +0.0347 | +0.0267 |
+| nearest centroid | -0.066 | +0.0042 | -0.0661 |
+| logistic | -0.085 | -0.0145 | -0.0851 |
+| MLP | +0.009 | -0.0054 | +0.0091 |
+
+Control-adjusted reproduces all five to within 0.0003; spillover does not, and on nearest centroid
+it has the opposite sign. The own-swap and unrelated-arm candidates are further out again:
++0.3964 and +0.0703 for nearest centroid, +0.3124 and +0.0705 for logistic, +0.8712 and -0.0145
+for the MLP.
+
+The difference in differences is satisfied by the control-adjusted quantity and not by spillover.
+Substituting the spillover values into column four minus column five misses the reported
+difference on four of five readouts: nearest centroid 0.413 against 0.483, logistic 0.421 against
+0.491, 5-NN 0.356 against 0.364, MLP 0.940 against 0.926. Entry 33 presented that identity as
+evidence for spillover; it is a check on the table's arithmetic and, read the other way, it rules
+spillover out. `definitions.md` now carries four untouched-group entries and no longer makes the
+claim that the identity names the quantity.
+
+The re-run's +0.070 and +0.071 were the unrelated-arm term alone, one term of the difference, so
+the disagreement was a label on our side rather than a number on theirs. No number, no row, no
+script and no claim row changed: N32 keeps its five values, N33 keeps its five, and the fifth
+column's description in the claim table ("movement toward the wrong label in the untouched
+group") is still accurate. Recorded here so it is not re-litigated: the fifth column is
+control-adjusted, the spillover quantity is a smaller number the paper does not print, and the
+own-swap quantity is large and positive because it flips those 75 people's own labels.
