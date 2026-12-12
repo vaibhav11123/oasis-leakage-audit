@@ -1936,3 +1936,25 @@ the script already did for `writeup.pdf` alone, and the stray file is deleted.
 
 The working tree's own check passed both times, which is exactly why the fresh extract is the
 test that counts.
+
+## 61. Why the export cannot stand in for the release, and the two blockers that are not data
+
+`docs/withheld.md` now carries the answer to the question that will be asked again: can the
+volumes be rebuilt from the JPEG export we already hold? For the 205-panel identity arm, no, and
+the reason is a cohort rather than a quality bar. That arm needs two acquisitions of the same
+person from the release on 205 people across four CDR classes; the export pins one series per
+subject and its only repeats are 19 subjects with an MR2, all Non Demented. Nineteen people in one
+class is not a worse version of 205 people across four, it is a different cohort, and a rate
+computed on it would be a count on different people under the same row number.
+
+Two blockers on the sixteen OASIS-1 rows are recorded in their provenance notes because they are
+not about data. N26 and N37 fail on code first: no delivered package carries the donor assignment,
+the donor scores or the donor-arm code. N02, N03, N04 and N30 read an embedding dump whose
+extractor the record never names, so rebuilding it from the export would be a new measurement in
+a different feature space rather than a reproduction.
+
+N02 itself is the one row of the sixteen the export could settle, because it is a count and needs
+no features: 347 subjects by 61 slices is 21,167. It is not settled here because the export is not
+in this workspace; the Kaggle download endpoint refuses an unauthenticated request and the dataset
+page renders its file list client-side, so the count needs either the tree, which the phone
+verification in flight will allow, or the dump itself. The check is two lines once either lands.

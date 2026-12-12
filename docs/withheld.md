@@ -117,6 +117,28 @@ N20 is the other kind of gap: the pre-registration that fixes the ten-point thre
 saved, so the threshold is stated in the paper and in the table with no document behind it in
 this repository or in any archive held here.
 
+## Why the Kaggle JPEG export cannot stand in for the OASIS-1 release
+
+The question comes up whenever a row needs the discs and the discs need a data use request: the
+slice export is already here, so could the volumes be rebuilt from it? For the 205-panel identity
+arm the answer is no, and the reason is a cohort rather than a quality bar.
+
+The 205-panel run needs two acquisitions of the same person from the release, gallery from mpr-1
+and probe from mpr-2, on a panel of 205 people across four CDR classes re-counted from the
+release workbook. The Kaggle export pins one series per subject, 347 subjects by 61 slices, and
+its only repeats are 19 subjects carrying an MR2 second acquisition, all of them Non Demented.
+Nineteen people in one class is not a lower-quality version of 205 people across four; it is a
+different cohort, and a rate computed on it would be a count on different people wearing the same
+row number. That distinction is worth keeping because "we could rebuild it from the JPEGs" is the
+shortcut someone will propose again.
+
+Two of the sixteen OASIS-1 rows are blocked by something other than data, and both are recorded
+here rather than left to be found. N26 and N37, the donor arm, fail on code first: no delivered
+package carries the donor assignment, the donor scores or the donor-arm code, so the release
+volumes would not be enough to run them. N02, N03, N04 and N30 read an embedding dump whose
+extractor the record never names, so rebuilding the dump from the export would be a new
+measurement in a different feature space rather than a reproduction of those rows.
+
 ## What regenerates, per arm
 
 This is the list the paper's production note points at. One line per arm, in the order the
