@@ -15,6 +15,18 @@
 | `export.py` | the per-subject Route A export, not shipped | the export |
 | `README_export.md` | the Route A export's own README, as delivered | it records that the two file names it was asked to match are not its files, and gives its own |
 
+## Where these files came from
+
+| file | bundle it arrived in |
+| --- | --- |
+| `extract.py`, `analyze.py`, `route_a.py`, `boot.py`, `export.py`, `README_export.md` | the Route A export tar, delivered with its own README |
+| `exp4.py` | the wrong-label and crossover bundle, the same one that carried 03's scripts |
+| `README.md` | written for this repository |
+
+The pure crossover source, which produced the sigma sweep inside `analyze.py`, is a
+separate bundle that has not arrived. When it does, its files join the first row of this
+table and nothing already here is replaced without an entry in `CHANGES.md`.
+
 ## Seeds and resampling
 
 Blur grid 0, 4 and 6 for the pre-registered paired tests; the sigma 8 endpoints in V01

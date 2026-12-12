@@ -16,16 +16,16 @@ The layout is in `README.md`.
 | OASIS-1 reliability workbook (the 20 MR2 subjects) | same agreement | 20 subjects, two sessions | the OASIS-1 page | **yes: an OASIS account** | `a6c8d71025046dbc03f4c3463a5268475c35538ed86d4dbc94f91b1ab6f78a3d` |
 | OASIS-1 facts sheet (PDF) | same agreement | not recorded | the OASIS-1 page | **yes: an OASIS account** | `6c792f2db944e7610557fb5bb5689dc2430d0d5c9550ba597adaf9e7a01a4d2d` |
 | Kaggle OASIS-1 2D slice export | Kaggle page says Apache-2.0; the underlying images remain under the OASIS-1 agreement, which the Kaggle label does not override | 1,322,017,985 bytes as a zip; 86,437 JPEG slices, 1,417 acquisitions of 61 slices, 347 subjects | `kaggle.com/datasets/ninadaithal/imagesoasis` | a Kaggle account (free), no OASIS request | **not recorded**; see below for what is |
-| Hugging Face processed volumes | not recorded in any delivered file | not recorded | not recorded in any delivered file | unverified; see below | **not recorded** |
+| Hugging Face processed volumes (`ProbioticFarmer/oasis-1-lab-processed`) | **not recorded** | 876 raw volumes, 4.4 GB; the derived features are 31 MB of `.npy` at 16x32x32 float16 | Hugging Face, `ProbioticFarmer/oasis-1-lab-processed`; volumes at `sessions/<SID>/raw/<SID>_mpr-K_anon.nii.gz`, session metadata at `metadata/sessions.parquet` | unverified; the brief says yes, the terms are unrecorded | **not recorded** |
 | OpenNeuro ds004856 (Dallas Lifespan Brain Study) | CC0 | 242.6 GB in the bucket, 967 T1w volumes; the run used 412 T1w (2.9 GB) and 248 T2w (2.34 GB) | `https://s3.amazonaws.com/openneuro.org/ds004856/`, DOI `10.18112/openneuro.ds004856.v1.3.0` | **no** | per volume in the run's two manifests, which are not shipped; see below |
 | OpenNeuro ds004712 (ON-Harmony) | CC0 | 165 T1w volumes, 1.5 GB | `https://s3.amazonaws.com/openneuro.org/ds004712/`, DOI `10.18112/openneuro.ds004712.v2.0.1` | **no** | all 165 in `experiments/08_onharmony/inputs_sha256.txt`, shipped |
 | OASIS-1 clinical CSV, public mirror | the mirror repository's own licence; the content is the OASIS-1 clinical table, so the OASIS-1 agreement still applies to it | 436 rows, 416 subjects | `github.com/jddunn/dementia-progression-analysis/blob/master/oasis_cross-sectional.csv` | no | **not recorded**; 436 rows and the 416 / 100-impaired counts were checked against the release description |
 
 **Two of these need an account.** The OASIS-1 release is one: the discs and the two
 workbooks require a data-use request to OASIS. The Hugging Face processed volumes are the
-other, per the brief this page was written from. No delivered file records that
-repository's URL, size, hash or terms, so that requirement is unverified here; see the
-last section.
+other, per the brief this page was written from. Their licence and hashes are not
+recorded anywhere in the delivered material, so they are marked unrecorded rather than
+guessed; see the section on that dataset below.
 
 ## OASIS-1: the twelve discs
 
@@ -118,15 +118,34 @@ checked against the release description before use. No sha256 was recorded. If y
 the authoritative bytes, take the workbook from the OASIS-1 page instead, whose hash is
 above, and export the CSV yourself.
 
+## The Hugging Face processed volumes
+
+Repository `ProbioticFarmer/oasis-1-lab-processed`. Layout: one directory per session,
+`sessions/<SID>/raw/<SID>_mpr-K_anon.nii.gz`, with session metadata at
+`metadata/sessions.parquet`. 876 raw volumes, 4.4 GB. The derived feature files the
+pipeline works from are 31 MB of `.npy` at 16x32x32 float16, and they are regenerable
+with `experiments/03_wrong_label_adoption/feat.py`.
+
+This dataset is needed because **the release the audit uses is not the one this pipeline
+reads**. The audit's own arms (06, and the audit itself) read the raw individual
+acquisitions out of the twelve OASIS-1 discs, which are Analyze `.img`/`.hdr` pairs. The
+wrong-label pipeline behind Table 2 reads NIfTI volumes: `feat.py` globs
+`$OASIS_AUDIT_DATA_ROOT/wrong_label/vol/*.nii.gz`, and those volumes are not in the discs.
+A reader who obtains the discs alone cannot rebuild the 16x32x32 features or Table 2.
+
+Licence and sha256: **not recorded**. Neither the licence terms nor a hash of any of the
+876 volumes was written down by the run that used them, and this page does not invent
+either. If you need to pin the bytes, hash the volumes you download and compare against a
+re-run of `feat.py`; that is the only check the delivered material supports.
+
 ## What is not recorded, and why
 
 - **The Kaggle archive's sha256.** No run hashed the archive; the runs hashed the
   exports they made from it, which are listed above. A reader can hash their own copy
   and compare against the exports rather than against the archive.
-- **The Hugging Face processed volumes.** Nothing in the delivered material names the
-  repository, its size, its licence or its hashes. The dataset is named in this page
-  because the brief for this repository names it; the details are not invented to fill
-  the row.
+- **The Hugging Face processed volumes' licence and hashes.** The repository, its layout,
+  its 876 volumes and its 4.4 GB are recorded; the terms and any sha256 are not, and the
+  page marks them unrecorded rather than filling them in.
 - **The mirror CSV's sha256**, as above.
 - **File sizes for the workbooks and the facts sheet.** Only their row and subject
   counts were recorded.
@@ -136,8 +155,9 @@ above, and export the CSV yourself.
 1. **The OASIS-1 release**: the twelve discs and the two workbooks need a data-use
    request to OASIS. Without them, experiments 06 and the audit cannot run, and 10 cannot
    run either.
-2. **The Hugging Face processed volumes**, per the brief. Unverified here, because no
-   delivered file names them.
+2. **The Hugging Face processed volumes**, `ProbioticFarmer/oasis-1-lab-processed`: the
+   source of the NIfTI volumes the wrong-label pipeline reads, which are not in the
+   discs. The brief says an account is needed; the terms are unrecorded here.
 
 Everything else on this page is public: the Kaggle export needs only a free Kaggle
 account, ds004856 and ds004712 are CC0, and the mirror CSV is a public file.
