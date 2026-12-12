@@ -2,7 +2,7 @@
   "experiment": "12_routeA_predictive",
   "paper": "section 4, the pre-registered magnitude test",
   "claim_rows": "F01-F09; F10 is unbacked and quoted",
-  "input": "the 162-person Route A panel table and the frozen 12-cubed feature array, plus the twelve OASIS-1 release discs for the RAW arms",
+  "input": "the 162-person Route A panel table and the frozen 12-cubed feature array, plus the twelve OASIS-1 release discs for the RAW arms of both packages",
   "input_hash": "inputs/disc_sha256.txt pins the twelve discs; inputs/volraw_sha256.txt pins the 633 RAW feature files the run consumed",
   "sampling_rule": "162 people in 70 matched pairs plus the rest; the split is by pair, so both members of a pair stay in one half",
   "split_construction": "pairs split together; each half keeps its own class balance, 40 pairs against 41 and 80 people against 82; both directions are run",
@@ -15,5 +15,5 @@
   "evaluation_level": "person level",
   "metric_definitions": "out-of-sample R squared against zero and out-of-sample MAE against the training-mean baseline, in both directions, with bootstrap intervals; the thresholds were fixed at 07:10 before any number existed",
   "bootstrap_seed": "recorded in out/predictive.json; the twenty alternative splits use seeds 100 to 119",
-  "artefact": "claim_table.csv rows F01-F09; out/predictive.json, out/folds.csv and out/run.log; three package files are withheld and the README says which"
+  "artefact": "claim_table.csv rows F01-F09; out/predictive.json, out/folds.csv and out/run.log for the predictive test, and raw_magnitude/out/results_raw.json with raw_magnitude/out/export_probe.json for the native-voxel run; three files of the predictive package and five of the raw package are withheld, and each README says which"
 }

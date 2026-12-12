@@ -1,0 +1,150 @@
+{
+ "bootstrap_draws": 2000,
+ "commands": [
+  "python3 code/driver.py          # builds 24^3 features from native RAW voxels",
+  "python3 code/run_raw.py         # test 2: the probe on the RAW features",
+  "python3 code/dump_per_person.py # per-person table for both pipelines",
+  "python3 code/run_export.py      # test 1: the probe on the export features",
+  "bash code/regenerate.sh         # end-to-end from an empty directory"
+ ],
+ "created": "2026-12-12T09:01:15.345812+05:30",
+ "environment": {
+  "nibabel": "5.4.2",
+  "numpy": "2.2.6",
+  "pillow": "12.3.0",
+  "platform": "Linux-7.3.4-x86_64-with-glibc2.35",
+  "python": "3.10.12",
+  "scikit-learn": "1.7.2",
+  "scipy": "1.15.3"
+ },
+ "files": {
+  "PRE_REGISTRATION_predictive.md": {
+   "bytes": 3656,
+   "sha256": "37fda2019fa6c6db6f253701639c7fd5d8c72a4a1c2cce4c15dff91c8874079f"
+  },
+  "RUN.md": {
+   "bytes": 11821,
+   "sha256": "ce2ae6b707ddad0f2fbc2dfddb63af78f3a913237064018c9cbdb439c3e4e348"
+  },
+  "code/check_agreement.py": {
+   "bytes": 1304,
+   "sha256": "90d4463552d092d2159f013d5749592f3738f0fb261146e86b33bca0326cd41a"
+  },
+  "code/check_degenerate.py": {
+   "bytes": 1075,
+   "sha256": "f6404303b8affd1f64ad948d2bb09f2481b324a8560322eb60cc47b2075dfea2"
+  },
+  "code/driver.py": {
+   "bytes": 3973,
+   "sha256": "1164f8f03ba94adda68e31f8e87dbbaaf373c80f2fd95220ba1c61f26be0ee0a"
+  },
+  "code/dump_per_person.py": {
+   "bytes": 3981,
+   "sha256": "71e285a495eb1c32b884ee9e614de917fb0dfc719e9d9ee0333ed660690a3731"
+  },
+  "code/extract_raw.py": {
+   "bytes": 5285,
+   "sha256": "999d14d0897bb0a4397b3cca00e55c130e04540556cab92986193fac15c932bd"
+  },
+  "code/probe_brightness.py": {
+   "bytes": 1722,
+   "sha256": "0d0897046bd2362cb77b6b1c2096e8c67999b11b258a1670f9201718de9ff1e8"
+  },
+  "code/probe_core.py": {
+   "bytes": 5306,
+   "sha256": "9dbe41cc524187ff77a39be20299859658269aff09c7c1cf49a43cdb633c1563"
+  },
+  "code/probe_geometry.py": {
+   "bytes": 1724,
+   "sha256": "200c3aebf2ea8d3ee46b63ee08bb1ab4eee729f9cfd3d22a888700a3bd7cf787"
+  },
+  "code/probe_intensity.py": {
+   "bytes": 2836,
+   "sha256": "90c84d50e7a4f401b1dc19362616eea7c7ab996b3df3404e1235241a719006f9"
+  },
+  "code/probe_rule_0354.py": {
+   "bytes": 2172,
+   "sha256": "fcd87846ab8a497acd911bddf7fbdc0b359306a1a9f93da9d2e324cdf1257e1e"
+  },
+  "code/regenerate.sh": {
+   "bytes": 2305,
+   "sha256": "9566e8840bc12fd6fb32a65bc335d0c264e2d1d2dc108975f17f26deeec66f15"
+  },
+  "code/run_export.py": {
+   "bytes": 921,
+   "sha256": "192808bc60246a7400c83bd1e0d2c81d92988a272a705e4ec4cb2a261772a753"
+  },
+  "code/run_raw.py": {
+   "bytes": 4050,
+   "sha256": "2cf6b32409ffede39bf646641d5a5d2e156f38720a065fc3b620454e1abd9216"
+  },
+  "inputs/disc_sha256.txt": {
+   "bytes": 1215,
+   "sha256": "6044372efbe1bd19b15726a135e3c36a6cc9cc6e9109263a373267fed9883339"
+  },
+  "inputs/features_12cubed_routeA.npz": {
+   "bytes": 5327641,
+   "sha256": "c0afc6acad5598aebe09df60f3ecb999e4cd1676bdcff1e6e7d2bba3e5645219"
+  },
+  "inputs/jpeg_sample_3subjects.tar.gz": {
+   "bytes": 9692079,
+   "sha256": "41ca6e707017df4652193a3eb2f2a8d4bb2386ec214e34321b194e2dc106c881"
+  },
+  "inputs/manifest_routeA_162.csv": {
+   "bytes": 10667,
+   "sha256": "c8d5dc283791c0d2861bceaf95f5b8ec678e8b2a1f79e1b602c98ca55142de52"
+  },
+  "out/dump.log": {
+   "bytes": 506,
+   "sha256": "859117a5256996de2ef9998f77e4dc58f025fa886c55aaa6b61159621ed05847"
+  },
+  "out/export_probe.json": {
+   "bytes": 2820,
+   "sha256": "b55e627bbeefbd52d7e771b3ef2920553f2718f67900e6207c25b5c402dbfcbc"
+  },
+  "out/export_probe.log": {
+   "bytes": 3020,
+   "sha256": "947996ad83845da524d1e675dd248e15c5ae36c7171e4ced25dbf93ebb50507e"
+  },
+  "out/per_person_both.csv": {
+   "bytes": 119884,
+   "sha256": "b101590d9f79b255e71e733814849b3ed46c8cab5061ea4ce8e05bbc4ed7d6ef"
+  },
+  "out/per_person_raw.csv": {
+   "bytes": 74104,
+   "sha256": "bfd22fb59bce3630e9f23ad96a078cde69d33d0eb864bb12b25bd0ac4f149147"
+  },
+  "out/predictive_oos.json": {
+   "bytes": 8879,
+   "sha256": "fb9a1975433d1afd9e7353b72aa88bc40cc02469a7dcc257c2a38a9155cc952f"
+  },
+  "out/predictive_oos.log": {
+   "bytes": 8933,
+   "sha256": "220462fac8495a5cd4d9de4fa0d2d5277137569da5c7de44909ea99912ffe348"
+  },
+  "out/regeneration_test.log": {
+   "bytes": 13738,
+   "sha256": "ba2eb028104d2725ffff6ea4912ecee090a4285ceb85473033f6a7c93f0c1ded"
+  },
+  "out/results_raw.json": {
+   "bytes": 6710,
+   "sha256": "20546693d2bc3e30d20cf045935086b7a02ae7bc6c23dfd35fd5e49460a51353"
+  },
+  "out/run_raw2.log": {
+   "bytes": 7730,
+   "sha256": "a2fb98d62b8f9ae13fc3d0188a3a3e62c71ddc2dc07116c3fe062c29083987bd"
+  }
+ },
+ "inputs_from_release": {
+  "release": "OASIS-1 cross-sectional (Marcus et al. 2007), all 12 discs",
+  "slice_geometry": "plane 100..160 along axis 1 (A-P) of each RAW 256x256x128 volume, transposed to (128,256), matching the Kaggle export slice for slice",
+  "source": "https://download.nrg.wustl.edu/data/oasis_cross-sectional_disc{1..12}.tar.gz"
+ },
+ "label_permutations": 200,
+ "panel": "162 people (81 pairs), Route A, from manifest_routeA_162.csv",
+ "probe_permutations": 200,
+ "readout": "sklearn LogisticRegression(C=1.0, max_iter=3000), 1728 features (12^3), per-feature standardisation from training rows, sd floored at 1e-6",
+ "rows": "two per person, acquisition A then B; even indices are A",
+ "run": "Route A magnitude association, rebuilt on OASIS-1 native RAW input, with the mechanical-linkage tests",
+ "seed": 0
+}

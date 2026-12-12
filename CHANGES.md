@@ -721,3 +721,29 @@ the write-up agent's copy:
 `docs/withheld.md` now reads "Dallas. Regenerated" with the eighteen row ids named, and
 `docs/pipeline.md`'s counts move with the table, from 39 and 72 to 57 and 54.
 
+## 31. The native-voxel magnitude run, beside the predictive one
+
+`experiments/12_routeA_predictive/raw_magnitude/` now holds the second package for experiment
+12: `RUN.md` as delivered, the fifteen code files, the disc hashes, the aggregate outputs and
+logs, the run's checksums over all thirty files, and the regeneration log. It backs the
+geometry claim and the robustness of the association to the input pipeline, and it does not
+replace or renumber anything: F01 to F09 stay backed by the predictive package.
+
+**Five files are withheld** on the same rule as everywhere else: the 162-person panel table
+with a diagnosis on every row, the frozen feature array, a 9.7 MB JPEG sample of three
+subjects, and the two per-person tables that carry the label. Two of the four outputs the
+regeneration check verifies are those per-person tables, so an in-tree re-verification covers
+`results_raw.json` and `export_probe.json` and the other two need the package. The run's
+`checksums.sha256` ships unmodified, naming all thirty.
+
+**Both limits the run states are carried into the tree**, because each one caps what a
+comparison between the two pipelines can mean: the export's per-acquisition intensity rule is
+not pinned (the one subject that would distinguish the rules was processed and its disc
+dropped before the volumes were kept, and `code/probe_rule_0354.py` is ready for that subject's
+RAW directory), and the export's provenance is unknown beyond the fact that its slices match
+the release's raw volumes plane for plane. The directory's README states both, and so does
+12's, which now distinguishes the two packages in one paragraph.
+
+`12`'s run spec names both packages in its `input` and `artefact` fields, so the construction
+record covers the raw run without a second spec file.
+

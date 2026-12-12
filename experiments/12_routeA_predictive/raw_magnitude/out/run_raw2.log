@@ -1,0 +1,294 @@
+panel 162, RAW features present 162
+  labelperm 25/200
+  labelperm 50/200
+  labelperm 75/200
+  labelperm 100/200
+  labelperm 125/200
+  labelperm 150/200
+  labelperm 175/200
+  labelperm 200/200
+{
+ "pvmax|interior": {
+  "n": 162,
+  "r": -0.3308696333267852,
+  "r_ci": [
+   -0.43447291271977556,
+   -0.24469640145006175
+  ],
+  "slope": -0.011814073810064952,
+  "slope_ci": [
+   -0.020952100115433907,
+   -0.007912237686224694
+  ],
+  "frac_B_more_similar": 0.5617283950617284,
+  "mean_m": 0.43988052494819735,
+  "r_m_dA": -0.015750764995357894,
+  "r_m_dB": 0.06225965730295289,
+  "r2_m_on_dA_dB": 0.10979433270610717,
+  "coef_dA": -0.011727344231960807,
+  "coef_dB": 0.011879111181266793,
+  "probe_C": {
+   "n": 147,
+   "r_at_E": -0.004333539813769953,
+   "r_at_E_ci": [
+    -0.16147338039170722,
+    0.14964118591860334
+   ],
+   "slope_at_E": -0.00020821068179881626,
+   "r_at_C": -0.3337708182316468,
+   "r_at_C_ci": [
+    -0.46872805624728775,
+    -0.18656199926489506
+   ],
+   "slope_at_C": -0.014733808235393924,
+   "r_published_same_subset": -0.36466910685521825,
+   "reliability_r_sC_sE": 0.2793337083485316,
+   "frac_B_more_similar_C": 0.6258503401360545,
+   "perm_null_ci": [
+    -0.1614607157618007,
+    0.1618167245441761
+   ]
+  },
+  "label_permutation": {
+   "n": 200,
+   "observed_r": -0.3308696333267852,
+   "null_mean": 0.0034391205119111614,
+   "null_sd": 0.11184650802592093,
+   "null_ci": [
+    -0.2137364590333053,
+    0.1972075075450539
+   ],
+   "frac_null_at_least_as_negative": 0.0,
+   "p_two_sided": 0.004975124378109453
+  },
+  "input": "oasis-1 native RAW voxels, planes 100-160 along axis 1, per-volume max normalisation",
+  "pipeline_agreement": {
+   "feature_corr_A_mean": 0.9836852574487092,
+   "feature_corr_A_min": 0.8078120492110612,
+   "feature_corr_B_mean": 0.9773779374889573,
+   "feature_corr_E_mean": 0.9806514149396852,
+   "n_degenerate_A": 0
+  }
+ }
+}
+  labelperm 25/200
+  labelperm 50/200
+  labelperm 75/200
+  labelperm 100/200
+  labelperm 125/200
+  labelperm 150/200
+  labelperm 175/200
+  labelperm 200/200
+{
+ "pvmax|full": {
+  "n": 162,
+  "r": -0.26173105402872543,
+  "r_ci": [
+   -0.3872028736197374,
+   -0.11579009161575361
+  ],
+  "slope": -0.021585806545640296,
+  "slope_ci": [
+   -0.03550305732953597,
+   -0.009899590565644455
+  ],
+  "frac_B_more_similar": 0.6728395061728395,
+  "mean_m": 0.39843227858972896,
+  "r_m_dA": -0.25697109648480615,
+  "r_m_dB": -0.09392000758359814,
+  "r2_m_on_dA_dB": 0.09486856921526787,
+  "coef_dA": -0.02493985817624251,
+  "coef_dB": 0.015418372911261817,
+  "probe_C": {
+   "n": 147,
+   "r_at_E": -0.12272781981753186,
+   "r_at_E_ci": [
+    -0.3151348792028118,
+    0.05060662001038715
+   ],
+   "slope_at_E": -0.009751730118182915,
+   "r_at_C": -0.388436033303099,
+   "r_at_C_ci": [
+    -0.520672736058097,
+    -0.23260660794605897
+   ],
+   "slope_at_C": -0.02821106977564397,
+   "r_published_same_subset": -0.2748028443976585,
+   "reliability_r_sC_sE": 0.18805570909648217,
+   "frac_B_more_similar_C": 0.6258503401360545,
+   "perm_null_ci": [
+    -0.1583064430797808,
+    0.16103225508832927
+   ]
+  },
+  "label_permutation": {
+   "n": 200,
+   "observed_r": -0.26173105402872543,
+   "null_mean": 0.005547848724843,
+   "null_sd": 0.07395056396007209,
+   "null_ci": [
+    -0.11792251059201628,
+    0.13957238464597707
+   ],
+   "frac_null_at_least_as_negative": 0.0,
+   "p_two_sided": 0.004975124378109453
+  },
+  "input": "oasis-1 native RAW voxels, planes 100-160 along axis 1, per-volume max normalisation",
+  "pipeline_agreement": {
+   "feature_corr_A_mean": 0.9971722850088552,
+   "feature_corr_A_min": 0.972962960664148,
+   "feature_corr_B_mean": 0.997077015416913,
+   "feature_corr_E_mean": 0.9969599259345628,
+   "n_degenerate_A": 0
+  }
+ }
+}
+  labelperm 25/200
+  labelperm 50/200
+  labelperm 75/200
+  labelperm 100/200
+  labelperm 125/200
+  labelperm 150/200
+  labelperm 175/200
+  labelperm 200/200
+/usr/local/lib/python3.10/dist-packages/numpy/lib/_function_base_impl.py:3045: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+/usr/local/lib/python3.10/dist-packages/numpy/lib/_function_base_impl.py:3046: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
+{
+ "native|interior": {
+  "n": 162,
+  "r": -0.35881284550671017,
+  "r_ci": [
+   -0.46859585680819366,
+   -0.2704349806270261
+  ],
+  "slope": -0.0129812994324502,
+  "slope_ci": [
+   -0.022383138358382085,
+   -0.00870030235902604
+  ],
+  "frac_B_more_similar": 0.5493827160493827,
+  "mean_m": 0.43573644217312485,
+  "r_m_dA": -0.17093457708222518,
+  "r_m_dB": -0.08778085953935304,
+  "r2_m_on_dA_dB": 0.14774211778977697,
+  "coef_dA": -0.013665303082318008,
+  "coef_dB": 0.012510617299410883,
+  "probe_C": {
+   "n": 147,
+   "r_at_E": -0.06367130426446654,
+   "r_at_E_ci": [
+    -0.22690201885623262,
+    0.10439262835866786
+   ],
+   "slope_at_E": -0.0030009328566052576,
+   "r_at_C": -0.3187394521250228,
+   "r_at_C_ci": [
+    -0.4526319520124664,
+    -0.16743500700293157
+   ],
+   "slope_at_C": -0.014154965934461004,
+   "r_published_same_subset": -0.3904803004248494,
+   "reliability_r_sC_sE": 0.45432171080636824,
+   "frac_B_more_similar_C": 0.6122448979591837,
+   "perm_null_ci": [
+    -0.16322050385121253,
+    0.16916633370995046
+   ]
+  },
+  "label_permutation": {
+   "n": 200,
+   "observed_r": -0.35881284550671017,
+   "null_mean": 0.003950661596229729,
+   "null_sd": 0.11354151215552191,
+   "null_ci": [
+    -0.20748182465915996,
+    0.19722545234156524
+   ],
+   "frac_null_at_least_as_negative": 0.0,
+   "p_two_sided": 0.004975124378109453
+  },
+  "input": "oasis-1 native RAW voxels, planes 100-160 along axis 1, native 12-bit scale",
+  "pipeline_agreement": {
+   "feature_corr_A_mean": 0.97655550962312,
+   "feature_corr_A_min": 0.6622926353137827,
+   "feature_corr_B_mean": 0.9702800097197442,
+   "feature_corr_E_mean": 0.9755112544631035,
+   "n_degenerate_A": 1
+  }
+ }
+}
+  labelperm 25/200
+  labelperm 50/200
+  labelperm 75/200
+  labelperm 100/200
+  labelperm 125/200
+  labelperm 150/200
+  labelperm 175/200
+  labelperm 200/200
+{
+ "native|full": {
+  "n": 162,
+  "r": -0.22892936744924855,
+  "r_ci": [
+   -0.36011800349430656,
+   -0.08840571806972698
+  ],
+  "slope": -0.01869270288581495,
+  "slope_ci": [
+   -0.03223721342208996,
+   -0.007286410487112662
+  ],
+  "frac_B_more_similar": 0.654320987654321,
+  "mean_m": 0.3984921481990526,
+  "r_m_dA": -0.27165582970645985,
+  "r_m_dB": -0.18204995149176084,
+  "r2_m_on_dA_dB": 0.10053385886406274,
+  "coef_dA": -0.021445885346625504,
+  "coef_dB": 0.013833866479729867,
+  "probe_C": {
+   "n": 147,
+   "r_at_E": -0.07046090282314275,
+   "r_at_E_ci": [
+    -0.26012169830811677,
+    0.09600834233423848
+   ],
+   "slope_at_E": -0.005479019696050944,
+   "r_at_C": -0.323642893420857,
+   "r_at_C_ci": [
+    -0.4643793391934821,
+    -0.16225121742006976
+   ],
+   "slope_at_C": -0.023103262312751977,
+   "r_published_same_subset": -0.23514837106532344,
+   "reliability_r_sC_sE": 0.15651468710493788,
+   "frac_B_more_similar_C": 0.6326530612244898,
+   "perm_null_ci": [
+    -0.1555724734341518,
+    0.1638325971973718
+   ]
+  },
+  "label_permutation": {
+   "n": 200,
+   "observed_r": -0.22892936744924855,
+   "null_mean": 0.006297220820680527,
+   "null_sd": 0.07281682513313002,
+   "null_ci": [
+    -0.11591021340575554,
+    0.136895967791679
+   ],
+   "frac_null_at_least_as_negative": 0.0,
+   "p_two_sided": 0.004975124378109453
+  },
+  "input": "oasis-1 native RAW voxels, planes 100-160 along axis 1, native 12-bit scale",
+  "pipeline_agreement": {
+   "feature_corr_A_mean": 0.997167663530414,
+   "feature_corr_A_min": 0.9729299068967537,
+   "feature_corr_B_mean": 0.9970706979049953,
+   "feature_corr_E_mean": 0.9969609537785197,
+   "n_degenerate_A": 0
+  }
+ }
+}
+wrote /downloads/run/results_raw.json

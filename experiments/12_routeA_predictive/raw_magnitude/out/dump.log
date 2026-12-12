@@ -1,0 +1,5 @@
+wrote /downloads/run/per_person_both.csv 648 rows
+interior  pvmax   r_export -0.4426  r_raw -0.3307  delta +0.1120 [-0.0075, +0.2180]  corr(s) 0.335  corr(m) 0.236
+interior  native  r_export -0.4426  r_raw -0.3590  delta +0.0836 [-0.0481, +0.1983]  corr(s) 0.188  corr(m) 0.172
+full      pvmax   r_export -0.3426  r_raw -0.2614  delta +0.0812 [+0.0021, +0.1696]  corr(s) 0.928  corr(m) 0.851
+full      native  r_export -0.3426  r_raw -0.2281  delta +0.1145 [+0.0420, +0.1966]  corr(s) 0.942  corr(m) 0.860
