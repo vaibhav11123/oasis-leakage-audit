@@ -1,0 +1,32 @@
+{
+  "rows": [
+    {
+      "accuracy": 0.8242074927953891,
+      "balanced_accuracy": 0.3758426238008815,
+      "cohort": "full",
+      "split": "image-random",
+      "subjects": 347
+    },
+    {
+      "accuracy": 0.7692307692307693,
+      "balanced_accuracy": 0.3666666666666667,
+      "cohort": "full",
+      "split": "grouped",
+      "subjects": 52
+    },
+    {
+      "accuracy": 0.765,
+      "balanced_accuracy": 0.4923814353327538,
+      "cohort": "restricted",
+      "split": "image-random",
+      "subjects": 200
+    },
+    {
+      "accuracy": 0.4666666666666667,
+      "balanced_accuracy": 0.3593073593073593,
+      "cohort": "restricted",
+      "split": "grouped",
+      "subjects": 30
+    }
+  ]
+}

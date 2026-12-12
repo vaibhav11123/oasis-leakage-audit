@@ -1,0 +1,36 @@
+{
+  "configuration": {
+    "batch": 64,
+    "epochs": 3,
+    "every": 4,
+    "lr": 0.001,
+    "seed": 0,
+    "size": 64
+  },
+  "document": {
+    "grouped": [
+      0.775,
+      0.285
+    ],
+    "slice_random": [
+      0.772,
+      0.567
+    ]
+  },
+  "reconstruction": {
+    "grouped": {
+      "slice_accuracy": 0.7545454545454545,
+      "slices": 3520,
+      "subject_accuracy": 0.7307692307692307,
+      "subject_balanced_accuracy": 0.25,
+      "subjects": 52
+    },
+    "slice_random": {
+      "slice_accuracy": 0.7685974713319612,
+      "slices": 3401,
+      "subject_accuracy": 0.7665706051873199,
+      "subject_balanced_accuracy": 0.25,
+      "subjects": 347
+    }
+  }
+}

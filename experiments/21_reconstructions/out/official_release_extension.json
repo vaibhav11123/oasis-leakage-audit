@@ -1,0 +1,18 @@
+{
+  "document": {
+    "patient_grouped": 0.683,
+    "volume_random": 0.983
+  },
+  "instrument_note": "no cached checkpoint and no internet in the session",
+  "pretrained": false,
+  "reconstruction": {
+    "patient_grouped": {
+      "accuracy": 0.7307692307692307,
+      "subjects": 52
+    },
+    "volume_random": {
+      "accuracy": 0.7665706051873199,
+      "subjects": 347
+    }
+  }
+}

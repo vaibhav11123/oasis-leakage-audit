@@ -4,8 +4,8 @@
   "files": [
     {
       "name": "README.md",
-      "bytes": 4650,
-      "sha256": "fab0d204ec1745d81f1041058e80bd5ef11d0b82d08a61c756b55b607138cdc1"
+      "bytes": 5592,
+      "sha256": "f7d18b9464314a1668de17c3048bf30c85aad064e1cc9be34da89bfa4b77fe89"
     },
     {
       "name": "recon_age_signal.py",
@@ -36,6 +36,81 @@
       "name": "recon_neardup.py",
       "bytes": 1849,
       "sha256": "bc4a2118f4c442aa833945ceecafeb3959c9d23323a56630c16f1e71e2da0854"
+    },
+    {
+      "name": "notebook/nb_attribution_mass.py",
+      "bytes": 4742,
+      "sha256": "3512d9eda67b76f87de31001aa20dd5cc3848b29aede52a0f9899a0c8733f3b5"
+    },
+    {
+      "name": "notebook/nb_clinical_only_baseline.py",
+      "bytes": 5637,
+      "sha256": "2753c2915e89bf1d81b9c8cdba2d1013105c0d60ebf4aa30c4bc05b1527d0a04"
+    },
+    {
+      "name": "notebook/nb_cnn_slice_random.py",
+      "bytes": 10128,
+      "sha256": "f7bd6142a52702b15490e304ef111c8d3521a05bd720c5c8158ab1bb796d6e7c"
+    },
+    {
+      "name": "notebook/nb_five_recipes.py",
+      "bytes": 9431,
+      "sha256": "0138f3672534ea6da29793e4f09794f74f3fdba6afc4fc76b3fa008d994254e8"
+    },
+    {
+      "name": "notebook/nb_official_release_extension.py",
+      "bytes": 7191,
+      "sha256": "0df1f823438ff525096f5077e2f46cb74a4eeba8beb0827eecc35b13967cea1d"
+    },
+    {
+      "name": "notebook/nb_restricted_cohort.py",
+      "bytes": 6061,
+      "sha256": "3b9faab707b72ce179b152b2a3611174ac28c5b71c9e6f3cf3831d1ef83aa9c1"
+    },
+    {
+      "name": "notebook/nb_shortcut_probe.py",
+      "bytes": 5100,
+      "sha256": "96fe99a861832712a175c4e994573840ae8e699b72a64b0c203634c996478390"
+    },
+    {
+      "name": "notebook/notebook_common.py",
+      "bytes": 11693,
+      "sha256": "e8a00cd8748847ccd07a37053ecc072aff03f697a5ce075971044ca3d20423ff"
+    },
+    {
+      "name": "out/attribution_mass.json",
+      "bytes": 2084,
+      "sha256": "c660b66f5dcd60e4f377949d6d11bda09855822d579c6af1d81391bbb5d40c8e"
+    },
+    {
+      "name": "out/clinical_only_baseline.json",
+      "bytes": 287,
+      "sha256": "04081336e7bc12862c07d31608a048562fa26e270a8aecaa7b85481cba62ddf2"
+    },
+    {
+      "name": "out/cnn_slice_random.json",
+      "bytes": 676,
+      "sha256": "de9e3ecdc68f244d108d64d8323f1caab90cb9e334d3279890a82bacd8885853"
+    },
+    {
+      "name": "out/five_recipes.json",
+      "bytes": 3771,
+      "sha256": "9915aac46095256853d51dde46c036fe7296ab733619e2904adc28d0c050f7e1"
+    },
+    {
+      "name": "out/official_release_extension.json",
+      "bytes": 386,
+      "sha256": "afb7fdc1e69f4ea9c565809e32840d9076b843f6b9eb6e479326bc405f2bbeb5"
+    },
+    {
+      "name": "out/restricted_cohort.json",
+      "bytes": 705,
+      "sha256": "80ceed39082a56071768c385f60eab167aa79352dad86c18d79e94bbcecc6bbf"
+    },
+    {
+      "name": "out/shortcut_probe.json",
+      "bytes": 284,
+      "sha256": "8011e229daae34ddf3e6977539e81afe5b6d1b3c9c4adb9ab1a8bdc733e387b0"
     }
   ]
 }

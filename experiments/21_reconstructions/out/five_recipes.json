@@ -1,0 +1,147 @@
+{
+  "document": {
+    "accuracy": {
+      "grouped_pick": "MLP at 0.7867",
+      "image_random_pick": "1-NN at 1.0000",
+      "test": [
+        0.7628,
+        0.7821
+      ]
+    },
+    "balanced_accuracy": {
+      "difference": [
+        -0.1357,
+        -0.159,
+        -0.096
+      ],
+      "grouped_pick": "nearest centroid at 0.4013",
+      "image_random_pick": "1-NN",
+      "test": [
+        0.2711,
+        0.4068
+      ]
+    }
+  },
+  "draws": [
+    {
+      "draw": 1,
+      "margin": 0.005053695514845247,
+      "metric": "accuracy",
+      "scheme": "image-random",
+      "test_accuracy": 0.7426985981308412,
+      "test_balanced": 0.38442344961240305,
+      "val": 0.9993682880606444,
+      "winner": "1-NN"
+    },
+    {
+      "draw": 1,
+      "margin": 0.00856374116561287,
+      "metric": "balanced_accuracy",
+      "scheme": "image-random",
+      "test_accuracy": 0.7426985981308412,
+      "test_balanced": 0.38442344961240305,
+      "val": 0.9975247524752475,
+      "winner": "1-NN"
+    },
+    {
+      "draw": 1,
+      "margin": 0.05653266331658291,
+      "metric": "accuracy",
+      "scheme": "grouped",
+      "test_accuracy": 0.8037383177570093,
+      "test_balanced": 0.3333333333333333,
+      "val": 0.7795226130653267,
+      "winner": "softmax l2=1.0"
+    },
+    {
+      "draw": 1,
+      "margin": 0.012109375000000033,
+      "metric": "balanced_accuracy",
+      "scheme": "grouped",
+      "test_accuracy": 0.7426985981308412,
+      "test_balanced": 0.38442344961240305,
+      "val": 0.3419669858870968,
+      "winner": "1-NN"
+    },
+    {
+      "draw": 2,
+      "margin": 0.005725190839694694,
+      "metric": "accuracy",
+      "scheme": "image-random",
+      "test_accuracy": 0.7100574712643678,
+      "test_balanced": 0.38968854226760213,
+      "val": 0.9993638676844784,
+      "winner": "1-NN"
+    },
+    {
+      "draw": 2,
+      "margin": 0.03924836601307191,
+      "metric": "balanced_accuracy",
+      "scheme": "image-random",
+      "test_accuracy": 0.7100574712643678,
+      "test_balanced": 0.38968854226760213,
+      "val": 0.9997975708502025,
+      "winner": "1-NN"
+    },
+    {
+      "draw": 2,
+      "margin": 0.05235602094240832,
+      "metric": "accuracy",
+      "scheme": "grouped",
+      "test_accuracy": 0.7494252873563219,
+      "test_balanced": 0.3333333333333333,
+      "val": 0.7801047120418848,
+      "winner": "softmax l2=1.0"
+    },
+    {
+      "draw": 2,
+      "margin": 0.027774811877160854,
+      "metric": "balanced_accuracy",
+      "scheme": "grouped",
+      "test_accuracy": 0.7100574712643678,
+      "test_balanced": 0.38968854226760213,
+      "val": 0.3797526438885499,
+      "winner": "1-NN"
+    },
+    {
+      "draw": 3,
+      "margin": 0.003795066413662229,
+      "metric": "accuracy",
+      "scheme": "image-random",
+      "test_accuracy": 0.8053613053613053,
+      "test_balanced": 0.3591720779220779,
+      "val": 0.9968374446552815,
+      "winner": "1-NN"
+    },
+    {
+      "draw": 3,
+      "margin": 0.006953514505628089,
+      "metric": "balanced_accuracy",
+      "scheme": "image-random",
+      "test_accuracy": 0.8053613053613053,
+      "test_balanced": 0.3591720779220779,
+      "val": 0.9968650683452127,
+      "winner": "1-NN"
+    },
+    {
+      "draw": 3,
+      "margin": 0.015318627450980338,
+      "metric": "accuracy",
+      "scheme": "grouped",
+      "test_accuracy": 0.8732517482517482,
+      "test_balanced": 0.3376736111111111,
+      "val": 0.7205882352941176,
+      "winner": "softmax l2=1.0"
+    },
+    {
+      "draw": 3,
+      "margin": 0.011728804697554718,
+      "metric": "balanced_accuracy",
+      "scheme": "grouped",
+      "test_accuracy": 0.8216783216783217,
+      "test_balanced": 0.40530104087089386,
+      "val": 0.3374457046332046,
+      "winner": "MLP one hidden layer"
+    }
+  ]
+}
