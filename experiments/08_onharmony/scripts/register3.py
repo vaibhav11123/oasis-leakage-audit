@@ -28,9 +28,9 @@ def grid_mm(n, s):
 G_S, G_O = grid_mm(GN, SAMP), grid_mm(GO, OUTS)
 
 def load(key):
-    z = np.load(os.path.expanduser('~/onh/feat/' + key + '.npz'))
+    z = np.load((_root('onharmony')+'/feat/' + key + '.npz'))
     m = json.loads(str(z['meta']))
-    img = nib.load(os.path.expanduser('~/onh/img/' + m['path']))
+    img = nib.load((_root('onharmony')+'/img/' + m['path']))
     return img, m
 
 def pull(img, data, pts, grid):

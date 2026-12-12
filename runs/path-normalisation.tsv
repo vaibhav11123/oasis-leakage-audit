@@ -68,6 +68,7 @@ experiments/07_dallas/regenerate.sh	D="$HOME/dl"	1
 experiments/07_dallas/regenerate.sh	cp "$RUN/inputs/keys.tsv" "$D/keys.tsv"	1
 experiments/08_onharmony/scripts/extract.py	os.path.expanduser('~/onh/...')	2
 experiments/08_onharmony/scripts/register3.py	os.path.expanduser('~/onh/...')	2
+experiments/08_onharmony/scripts/register3.py	os.path.expanduser('~/onh/ (concatenated)	2
 experiments/08_onharmony/scripts/analysis.py	os.path.expanduser('~/onh/...')	4
 experiments/08_onharmony/scripts/sens.py	os.path.expanduser('~/onh/...')	5
 experiments/08_onharmony/scripts/montage2.py	'/downloads/reg2_check.png'	1

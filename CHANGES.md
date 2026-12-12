@@ -88,7 +88,7 @@ of this table is `runs/path-normalisation.tsv`.
 | `experiments/08_onharmony/scripts/analysis.py` | `os.path.expanduser('~/onh/...')` x4 |
 | `experiments/08_onharmony/scripts/extract.py` | `os.path.expanduser('~/onh/...')` x2 |
 | `experiments/08_onharmony/scripts/montage2.py` | `'/downloads/reg2_check.png'` x1 |
-| `experiments/08_onharmony/scripts/register3.py` | `os.path.expanduser('~/onh/...')` x2 |
+| `experiments/08_onharmony/scripts/register3.py` | `os.path.expanduser('~/onh/...')` x2; `os.path.expanduser('~/onh/ (concatenated)` x2 |
 | `experiments/08_onharmony/scripts/sens.py` | `os.path.expanduser('~/onh/...')` x5 |
 | `experiments/09_exposure_control/analyze.py` | `'/downloads/work` x2 |
 | `experiments/09_exposure_control/build_folds.py` | `'/downloads/work` x3 |
