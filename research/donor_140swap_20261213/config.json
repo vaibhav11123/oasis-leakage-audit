@@ -1,0 +1,44 @@
+{
+  "probe": "donor_140swap_20261213",
+  "spec_status": "reconstructed-after-run",
+  "spec_written": "2026-12-13",
+  "run_date": "2026-12-13",
+  "spec_note": "The design is not this probe's invention and the targets are not its choices: the panel, the five arms, the seeds and the readouts are experiments/03_wrong_label_adoption/exp2.py and panel_definition.md, and the four values it tests are the published values already in claims/claim_table.csv rows N26, N37, N38 and N39. What makes the spec reconstructed-after-run is only that the file itself was written after exp2.py had been re-run and after the recomputed values were visible, because this probe exists to check published numbers that already existed. It cannot claim that its four targets were registered against a not-yet-run experiment; they were published before this run and are quoted here unchanged.",
+  "inputs": {
+    "data_root": "OASIS_AUDIT_DATA_ROOT",
+    "dataset": "Hugging Face mirror ProbioticFarmer/oasis-1-lab-processed, public and ungated; the same 796 raw MPRAGE volumes and sessions.parquet the Table 2 re-run read",
+    "features": "16x32x32 float16 arrays built by experiments/03_wrong_label_adoption/feat.py from those volumes",
+    "hashes": {
+      "sessions_parquet_sha256": "968d85744a634a2f3e77fa7d37a83469800a65a3980e33c71000179866d944ff",
+      "volumes_sha256_of_sorted_list": "86c8406e5c130a19b13e221da545312a4a34864ac8b1d23bd383b7ba0cfcf5f5",
+      "features_sha256_of_sorted_list": "5ce7e6f34d9539514eba8cd99da0c7b268d1111404204bd06a0455557ae02bd3",
+      "feature_arrays": 796
+    }
+  },
+  "params": {
+    "readouts": ["1nn", "5nn", "centroid", "logistic", "mlp"],
+    "arms": ["correct", "swap65", "swap140", "unrelated", "donor"],
+    "arm_definitions": "correct = recorded labels; swap65 = both training acquisitions of the 65 targeted relabelled; swap140 = both training acquisitions of all 140 evaluation subjects relabelled; unrelated = both training acquisitions of the 65 unpaired CDR 0 controls relabelled; donor = each targeted subject's training images replaced by a matched unpaired CDR 0 subject's, carrying the subject's own label",
+    "panel": "205 documented OASIS-1 subjects at CDR 0 or 0.5 with at least three raw MPRAGE repeats: 70 disjoint same-sex nearest-age pairs (140 evaluation subjects) plus 65 unpaired CDR 0 controls",
+    "targeted_seed": 7,
+    "targeted_draw": "numpy.random.default_rng(7).choice(pset, 65, replace=False)",
+    "targeted_composition": "32 CDR 0.5 and 33 CDR 0",
+    "train_acquisitions": "mpr-1 and mpr-2",
+    "evaluation_acquisition": "the last raw repeat, never trained on",
+    "readout_fit_seeds": [0, 1, 2],
+    "mlp": "64 components, 400 Adam epochs, learning rate 1e-2, L2 1e-3",
+    "logistic": "L-BFGS-B on the class-balanced-free cross-entropy, L2 1e-3",
+    "bootstrap_draws": 2000,
+    "bootstrap_seed": 11,
+    "balanced_accuracy": "(recall class 0 + recall class 1) / 2 on the 140 held-out evaluation scans, predicted class from p > 0.5",
+    "movement_toward_donor_140": "mean over all 140 evaluation subjects of correct-arm score minus donor-arm score, as row N26's note defines it",
+    "movement_vs_unrelated_control_65": "mean over the 65 targeted subjects of sign_i * (donor score - unrelated-swap score), sign_i = +1 for CDR 0 and -1 for CDR 0.5; equal to the donor movement minus the control on the same 65",
+    "person_specific_65": "mean over the 65 targeted subjects of sign_i * (arm score - correct score)",
+    "control_adjusted_65": "person_specific_65 minus the same expression under the unrelated-swap arm on the same 65 subjects, which is definitions.md's control",
+    "sign_convention": "sign_i = +1 for CDR 0, -1 for CDR 0.5"
+  },
+  "outputs": [
+    "outputs/results.json"
+  ],
+  "delivered_sha256": {}
+}
