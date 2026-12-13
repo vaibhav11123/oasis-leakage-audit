@@ -1,0 +1,17 @@
+{
+ "recomputed": true,
+ "why_recomputed": "the retained artefacts in the 12 December wronglabel tarballs carry per-subject scores and cumulative vote counts but no neighbour identities or ranks, so this is a recomputation with the tree's own code, not a re-reading of a saved contrast",
+ "n_targeted": 140,
+ "movement_mean": 0.4342857142857143,
+ "own_vote_share_of_movement": 0.9144736842105264,
+ "own_votes_mean": 1.9857142857142858,
+ "other_votes_mean": 0.18571428571428572,
+ "subjects_whose_own_rows_voted": 140,
+ "subjects_with_no_own_vote": 0,
+ "targeted_65": {
+  "movement_mean_65": 0.38769230769230767,
+  "own_vote_share_65": 1.0317460317460319,
+  "own_votes_mean_65": 2.0,
+  "other_votes_mean_65": -0.06153846153846154
+ }
+}
