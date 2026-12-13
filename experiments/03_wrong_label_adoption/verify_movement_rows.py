@@ -2,21 +2,24 @@
 """Check the wrong-label movement rows against the run's own results file.
 
 The rows that carry a movement contrast (T04, N33, N37, N38, N39) are marked
-`unverified` because the run package was thought not to be in the tree. It is:
+`unverified`. Part of what they carry is in the tree:
 `experiments/14_table2_and_identity/table2_oasis/wrong_label/out/results_final.json`
 holds, per readout and per arm, the person-specific movement (`d3m`), the control
 (`d42`) and the control-adjusted movement (`diff`), each with its interval.
 
-It ran on 2026-12-13 and the answer is that this file is not the source of those rows:
-21 of the 26 values it prints disagree with the claim rows by far more than rounding,
-and the two that agree are the MLP's control-adjusted movement (+0.935) and the 1-NN
-140-swap value (1.000). The file belongs to the Table 2 re-run in experiment 14, which
-is a different run from the delivered wrong-label run the rows describe. So the rows
-stay quoted, this file is evidence of a disagreement rather than of the numbers, and
-closing them needs the delivered run's own outputs, which are not in the tree.
+It prints 26 comparisons. The file holds 5 of them, the two-scan column of N38, and all
+5 agree with the claim rows to 0.0005: 1-NN 1.000, 5-NN 0.375, nearest centroid 0.441,
+logistic 0.448 and MLP 0.956. The other 21 it does not hold, and they print as
+unchecked rather than as disagreements: the 140-swap column of N38, T04, N33 and N39
+come from the delivered wrong-label run, whose outputs are not in the tree.
+
+An earlier version of this script bound the file's two keys to the wrong arms, which
+turned that clean comparison into 21 disagreements and put a false disagreement into
+docs/wrong-label.md and docs/evidence.md. The binding is what was wrong; the numbers
+never disagreed. See the fourth case in docs/ai-use.md.
 
 The script changes nothing and asserts nothing: it prints the comparison and exits
-non-zero when any value disagrees, which is what it does today.
+non-zero when a value it can read disagrees, which is what it does today.
 
     python3 experiments/03_wrong_label_adoption/verify_movement_rows.py --root .
 """

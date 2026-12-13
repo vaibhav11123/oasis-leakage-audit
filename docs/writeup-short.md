@@ -131,8 +131,16 @@ had already failed out of sample. Sigma is one stated parameter on a fixed grid 
 rather than a value fitted per arm, the choice that stops the smoothing from choosing itself, and it
 is not identified because the fit lands on the grid edge. With the tolerance fixed at 0.045 before it ran, on 81 pairs and 162 evaluation
 subjects, brain-interior transfer falls from 0.950 to 0.495 and full frame from 0.957 to 0.423,
-both upper bounds at or below the tolerance, so equivalence holds at a tolerance this panel can
-certify.
+and both transfer intervals clear zero: the transfer bar is met. The AUROC tolerance is not. The
+AUROC change is minus 0.0111 on the interior with an interval of minus 0.0550 to plus 0.0315 and
+minus 0.0095 on the full frame with minus 0.0636 to plus 0.0420, so the data are compatible with a
+loss of 0.055 and 0.064 against a 0.045 tolerance. A preservation claim needs the lower bound to
+exclude a loss larger than the tolerance, and here the lower bound is the wrong side of it.
+
+The blur grid says the same thing from the other side: at sigma 4 the AUROC cost on this panel is
+a real loss on both representations, both paired intervals excluding zero and both larger than at
+sigma 6. What holds across the grid is the transfer fall, not the AUROC cost; the reading that the
+cost is almost nothing is specific to the mildest point on it and does not survive one step down.
 
 ## 5. What I am unsure about
 
@@ -176,9 +184,9 @@ cohort, the intensity signature, the sigma fit, the threshold contamination and 
 construction record are all there, each with its row.
 
 Every number in this paper resolves to a row in that table, and every row carries where its
-value came from. The table's own census row puts the split as 67 path, 72 archive, 5 quoted, 67 unverified, 1 unsupported: 67 rows
+value came from. The table's own census row puts the split as 76 path, 72 archive, 5 quoted, 58 unverified, 1 unsupported: 76 rows
 name a file in the repository, 72 a run package that ships with the record, 5 a published source
-with its citation and locator, 67 a run nobody has re-run here and each carrying a sentence
+with its citation and locator, 58 a run nobody has re-run here and each carrying a sentence
 saying what is missing, and one, N24, names nothing at all. Two scripts guard the gap
 between text and table: one re-extracts the numeric tokens from the paper and fails if any has no
 row, the other fails if either document stops quoting that census row, so a stale census cannot

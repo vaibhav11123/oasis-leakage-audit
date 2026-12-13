@@ -42,15 +42,16 @@ artefacts are the arm's own code, its torch seed, and the manifest that says whi
 it used (C13). A reconstruction is not a reproduction, and the sweep's own README says so before
 it says anything else.
 
-## Two runs disagree, and both stay visible
+## Where the tree's re-runs differ, and both stay visible
 
 The tree holds outputs from experiment 14's re-runs, and they are not the delivered runs' numbers.
-For the wrong-label movement rows the disagreement is five places deep: control-adjusted movement
-at nearest centroid 0.342 here against 0.417 in the claim table, logistic 0.289 against 0.406,
-5-NN 0.203 against 0.391, the difference in differences at four of five readouts, and the 140-swap
-person-specific movement at the MLP 0.956 against 0.952.
-`experiments/03_wrong_label_adoption/verify_movement_rows.py` prints the comparison and exits
-non-zero.
+For the wrong-label movement rows the comparison is clean as far as it goes:
+`experiments/03_wrong_label_adoption/verify_movement_rows.py` prints 26 comparisons, the 5 the
+tree's file holds all agree to 0.0005 (the two-scan column of N38), and the other 21 print as
+unchecked because the delivered run's outputs are not here. An earlier version of that script
+bound the file's two keys to the wrong arms and reported 21 disagreements, which is where the
+"five places deep" story in this section came from; the binding was wrong and the numbers never
+disagreed.
 
 For the identity rows the quantities differ rather than the values: the tree's summary holds
 25-seed means (1-NN 0.732 observed and 0.516 withheld, nearest centroid 0.852 and 0.128, a
@@ -106,6 +107,6 @@ check loses its mark in the document rather than keeping a word it no longer ear
 | the provenance check and its forms | `scripts/check_provenance.py`, `docs/spec-provenance.md` |
 | the sweep's own table | `experiments/16_cnn_reconstruction_sweep/results/all_combinations.csv` |
 | the sweep's limits | `experiments/16_cnn_reconstruction_sweep/README.md`, C13 |
-| the wrong-label disagreement, reproducible | `experiments/03_wrong_label_adoption/verify_movement_rows.py` |
+| the wrong-label comparison, reproducible | `experiments/03_wrong_label_adoption/verify_movement_rows.py` |
 | the identity re-run's summary | `experiments/14_table2_and_identity/identity_oasis/out/identity_2afc_summary.json` |
 | the one result traced to a command | `experiments/01_four_cells/fig4_trace.py`, `docs/figures/fig4_trace.png` |
