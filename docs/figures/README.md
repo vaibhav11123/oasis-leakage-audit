@@ -25,11 +25,14 @@ are byte-identical; they are five copies of one module, not five modules.
 | `fig_shortcut_sheet`, `fig_shortcut_baselines` | `experiments/04_smoothing_tolerance/fig_shortcuts.py` | `claims/claim_table.csv` rows V05, V06, N23, N24 |
 | `fig_pos_curve`, `fig_pos_drift` | `experiments/16_cnn_reconstruction_sweep/code/fig_pos.py` | `results/position_curve.csv` |
 
-`fig_pos.py` and `fig_shortcuts.py` were each run here: `fig_shortcuts.py` reproduces the
-delivered `fig_shortcut_baselines.png` byte for byte and draws the sheet that the task-three
-page refers to, which had not been delivered. The rest were placed as delivered and checked
-against the table rather than regenerated, and each canvas states on its face which rows it
-drew from.
+`fig_pos.py` and `fig_shortcuts.py` were each run here. `fig_shortcuts.py` was rewritten in
+the shared figure language (`experiments/03_wrong_label_adoption/figstyle.py`) so the two
+shortcut canvases read with the same type scale, baseline step and absence devices as the rest
+of the repository: dashed amber for a declared-but-unrun intervention, a red cross where a
+reader would otherwise fill a space with an assumption. The delivered `fig_shortcut_baselines`
+numbers are unchanged (0.725 and 0.707, N23 and N24); the drawing is new, and both canvases now
+write PNG and PDF rather than SVG. The rest were placed as delivered and checked against the
+table rather than regenerated, and each canvas states on its face which rows it drew from.
 
 One path inside `fig2_sweep_accuracy`'s footer is the write-up agent's and not this tree's: it
 names `experiments/16_cnn_reconstruction_sweep/results/all_combinations.csv`, and in this repository
