@@ -61,30 +61,30 @@ def sheet(root, out):
             assert w in row["estimate"], (w, row["estimate"][:120])
     assert "0.02" in v9["estimate"] and "0.05" in v9["estimate"], v9["estimate"][:120]
 
-    fig, ax = canvas(92.0, 74.0)
+    fig, ax = canvas(92.0, 80.0)
 
-    ax.text(2, 69.2, "One of three interventions was run. The other two were declared.",
+    ax.text(2, 75.2, "One of three interventions was run. The other two were declared.",
             fontsize=SCALE["display"], fontweight="bold", color=INK, va="center")
-    ax.text(2, 65.2, "the page's own four-column sheet · sigma 6, 81 pairs, 162 evaluation "
+    ax.text(2, 71.2, "the page's own four-column sheet · sigma 6, 81 pairs, 162 evaluation "
             "subjects · every panel is a schematic, not a scan",
             fontsize=SCALE["body"], color=MUTED, va="center")
 
     x0, w, gap = 24.0, 15.0, 2.0
     for c, name in enumerate(COLS):
-        ax.text(x0 + c * (w + gap), 60.0, name, fontsize=SCALE["label"], color=INK,
+        ax.text(x0 + c * (w + gap), 66.0, name, fontsize=SCALE["label"], color=INK,
                 fontweight="bold", va="center")
 
     for i, name in enumerate(ROWS[:2]):
-        yc = 51.6 - i * 12.0
+        yc = 57.6 - i * 12.0
         ax.text(2, yc, name, fontsize=SCALE["title"], color=INK, va="center")
         absent_box(ax, x0, yc - 4.0, 4 * w + 3 * gap, 8.0,
                    "declared in the page's design, not run: no claim row, no script, "
                    "no output in the tree")
 
-    yc = 25.6
+    yc = 31.6
     ax.text(2, yc, ROWS[2], fontsize=SCALE["title"], color=INK, va="center")
 
-    ty, ts, cy = 18.6, 7.6, 23.9
+    ty, ts, cy = 24.6, 7.6, 29.9
     scan_tile(ax, x0 + w / 2, cy, ts)
     ax.text(x0 + w / 2, ty - 2.0, "one slice, schematic", fontsize=SCALE["label"],
             color=MUTED, ha="center", va="center")
@@ -114,20 +114,24 @@ def sheet(root, out):
         ax.text(xs, ty + 10.0 - j * 1.9, text, fontsize=SCALE["footer"], color=colour,
                 va="center")
 
-    rule(ax, 2, 90, 14.6)
+    rule(ax, 2, 90, 20.6)
     prose = [
-        "Read this sheet as a scope statement: the audit ran one of the three interventions "
-        "in its own design. Border edits and masks have no claim row",
+        "Read this sheet as a scope statement: the audit ran one of the three interventions in "
+        "its own design. Border edits and masks have no claim row",
         "and no run behind them, so no score change is shown for either.",
-        "The intensity row's tradeoff is the finding: heavy smoothing removes most of the "
-        "transfer and costs 0.0111 of unseen-person AUROC, against",
-        "pre-registered bars of 0.05 and 0.02.",
+        "Heavy smoothing removes most of the transfer: 0.950 to 0.495 on the brain interior. "
+        "Unseen-person AUROC changes by -0.0111, interval -0.0550 to +0.0315,",
+        "so the data admit a loss of up to 0.055. Preservation needs a tolerance that wide and "
+        "none in the tree is: the question is open, not answered.",
+        "The brain mask is an average of repeat acquisitions from one session, so the held-out "
+        "scan may have entered it: the interior effect size is provisional",
+        "until that trace lands.",
     ]
     for j, text in enumerate(prose):
-        ax.text(2, 12.6 - j * 1.9, text, fontsize=SCALE["footer"], color=INK, va="center")
+        ax.text(2, 18.6 - j * 1.9, text, fontsize=SCALE["footer"], color=INK, va="center")
 
-    footer(ax, 2, 4.0, "claim_table.csv V05, V06, V09")
-    footer(ax, 90, 4.0, "claims/claim_table.csv · rows V05, V06, V09", ha="right")
+    footer(ax, 2, 6.4, "claim_table.csv V05, V06, V09")
+    footer(ax, 90, 6.4, "claims/claim_table.csv · rows V05, V06, V09", ha="right")
     return save(fig, out, "fig_shortcut_sheet")
 
 

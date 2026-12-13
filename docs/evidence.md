@@ -66,8 +66,10 @@ what they produced. A page or figure that reads either must say which run it is 
 The split audit verifies: the four cells, the McNemar counts, the inflations, the position
 curve and its intervals. The wrong-label experiment's robust claim is adoption, 1.000 against
 0.000 at 1-NN, which is definitional in the design and which both runs agree on; its magnitudes
-are quoted. The task 3 sheet has one measured intervention, the intensity control, and two rows
-that are honestly empty.
+are quoted. The task 3 sheet has one measured intervention, the intensity control, and two rows drawn
+as declared and not run. The transfer fall it measures is robust; its AUROC cost is an observed
+0.011 whose interval admits a loss of 0.055, so preservation is open, and the interior number
+stays provisional until the mask's own provenance is traced.
 
 ## Evidence
 

@@ -59,17 +59,36 @@ control. One of the three was run.
 | brain mask | declared, never run | no claim row, no script, no output |
 
 The intensity row is the one with numbers. On the brain interior, wrong-label transfer falls
-from 0.950 to 0.495 while unseen-person AUROC falls from 0.758 to 0.747, 0.011; on the full
-frame the same blur takes transfer from 0.957 to 0.423 and AUROC down 0.0095 (V05, V06). The
-tradeoff is the point: heavy smoothing removes most of the transfer and costs almost nothing in
-unseen-person performance, and the pre-registered bars for that judgement were fixed before the
-run at plus or minus 0.02 AUROC and plus or minus 0.05 transfer (V09).
+from 0.950 to 0.495; on the full frame the same blur takes it from 0.957 to 0.423 (V05, V06).
+Unseen-person AUROC moves from 0.758 to 0.747, a change of minus 0.0111 with a paired interval of
+minus 0.0550 to plus 0.0315, and from 0.759 to 0.749, minus 0.0095 with an interval of minus
+0.0636 to plus 0.0420.
+
+That interval decides how much the small change is worth. The point estimate is 0.011; the
+interval says the data are compatible with a loss of up to 0.055 on the interior and 0.064 on the
+full frame. Calling the AUROC preserved therefore needs a tolerance fixed in advance and at least
+that wide, and the tree holds two, neither of which reaches it: the pre-registered band is plus or
+minus 0.02 AUROC (V09), which belongs to the Route A panel rather than to this one and is narrower
+than either interval, and the widened-panel run's own note refers to a 0.045 tolerance (V05),
+which still sits inside the interior interval's lower bound. On the tolerances that exist here,
+whether unseen-person AUROC survives the blur is open rather than answered. What the row does
+support is the transfer fall, whose intervals clear zero by a wide margin: minus 0.534 to minus
+0.386 on the interior, minus 0.607 to minus 0.467 on the full frame.
+
+One provenance limit sits under the interior number. The OASIS-1 brain mask is an average of
+repeat acquisitions from a single session, so the held-out repeat may itself have contributed to
+the mask that defines the interior, in which case the interior result is not free of the held-out
+scan. The trace of the exact mask input is in progress and not reported here. Until it lands the
+interior effect size above is provisional; if it shows the held-out acquisition in the average,
+the number is rerun or withdrawn. This mask is not the sheet's mask row: that row is masking the
+input as an intervention, which was declared and never run. The two share a word and nothing
+else, and the concern above is about the interior measurement, not about the unrun row.
 
 Two rows of the research map describe a masking comparison, 0.138 inflation without a mask
 against 0.133 with one (M08), and head geometry at 0.35 to 0.42 balanced accuracy against 0.25
 chance (M07). Nothing in this tree produces either number: M08 in particular describes a mask
 run that the Task 3 page records as declared and not run. The two disagree, the row stays
-unverified, and the page draws the mask row empty rather than filling it from the map.
+unverified, and the page draws the mask row as declared-not-run rather than filling it from the map.
 
 The baselines belong with the controls, because a rule that never sees an image is the honest
 floor for a shortcut claim. On a matched cohort of 140 people split in half, the similarity

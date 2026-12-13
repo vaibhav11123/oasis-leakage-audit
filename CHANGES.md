@@ -1979,6 +1979,32 @@ mild, 5,002 mild and 488 moderate images over 266, 58, 21 and 2 subjects.
 The provenance form is unchanged, `unverified:`, because what the row is a count of, the dump,
 still is not held here. What changed is that the count itself is now measured rather than quoted.
 
+## 63. The task 3 row's two limits: where the mask comes from, and what the AUROC interval supports
+
+Two corrections to the task 3 pages, both of which make the claim smaller.
+
+The mask. The OASIS-1 brain mask is an average of repeat acquisitions from a single session, so
+the held-out repeat may have contributed to the mask that defines the brain interior. If it did,
+the interior result is not free of the held-out scan. `docs/image-analysis.md`,
+`docs/pages/task3-shortcuts.md`, the shortcut sheet's own prose and the README's task 3 paragraph
+now say so and call the interior effect size provisional pending a trace of the exact mask input.
+If the trace is clean the hedge comes out with the evidence; if the held-out acquisition is in the
+average, the number is rerun or withdrawn.
+
+The AUROC framing. The pages said unseen-person AUROC was preserved because it moved 0.011. A
+point estimate does not support that. The paired interval is minus 0.0550 to plus 0.0315 on the
+interior and minus 0.0636 to plus 0.0420 on the full frame, so the data are compatible with a loss
+of up to 0.055 and 0.064. Preservation needs a tolerance fixed in advance and at least that wide.
+The tree holds two and neither reaches it: plus or minus 0.02 AUROC in the pre-registration (V09),
+on the Route A panel rather than this one, and the 0.045 the widened-panel note refers to (V05),
+which still sits inside the interior interval's lower bound. The pages now report the change, the
+interval, and that the question is open. The transfer fall, whose intervals clear zero by a wide
+margin, is unaffected.
+
+The delivered write-up PDFs are not edited. Both corrections live in the pages above and in this
+file, so on these two sentences the shipped document claims more than the repository now does, and
+the repository is the one to follow.
+
 ## Results-to-code check
 
 `scripts/check_results_to_code.py` checks the six-column `RESULTS_TO_CODE.md`
