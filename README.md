@@ -91,7 +91,10 @@ people is not measured anywhere here. How it was measured:
 
 At four neighbours the vote ties for 26 of the 65 targeted people; the fifth breaks every tie,
 10 to the wrong label and 16 to the recorded one, while the 39 majorities already there do not
-move. How it was measured: [the vote, one neighbour at a time](docs/interactive/vote_trace.html) ·
+move. How it was measured: [the vote, one neighbour at a time](docs/interactive/vote_trace.html), and
+because GitHub serves that file as source rather than as a page, its two anchor states are also
+committed as images: [one neighbour, 1.000](docs/interactive/vote_trace_k1.png) and
+[five, 0.754](docs/interactive/vote_trace_k5.png) ·
 Trace the result: [claim rows N15-N19](claims/claim_table.csv)
 
 ## 3 · What else did the images reveal?
