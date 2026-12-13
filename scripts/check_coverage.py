@@ -48,12 +48,15 @@ CITE = re.compile(r'''
     | \b\d+\s*\(\d+\)\s*:\s*\d+(?:\s*[-\u2013]\s*\d+)?(?:\s*,\s*\d{4})?   # vol(issue):pages[-end][, year]
     | \b\d{1,3}:\d{3,}(?:\s*[-\u2013]\s*\d+)?(?:\s*,\s*\d{4})?             # vol:pages[-end][, year]
     | \bds\d{6}\b                                  # OpenNeuro accession, ds + six digits
+    | https?://[^\s)\]]+                          # a URL: an address, not a claim
 ''', re.I | re.X)
 
 # Identifiers and dates carry digits that are not claims about the data: a path
 # segment, a commit hash, an ISO or written-out date, a pre-registration entry id,
 # and a grid size written as 24-cubed. Blanking them is what keeps the check from
-# asking for a claim row behind a filename.
+# asking for a claim row behind a filename. A URL belongs to the same class: the
+# submission's lead prints the repository address pinned to a commit, and the account
+# name in it is an address, not a number this document asserts.
 IDENT = re.compile(r'''
       \b[0-7][0-9A-HJKMNP-TV-Z]{25}\b                            # ULID revision id
     | \b\d{4}-\d{2}-\d{2}\b                                       # ISO date
