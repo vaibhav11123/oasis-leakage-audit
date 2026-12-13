@@ -116,6 +116,19 @@ untouched cells matching too. It reports one movement row, the MLP's, at +0.954 
 +0.935 here, 0.019 higher with intervals that overlap. The other three movements have no
 counterpart there, so they stand on the earlier run alone.
 
+Where that movement comes from. For 5-NN it decomposes exactly into votes, since a subject's
+movement is the net change in flipped-class votes among its five nearest training rows divided by
+five. Recomputed with the tree's own code, because the retained artefacts carry no neighbour
+identities, the 65 targeted subjects move 0.3877 and their own rows supply 2.0000 of the five
+votes against -0.0615 from the rest of the gallery: two of the five neighbours are the person's
+own corrupted rows and the gallery contributes nothing. Over all 140 evaluation subjects the
+movement is 0.4343, own rows 1.9857 and gallery 0.1857, an own share of 91.4 per cent, and every
+subject holds at least one own row among its five. The recomputation gives 0.3877 against the
+recorded own-recorded term of 0.375 and own-unrelated term of 0.391, sitting between the two and
+nearer the second, so it cannot settle which recorded term is which contrast; the vote
+decomposition does not depend on that, because the votes that change are the person's own
+whichever reading is the person-specific one.
+
 Prior art. The audit reconciles fifteen published results against their primary sources: seven
 survive as estimates of subject-level performance, six do not, and two cannot be audited because
 their papers do not state the split. The papers this document quotes are listed under Sources;

@@ -1873,7 +1873,7 @@ this page: edit the CSV and run `make claims`.
 - **outcome**: where the 5-NN vote change comes from, the person's own training rows or the rest of the gallery
 - **cohort**: 140 evaluation subjects, 70 disjoint pairs; the 65 targeted drawn at seed 7
 - **denominator**: five neighbours per targeted subject
-- **estimate**: all 140 subjects: movement 0.4343, own rows 1.9857 votes, gallery 0.1857; the 65 targeted: movement 0.3877, own rows 2.0000, gallery -0.0615
+- **estimate**: all 140 subjects: movement 0.4343, own rows 1.9857 votes, gallery 0.1857, own share of the movement 0.9145 or 91.4 per cent, every subject holds at least one own row among its five; the 65 targeted: movement 0.3877, own rows 2.0000, gallery -0.0615; the recomputation sits between the recorded own-recorded term 0.375 and own-unrelated term 0.391, which are 0.016 apart
 - **note**: Recomputed, not retained: the 12 December wronglabel tarballs carry per-subject scores and cumulative vote counts but no neighbour identities or ranks, so the neighbour lists are recomputed with the tree's own code on the public mirror as donor_140swap does. On the 65 targeted the whole movement is the person's own rows and the gallery contributes nothing, -0.0615. The published third term 0.391 is the same movement with the equal-count unrelated swap as its control, and the two agree to three decimals.
 - **source**: vote_decomposition_20261213, regenerated
 - **checkable here**: yes
