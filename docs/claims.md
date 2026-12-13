@@ -1,6 +1,6 @@
 # Claim table, one row per anchor
 
-Generated from `claims/claim_table.csv` by `scripts/render_claims.py`; 234 rows.
+Generated from `claims/claim_table.csv` by `scripts/render_claims.py`; 237 rows.
 Every row is a heading, so `#l01` and `#v05` are stable links to that row. Do not edit
 this page: edit the CSV and run `make claims`.
 
@@ -1521,7 +1521,7 @@ this page: edit the CSV and run `make claims`.
 - **outcome**: provenance split of the table's rows
 - **cohort**: the claim table itself, all of it
 - **denominator**: 212 rows
-- **estimate**: 126 path, 72 archive, 5 quoted, 30 no artefact in repo, 1 unsupported
+- **estimate**: 126 path, 72 archive, 5 quoted, 33 no artefact in repo, 1 unsupported
 - **note**: The census the paper's production note quotes, counted with this row included, so a reader who counts the table finds these numbers and not one fewer. The field is machine-checked by scripts/check_provenance.py, and the counts by scripts/check_census.py, so a row that points nowhere stops the build and a census that drifts from its own table stops it too. History, each move dated: 183 rows on 2026-12-13 when N19 was re-provenanced to the delivered archive and N43 and N44 were added from it; 193 rows when the border and shell rows N45 to N54 were added from a reported run with no folder in the tree; 212 rows when the task 2 anatomy rows were merged in. The closure of 2026-12-13 then moved 27 rows off unverified and left every number in the table untouched. The AFIDs anatomy delivery was migrated into research/anatomy_afids_20261213 and seven of its eighteen rows now name the file that carries each number. The border, mask and widened-panel delivery was migrated into research/border_auroc_20261213 and nine more rows name it, six border readouts, the ring composition, and V05 and V06, which reproduce to every digit. N16, N17 and N18 now name the gate sweep's results, which carry their adoption and pull values exactly. Five rows that quote a publication are counted as quoted, each with its citation and locator. N51 and N52 were reconciled from the run's own arm means, which give the rows' numbers and show the delivery's summary d-values to be the transcription, and P37's sentence was corrected against the placement file that contradicted it. The 55 rows still unverified each carry a sentence saying what is missing and whether an artefact could exist at all. P27 then closed from the public AFIDs-OASIS release, committed with a sha256 manifest, which reproduces its 26.4 and 1.4 exactly over all 30 subjects and shows its old denominator of 27 to have been the export subset. N01 then closed from the starter notebook itself, pulled from the email that delivered it and quoted at its one split function, which returns 70.00 / 15.00 / 15.00 at its own seed. So of the 212 rows, 81 name a path in the repository, 72 a run package listed in provenance/archives.txt, 5 a published source, 53 a run no one has re-run here and 1 nothing at all; that last one is N24.
 - **source**: count over this table, summary
 - **checkable here**: no
@@ -1952,6 +1952,42 @@ this page: edit the CSV and run `make claims`.
 - **checkable here**: yes
 - **provenance**: path:research/pooled_oof_20261213/outputs/kaggle_version1_results.json
 - **paper**: section 2
+
+### N78
+
+- **outcome**: the usable composition of the ds008792 release, and why 49 pairs are dropped
+- **cohort**: OpenNeuro ds008792, 126 paired participants, 77 usable
+- **denominator**: 77 usable participants
+- **estimate**: 126 paired participants pulled; 77 usable after dropping 49 whose Olomouc sessions run a different sequence, transverse with a 1.17 s inversion time and 0.9 mm slices against sagittal at 0.90 s and 1.0 mm; the sequence of each session named from the 252 DICOM sidecars rather than inferred
+- **note**: A public four-scanner test-retest release that carries one scanner on a different sequence: the same provenance point the document makes elsewhere, in a second release. Numbers reported by the ds008792 run; no artefact in this tree.
+- **source**: ds008792_pairs_2026-12-13, external
+- **checkable here**: yes
+- **provenance**: no artefact in repo: the ds008792 paired-participant run of 2026-12-13; its outputs are not in this tree, so the row exists only in the delivery record [no artefact can exist: the run's own outputs were never delivered]
+- **paper**: section 4
+
+### N79
+
+- **outcome**: the same-model different-unit identity margin within the 77 usable pairs
+- **cohort**: OpenNeuro ds008792, 126 paired participants, 77 usable
+- **denominator**: 77 usable participants
+- **estimate**: margin +0.115 with a 95 per cent interval of +0.040 to +0.187; rank-1 in both directions 56.1 per cent on 41 people
+- **note**: A squared distance on its own scale, not comparable with the ON-Harmony similarity margin, which is bounded. No combined figure is quoted.
+- **source**: ds008792_pairs_2026-12-13, external
+- **checkable here**: yes
+- **provenance**: no artefact in repo: the ds008792 paired-participant run of 2026-12-13; its outputs are not in this tree, so the row exists only in the delivery record [no artefact can exist: the run's own outputs were never delivered]
+- **paper**: section 4
+
+### N80
+
+- **outcome**: the cross-vendor margin, the pooled margin, and the pre-registered neighbourhood
+- **cohort**: OpenNeuro ds008792, 126 paired participants, 77 usable
+- **denominator**: 77 usable participants
+- **estimate**: Prisma against Cima.X -0.020 with an interval of -0.096 to +0.056 on 36 participants, which straddles zero; pooled across the 77 the margin is +0.052; K = 50 is the primary analysis by pre-registration and 20 and 100 are sensitivity only
+- **note**: The cross-vendor comparison does not resolve a direction at this sample size, and the pooled figure is reported as a pooled figure rather than as a third test.
+- **source**: ds008792_pairs_2026-12-13, external
+- **checkable here**: yes
+- **provenance**: no artefact in repo: the ds008792 paired-participant run of 2026-12-13; its outputs are not in this tree, so the row exists only in the delivery record [no artefact can exist: the run's own outputs were never delivered]
+- **paper**: section 4
 
 ### I01
 

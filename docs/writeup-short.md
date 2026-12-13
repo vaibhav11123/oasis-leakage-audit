@@ -236,7 +236,17 @@ established and size is not: the rank-1 drop is 0.189 [0.011, 0.352] and the sim
 +12.84 [5.64, 19.81], leave-one-person-out +11.10 to +15.41 and never crossing zero. The two are
 the same contrast on two scales rather than two tests, since with one reference per person a
 positive margin is exactly a rank-1 hit; what the margin buys is resolution the rate cannot have,
-because five queries per person move a rate in steps of 0.2. The loss is concentrated rather than
+because five queries per person move a rate in steps of 0.2.
+
+A second release adds a second provenance trap. OpenNeuro ds008792 (Warrington et al., CC0) gives
+126 paired participants, 77 usable after 49 are dropped because their Olomouc sessions run a
+different sequence, transverse at a 1.17 s inversion time and 0.9 mm slices against sagittal at
+0.90 s and 1.0 mm, read from the 252 DICOM sidecars rather than inferred. Within the 77 the
+same-model different-unit margin is +0.115 [+0.040, +0.187], rank-1 in both directions 56.1 per
+cent on 41 people; Prisma against Cima.X is -0.020 [-0.096, +0.056] on 36, which straddles zero;
+pooled +0.052 on 77; K = 50 primary by pre-registration, 20 and 100 sensitivity only. That margin
+is a squared distance on its own scale and is not comparable with the ON-Harmony margin, which is
+bounded; each is quoted on its own scale and no figure combines them. The loss is concentrated rather than
 diffuse: six of the nine people have no same-scanner failure at all, and three of them carry
 twelve of the fourteen misses. The GE arms sit at n=10 and are where the match nearly
 fails, AUC 0.556 to 0.844. And the cross-scanner figure is conditional on a PCA fitted on the
@@ -280,7 +290,7 @@ signature. The deadline is 20 December, with no time of day and no timezone.
 Every number in this paper resolves to a row of `claims/claim_table.csv`, and every row carries a
 provenance field naming where its artefact lives.
 
-The table's own census row puts the split as 126 path, 72 archive, 5 quoted, 30 no artefact in repo, 1 unsupported: the path rows
+The table's own census row puts the split as 126 path, 72 archive, 5 quoted, 33 no artefact in repo, 1 unsupported: the path rows
 name a file in the repository, 72 a run package that ships with the record, 5 a published source
 with its citation and locator, 29 a number that exists and was run where this repository does not
 hold what a reviewer would need to regenerate it, the script with the exact settings or the input
@@ -299,7 +309,7 @@ feature dump the gallery and identity reconstructions read, which is not shipped
 with nothing to recompute from, one is partly reproduced, and two, P22 and P24, had a rerun attempted that did not reproduce, counted here and not
 in the ten because their attempt's artefact does not carry the row's number; plus the one
 unsupported row, N24, plus the seven rows whose named file does not carry their number, which are
-listed with their reason in `claims/declared_limits.csv`. Twenty-four plus thirty-seven is sixty-one,
+listed with their reason in `claims/declared_limits.csv`. Twenty-four plus forty-one is sixty-five,
 and every row not named in those two lists
 is one the campaign did not touch.
 
