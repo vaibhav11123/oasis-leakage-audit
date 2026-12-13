@@ -2162,3 +2162,9 @@ file is `experiments/20_crossover_mechanism/crossover_unpinned_kaggle.jsonl`. Th
 though no pinned crossover run had landed. One has: `crossover_pinned_v2.jsonl` in that directory,
 identical to the unpinned file except the three MLP rows, and the page now names it as the file to
 quote while saying the canvas still draws the unpinned rows.
+
+The claim table's provenance census moved when N20 was closed by citation on 2026-12-13: it is now
+56 path, 69 archive, 55 unverified and 1 unsupported, where row N42 and both write-ups said 55, 69,
+56 and 1. N42's estimate is updated, and the long and short documents now quote it. scripts/check_census.py
+enforces that the two documents quote the row, so the three had to move together; it did not catch
+the stale census before the row changed, because the row was the source of truth and it had not.
