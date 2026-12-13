@@ -406,7 +406,7 @@ stored as `experiments/03_wrong_label_adoption/assets/brain_tile.json` with its 
 licence and derivation. It is a lateral brain icon, not a mid-sagittal section: the CC0
 mid-sagittal source would not reduce to a usable single contour, and the icon reads as an
 image of a person at the sizes the figures use. Data: not included here, and not ours to
-licence. [CREDITS.md](CREDITS.md) gives the citation, the identifier and the terms for every
+licence. [CREDITS.md](CREDITS.md) gives the citation and the identifier for every
 dataset, tool and paper this repository uses; this paragraph is the short version of it.
 
 If you use OASIS-1, cite Marcus et al. 2007, *Journal of Cognitive Neuroscience*
