@@ -1,0 +1,25 @@
+{
+ "zip_sha256": "441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1c3ecec5c9b3d0",
+ "n_slices_total": 86437,
+ "n_slices_gallery": 21167,
+ "n_subjects": 347,
+ "n_series": 347,
+ "row1_same_series_self_excluded": {
+  "hits": 21163,
+  "of": 21167,
+  "misses": 4,
+  "ties": 4
+ },
+ "row2_self_and_immediate_neighbours_excluded": {
+  "hits": 21159,
+  "of": 21167,
+  "misses": 8,
+  "ties": 4
+ },
+ "targets": {
+  "row1": 21165,
+  "row2": 21154,
+  "row3": 20878,
+  "denominator": 21167
+ }
+}
