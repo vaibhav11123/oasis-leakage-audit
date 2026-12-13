@@ -91,11 +91,18 @@ def main() -> int:
     ax.text(3.2, 50.4,
             "At four neighbours, 26 of the 65 votes end in a tie.",
             fontsize=12.8, fontweight="bold", color=INK, va="center")
-    ax.text(3.2, 47.2,
-            "The fifth neighbour breaks every one of them: 10 fall to the wrong label and 16 "
-            "to the recorded one. The 39 majorities already there do not move.",
+    ax.text(3.2, 47.4,
+            "65-swap arm. The fifth neighbour breaks every one of them: 10 fall to the wrong "
+            "label, 16 to the recorded one.",
             fontsize=8.4, color=MUTED, va="center")
-    ax.plot([3.2, 88.8], [44.4, 44.4], color=RULE, linewidth=1.0)
+    ax.text(3.2, 45.4,
+            "The 39 majorities already there do not move.",
+            fontsize=8.4, color=MUTED, va="center")
+    ax.text(3.2, 43.4,
+            "This is a vote count, not adoption: adoption is the per-subject label decision, "
+            "1.000 at 1-NN on the 65 targeted subjects.",
+            fontsize=8.4, color=MUTED, va="center")
+    ax.plot([3.2, 88.8], [41.4, 41.4], color=RULE, linewidth=1.0)
 
     groups = [
         (37.0, v["at_four_wrong"], True,
