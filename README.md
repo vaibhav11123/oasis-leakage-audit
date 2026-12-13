@@ -13,9 +13,10 @@ Everything below is measured on that export or says plainly that it is not.
 
 Under a slice-random split the same people appear on both sides of the fold; grouped, none do.
 The score follows: the linear model's accuracy falls 10.4 points when people are grouped, its
-balanced accuracy 32.9.
+balanced accuracy 32.9. How far that answer can be verified: [trace this
+result](#how-far-that-answer-can-be-verified).
 How it was measured: [the split and the scoring units](docs/check-split.md) · Trace the result:
-[claim rows L01-L11](claims/claim_table.csv)
+[claim rows L01-L11](docs/claims.md#l01)
 
 ## 1 · What changes when you split by person?
 
@@ -47,6 +48,14 @@ decision rule. The walkthrough draws both chains at the lines that hold them.
 The fits that fed them are not in this tree, and `docs/models.md` says exactly where the record
 stops.
 
+### How far that answer can be verified
+
+One number, all the way back: from the plotted point to the claim row, the metric output, the
+predictions and their hash, the configuration, the input manifest, and the command that re-runs
+it. The earlier CNN's pair is drawn beside it, stopping where the delivered material stops.
+
+![One result traced back to its run](docs/figures/fig_evidence_trace.png)
+
 ## 2 · Can a wrong training label follow the person?
 
 205 subjects at CDR 0 or 0.5, with at least three raw MPRAGE repeats, give 70 disjoint
@@ -64,7 +73,7 @@ an unrelated person does not move it: adoption of the partner's label is 1.000 b
 0.985 by the MLP on the targeted subjects, against 0.000 and 0.040 on the unrelated swap, with
 logistic 0.800, 5-NN 0.754 and nearest centroid 0.738 in between. How it was measured:
 [the arms and their controls](docs/pages/mechanism.md) · Trace the result:
-[claim rows T01-T04 and N14-N20](claims/claim_table.csv)
+[claim rows T01-T04](docs/claims.md#t01)
 
 ![The acquisition crossover](docs/figures/fig_acquisition_crossover.png)
 
@@ -94,7 +103,7 @@ comparison behind them to put them on anatomy.
 ![Paired gap by slice position, linear arm](docs/figures/fig_task2_position.png)
 
 How it was measured: [stored index, and what it is not](docs/pages/task2-slice-position.md) ·
-Trace the result: [claim rows P01-P17 and M04-M06](claims/claim_table.csv)
+Trace the result: [claim rows P01-P17](docs/claims.md#p01)
 
 **Task 3 · which part of the input carries the shortcut.** One of the three interventions was
 run: the intensity control, Gaussian blur. On the brain interior it takes wrong-label transfer
@@ -124,11 +133,8 @@ recomputed here.
 
 ## 4 · What reproduced, and where the trail stops
 
-One number, all the way back: from the plotted point to the claim row, the metric output, the
-predictions and their hash, the configuration, the input manifest, and the command that re-runs
-it. The earlier CNN's pair is drawn beside it, stopping where the delivered material stops.
-
-![One result traced back to its run](docs/figures/fig_evidence_trace.png)
+[Section 1](#how-far-that-answer-can-be-verified) draws the trace of one number back to its run,
+beside the earlier CNN's pair, which stops where the delivered material stops.
 
 51 reconstructions of the CNN arm's unrecorded choices all produce a positive accuracy gap,
 +3.2 to +48.7 points; the earlier run's −0.3 sits beside them as a reference, not as a result,

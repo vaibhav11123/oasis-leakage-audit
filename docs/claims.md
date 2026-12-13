@@ -1,0 +1,2189 @@
+# Claim table, one row per anchor
+
+Generated from `claims/claim_table.csv` by `scripts/render_claims.py`; 181 rows.
+Every row is a heading, so `#l01` and `#v05` are stable links to that row. Do not edit
+this page: edit the CSV and run `make claims`.
+
+### L01
+
+- **outcome**: accuracy, slice-random split, subject level
+- **cohort**: Kaggle 2D slice export: 86,437 slices, 347 subjects, four CDR classes
+- **denominator**: 347 subjects
+- **estimate**: 0.859
+- **interval**: 0.821-0.896; a re-seeded bootstrap moves an endpoint by up to 0.005
+- **note**: Exact out-of-fold value 0.858790 over 172,874 rows. Interval replaced with the seed-20261212 rerun; the earlier interval differed by up to 0.005.
+- **source**: kaggle_four_cell_2026-12-12, regenerated
+- **checkable here**: yes
+- **provenance**: path:runs/provenance/table1_four_cells.json
+- **paper**: section 1
+
+### L02
+
+- **outcome**: balanced accuracy, slice-random split, subject level
+- **cohort**: Kaggle 2D slice export: 86,437 slices, 347 subjects, four CDR classes
+- **denominator**: 347 subjects
+- **estimate**: 0.606
+- **interval**: 0.441-0.771
+- **note**: Four-class convention; the 2-subject class enters at recall 0. Interval replaced with the seed-20261212 rerun; the earlier interval differed by up to 0.005. Unchanged by the bootstrap correction: the stratified interval is 0.4406-0.7708, a difference of 0.0006 from the published bounds.
+- **source**: kaggle_four_cell_2026-12-12, regenerated
+- **checkable here**: yes
+- **provenance**: path:runs/provenance/table1_four_cells.json
+- **paper**: section 1
+
+### L03
+
+- **outcome**: accuracy, patient-grouped split, subject level
+- **cohort**: Kaggle 2D slice export: 86,437 slices, 347 subjects, four CDR classes
+- **denominator**: 347 subjects
+- **estimate**: 0.755
+- **interval**: 0.712-0.801
+- **note**: Exact out-of-fold value 0.755043. Interval replaced with the seed-20261212 rerun; the earlier interval differed by up to 0.005.
+- **source**: kaggle_four_cell_2026-12-12, regenerated
+- **checkable here**: yes
+- **provenance**: path:runs/provenance/table1_four_cells.json
+- **paper**: section 1
+
+### L04
+
+- **outcome**: balanced accuracy, patient-grouped split, subject level
+- **cohort**: Kaggle 2D slice export: 86,437 slices, 347 subjects, four CDR classes
+- **denominator**: 347 subjects
+- **estimate**: 0.277
+- **interval**: 0.254-0.303
+- **note**: Recalls 0.951/0.155/0.000/0-of-2. Interval replaced with the seed-20261212 rerun; the earlier interval differed by up to 0.005. Interval corrected on 2026-12-12 from 0.254-0.385. The shipped bootstrap drew subjects unstratified and 280 of 2,000 draws contained no Moderate subject, so balanced accuracy averaged over three classes and dropped a zero-recall class from the mean. The resample is now stratified by class and a guard raises if a draw is ever missing a class. The point estimate never moved.
+- **source**: kaggle_four_cell_2026-12-12, regenerated
+- **checkable here**: yes
+- **provenance**: path:runs/provenance/table1_four_cells.json
+- **paper**: section 1
+
+### L05
+
+- **outcome**: accuracy, slice-random split, image level
+- **cohort**: Kaggle 2D slice export: 86,437 slices, 347 subjects, four CDR classes
+- **denominator**: 86,437 slices
+- **estimate**: 0.846
+- **interval**: 0.818-0.875
+- **note**: Exact out-of-fold value 0.845714. Interval replaced with the seed-20261212 rerun; the earlier interval differed by up to 0.005.
+- **source**: kaggle_four_cell_2026-12-12, regenerated
+- **checkable here**: yes
+- **provenance**: path:runs/provenance/table1_four_cells.json
+- **paper**: section 1
+
+### L06
+
+- **outcome**: balanced accuracy, slice-random split, image level
+- **cohort**: Kaggle 2D slice export: 86,437 slices, 347 subjects, four CDR classes
+- **denominator**: 86,437 slices
+- **estimate**: 0.645
+- **interval**: 0.573-0.717
+- **note**: Intervals resample subjects, not slices. Interval replaced with the seed-20261212 rerun; the earlier interval differed by up to 0.005. Moved by 0.001 from 0.572-0.716 when the class-averaged resample became stratified. No draw in this cell ever lost a class, so this is the change of estimator and not the defect.
+- **source**: kaggle_four_cell_2026-12-12, regenerated
+- **checkable here**: yes
+- **provenance**: path:runs/provenance/table1_four_cells.json
+- **paper**: section 1
+
+### L07
+
+- **outcome**: accuracy, patient-grouped split, image level
+- **cohort**: Kaggle 2D slice export: 86,437 slices, 347 subjects, four CDR classes
+- **denominator**: 86,437 slices
+- **estimate**: 0.746
+- **interval**: 0.708-0.785
+- **note**: Exact out-of-fold value 0.746127. Interval replaced with the seed-20261212 rerun; the earlier interval differed by up to 0.005.
+- **source**: kaggle_four_cell_2026-12-12, regenerated
+- **checkable here**: yes
+- **provenance**: path:runs/provenance/table1_four_cells.json
+- **paper**: section 1
+
+### L08
+
+- **outcome**: balanced accuracy, patient-grouped split, image level
+- **cohort**: Kaggle 2D slice export: 86,437 slices, 347 subjects, four CDR classes
+- **denominator**: 86,437 slices
+- **estimate**: 0.306
+- **interval**: 0.287-0.327
+- **note**: Interval replaced with the seed-20261212 rerun; the earlier interval differed by up to 0.005. Interval corrected on 2026-12-12 from 0.286-0.421. The shipped bootstrap drew subjects unstratified and 268 of 2,000 draws contained no Moderate subject, so balanced accuracy averaged over three classes and dropped a zero-recall class from the mean. The resample is now stratified by class and a guard raises if a draw is ever missing a class. The point estimate never moved.
+- **source**: kaggle_four_cell_2026-12-12, regenerated
+- **checkable here**: yes
+- **provenance**: path:runs/provenance/table1_four_cells.json
+- **paper**: section 1
+
+### L09
+
+- **outcome**: McNemar, subject-level correctness, slice-random vs patient-grouped
+- **cohort**: Kaggle 2D slice export: 86,437 slices, 347 subjects, four CDR classes
+- **denominator**: 347 paired subjects
+- **estimate**: 36 vs 0
+- **interval**: p = 2.9e-11
+- **note**: 36 subjects right only under the leaky split, 0 right only under grouping.
+- **source**: kaggle_four_cell_2026-12-12, regenerated
+- **checkable here**: no
+- **provenance**: path:runs/provenance/table1_four_cells.json
+- **paper**: section 1
+
+### L10
+
+- **outcome**: accuracy inflation, slice-random minus patient-grouped
+- **cohort**: Kaggle 2D slice export: 86,437 slices, 347 subjects, four CDR classes
+- **denominator**: 347 subjects
+- **estimate**: 10.4 points
+- **interval**: n/a (difference of two estimates)
+- **note**: L01 - L03.
+- **source**: kaggle_four_cell_2026-12-12, regenerated
+- **checkable here**: no
+- **provenance**: path:runs/provenance/table1_four_cells.json
+- **paper**: section 1
+
+### L11
+
+- **outcome**: balanced-accuracy inflation, slice-random minus patient-grouped
+- **cohort**: Kaggle 2D slice export: 86,437 slices, 347 subjects, four CDR classes
+- **denominator**: 347 subjects
+- **estimate**: 32.9 points
+- **interval**: n/a (difference of two estimates)
+- **note**: L02 - L04. Paired interval 16.5-49.1 after the class-averaged resample was stratified, against 16.6-49.6 before: the dropped class hits both arms in the same draw, so the bias cancels inside the pair.
+- **source**: kaggle_four_cell_2026-12-12, regenerated
+- **checkable here**: no
+- **provenance**: path:runs/provenance/table1_four_cells.json
+- **paper**: section 1
+
+### T01
+
+- **outcome**: wrong-label adoption, targeted subjects, 1-NN
+- **cohort**: Official OASIS-1 release, 205 subjects at CDR 0 or 0.5, 70 matched pairs, 65 targeted
+- **denominator**: 65 targeted subjects
+- **estimate**: 1.000
+- **interval**: none reported
+- **note**: Reproduces exactly: 1.000 on the targeted subjects and 0.000 on the untouched.
+- **source**: Table 2 re-run: experiments/03 exp2.py and feat.py, unmodified, against the mirror's own volumes, regenerated
+- **checkable here**: yes
+- **provenance**: archive:table2_oasis_2026-12-12
+- **paper**: section 3
+
+### T02
+
+- **outcome**: wrong-label adoption, learned readouts, targeted
+- **cohort**: Official OASIS-1 release, 205 subjects at CDR 0 or 0.5, 70 matched pairs, 65 targeted
+- **denominator**: 65 targeted subjects
+- **estimate**: 0.738-0.985
+- **interval**: none reported
+- **note**: Reproduces all four readouts to three decimals: 0.7385, 0.7538, 0.8000 and 0.9846 against the quoted 0.738, 0.754, 0.800 and 0.985.
+- **source**: Table 2 re-run: experiments/03 exp2.py and feat.py, unmodified, against the mirror's own volumes, regenerated
+- **checkable here**: yes
+- **provenance**: archive:table2_oasis_2026-12-12
+- **paper**: section 3
+
+### T03
+
+- **outcome**: wrong-label adoption, learned readouts, untouched
+- **cohort**: Official OASIS-1 release, 205 subjects at CDR 0 or 0.5, 70 matched pairs, 65 targeted
+- **denominator**: 75 untouched subjects
+- **estimate**: 0.040-0.227
+- **interval**: none reported
+- **note**: Reproduces all four readouts to three decimals: 0.0400, 0.2000, 0.2133 and 0.2267 against the quoted 0.040, 0.200, 0.213 and 0.227.
+- **source**: Table 2 re-run: experiments/03 exp2.py and feat.py, unmodified, against the mirror's own volumes, regenerated
+- **checkable here**: yes
+- **provenance**: archive:table2_oasis_2026-12-12
+- **paper**: section 3
+
+### T04
+
+- **outcome**: control-adjusted movement toward the wrong label (targeted arm)
+- **cohort**: Official OASIS-1 release, 205 subjects at CDR 0 or 0.5, 70 matched pairs, 65 targeted
+- **denominator**: 70 matched pairs, 65 targeted
+- **estimate**: +0.935
+- **interval**: +0.901 to +0.963
+- **note**: A fresh run gives plus 0.954 with overlapping intervals, which is within noise rather than a contradiction; the row carries the original estimate and is not claimed as reproduced. Settled: the shipped package's results_final.json carries positive_control/mlp/diff = 0.9346 with its interval, which is the +0.935 [+0.901, +0.963] this row states. The rerun's own MLP movement, main/mlp/diff = 0.954, is 0.019 higher and is recorded on N16.
+- **source**: wrong_label_transfer_2026-12-12, quoted
+- **checkable here**: no
+- **provenance**: archive:table2_oasis_2026-12-12
+- **paper**: section 3
+
+### C01
+
+- **outcome**: accuracy, slice-random split, subject level, from-scratch CNN
+- **cohort**: Kaggle 2D slice export: 86,437 slices, 347 subjects, four CDR classes
+- **denominator**: 347 subjects
+- **estimate**: 0.772
+- **interval**: 0.729-0.816
+- **note**: The arm's configuration is unsourced. Its architecture, input pipeline, seed, budget and aggregation are asserted in this note and in the repository's notes, but no code, run record or log stands behind any of them, and the two documents that state them cite this note as their source. Its per-slice predictions were not retained, so the cell is permanently quoted, not pending. The grouped cells do regenerate, from the delivered subject scores (C03, C04).
+- **source**: cnn_cancellation_2026-12-12, quoted
+- **checkable here**: yes
+- **provenance**: unverified:cnn_cancellation_2026-12-12
+- **paper**: section 1
+
+### C02
+
+- **outcome**: balanced accuracy, slice-random split, subject level, from-scratch CNN
+- **cohort**: Kaggle 2D slice export: 86,437 slices, 347 subjects, four CDR classes
+- **denominator**: 347 subjects
+- **estimate**: 0.567
+- **interval**: 0.515-0.793
+- **note**: The arm per-slice predictions were not retained, so this is permanently quoted, not pending.
+- **source**: cnn_cancellation_2026-12-12, quoted
+- **checkable here**: yes
+- **provenance**: unverified:cnn_cancellation_2026-12-12
+- **paper**: section 1
+
+### C03
+
+- **outcome**: accuracy, patient-grouped split, subject level, from-scratch CNN
+- **cohort**: Kaggle 2D slice export: 86,437 slices, 347 subjects, four CDR classes
+- **denominator**: 347 subjects
+- **estimate**: 0.775
+- **interval**: 0.732-0.818
+- **note**: Interval replaced with the seed-20261212 rerun; the earlier interval differed by up to 0.005.
+- **source**: cnn_cancellation_2026-12-12, regenerated
+- **checkable here**: yes
+- **provenance**: path:runs/provenance/table1_four_cells.json
+- **paper**: section 1
+
+### C04
+
+- **outcome**: balanced accuracy, patient-grouped split, subject level, from-scratch CNN
+- **cohort**: Kaggle 2D slice export: 86,437 slices, 347 subjects, four CDR classes
+- **denominator**: 347 subjects
+- **estimate**: 0.285
+- **interval**: 0.255-0.323
+- **note**: Chance line 0.25. Interval replaced with the seed-20261212 rerun; the earlier interval differed by up to 0.005. Interval corrected on 2026-12-12 from 0.255-0.406. The shipped bootstrap drew subjects unstratified and 280 of 2,000 draws contained no Moderate subject, so balanced accuracy averaged over three classes and dropped a zero-recall class from the mean. The resample is now stratified by class and a guard raises if a draw is ever missing a class. The point estimate never moved.
+- **source**: cnn_cancellation_2026-12-12, regenerated
+- **checkable here**: yes
+- **provenance**: path:runs/provenance/table1_four_cells.json
+- **paper**: section 1
+
+### C05
+
+- **outcome**: McNemar, subject-level correctness, slice-random vs patient-grouped, CNN
+- **cohort**: Kaggle 2D slice export: 86,437 slices, 347 subjects, four CDR classes
+- **denominator**: 347 paired subjects
+- **estimate**: 49 vs 50
+- **interval**: p = 1.0
+- **note**: No direction at all, against the linear model's 36 vs 0.
+- **source**: cnn_cancellation_2026-12-12, quoted
+- **checkable here**: no
+- **provenance**: unverified:cnn_cancellation_2026-12-12
+- **paper**: section 1
+
+### C06
+
+- **outcome**: accuracy inflation, CNN
+- **cohort**: Kaggle 2D slice export: 86,437 slices, 347 subjects, four CDR classes
+- **denominator**: 347 subjects
+- **estimate**: -0.3 points
+- **interval**: n/a (difference of two estimates)
+- **note**: C01 - C03. The point of the page-one result. Derived from C01 and C03, so it inherits the unretained arm.
+- **source**: cnn_cancellation_2026-12-12, quoted
+- **checkable here**: no
+- **provenance**: unverified:cnn_cancellation_2026-12-12
+- **paper**: section 1
+
+### C07
+
+- **outcome**: balanced-accuracy inflation, CNN
+- **cohort**: Kaggle 2D slice export: 86,437 slices, 347 subjects, four CDR classes
+- **denominator**: 347 subjects
+- **estimate**: 28.2 points
+- **interval**: n/a (difference of two estimates)
+- **note**: C02 - C04, against the linear model's 32.9. Derived from C01 and C03, so it inherits the unretained arm.
+- **source**: cnn_cancellation_2026-12-12, quoted
+- **checkable here**: no
+- **provenance**: unverified:cnn_cancellation_2026-12-12
+- **paper**: section 1
+
+### C08
+
+- **outcome**: the sweep design
+- **cohort**: from-scratch CNN, reconstruction sweep
+- **denominator**: 51 rows (27 distinct settings)
+- **estimate**: 51 rows across fold population, seed, aggregation, training budget and capacity; every row reported and none selected
+- **note**: Closed. The paper reports no verdict on the rebuild. Read out of results/all_combinations.csv: two constructions are at or above the published 0.282 balanced-accuracy inflation, both at capacity 16-32-64-128 with 3 epochs: mean softmax at 0.2858 with accuracy 0.4495, and mean logits at 0.3418 with accuracy 0.4870, the largest accuracy inflation in the sweep. Both sit at grouped accuracy 0.4323.
+- **source**: oasis-rebuild-2026-12-12, results/all_combinations.csv, 51 rows, regenerated
+- **checkable here**: no
+- **provenance**: archive:oasis-reconstruction-sweep
+- **paper**: section 6
+
+### C09
+
+- **outcome**: sign and range of accuracy inflation across the sweep
+- **cohort**: from-scratch CNN, reconstruction sweep
+- **denominator**: 51 rows (27 distinct settings)
+- **estimate**: positive in all 51 rows, +3.2 to +48.7 points; the 51 rows are 27 distinct settings, 21 run once and 6 at five seeds
+- **note**: Rebuilt from the rebuild package's 51-row table: accuracy inflation 0.0317 to 0.4870, grouped accuracy 0.4323 to 0.7233, and the single balanced-accuracy inflation at or above the published 0.282 is capacity 16-32-64-128 with mean softmax at 0.2858. Read out of results/all_combinations.csv: two constructions are at or above the published 0.282 balanced-accuracy inflation, both at capacity 16-32-64-128 with 3 epochs: mean softmax at 0.2858 with accuracy 0.4495, and mean logits at 0.3418 with accuracy 0.4870, the largest accuracy inflation in the sweep. Both sit at grouped accuracy 0.4323.
+- **source**: oasis-rebuild-2026-12-12, results/all_combinations.csv, 51 rows, regenerated
+- **checkable here**: no
+- **provenance**: archive:oasis-reconstruction-sweep
+- **paper**: section 6
+
+### C10
+
+- **outcome**: best grouped accuracy reached
+- **cohort**: from-scratch CNN, reconstruction sweep
+- **denominator**: 51 constructions
+- **estimate**: grouped accuracy 0.432 to 0.723, never above the published 0.775
+- **note**: Rebuilt from the rebuild package's 51-row table: accuracy inflation 0.0317 to 0.4870, grouped accuracy 0.4323 to 0.7233, and the single balanced-accuracy inflation at or above the published 0.282 is capacity 16-32-64-128 with mean softmax at 0.2858. Read out of results/all_combinations.csv: two constructions are at or above the published 0.282 balanced-accuracy inflation, both at capacity 16-32-64-128 with 3 epochs: mean softmax at 0.2858 with accuracy 0.4495, and mean logits at 0.3418 with accuracy 0.4870, the largest accuracy inflation in the sweep. Both sit at grouped accuracy 0.4323.
+- **source**: oasis-rebuild-2026-12-12, results/all_combinations.csv, 51 rows, regenerated
+- **checkable here**: no
+- **provenance**: archive:oasis-reconstruction-sweep
+- **paper**: section 6
+
+### C11
+
+- **outcome**: constructions reaching the published balanced-accuracy inflation
+- **cohort**: from-scratch CNN, reconstruction sweep
+- **denominator**: 51 rows (27 distinct settings)
+- **estimate**: two: capacity 16-32-64-128 with mean softmax at +28.6 and with mean logits at +34.2, against the published +28.2 with accuracy +45.0 at the mean-softmax construction and +48.7 at the mean-logits one
+- **note**: The earlier wording said exactly one, which was wrong: nothing else had been checked against the bar. Read out of results/all_combinations.csv: two constructions are at or above the published 0.282 balanced-accuracy inflation, both at capacity 16-32-64-128 with 3 epochs: mean softmax at 0.2858 with accuracy 0.4495, 45.0 points, and mean logits at 0.3418 with accuracy 0.4870, the largest accuracy inflation in the sweep. Both sit at grouped accuracy 0.4323.
+- **source**: oasis-rebuild-2026-12-12, results/all_combinations.csv, 51 rows, regenerated
+- **checkable here**: no
+- **provenance**: archive:oasis-reconstruction-sweep
+- **paper**: section 6
+
+### C12
+
+- **outcome**: single cells that come close, and never as a pair
+- **cohort**: from-scratch CNN, reconstruction sweep
+- **denominator**: 51 constructions
+- **estimate**: slice-random accuracy 0.772 exactly at two epochs with majority vote; balanced-accuracy inflation +28.6 at four blocks; accuracy inflation +3.2 at two epochs with mean logits
+- **note**: Each reproduces one cell; no construction reproduces the pair. Read out of results/all_combinations.csv: two constructions are at or above the published 0.282 balanced-accuracy inflation, both at capacity 16-32-64-128 with 3 epochs: mean softmax at 0.2858 with accuracy 0.4495, and mean logits at 0.3418 with accuracy 0.4870, the largest accuracy inflation in the sweep. Both sit at grouped accuracy 0.4323.
+- **source**: oasis-rebuild-2026-12-12, results/all_combinations.csv, 51 rows, regenerated
+- **checkable here**: no
+- **provenance**: archive:oasis-reconstruction-sweep
+- **paper**: section 6
+
+### C13
+
+- **outcome**: what the sweep leaves unrecorded
+- **cohort**: from-scratch CNN
+- **estimate**: the arm's own code, its torch seed, which manifest its naive folds were drawn on, its convolutional widths, its epoch count, and whether its reported cells came from the same fits as its McNemar
+- **note**: Listed as unrecorded in the construction record rather than filled in.
+- **source**: CNN reconstruction sweep, 2026-12-12 (not in the delivered files), quoted
+- **checkable here**: no
+- **provenance**: archive:oasis-reconstruction-sweep
+- **paper**: section 6
+
+### P01
+
+- **outcome**: support behind each slice position
+- **cohort**: the delivered per-slice export, 86,437 slices per split in 1,417 series of 61
+- **denominator**: 347 subjects
+- **estimate**: 61 positions, 1,417 slices and 347 subjects at every position
+- **note**: Every position carries the same number of slices and the same subjects, so no position in this table rests on a handful of subjects.
+- **source**: slice_position_2026-12-13, regenerated
+- **checkable here**: yes
+- **provenance**: path:runs/provenance/slice_position.json
+- **paper**: section 7
+
+### P02
+
+- **outcome**: slice accuracy by position, image-level split
+- **cohort**: the delivered per-slice export, 86,437 slices per split in 1,417 series of 61
+- **denominator**: 1,417 slices per position
+- **estimate**: 0.787 to 0.877, lowest at 160, highest at 121
+- **note**: Range over the 61 positions.
+- **source**: slice_position_2026-12-13, regenerated
+- **checkable here**: yes
+- **provenance**: path:runs/provenance/slice_position.json
+- **paper**: section 7
+
+### P03
+
+- **outcome**: slice accuracy by position, patient-grouped
+- **cohort**: the delivered per-slice export, 86,437 slices per split in 1,417 series of 61
+- **denominator**: 1,417 slices per position
+- **estimate**: 0.714 to 0.774, lowest at 103, highest at 151
+- **note**: Range over the 61 positions.
+- **source**: slice_position_2026-12-13, regenerated
+- **checkable here**: yes
+- **provenance**: path:runs/provenance/slice_position.json
+- **paper**: section 7
+
+### P04
+
+- **outcome**: paired difference in subject accuracy restricted to one position
+- **cohort**: the delivered per-slice export, 86,437 slices per split in 1,417 series of 61
+- **denominator**: 347 subjects
+- **estimate**: +0.055 at 160 to +0.147 at 120
+- **interval**: At 160: [+0.0316, +0.0836]; smallest lower bound +0.0288 at 158
+- **note**: Mean-of-softmax subject decisions for each split; image-random minus grouped with 2,000 paired subject-bootstrap draws, seed 20261212. Replaces the earlier +0.050 to +0.142 from the earlier position analysis.
+- **source**: slice_position_2026-12-13, regenerated
+- **checkable here**: yes
+- **provenance**: path:results/slice_position.csv
+- **paper**: section 7
+
+### P05
+
+- **outcome**: positions whose paired difference interval excludes zero
+- **cohort**: the delivered per-slice export, 86,437 slices per split in 1,417 series of 61
+- **denominator**: 61 positions
+- **estimate**: 61 of 61
+- **note**: Subject bootstrap, 2,000 draws, seed 20261212. No band of the volume is free of the gap.
+- **source**: slice_position_2026-12-13, regenerated
+- **checkable here**: yes
+- **provenance**: path:runs/provenance/slice_position.json
+- **paper**: section 7
+
+### P06
+
+- **outcome**: subject accuracy from a single position, image-level split
+- **cohort**: the delivered per-slice export, 86,437 slices per split in 1,417 series of 61
+- **denominator**: 347 subjects per position
+- **estimate**: 0.775 to 0.882, lowest at 160, highest at 121
+- **note**: Decision taken from that position alone.
+- **source**: slice_position_2026-12-13, regenerated
+- **checkable here**: yes
+- **provenance**: path:runs/provenance/slice_position.json
+- **paper**: section 7
+
+### P07
+
+- **outcome**: subject accuracy from a single position, patient-grouped
+- **cohort**: the delivered per-slice export, 86,437 slices per split in 1,417 series of 61
+- **denominator**: 347 subjects per position
+- **estimate**: 0.709 to 0.770, lowest at 104, highest at 150
+- **note**: Decision taken from that position alone.
+- **source**: slice_position_2026-12-13, regenerated
+- **checkable here**: yes
+- **provenance**: path:runs/provenance/slice_position.json
+- **paper**: section 7
+
+### P08
+
+- **outcome**: positions matching the full grouped decision
+- **cohort**: the delivered per-slice export, 86,437 slices per split in 1,417 series of 61
+- **denominator**: 61 positions
+- **estimate**: 14 of 61 reach or exceed 0.755
+- **note**: 0.755 is the grouped decision averaged over all 61 positions; a single position equals it at 14 of 61.
+- **source**: slice_position_2026-12-13, regenerated
+- **checkable here**: yes
+- **provenance**: path:runs/provenance/slice_position.json
+- **paper**: section 7
+
+### P09
+
+- **outcome**: subject accuracy from band 100-107 alone, both splits
+- **cohort**: the delivered per-slice export, 86,437 slices per split in 1,417 series of 61
+- **denominator**: 347 subjects
+- **estimate**: 0.821 image-level, 0.718 grouped, 0.518 balanced image-level, 0.297 balanced grouped
+- **note**: Band 100-107: the subject decision recomputed from those positions only.
+- **source**: slice_position_2026-12-13, regenerated
+- **checkable here**: yes
+- **provenance**: path:results/slice_position_bands.csv
+- **paper**: section 7
+
+### P10
+
+- **outcome**: subject accuracy from band 108-114 alone, both splits
+- **cohort**: the delivered per-slice export, 86,437 slices per split in 1,417 series of 61
+- **denominator**: 347 subjects
+- **estimate**: 0.856 image-level, 0.741 grouped, 0.593 balanced image-level, 0.286 balanced grouped
+- **note**: Band 108-114: the subject decision recomputed from those positions only.
+- **source**: slice_position_2026-12-13, regenerated
+- **checkable here**: yes
+- **provenance**: path:results/slice_position_bands.csv
+- **paper**: section 7
+
+### P11
+
+- **outcome**: subject accuracy from band 115-122 alone, both splits
+- **cohort**: the delivered per-slice export, 86,437 slices per split in 1,417 series of 61
+- **denominator**: 347 subjects
+- **estimate**: 0.867 image-level, 0.732 grouped, 0.645 balanced image-level, 0.294 balanced grouped
+- **note**: Band 115-122: the subject decision recomputed from those positions only.
+- **source**: slice_position_2026-12-13, regenerated
+- **checkable here**: yes
+- **provenance**: path:results/slice_position_bands.csv
+- **paper**: section 7
+
+### P12
+
+- **outcome**: subject accuracy from band 123-129 alone, both splits
+- **cohort**: the delivered per-slice export, 86,437 slices per split in 1,417 series of 61
+- **denominator**: 347 subjects
+- **estimate**: 0.873 image-level, 0.749 grouped, 0.655 balanced image-level, 0.324 balanced grouped
+- **note**: Band 123-129: the subject decision recomputed from those positions only.
+- **source**: slice_position_2026-12-13, regenerated
+- **checkable here**: yes
+- **provenance**: path:results/slice_position_bands.csv
+- **paper**: section 7
+
+### P13
+
+- **outcome**: subject accuracy from band 130-137 alone, both splits
+- **cohort**: the delivered per-slice export, 86,437 slices per split in 1,417 series of 61
+- **denominator**: 347 subjects
+- **estimate**: 0.844 image-level, 0.755 grouped, 0.729 balanced image-level, 0.309 balanced grouped
+- **note**: Band 130-137: the subject decision recomputed from those positions only.
+- **source**: slice_position_2026-12-13, regenerated
+- **checkable here**: yes
+- **provenance**: path:results/slice_position_bands.csv
+- **paper**: section 7
+
+### P14
+
+- **outcome**: subject accuracy from band 138-145 alone, both splits
+- **cohort**: the delivered per-slice export, 86,437 slices per split in 1,417 series of 61
+- **denominator**: 347 subjects
+- **estimate**: 0.847 image-level, 0.741 grouped, 0.704 balanced image-level, 0.286 balanced grouped
+- **note**: Band 138-145: the subject decision recomputed from those positions only.
+- **source**: slice_position_2026-12-13, regenerated
+- **checkable here**: yes
+- **provenance**: path:results/slice_position_bands.csv
+- **paper**: section 7
+
+### P15
+
+- **outcome**: subject accuracy from band 146-152 alone, both splits
+- **cohort**: the delivered per-slice export, 86,437 slices per split in 1,417 series of 61
+- **denominator**: 347 subjects
+- **estimate**: 0.850 image-level, 0.767 grouped, 0.694 balanced image-level, 0.327 balanced grouped
+- **note**: Band 146-152: the subject decision recomputed from those positions only.
+- **source**: slice_position_2026-12-13, regenerated
+- **checkable here**: yes
+- **provenance**: path:results/slice_position_bands.csv
+- **paper**: section 7
+
+### P16
+
+- **outcome**: subject accuracy from band 153-160 alone, both splits
+- **cohort**: the delivered per-slice export, 86,437 slices per split in 1,417 series of 61
+- **denominator**: 347 subjects
+- **estimate**: 0.824 image-level, 0.749 grouped, 0.526 balanced image-level, 0.296 balanced grouped
+- **note**: Band 153-160: the subject decision recomputed from those positions only.
+- **source**: slice_position_2026-12-13, regenerated
+- **checkable here**: yes
+- **provenance**: path:results/slice_position_bands.csv
+- **paper**: section 7
+
+### P17
+
+- **outcome**: leave-one-position-out change in the subject decision margin
+- **cohort**: the delivered per-slice export, 86,437 slices per split in 1,417 series of 61
+- **denominator**: 347 subjects
+- **estimate**: 0.0015 image-level, 0.0011 grouped, median 0.0003
+- **note**: Maximum absolute change over the 61 positions when that position is removed from the subject average. A sensitivity of the delivered decisions, not a saliency map.
+- **source**: slice_position_2026-12-13, regenerated
+- **checkable here**: yes
+- **provenance**: path:runs/provenance/slice_position.json
+- **paper**: section 7
+
+### P18
+
+- **outcome**: native slice placement under declared midpoint mapping
+- **cohort**: 40 panel subjects
+- **denominator**: 40 subjects
+- **estimate**: median mask bounds j 43 to 214; export 115 to 152 maps to median j 111 to 148, 0.41 to 0.63 of the masked extent; nearest band edges eight native indices apart
+- **note**: Masked extent; the midpoint mapping does not test ventricular position.
+- **source**: bands_native_summary.json, regenerated
+- **checkable here**: yes
+- **provenance**: path:experiments/21_reconstructions/out/bands_native_summary.json
+- **paper**: section 7
+
+### P19
+
+- **outcome**: reported tie spread
+- **cohort**: research-map export/native alignment
+- **estimate**: 30 to 35 indices
+- **note**: Separate from the anatomy run; reported in the living research map.
+- **source**: research map, page 44, quoted
+- **checkable here**: no
+- **provenance**: unverified:research map export-to-native alignment, page 44
+- **paper**: section 7
+
+### M01
+
+- **outcome**: image-level cells, linear arm
+- **cohort**: the Kaggle export, 347 subjects
+- **estimate**: 0.846 [0.818, 0.874] and 0.645 [0.571, 0.714] leaky; 0.746 [0.708, 0.784] and 0.306 [0.287, 0.422] grouped
+- **note**: From the research map; the record prints these beside its four subject-level cells.
+- **source**: research map, generation 32, quoted
+- **checkable here**: no
+- **provenance**: unverified:research map generation 32, revision 01M9KPEBCM1GNTYPBK1VCBXJ6B
+- **paper**: section 1
+
+### M02
+
+- **outcome**: constant baselines
+- **cohort**: the Kaggle export
+- **estimate**: 0.778 at image level, 0.767 at subject level
+- **note**: The number that makes the CNN grouped cell honest; absent from earlier versions of the record.
+- **source**: research map, generation 32, quoted
+- **checkable here**: no
+- **provenance**: unverified:research map generation 32, revision 01M9KPEBCM1GNTYPBK1VCBXJ6B
+- **paper**: section 1
+
+### M03
+
+- **outcome**: balanced-accuracy upper bounds, grouped cells
+- **cohort**: the Kaggle export
+- **estimate**: 0.380 and 0.402
+- **note**: The map does not resample within class; this record does, after the correction in 7c92906, and C04 records it. The map should adopt the narrower bounds rather than the record widening.
+- **source**: research map, generation 32, quoted
+- **checkable here**: no
+- **provenance**: unverified:research map generation 32, revision 01M9KPEBCM1GNTYPBK1VCBXJ6B
+- **paper**: section 1
+
+### M04
+
+- **outcome**: slice accuracy peak by position decile
+- **cohort**: the Kaggle export, 61 positions
+- **estimate**: 0.871 [0.840, 0.898] at 0.30 to 0.40 of the volume
+- **note**: Research map E5. This record recomputes the same quantity from the delivered export at 0.872 [0.834, 0.895] for the same decile, and reports all 61 positions as well.
+- **source**: research map, generation 32, quoted
+- **checkable here**: no
+- **provenance**: unverified:research map generation 32, revision 01M9KPEBCM1GNTYPBK1VCBXJ6B
+- **paper**: section 7
+
+### M05
+
+- **outcome**: slice accuracy at the ends and the between-split gap by decile
+- **cohort**: the Kaggle export, 61 positions
+- **estimate**: 0.812 and 0.813 at the ends, gap 0.064 to 0.127
+- **note**: Research map E5. Recomputed here at 0.811 and 0.818 with a gap of 0.066 to 0.131.
+- **source**: research map, generation 32, quoted
+- **checkable here**: no
+- **provenance**: unverified:research map generation 32, revision 01M9KPEBCM1GNTYPBK1VCBXJ6B
+- **paper**: section 7
+
+### M06
+
+- **outcome**: attribution mass by position decile
+- **cohort**: the Kaggle export, 61 positions
+- **estimate**: 0.089 to 0.108, zero empty slices
+- **note**: Research map E5, by logit contribution, exact for a linear model. Flat mass is the result.
+- **source**: research map, generation 32, quoted
+- **checkable here**: no
+- **provenance**: unverified:research map generation 32, revision 01M9KPEBCM1GNTYPBK1VCBXJ6B
+- **paper**: section 7
+
+### M07
+
+- **outcome**: head geometry predicting class
+- **cohort**: the Kaggle export, 347 subjects
+- **estimate**: 0.35 to 0.42 balanced against 0.25 chance, split difference 0.004; background fraction 0.594, 0.633, 0.645, 0.667; mask area 0.382, 0.329, 0.336, 0.274; head height 0.957 to 0.982
+- **note**: Research map task 3. The earlier record wrongly said head position was untested; this row is the correction.
+- **source**: research map, generation 32, quoted
+- **checkable here**: no
+- **provenance**: unverified:research map generation 32, revision 01M9KPEBCM1GNTYPBK1VCBXJ6B
+- **paper**: section 7
+
+### M08
+
+- **outcome**: inflation with and without brain masking
+- **cohort**: the Kaggle export, 347 subjects
+- **estimate**: 0.138 unmasked, 0.133 masked; grouped 0.582 plain and 0.370 balanced unmasked, 0.597 and 0.364 masked; slice-random 0.720 and 0.830 unmasked, 0.729 and 0.709 masked
+- **note**: Research map task 3, image probe. A different experiment from this record's brain-interior equivalence arm, which is reported beside it.
+- **source**: research map, generation 32, quoted
+- **checkable here**: no
+- **provenance**: unverified:research map generation 32, revision 01M9KPEBCM1GNTYPBK1VCBXJ6B
+- **paper**: section 7
+
+### M09
+
+- **outcome**: border probe
+- **cohort**: the Kaggle export, 347 subjects
+- **estimate**: 0.30 to 0.32 balanced and 0.46 to 0.53 plain on a clean split; leaky gain 0.315 to 0.625
+- **note**: Research map task 3. Read as identity exploitation rather than a class shortcut; the earlier record wrongly said borders had no dedicated probe.
+- **source**: research map, generation 32, quoted
+- **checkable here**: no
+- **provenance**: unverified:research map generation 32, revision 01M9KPEBCM1GNTYPBK1VCBXJ6B
+- **paper**: section 7
+
+### M10
+
+- **outcome**: clean negatives from filename metadata
+- **cohort**: the Kaggle export, 347 subjects
+- **estimate**: JPEG size p 0.49 and 0.60; slice, acquisition and session 0.222 at p 0.65
+- **note**: Research map task 3. The filenames carry no class shortcut.
+- **source**: research map, generation 32, quoted
+- **checkable here**: no
+- **provenance**: unverified:research map generation 32, revision 01M9KPEBCM1GNTYPBK1VCBXJ6B
+- **paper**: section 7
+
+### V01
+
+- **outcome**: control-subtracted wrong-label transfer, full-frame logistic readout, baseline and after Gaussian smoothing at sigma 8
+- **cohort**: Official OASIS-1 release, 205 subjects at CDR 0 or 0.5, 70 matched pairs, 65 targeted
+- **denominator**: fixed representation
+- **estimate**: 0.946 to 0.411
+- **interval**: none reported
+- **note**: 0.343 appears in no delivered file except inside an unrelated interval; 0.411 is the endpoint with a record behind it. Earlier drafts carried 0.947 to 0.343.
+- **source**: crossover_2026-12-12, quoted
+- **checkable here**: no
+- **provenance**: unverified:crossover_2026-12-12
+- **paper**: section 4-5
+
+### V02
+
+- **outcome**: unseen-person AUC, smoothed against baseline
+- **cohort**: Official OASIS-1 release, 205 subjects at CDR 0 or 0.5, 70 matched pairs, 65 targeted
+- **denominator**: held-out people
+- **estimate**: 0.830 vs 0.834
+- **interval**: none reported
+- **note**: Utility preserved while the cue is cut.
+- **source**: representation_intervention_2026-12-12, quoted
+- **checkable here**: no
+- **provenance**: unverified:representation_intervention_2026-12-12
+- **paper**: section 4-5
+
+### V03
+
+- **outcome**: unseen-person AUROC cost of Gaussian smoothing at sigma 4
+- **cohort**: Official OASIS-1 release, fixed representation, paired pre-registered test
+- **denominator**: 58 pairs
+- **estimate**: minus 0.064 and minus 0.066
+- **interval**: both intervals exclude zero
+- **note**: Two folds. A detected cost, so moderate smoothing is a tradeoff rather than a repair.
+- **source**: crossover_2026-12-12, quoted
+- **checkable here**: no
+- **provenance**: unverified:crossover_2026-12-12
+- **paper**: section 4-5
+
+### V04
+
+- **outcome**: transfer fall and unseen-person AUROC cost at sigma 6
+- **cohort**: Official OASIS-1 release, fixed representation, paired pre-registered test
+- **denominator**: 58 pairs
+- **estimate**: transfer 0.336 and 0.446; AUROC minus 0.02 and minus 0.00
+- **interval**: transfer intervals clear 0.20; AUROC upper bounds plus 0.026 and plus 0.060 against a 0.02 tolerance
+- **note**: The 0.02 tolerance was not testable at 58 pairs, so the cost is a bounded absence within about 0.06, not zero.
+- **source**: crossover_2026-12-12, quoted
+- **checkable here**: no
+- **provenance**: unverified:crossover_2026-12-12
+- **paper**: section 4-5
+
+### V05
+
+- **outcome**: brain-interior smoothing: transfer fall and AUROC cost at sigma 6
+- **cohort**: 81 pairs, 162 evaluation subjects, positive class CDR 0.5 or worse
+- **denominator**: 81 pairs
+- **estimate**: transfer 0.950 to 0.495, difference minus 0.455; AUROC 0.758 to 0.747, difference minus 0.0111
+- **interval**: minus 0.534 to minus 0.386 (transfer); minus 0.0550 to plus 0.0315 (AUROC)
+- **note**: Primary reading at the widened contrast; the AUROC upper bound sits below the 0.045 tolerance.
+- **source**: widened-panel mechanism run (not in the delivered files), quoted
+- **checkable here**: no
+- **provenance**: unverified:widened-panel mechanism run
+- **paper**: section 4
+
+### V06
+
+- **outcome**: full-frame smoothing: transfer fall and AUROC cost at sigma 6
+- **cohort**: 81 pairs, 162 evaluation subjects, positive class CDR 0.5 or worse
+- **denominator**: 81 pairs
+- **estimate**: transfer 0.957 to 0.423, difference minus 0.533; AUROC 0.759 to 0.749, difference minus 0.0095
+- **interval**: minus 0.607 to minus 0.467 (transfer); minus 0.0636 to plus 0.0420 (AUROC)
+- **note**: Upper bound clears the tolerance by three thousandths, so it is not the number to lean on.
+- **source**: widened-panel mechanism run (not in the delivered files), quoted
+- **checkable here**: no
+- **provenance**: unverified:widened-panel mechanism run
+- **paper**: section 4
+
+### V07
+
+- **outcome**: smoothing on untouched people: AUROC and transfer produced by the same run at the fitted sigma
+- **cohort**: 162-person Route A panel; 235 AUROC subjects, 117 fitting; 60 untouched people held out of the fit
+- **denominator**: 60 untouched people
+- **estimate**: 2D interior AUROC 0.6221 vs 0.6221, transfer 0.452 vs 0.449; 2D full AUROC 0.6117 vs 0.6119, transfer 0.418 vs 0.415
+- **interval**: paired 95 per cent, AUROC minus 0.0034 to plus 0.0034 and minus 0.0024 to plus 0.0026; transfer minus 0.0073 to plus 0.0020 and minus 0.0126 to plus 0.0066; the 3D full arm at 3.5 mm runs minus 0.0121 [-0.0382, +0.0115] on AUROC and plus 0.0218 on transfer, and every arm whose label changes does so on an AUROC gap of 0.0001 to 0.0002
+- **note**: At the fitted sigma the smoothed arm and the model are indistinguishable on both outcomes in all four arms: every paired interval contains zero, no arm reaches does-not-explain, and the readout survives to 4 mm of smoothing. The widest arm is 3D full at 3.5 mm, AUROC minus 0.0121 [-0.0382, +0.0115] and transfer plus 0.0218 [-0.0055, +0.0527], an interval wider than the band, which the pre-registration said would be reported as a limit on the answer. Every arm whose verdict label changes between the two readings does so on an AUROC gap of 0.0001 to 0.0002.
+- **source**: routeA-smoothing-20261212, out/smoothing.json, verdicts and modes, regenerated
+- **checkable here**: yes
+- **provenance**: archive:routeA-smoothing-20261212
+- **paper**: section 4
+
+### V08
+
+- **outcome**: sigma in physical units, with resolution and the kernel dimensionality
+- **cohort**: 162-person Route A panel, four arms
+- **denominator**: four arms
+- **estimate**: grid 0.5 to 4.0 mm; 2D in-plane primary at 1.25 mm rows by 1.00 mm columns; 3D isotropic secondary; fitted sigma 0.5 mm at the grid edge in three of four arms and 3.5 mm in the fourth
+- **interval**: none reported
+- **note**: Sigma is not identified. Three arms hit the 0.5 mm edge of the grid and the fourth picks 3.5 mm off a non-monotone curve spanning 0.003, so sigma is a stated limit rather than a fitted value and no conclusion rests on its magnitude. The grid was fixed before the run.
+- **source**: routeA-smoothing-20261212, README_RUN.md "Sigma in physical units" and the header of out/smoothing.json, regenerated
+- **checkable here**: yes
+- **provenance**: archive:routeA-smoothing-20261212
+- **paper**: section 4
+
+### V09
+
+- **outcome**: pre-registered tolerances and decision rule
+- **cohort**: 162-person Route A panel; 60 untouched people
+- **denominator**: untouched people
+- **estimate**: plus or minus 0.02 AUROC and plus or minus 0.05 transfer, 2,000-draw paired bootstrap
+- **note**: The rule as written: explains if both paired intervals lie inside the band and the point estimates do not favour the model in either outcome. AUROC is higher-is-better and transfer lower-is-better, so the wording resolves to point AUROC at or above zero and point transfer at or below zero: on that reading one arm reads explains, 2D full frame at plus 0.0002 and minus 0.0026, and three are inconclusive. The code as it ran required AUROC at or below zero, and on that reading two arms read explains, both interior, and two are inconclusive. No arm reads does-not-explain under either reading. The stored verdict field is the code's; the wording governs and is the reading the paper quotes. The package first summarised the wording as all four inconclusive, which required transfer at or above zero and so mirrored the sign again on the other half; the corrected package of 2026-12-12 14:10 records that in its own correction note, and both misreadings have the same shape, one per half of the clause.
+- **source**: routeA-smoothing-20261212, PRE_REGISTRATION_smoothing.md, timestamped 09:00 before any number, citation
+- **checkable here**: no
+- **provenance**: archive:routeA-smoothing-20261212
+- **paper**: section 4
+
+### N01
+
+- **outcome**: image-level train/validation/test split
+- **cohort**: assigned starter notebook
+- **denominator**: all images
+- **estimate**: 70/15/15
+- **note**: The fault the audit answers. The notebook's own make_splits, run unmodified at its SEED 0 on the export's verified per-class slice counts (67,222 / 13,725 / 5,002 / 488), gives 60,505 / 12,966 / 12,966 on 86,437 slices, 70.0 / 15.0 / 15.0 per cent, stratified on class. The row claims the ratio, not an assignment of individual images: the frame's row order comes from a directory walk of the mounted dataset, which this tree does not hold. Notebook attached to the assignment email.
+- **source**: OASIS1 starter notebook.ipynb, the make_splits cell, run unmodified at its own SEED 0, regenerated
+- **checkable here**: no
+- **provenance**: unverified:OASIS1 starter notebook.ipynb (assignment email attachment)
+- **paper**: section 1
+
+### N02
+
+- **outcome**: gallery construction
+- **cohort**: embedding dump
+- **estimate**: 347 subjects x 61 slices = 21,167 slices
+- **note**: Not the delivered export: the dump pins one series per subject by design.
+- **source**: embedding dump, one series pinned per subject (research record, section 3), cohort
+- **checkable here**: no
+- **provenance**: unverified:embedding dump, one series pinned per subject (research record, section 3)
+- **paper**: section 1
+
+### N03
+
+- **outcome**: share of slices whose nearest neighbour is the same person
+- **cohort**: embedding dump, 21,167-slice gallery
+- **denominator**: 21,167 slices
+- **estimate**: 0.9565 (95.65 percent)
+- **note**: Published slice-level accuracies near 0.99 are consistent with this retrieval rate.
+- **source**: nearest-neighbour gallery over the embedding dump (run not in the delivered files), quoted
+- **checkable here**: no
+- **provenance**: unverified:nearest-neighbour gallery over the embedding dump
+- **paper**: section 1
+
+### N04
+
+- **outcome**: same-person rate at five neighbours
+- **cohort**: embedding dump, 21,167-slice gallery
+- **denominator**: 21,167 slices
+- **estimate**: 0.9918
+- **source**: nearest-neighbour gallery over the embedding dump (run not in the delivered files), quoted
+- **checkable here**: no
+- **provenance**: unverified:nearest-neighbour gallery over the embedding dump
+- **paper**: section 1
+
+### N05
+
+- **outcome**: same-person rate at every k, grouped by subject
+- **cohort**: patient-grouped gallery
+- **denominator**: 21,167 slices
+- **estimate**: 0.0
+- **source**: by construction: a subject-grouped gallery cannot return the subject as a neighbour, derived
+- **checkable here**: no
+- **provenance**: path:docs/writeup.md
+- **paper**: section 1
+
+### N06
+
+- **outcome**: slice rows per partition
+- **cohort**: delivered slice export
+- **estimate**: 86,437 rows per partition, 172,874 in all
+- **note**: Row count of the delivered export, one row per slice-partition.
+- **source**: data/predictions/slice_predictions.csv (from oasis_slice_predictions_kaggle-4505ee3e.csv), regenerated
+- **checkable here**: yes
+- **provenance**: path:runs/provenance/slice_aggregation.json
+- **paper**: section 1
+
+### N07
+
+- **outcome**: per-class recall at subject level
+- **cohort**: 347 subjects, linear 16x16, patient-grouped
+- **denominator**: 266 / 58 / 21 / 2 subjects
+- **estimate**: 0.951 / 0.155 / 0.000 / 0 of 2
+- **note**: Argmax recalls; recomputed from the delivered subject predictions.
+- **source**: data/predictions/subject_predictions.csv, regenerated
+- **checkable here**: yes
+- **provenance**: path:runs/provenance/table1_mcnemar.json
+- **paper**: section 1
+
+### N08
+
+- **outcome**: how often each model predicts the two smallest classes
+- **cohort**: 347 subjects, both models, patient-grouped
+- **denominator**: 21 mild, 2 moderate
+- **estimate**: linear: mild predicted 7 times, 0 correct; CNN: mild predicted 5 times, 2 correct; neither predicts moderate
+- **source**: data/predictions/subject_predictions.csv, regenerated
+- **checkable here**: yes
+- **provenance**: path:runs/provenance/table1_mcnemar.json
+- **paper**: section 1
+
+### N09
+
+- **outcome**: per-class recall at subject level
+- **cohort**: 347 subjects, from-scratch CNN, patient-grouped
+- **denominator**: 266 / 58 / 21 / 2 subjects
+- **estimate**: 0.992 / 0.052 / 0.095 / 0.000
+- **source**: data/predictions/subject_predictions.csv, regenerated
+- **checkable here**: yes
+- **provenance**: path:runs/provenance/table1_mcnemar.json
+- **paper**: section 2
+
+### N10
+
+- **outcome**: per-class recall at subject level
+- **cohort**: 347 subjects, from-scratch CNN, slice-random
+- **denominator**: 266 / 58 / 21 / 2 subjects
+- **estimate**: 0.808 / 0.603 / 0.857 / 0.000
+- **note**: Same arm as C01 and C02: quoted, not re-derivable from the delivered exports.
+- **source**: CNN slice-random run (not in the delivered files), quoted
+- **checkable here**: no
+- **provenance**: unverified:CNN slice-random run
+- **paper**: section 2
+
+### N11
+
+- **outcome**: class priors and the accuracy arithmetic they imply
+- **cohort**: 347 subjects, from-scratch CNN
+- **denominator**: 347 subjects
+- **estimate**: priors 0.767 / 0.167 / 0.060; -0.184 on 0.767 costs 0.141; +0.551 on 0.167 gains 0.092; +0.762 on 0.060 gains 0.046; net -0.003
+- **note**: Every input is a per-class recall from N09 or N10; the sum is the measured accuracy change.
+- **source**: arithmetic over N09 and N10, derived
+- **checkable here**: no
+- **provenance**: path:claims/claim_table.csv
+- **paper**: section 2
+
+### N12
+
+- **outcome**: accuracy and balanced-accuracy cost of the naive split, in points
+- **cohort**: official OASIS-1 release, 205 subjects
+- **denominator**: 205 subjects
+- **estimate**: 0.937 / 0.924 to 0.607 / 0.549 = 33 and 38 points
+- **source**: arithmetic over O01-O04, derived
+- **checkable here**: no
+- **provenance**: path:claims/claim_table.csv
+- **paper**: section 2
+
+### N13
+
+- **outcome**: the gap between accuracy and balanced accuracy that predicts the sign of the inflation
+- **cohort**: the four arms in Table 1 and the official release
+- **denominator**: 4 arms
+- **estimate**: at or below 0.05 every class gains; at 0.3 or more one class pays
+- **note**: A reading rule, offered as a heuristic, not a tested threshold.
+- **source**: derived from the arm-level gaps in L01-L08, C01-C04 and O01-O04, derived
+- **checkable here**: no
+- **provenance**: path:claims/claim_table.csv
+- **paper**: section 2
+
+### N14
+
+- **outcome**: pair cohort construction
+- **cohort**: OASIS-1, documented repeats
+- **denominator**: 205 subjects
+- **estimate**: 135 at CDR 0, 70 at CDR 0.5, 70 disjoint pairs, 65 targeted, 75 untouched
+- **source**: pair construction run (not in the delivered files), cohort
+- **checkable here**: no
+- **provenance**: path:experiments/03_wrong_label_adoption/run_spec.json
+- **paper**: section 3
+
+### N15
+
+- **outcome**: 1-NN wrong-label adoption and the paired movement contrast
+- **cohort**: 65 targeted / 75 untouched
+- **denominator**: 140 subjects
+- **estimate**: 1.000 / 0.000 / +1.000
+- **interval**: [+1.000, +1.000]
+- **note**: Reproduced: adoption 1.000 on the targeted subjects and 0.000 on the untouched (also T01), and the paired movement contrast +1.000.
+- **source**: table2_oasis_2026-12-12, wrong_label/out/results_final.json, regenerated
+- **checkable here**: no
+- **provenance**: archive:table2_oasis_2026-12-12
+- **paper**: section 3
+
+### N16
+
+- **outcome**: MLP wrong-label adoption and the paired movement contrast
+- **cohort**: 65 targeted / 75 untouched
+- **denominator**: 140 subjects
+- **estimate**: 0.9846 / 0.0400 / +0.935; the mirror rerun gives +0.954, 0.019 higher
+- **interval**: [+0.901, +0.963]
+- **note**: Both terms are measured on the same 65 targeted subjects: the control is the equal-count unrelated swap on the targeted set, not over the whole resampled set. The paired movement contrast does not reproduce exactly: a fresh run on the same recipe gives +0.954 [+0.927, +0.979], each point estimate inside the other interval. Rerun against the public mirror (archive:table2_oasis_2026-12-12) settles the adoption half: 0.9846 targeted and 0.0400 untouched reproduce to three decimals. It does not settle the movement: the rerun's corresponding cell, positive_control/mlp/diff, is +0.954 [+0.927, +0.979], which is 0.019 higher than the +0.935 published here, with overlapping intervals. Adoption settled, movement not, and the miss is 0.019 rather than rounding.
+- **source**: wrong-label transfer run (not in the delivered files), quoted
+- **checkable here**: no
+- **provenance**: unverified:wrong-label transfer run
+- **paper**: section 3
+
+### N17
+
+- **outcome**: nearest-centroid wrong-label adoption and the paired movement contrast
+- **cohort**: 65 targeted / 75 untouched
+- **denominator**: 140 subjects
+- **estimate**: 0.7385 / 0.2000 / +0.417, quoted at three decimals as 0.738 / 0.200
+- **interval**: [+0.303, +0.523]
+- **note**: Both terms are measured on the same 65 targeted subjects: the control is the equal-count unrelated swap on the targeted set, not over the whole resampled set. The paired movement contrast does not reproduce exactly: +0.392 [+0.292, +0.475] against +0.417 [+0.303, +0.523], each point estimate inside the other interval. Rerun against the public mirror (archive:table2_oasis_2026-12-12) settles the adoption half: 0.7385 and 0.2000 reproduce to three decimals. The movement, +0.417, has no counterpart in that package's results_final.json: no column there is 0.417 at three decimals, and the rerun reports only the MLP movement row. Neither confirmed nor contradicted.
+- **source**: wrong-label transfer run (not in the delivered files), quoted
+- **checkable here**: no
+- **provenance**: unverified:wrong-label transfer run
+- **paper**: section 3
+
+### N18
+
+- **outcome**: logistic wrong-label adoption and the paired movement contrast
+- **cohort**: 65 targeted / 75 untouched
+- **denominator**: 140 subjects
+- **estimate**: 0.8000 / 0.2133 / +0.406, quoted at three decimals as 0.800 / 0.213
+- **interval**: [+0.324, +0.486]
+- **note**: Both terms are measured on the same 65 targeted subjects: the control is the equal-count unrelated swap on the targeted set, not over the whole resampled set. The paired movement contrast does not reproduce exactly: +0.391 [+0.314, +0.462] against +0.406 [+0.324, +0.486], each point estimate inside the other interval. Rerun against the public mirror (archive:table2_oasis_2026-12-12) settles the adoption half: 0.8000 and 0.2133 reproduce to three decimals. The movement, +0.406, has no counterpart in that package's results_final.json, which reports only the MLP movement row. Neither confirmed nor contradicted.
+- **source**: wrong-label transfer run (not in the delivered files), quoted
+- **checkable here**: no
+- **provenance**: unverified:wrong-label transfer run
+- **paper**: section 3
+
+### N19
+
+- **outcome**: 5-NN wrong-label adoption and the paired movement contrast
+- **cohort**: 65 targeted / 75 untouched
+- **denominator**: 140 subjects
+- **estimate**: 0.7538 / 0.2267 / +0.391, quoted at three decimals as 0.754 / 0.227
+- **interval**: [+0.323, +0.464]
+- **note**: Both terms are measured on the same 65 targeted subjects: the control is the equal-count unrelated swap on the targeted set, not over the whole resampled set. The paired movement contrast does not reproduce exactly: +0.378 [+0.315, +0.440] against +0.391 [+0.323, +0.464], each point estimate inside the other interval. Rerun against the public mirror (archive:table2_oasis_2026-12-12) settles the adoption half: 0.7538 and 0.2267 reproduce to three decimals. The movement, +0.391, has no counterpart: the package's only column at 0.391 is main/logistic/diff, a different readout, so it is not a match. Neither confirmed nor contradicted.
+- **source**: wrong-label transfer run (not in the delivered files), quoted
+- **checkable here**: no
+- **provenance**: unverified:wrong-label transfer run
+- **paper**: section 3
+
+### N20
+
+- **outcome**: the threshold fixed before the run
+- **cohort**: MLP movement contrast
+- **estimate**: 10 points
+- **note**: The pre-registration this cites was recorded before the run and was never saved: it is not in this repository, not in the delivered packages and not in any archive held here. The ten-point threshold it fixes is therefore stated in the paper and in this table with no document behind it anywhere, which is a gap rather than a pending job. Closed by citation on 2026-12-13: section 7 of the frozen pre-registration for the Dallas magnitude test states that the transfer threshold fixed before the run is 10 percentage points. That corroborates the bar and shows it pre-dates the run; it is not the document that fixed it, and that document is still not in this tree.
+- **source**: pre-registration, recorded before the transfer run, citation
+- **checkable here**: no
+- **provenance**: path:docs/pre-registration/pre-registration-dallas-magnitude-2026-12-12.md
+- **paper**: section 3
+
+### N21
+
+- **outcome**: labels swapped: full ring against partial swap
+- **cohort**: mixed-label arms
+- **estimate**: 140 labels in the full swap, 65 in the partial
+- **source**: wrong-label transfer design (not in the delivered files), cohort
+- **checkable here**: no
+- **provenance**: path:experiments/03_wrong_label_adoption/run_spec.json
+- **paper**: section 3
+
+### N22
+
+- **outcome**: the difference between the two adoption columns, beside the movement contrast
+- **cohort**: MLP, Table 2
+- **denominator**: 140 subjects
+- **estimate**: 0.985 - 0.040 = 0.945 against a movement of 0.935
+- **note**: The two are different quantities; the caption says so.
+- **source**: arithmetic over N16, derived
+- **checkable here**: no
+- **provenance**: path:claims/claim_table.csv
+- **paper**: section 3
+
+### N23
+
+- **outcome**: similarity rule, accuracy of predicting a flip
+- **cohort**: MLP, 140 people x 2 mixed arms
+- **denominator**: 280 subject-arm observations
+- **estimate**: 0.725, sensitivity 0.729, specificity 0.721, confusion 102 / 39 / 38 / 101, permutation p < 0.0005
+- **note**: The rule was fixed before any per-subject outcome was computed. The script ships in the tree and computes accuracy, sensitivity, specificity, the four confusion cells and a 2,000-draw permutation p; the output it writes was never in a delivered package, so the values stay quoted until that output lands.
+- **source**: experiments/05_magnitude/rule.py in the tree (the script that computes it); its output results_rule.json is in no delivered package, quoted
+- **checkable here**: no
+- **provenance**: path:experiments/05_magnitude/rule.py
+- **paper**: section 4
+
+### N24
+
+- **outcome**: out-of-sample accuracy of the two covariate rules against the majority baseline
+- **cohort**: 140 people split in half
+- **estimate**: near-tie 0.693 against 0.707; low-confidence 0.721 against 0.707
+- **note**: Nothing computes either rule: no script in the delivered packages or in the tree computes a covariate rule, and no output contains 0.693 or 0.721. The two numbers appear only in this table and in the write-up, so they were never a delivered result and are marked unsupported rather than quoted. What would close them is the code or the output of the rule run that produced them.
+- **source**: covariate rule run (not in the delivered files), unsupported
+- **checkable here**: no
+- **provenance**: unsupported
+- **paper**: section 4
+
+### N25
+
+- **outcome**: smoothing detail: transfer fall, AUROC point estimate and upper bound, pre-registered bars
+- **cohort**: full-frame representation
+- **denominator**: 58 pairs
+- **estimate**: transfer 0.336 and 0.446; AUROC -0.02 and -0.00; upper bounds +0.026 and +0.060; 0.20 bar; 0.02 tolerance; bound within 0.06
+- **note**: A bounded absence at this sample size, not a demonstration that the cost is zero.
+- **source**: crossover run (not in the delivered files), quoted
+- **checkable here**: no
+- **provenance**: unverified:crossover run
+- **paper**: section 4
+
+### N26
+
+- **outcome**: donor arm: class collapse and movement toward the donor class
+- **cohort**: donor arm
+- **estimate**: balanced accuracy 0.500 for four readouts and 0.507 for 5-NN; score moves toward the donor class by 0.334 to 0.464
+- **note**: move_toward_donor_label: correct-arm score minus donor-arm score, mean over all 140 evaluation subjects, every donor CDR 0. MLP, nearest centroid and logistic predict a single class for all 140. Not per-targeted and not control-adjusted. No delivered package carries donor-arm code, a donor assignment or donor scores, and the assignment rule was never recorded, so a rerun would be a reconstruction with a rule this tree invented rather than the code that ran. The original donor-arm code or its assignment is what would close this row.
+- **source**: donor arm rerun (not in the delivered files), quoted
+- **checkable here**: no
+- **provenance**: unverified:donor arm rerun
+- **paper**: section 5
+
+### N27
+
+- **outcome**: identity cohort
+- **cohort**: reliability subset
+- **denominator**: 20 held-out people
+- **estimate**: all aged 19 to 34, all non-demented
+- **source**: reliability subset of the release (not in the delivered files), cohort
+- **checkable here**: no
+- **provenance**: unverified:reliability subset of the release
+- **paper**: section 5
+
+### N28
+
+- **outcome**: CNN subsample
+- **cohort**: quarter sample
+- **estimate**: 22,672 of 86,437 slices, every fourth slice of every series
+- **note**: Repeated from the arm's own description, which has no artefact behind it: the only thing delivered from that arm is subject-level scores for the grouped partition, which carry no slice count for it. Recorded as unverified rather than path-backed, because the file this row used to cite cites this table.
+- **source**: CNN run design (not in the delivered files), cohort
+- **checkable here**: no
+- **provenance**: unverified:claim table note, no artefact behind it
+- **paper**: section 5
+
+### N29
+
+- **outcome**: reconciliation count
+- **cohort**: the whole audit
+- **denominator**: 15 results
+- **estimate**: 7 reproduced, 6 did not
+- **source**: count over this table, summary
+- **checkable here**: no
+- **provenance**: path:claims/claim_table.csv
+- **paper**: section 5
+
+### N30
+
+- **outcome**: the withdrawn stability claim and what replaced it
+- **cohort**: four readouts of one embedding set
+- **estimate**: 0.455 against 0.394 withdrawn; spread 0.936 against 0.911; ordering holds eleven of twelve
+- **note**: Recorded as withdrawn, with the ordering kept.
+- **source**: readout comparison (not in the delivered files), quoted
+- **checkable here**: no
+- **provenance**: unverified:readout comparison
+- **paper**: section 5
+
+### N31
+
+- **outcome**: slices per subject in the design-effect calculation
+- **cohort**: delivered slice export
+- **denominator**: 347 subjects
+- **estimate**: 86,437 / 347 = 249
+- **note**: The slice-level McNemar is descriptive for this reason.
+- **source**: arithmetic over N06, derived
+- **checkable here**: no
+- **provenance**: path:claims/claim_table.csv
+- **paper**: section 5
+
+### N32
+
+- **outcome**: movement toward the wrong label in the untouched group
+- **cohort**: 75 untouched subjects
+- **denominator**: 75 subjects
+- **estimate**: 1-NN 0.000; MLP +0.009; nearest centroid -0.066; logistic -0.085; 5-NN +0.027
+- **note**: The control-adjusted column reproduces to 0.0003: 0.0000, 0.0267, -0.0661, -0.0851 and 0.0091 against 0.000, 0.027, -0.066, -0.085 and 0.009. Point estimates. Negative for centroid and logistic, so leaving this column out understates those two.
+- **source**: table2_oasis_2026-12-12, wrong_label/out/n32_definitions.json, computed by n32_check.py, regenerated
+- **checkable here**: no
+- **provenance**: archive:table2_oasis_2026-12-12
+- **paper**: section 3
+
+### N33
+
+- **outcome**: difference in differences on movement toward the wrong label
+- **cohort**: 65 targeted against 75 untouched
+- **denominator**: 140 subjects
+- **estimate**: 1.000, 0.926, 0.483, 0.491, 0.364
+- **note**: The estimator the design requires: targeted movement minus the untouched control-adjusted movement.
+- **source**: arithmetic over N15-N19 and N32, derived
+- **checkable here**: no
+- **provenance**: path:claims/claim_table.csv
+- **paper**: section 3
+
+### N34
+
+- **outcome**: bootstrap seed used for every interval and for the permutation test
+- **cohort**: the three regenerated results
+- **estimate**: 20261212
+- **note**: Recorded in each provenance record; a re-seeded bootstrap reproduces the intervals to within a couple of thousandths.
+- **source**: provenance/table1_four_cells.json, provenance/table1_mcnemar.json, provenance/fig1_inflation.json, regenerated
+- **checkable here**: yes
+- **provenance**: path:runs/provenance/table1_four_cells.json
+- **paper**: section 5
+
+### N35
+
+- **outcome**: identity readouts when the person is not in training
+- **cohort**: the same 20 people withheld from training
+- **denominator**: 4 readouts
+- **estimate**: 0.460 to 0.482
+- **note**: Every readout at chance, which is what makes the arm A ceiling credible.
+- **source**: identity_cross_session_2026-12-12, quoted
+- **checkable here**: no
+- **provenance**: unverified:identity_cross_session_2026-12-12
+- **paper**: section 5
+
+### N36
+
+- **outcome**: identity readouts under a deranged label
+- **cohort**: the same 20 people present, each carrying another person label
+- **denominator**: 4 readouts
+- **estimate**: 0.494 to 0.512
+- **note**: Chance as well: the score tracks agreement between deranged and true labels, so this confirms the scoring path rather than identity.
+- **source**: identity_cross_session_2026-12-12, quoted
+- **checkable here**: no
+- **provenance**: unverified:identity_cross_session_2026-12-12
+- **paper**: section 5
+
+### N37
+
+- **outcome**: donor arm wrong-label movement against the unrelated-swap control
+- **cohort**: donor arm, 140 evaluation subjects
+- **denominator**: 140 subjects
+- **estimate**: 0.169 to 0.462
+- **note**: A different quantity from the donor-class movement in N26; it is the only donor number that may be called wrong-label movement. No delivered package carries donor-arm code, a donor assignment or donor scores, and the assignment rule was never recorded, so a rerun would be a reconstruction with a rule this tree invented rather than the code that ran. The original donor-arm code or its assignment is what would close this row.
+- **source**: donor settlement (not in the delivered files), quoted
+- **checkable here**: no
+- **provenance**: unverified:donor settlement
+- **paper**: section 5
+
+### N38
+
+- **outcome**: person-specific movement toward the wrong label, 65-swap against 140-swap
+- **cohort**: 65 targeted subjects, 65-swap against 140-swap
+- **denominator**: five readouts
+- **estimate**: 1-NN 1.000 and 1.000; 5-NN 0.375 and 0.388; nearest centroid 0.441 and 0.455; logistic 0.448 and 0.397; MLP 0.956 and 0.952
+- **note**: Holds on four of five readouts; logistic falls. Person-specific movement needs no control, so this is the primary form of the claim. A fresh run reproduces the 65-swap column, 1.0000, 0.3754, 0.4411, 0.4478 and 0.9559, but the per-subject table behind the published 65-subject value was withheld from the package and the 140-subject figure it does carry is a different denominator, so the row stays quoted. Rerun against the public mirror (archive:table2_oasis_2026-12-12): the 5-NN first number, 0.375, matches main/5nn/d3m at 0.3754 and the nearest-centroid first number, 0.441, matches main/centroid/d3m at 0.4411. The second number of every pair (1.000, 0.388, 0.455, 0.397, 0.952) has no column in that file at three decimals, and neither do the logistic first number 0.448 nor the MLP pair. Two cells reproduce, the rest have no counterpart.
+- **source**: wrong-label transfer export (not in the delivered files), quoted
+- **checkable here**: no
+- **provenance**: unverified:wrong-label transfer export
+- **paper**: section 3
+
+### N39
+
+- **outcome**: control-adjusted movement toward the wrong label, 65-swap against 140-swap
+- **cohort**: 65 targeted subjects, 65-swap against 140-swap
+- **denominator**: five readouts
+- **estimate**: 1-NN 1.000 and 1.000; 5-NN 0.391 and 0.403; nearest centroid 0.417 and 0.431; logistic 0.406 and 0.355; MLP 0.935 and 0.931
+- **note**: Secondary reading: the 140-swap arm has no magnitude-matched control, so these are computed against a 65-flip control of half the size and are indicative rather than like-for-like. The Table 2 re-run computes this quantity in its diff field: 1.0000, 0.3782, 0.3922, 0.3907 and 0.9540 against the published 1.000, 0.391, 0.417, 0.406 and 0.935. That is the same small shift T04 records as within noise, so the row keeps the published numbers rather than the fresh ones. No counterpart at all. The rerun's results_final.json carries per-readout d3m, d42 and diff columns and none of them is any of these numbers; its control-adjusted column is the 65-flip control, which is the reading N38 carries, not this 140-swap one. Unverified, and the package cannot settle it.
+- **source**: wrong-label transfer export (not in the delivered files), quoted
+- **checkable here**: no
+- **provenance**: unverified:wrong-label transfer export
+- **paper**: section 3
+
+### N40
+
+- **outcome**: equivalence tolerance and panel size, fixed before the run
+- **cohort**: widened panel
+- **denominator**: 81 pairs, 162 subjects
+- **estimate**: 0.045 tolerance; positive class CDR 0.5 or worse
+- **note**: A different clinical contrast from the 58-pair run: same measurement, different task.
+- **source**: pre-registration for the widened run, citation
+- **checkable here**: no
+- **provenance**: unverified:pre-registration for the widened run
+- **paper**: section 4
+
+### N41
+
+- **outcome**: baseline AUROC on the narrow and widened panels
+- **cohort**: sigma-0 AUROC, two panels
+- **denominator**: 58 and 81 pairs
+- **estimate**: 0.777 on the 58-pair panel, 0.758 on the 81-pair panel
+- **note**: Not to be differenced: the panel and the clinical contrast both changed.
+- **source**: crossover and widened-panel runs, quoted
+- **checkable here**: no
+- **provenance**: unverified:crossover and widened-panel runs
+- **paper**: section 4
+
+### N42
+
+- **outcome**: provenance split of the table's rows
+- **cohort**: the claim table itself, all of it
+- **denominator**: 181 rows
+- **estimate**: 56 path, 69 archive, 55 unverified, 1 unsupported
+- **note**: The census the paper's production note quotes, counted with this row included, so a reader who counts the table finds these numbers and not one fewer. 54 rows name a path in this repository, 69 a run package listed in provenance/archives.txt, 55 a run no one has re-run here and 1 nothing at all; that last one is N24. The field is machine-checked by scripts/check_provenance.py, so a row that points nowhere stops the build.
+- **source**: count over this table, summary
+- **checkable here**: no
+- **provenance**: path:claims/claim_table.csv
+- **paper**: section note
+
+### I01
+
+- **outcome**: 1-NN recovers the person from the other acquisition
+- **cohort**: Official OASIS-1 release, 20 held-out MR2 subjects, labels destroyed
+- **denominator**: 20 held-out people
+- **estimate**: 1.000
+- **interval**: 20 of 20; Clopper-Pearson lower bound 0.861
+- **note**: A forty-cell sweep over the four undocumented choices, declared before the run, none of which reaches the published values, so the row is uncheckable from the record rather than contradicted. The largest lever is which MR2 acquisition is the probe, which moves 1-NN between 0.70 and 0.88, and a gallery of one scan against four moves it 0.88 against 0.70 to 0.85.
+- **source**: identity_cross_session_2026-12-12, quoted
+- **checkable here**: no
+- **provenance**: unverified:identity_cross_session_2026-12-12
+- **paper**: section 5
+
+### I02
+
+- **outcome**: MLP recovers the person from the other acquisition
+- **cohort**: Official OASIS-1 release, 20 held-out MR2 subjects, labels destroyed
+- **denominator**: 20 held-out people
+- **estimate**: 1.000
+- **interval**: across seeds
+- **note**: A forty-cell sweep over the four undocumented choices, declared before the run, none of which reaches the published values, so the row is uncheckable from the record rather than contradicted. The best cell over the whole grid is 1-NN 0.88 and MLP 0.84 against 1.000 and 1.000 published, and no cell has both.
+- **source**: identity_cross_session_2026-12-12, quoted
+- **checkable here**: no
+- **provenance**: unverified:identity_cross_session_2026-12-12
+- **paper**: section 5
+
+### I03
+
+- **outcome**: nearest centroid recovers the person
+- **cohort**: Official OASIS-1 release, 20 held-out MR2 subjects, labels destroyed
+- **denominator**: 20 held-out people
+- **estimate**: 0.700
+- **interval**: across seeds
+- **note**: A forty-cell sweep over the four undocumented choices, declared before the run, none of which reaches the published values, so the row is uncheckable from the record rather than contradicted. The brain-only mask moves nothing beyond about 0.02 with a one-scan gallery, and up to 0.12 for 1-NN and 0.23 for the MLP with four scans, where it is the largest lever and still leaves the best cell at 0.84, short of 1.000.
+- **source**: identity_cross_session_2026-12-12, quoted
+- **checkable here**: no
+- **provenance**: unverified:identity_cross_session_2026-12-12
+- **paper**: section 5
+
+### I04
+
+- **outcome**: logistic regression recovers the person
+- **cohort**: Official OASIS-1 release, 20 held-out MR2 subjects, labels destroyed
+- **denominator**: 20 held-out people
+- **estimate**: 0.758
+- **interval**: across seeds
+- **note**: A forty-cell sweep over the four undocumented choices, declared before the run, none of which reaches the published values, so the row is uncheckable from the record rather than contradicted. The brain-only mask moves nothing beyond about 0.02 with a one-scan gallery, and up to 0.12 for 1-NN and 0.23 for the MLP with four scans, where it is the largest lever and still leaves the best cell at 0.84, short of 1.000. The same/different pair formulation collapses logistic to exactly 0.500 in all twenty of its cells, which is degenerate rather than chance and is not evidence in either direction.
+- **source**: identity_cross_session_2026-12-12, quoted
+- **checkable here**: no
+- **provenance**: unverified:identity_cross_session_2026-12-12
+- **paper**: section 5
+
+### I05
+
+- **outcome**: chance
+- **cohort**: Official OASIS-1 release, 20 held-out MR2 subjects, labels destroyed
+- **denominator**: 20 held-out people
+- **estimate**: 0.500
+- **interval**: exact
+- **note**: A forty-cell sweep over the four undocumented choices, declared before the run, none of which reaches the published values, so the row is uncheckable from the record rather than contradicted. Five seeds per cell.
+- **source**: identity_cross_session_2026-12-12, quoted
+- **checkable here**: no
+- **provenance**: unverified:identity_cross_session_2026-12-12
+- **paper**: section 5
+
+### D01
+
+- **outcome**: cohort definition
+- **cohort**: ds004856 wave 1
+- **denominator**: 162 people
+- **estimate**: 162 cognitively normal people aged 60 to 89, MMSE 26 to 30, one 3T Philips Achieva, mean rescan interval 3.86 years (2.51 to 5.07), 58 male and 104 female
+- **note**: Spec hashed before any number existed.
+- **source**: Dallas Lifespan Brain Study, OpenNeuro ds004856 (not in the delivered files), cohort
+- **checkable here**: no
+- **provenance**: archive:dallas_rerun_2026-12-12
+- **paper**: section 5
+
+### D02
+
+- **outcome**: rank-1 identity recovery
+- **cohort**: ds004856, wave 1 to wave 2
+- **denominator**: 162 people
+- **estimate**: 49 of 162 = 0.3025; 91 of 162 inside the top ten
+- **interval**: [0.2329, 0.3795] Clopper-Pearson; chance 0.0062
+- **note**: Regenerated by the dallas_rerun_2026-12-12 run package; regenerate.sh from an empty data root reproduced all 31 recorded outputs bit-for-bit and all 660 input volumes hash-for-hash. extract2.py buffers its QC line, so an interrupted run can silently drop a volume and shrink the cohort from 162 to 147; the package documents the recovery, which is to delete the feature files with no QC line and re-run that stage. Median rank 6; 91 of 162 inside the top ten.
+- **source**: dallas_rerun_2026-12-12, outputs/e1e2_summary.json, outputs/rank1_w1w2.csv, regenerated
+- **checkable here**: yes
+- **provenance**: archive:dallas_rerun_2026-12-12
+- **paper**: section 5
+
+### D03
+
+- **outcome**: same-person against different-person cosine
+- **cohort**: ds004856, wave 1 to wave 2
+- **denominator**: 162 people
+- **estimate**: 0.434 against 0.168
+- **note**: Regenerated by the dallas_rerun_2026-12-12 run package; regenerate.sh from an empty data root reproduced all 31 recorded outputs bit-for-bit and all 660 input volumes hash-for-hash.
+- **source**: dallas_rerun_2026-12-12, outputs/e5_summary.json, regenerated
+- **checkable here**: yes
+- **provenance**: archive:dallas_rerun_2026-12-12
+- **paper**: section 5
+
+### D04
+
+- **outcome**: rank-1 identity recovery
+- **cohort**: ds004856, wave 1 to wave 3
+- **denominator**: 88 people
+- **estimate**: 29 of 88 = 0.3295
+- **interval**: [0.2330, 0.4379]; chance 1/88
+- **note**: Regenerated by the dallas_rerun_2026-12-12 run package; regenerate.sh from an empty data root reproduced all 31 recorded outputs bit-for-bit and all 660 input volumes hash-for-hash. extract2.py buffers its QC line, so an interrupted run can silently drop a volume and shrink the cohort from 162 to 147; the package documents the recovery, which is to delete the feature files with no QC line and re-run that stage. Median rank 9.
+- **source**: dallas_rerun_2026-12-12, outputs/e1e2_summary.json, outputs/rank1_w1w3.csv, regenerated
+- **checkable here**: yes
+- **provenance**: archive:dallas_rerun_2026-12-12
+- **paper**: section 5
+
+### D05
+
+- **outcome**: rescan interval against success
+- **cohort**: ds004856
+- **denominator**: 162 people
+- **estimate**: rho 0.015 at p 0.85 over four years; 0.076 at p 0.48 over eight
+- **note**: Regenerated by the dallas_rerun_2026-12-12 run package; regenerate.sh from an empty data root reproduced all 31 recorded outputs bit-for-bit and all 660 input volumes hash-for-hash.
+- **source**: dallas_rerun_2026-12-12, outputs/e5_summary.json, regenerated
+- **checkable here**: yes
+- **provenance**: archive:dallas_rerun_2026-12-12
+- **paper**: section 5
+
+### D06
+
+- **outcome**: arm A, arm B and derangement across 25 seeds
+- **cohort**: ds004856, shuffled-label control
+- **denominator**: 25 seeds, 1000-1024
+- **estimate**: arm A 0.566 to 0.629; arm B 0.487 to 0.500; derangement 0.490 to 0.503
+- **note**: Regenerated by the dallas_rerun_2026-12-12 run package; regenerate.sh from an empty data root reproduced all 31 recorded outputs bit-for-bit and all 660 input volumes hash-for-hash.
+- **source**: dallas_rerun_2026-12-12, outputs/e3_w1w2.json, outputs/shuffled_w1w2.csv, regenerated
+- **checkable here**: yes
+- **provenance**: archive:dallas_rerun_2026-12-12
+- **paper**: section 5
+
+### D07
+
+- **outcome**: identity readouts, correct counts
+- **cohort**: ds004856, wave 1 to wave 2
+- **denominator**: 162 people
+- **estimate**: 1-NN 32, 5-NN 17, nearest centroid 32, logistic 52, MLP-256 51
+- **note**: Regenerated by the dallas_rerun_2026-12-12 run package; regenerate.sh from an empty data root reproduced all 31 recorded outputs bit-for-bit and all 660 input volumes hash-for-hash.
+- **source**: dallas_rerun_2026-12-12, outputs/readouts_w1w2.json, regenerated
+- **checkable here**: yes
+- **provenance**: archive:dallas_rerun_2026-12-12
+- **paper**: section 5
+
+### D08
+
+- **outcome**: the substitution against OASIS
+- **cohort**: ds004856 preprocessing
+- **estimate**: whole-head arm, 12-parameter affine to a cohort template, no skull stripping; same physical 4 mm resolution; 100,672 dimensions against 56,980
+- **note**: Regenerated by the dallas_rerun_2026-12-12 run package; regenerate.sh from an empty data root reproduced all 31 recorded outputs bit-for-bit and all 660 input volumes hash-for-hash.
+- **source**: dallas_rerun_2026-12-12, outputs/prep_meta.json, regenerated
+- **checkable here**: yes
+- **provenance**: archive:dallas_rerun_2026-12-12
+- **paper**: section 5
+
+### D09
+
+- **outcome**: rank-1 identity recovery, T1 gallery against T2 query
+- **cohort**: ds004856, same visit, 162 people
+- **denominator**: 162 people
+- **estimate**: 10 of 162 = 0.0617
+- **interval**: [0.030, 0.111]; chance 0.0062
+- **note**: Regenerated by the dallas_rerun_2026-12-12 run package; regenerate.sh from an empty data root reproduced all 31 recorded outputs bit-for-bit and all 660 input volumes hash-for-hash. The T2 registration NCC here runs 0.741 to 0.944 with median 0.900 against the published 0.741 to 0.987 with the same median: same minimum, same median, same zero exclusions, so one or two volumes landed in a different optimum and no QC decision or row changed. mklist_t2.py and mkmanifest_t2.py had to be added, because the tree shipped T1-only versions though prep_t2 and extract1_t2 consume both.
+- **source**: dallas_rerun_2026-12-12, outputs/T2_arm2_2P.json, regenerated
+- **checkable here**: yes
+- **provenance**: archive:dallas_rerun_2026-12-12
+- **paper**: section 5
+
+### D10
+
+- **outcome**: rank-1 identity recovery after standardising the 120 PCA scores per modality
+- **cohort**: ds004856, same visit, 162 people
+- **denominator**: 162 people
+- **estimate**: 9 of 162 = 0.0556
+- **interval**: [0.026, 0.103]
+- **note**: Regenerated by the dallas_rerun_2026-12-12 run package; regenerate.sh from an empty data root reproduced all 31 recorded outputs bit-for-bit and all 660 input volumes hash-for-hash. The T2 registration NCC here runs 0.741 to 0.944 with median 0.900 against the published 0.741 to 0.987 with the same median: same minimum, same median, same zero exclusions, so one or two volumes landed in a different optimum and no QC decision or row changed.
+- **source**: dallas_rerun_2026-12-12, outputs/T2_arm2_2S.json, regenerated
+- **checkable here**: yes
+- **provenance**: archive:dallas_rerun_2026-12-12
+- **paper**: section 5
+
+### D11
+
+- **outcome**: arm A, arm B and derangement
+- **cohort**: shuffled-label controls, T1-against-T2 arm
+- **estimate**: arm A 0.513 to 0.518; arm B 0.486 to 0.491; derangement 0.484 to 0.503
+- **note**: Regenerated by the dallas_rerun_2026-12-12 run package; regenerate.sh from an empty data root reproduced all 31 recorded outputs bit-for-bit and all 660 input volumes hash-for-hash. The T2 registration NCC here runs 0.741 to 0.944 with median 0.900 against the published 0.741 to 0.987 with the same median: same minimum, same median, same zero exclusions, so one or two volumes landed in a different optimum and no QC decision or row changed.
+- **source**: dallas_rerun_2026-12-12, outputs/T2_arm2_2P.json, outputs/T2_arm2_2S.json, regenerated
+- **checkable here**: yes
+- **provenance**: archive:dallas_rerun_2026-12-12
+- **paper**: section 5
+
+### D12
+
+- **outcome**: the three limits declared before the run
+- **cohort**: T1-against-T2 arm
+- **estimate**: T2 carries weaker grey-white contrast than T1, so this is a T1-versus-T2 test rather than a clean anatomy-versus-contrast test; the two modalities are aligned to their own templates, so residual registration error sits inside the number; the T2 arm runs 85 components against the T1 arm's 120, an asymmetry left uncorrected because correcting it would mean recomputing the T1 space
+- **note**: Regenerated by the dallas_rerun_2026-12-12 run package; regenerate.sh from an empty data root reproduced all 31 recorded outputs bit-for-bit and all 660 input volumes hash-for-hash. The three limits are the declarations as shipped in code/SPEC_T2.md, so there is nothing to recompute.
+- **source**: dallas_rerun_2026-12-12, code/SPEC_T2.md, regenerated
+- **checkable here**: yes
+- **provenance**: archive:dallas_rerun_2026-12-12
+- **paper**: section 5
+
+### D13
+
+- **outcome**: scope of the claim the arm supports
+- **cohort**: this document
+- **estimate**: identity leakage within a single-modality benchmark; the arm is the mechanism result on how much of the signal is anatomy and how much is acquisition
+- **note**: The arm does not extend the claim across modalities.
+- **source**: scope
+- **checkable here**: no
+- **provenance**: path:docs/writeup.md
+- **paper**: section 5
+
+### D14
+
+- **outcome**: rank-1 identity recovery, eight years and a change of scanner
+- **cohort**: ds004856, T2 gallery against T2 query, 86 people
+- **denominator**: 86 people
+- **estimate**: 35 of 86 = 0.4070
+- **interval**: [0.302, 0.518]; chance 0.0116
+- **note**: Regenerated by the dallas_rerun_2026-12-12 run package; regenerate.sh from an empty data root reproduced all 31 recorded outputs bit-for-bit and all 660 input volumes hash-for-hash. The T2 registration NCC here runs 0.741 to 0.944 with median 0.900 against the published 0.741 to 0.987 with the same median: same minimum, same median, same zero exclusions, so one or two volumes landed in a different optimum and no QC decision or row changed.
+- **source**: dallas_rerun_2026-12-12, outputs/T2_arm1.json, regenerated
+- **checkable here**: yes
+- **provenance**: archive:dallas_rerun_2026-12-12
+- **paper**: section 5
+
+### D15
+
+- **outcome**: readouts, T1 gallery against T2 query
+- **cohort**: ds004856, same visit, 162 people
+- **denominator**: 162 people
+- **estimate**: 1-NN 9, nearest centroid 9, logistic 10, MLP 7, 5-NN 5
+- **note**: Regenerated by the dallas_rerun_2026-12-12 run package; regenerate.sh from an empty data root reproduced all 31 recorded outputs bit-for-bit and all 660 input volumes hash-for-hash. The T2 registration NCC here runs 0.741 to 0.944 with median 0.900 against the published 0.741 to 0.987 with the same median: same minimum, same median, same zero exclusions, so one or two volumes landed in a different optimum and no QC decision or row changed.
+- **source**: dallas_rerun_2026-12-12, outputs/T2_arm2_2P.json, regenerated
+- **checkable here**: yes
+- **provenance**: archive:dallas_rerun_2026-12-12
+- **paper**: section 5
+
+### D16
+
+- **outcome**: readouts, eight years
+- **cohort**: ds004856, T2 gallery against T2 query, 86 people
+- **denominator**: 86 people
+- **estimate**: 1-NN 35, nearest centroid 35, logistic 35, MLP 34, 5-NN 10
+- **note**: Regenerated by the dallas_rerun_2026-12-12 run package; regenerate.sh from an empty data root reproduced all 31 recorded outputs bit-for-bit and all 660 input volumes hash-for-hash. The T2 registration NCC here runs 0.741 to 0.944 with median 0.900 against the published 0.741 to 0.987 with the same median: same minimum, same median, same zero exclusions, so one or two volumes landed in a different optimum and no QC decision or row changed.
+- **source**: dallas_rerun_2026-12-12, outputs/T2_arm1.json, regenerated
+- **checkable here**: yes
+- **provenance**: archive:dallas_rerun_2026-12-12
+- **paper**: section 5
+
+### D17
+
+- **outcome**: arm A, arm B and derangement
+- **cohort**: shuffled-label controls, T2-against-T2 arm
+- **estimate**: arm A 0.623 to 0.690; arm B 0.479 to 0.499; deranged 0.494 to 0.507
+- **note**: Regenerated by the dallas_rerun_2026-12-12 run package; regenerate.sh from an empty data root reproduced all 31 recorded outputs bit-for-bit and all 660 input volumes hash-for-hash. The T2 registration NCC here runs 0.741 to 0.944 with median 0.900 against the published 0.741 to 0.987 with the same median: same minimum, same median, same zero exclusions, so one or two volumes landed in a different optimum and no QC decision or row changed.
+- **source**: dallas_rerun_2026-12-12, outputs/T2_arm1.json, regenerated
+- **checkable here**: yes
+- **provenance**: archive:dallas_rerun_2026-12-12
+- **paper**: section 5
+
+### D18
+
+- **outcome**: rank-1 recovery, T2 eight years against T1 four years and T1 eight years
+- **cohort**: ds004856, matched gallery size of 86 people
+- **denominator**: 86 people each
+- **estimate**: T2 eight years 35 of 86 = 0.407; T1 four years 35 of 86 = 0.407; T1 eight years 29 of 86 = 0.337
+- **note**: Regenerated by the dallas_rerun_2026-12-12 run package; regenerate.sh from an empty data root reproduced all 31 recorded outputs bit-for-bit and all 660 input volumes hash-for-hash. The T2 registration NCC here runs 0.741 to 0.944 with median 0.900 against the published 0.741 to 0.987 with the same median: same minimum, same median, same zero exclusions, so one or two volumes landed in a different optimum and no QC decision or row changed.
+- **source**: dallas_rerun_2026-12-12, outputs/matched86.json, regenerated
+- **checkable here**: yes
+- **provenance**: archive:dallas_rerun_2026-12-12
+- **paper**: section 5
+
+### D19
+
+- **outcome**: scanner and coil across the three epochs
+- **cohort**: ds004856 acquisition
+- **estimate**: Park et al., Scientific Data, 2025, doi 10.1038/s41597-025-04847-7: epochs 1 and 2 on one 3 T Philips Achieva with an 8-channel head coil at UT Southwestern; epoch 3 on a newer 3 T Achieva with the same imaging parameters and the original 8-channel head coil retained
+- **note**: So both eight-year arms cross a change of scanner as well as the interval.
+- **source**: publication, MRI Data acquisition section, read 12 December 2026, citation
+- **checkable here**: yes
+- **provenance**: unverified:the publication itself
+- **paper**: section 5
+
+### D20
+
+- **outcome**: component counts
+- **cohort**: T2 and T1 arms
+- **estimate**: 85 components in the T2 arm against 120 in the T1 arm
+- **note**: Regenerated by the dallas_rerun_2026-12-12 run package; regenerate.sh from an empty data root reproduced all 31 recorded outputs bit-for-bit and all 660 input volumes hash-for-hash.
+- **source**: dallas_rerun_2026-12-12, outputs/prep_t2_meta.json, regenerated
+- **checkable here**: yes
+- **provenance**: archive:dallas_rerun_2026-12-12
+- **paper**: section 5
+
+### D21
+
+- **outcome**: range of rank-1 recovery across the two eight-year arms
+- **cohort**: within-modality identity recovery over eight years
+- **estimate**: 0.34 to 0.41
+- **note**: Regenerated by the dallas_rerun_2026-12-12 run package; regenerate.sh from an empty data root reproduced all 31 recorded outputs bit-for-bit and all 660 input volumes hash-for-hash. The T2 registration NCC here runs 0.741 to 0.944 with median 0.900 against the published 0.741 to 0.987 with the same median: same minimum, same median, same zero exclusions, so one or two volumes landed in a different optimum and no QC decision or row changed.
+- **source**: dallas_rerun_2026-12-12, outputs/T2_arm1.json, outputs/matched86.json, regenerated
+- **checkable here**: yes
+- **provenance**: archive:dallas_rerun_2026-12-12
+- **paper**: section 5
+
+### D22
+
+- **outcome**: per-slice intensity maxima, and the scaling rules they exclude
+- **cohort**: OASIS-1, subject the audited subject
+- **denominator**: 61 slices per volume on the audited subject; 183 JPEGs packed for that subject
+- **estimate**: per-slice maxima 221 to 255, with 11 to 13 of 61 slices pinned at 255
+- **note**: Rules out both a single global intensity map and a per-slice max-to-255 rule. The native-RAW rebuild is a separate confirmation from the release side and has not landed; this row does not rest on it.
+- **source**: per-slice maxima measured by the agent holding the crossover export, on the 183 JPEGs it packed (not in the delivered files), quoted
+- **checkable here**: no
+- **provenance**: unverified:per-slice maxima measured by the agent holding the crossover export, on the 183 JPEGs it packed
+- **paper**: section 4
+
+### D23
+
+- **outcome**: what the full-frame transfer figure includes
+- **cohort**: the full-frame representation
+- **estimate**: an acquisition-level brightness and contrast factor that per-feature standardisation does not cancel, since standardisation runs per feature across subjects; per-acquisition scaling rather than a common intensity scale across acquisitions
+- **note**: Not quantified, because its size has not been measured. The brain-interior arm shares the same scaling, so the two arms remain comparable to each other. A second, independent reason brain-interior is the primary reading.
+- **source**: derived
+- **checkable here**: no
+- **provenance**: path:docs/writeup.md
+- **paper**: section 4
+
+### O01
+
+- **outcome**: accuracy, naive slice split
+- **cohort**: Official OASIS-1 release, acquisition-level MLP, 205 subjects at CDR 0 or 0.5, binary; published cells
+- **denominator**: 205 subjects
+- **estimate**: 0.937
+- **interval**: none reported
+- **note**: On this release accuracy does not go blind. The sample row is one raw acquisition, aggregated to the subject by averaging probabilities and taking the argmax; "slice-level" was the pipeline's inherited name for folds dealt per sample row. The unit is established from the model column (mlp-3d) and the documented feature chain, not from the original sample table, because that run's code was never delivered.
+- **source**: official_mlp_2026-12-12, quoted
+- **checkable here**: no
+- **provenance**: archive:official_mlp_20261212
+- **paper**: section 2
+
+### O02
+
+- **outcome**: balanced accuracy, naive slice split
+- **cohort**: Official OASIS-1 release, acquisition-level MLP, 205 subjects at CDR 0 or 0.5, binary; published cells
+- **denominator**: 205 subjects
+- **estimate**: 0.924
+- **interval**: none reported
+- **note**: The sample row is one raw acquisition, aggregated to the subject by averaging probabilities and taking the argmax; "slice-level" was the pipeline's inherited name for folds dealt per sample row. The unit is established from the model column (mlp-3d) and the documented feature chain, not from the original sample table, because that run's code was never delivered.
+- **source**: official_mlp_2026-12-12, quoted
+- **checkable here**: no
+- **provenance**: archive:official_mlp_20261212
+- **paper**: section 2
+
+### O03
+
+- **outcome**: accuracy, patient-grouped split
+- **cohort**: Official OASIS-1 release, acquisition-level MLP, 205 subjects at CDR 0 or 0.5, binary; published cells
+- **denominator**: 205 subjects
+- **estimate**: 0.607
+- **interval**: none reported
+- **note**: 33 accuracy points lost. The sample row is one raw acquisition, aggregated to the subject by averaging probabilities and taking the argmax; "slice-level" was the pipeline's inherited name for folds dealt per sample row. The unit is established from the model column (mlp-3d) and the documented feature chain, not from the original sample table, because that run's code was never delivered.
+- **source**: official_mlp_2026-12-12, quoted
+- **checkable here**: no
+- **provenance**: archive:official_mlp_20261212
+- **paper**: section 2
+
+### O04
+
+- **outcome**: balanced accuracy, patient-grouped split
+- **cohort**: Official OASIS-1 release, acquisition-level MLP, 205 subjects at CDR 0 or 0.5, binary; published cells
+- **denominator**: 205 subjects
+- **estimate**: 0.549
+- **interval**: none reported
+- **note**: 38 balanced-accuracy points lost. The sample row is one raw acquisition, aggregated to the subject by averaging probabilities and taking the argmax; "slice-level" was the pipeline's inherited name for folds dealt per sample row. The unit is established from the model column (mlp-3d) and the documented feature chain, not from the original sample table, because that run's code was never delivered.
+- **source**: official_mlp_2026-12-12, quoted
+- **checkable here**: no
+- **provenance**: archive:official_mlp_20261212
+- **paper**: section 2
+
+### O05
+
+- **outcome**: per-class recall, patient-grouped split
+- **cohort**: Official OASIS-1 release, acquisition-level MLP, 205 subjects at CDR 0 or 0.5, binary; published cells
+- **denominator**: 205 subjects
+- **estimate**: control 0.733, impaired 0.364
+- **interval**: none reported
+- **note**: Naive split recalls 0.967 and 0.881. The sample row is one raw acquisition, aggregated to the subject by averaging probabilities and taking the argmax; "slice-level" was the pipeline's inherited name for folds dealt per sample row. The unit is established from the model column (mlp-3d) and the documented feature chain, not from the original sample table, because that run's code was never delivered.
+- **source**: official_mlp_2026-12-12, quoted
+- **checkable here**: no
+- **provenance**: archive:official_mlp_20261212
+- **paper**: section 2
+
+### O06
+
+- **outcome**: accuracy, naive slice split
+- **cohort**: Official OASIS-1 release, rebuilt acquisition-level MLP, 205 subjects
+- **denominator**: 205 subjects
+- **estimate**: 0.9951
+- **interval**: [0.9854, 1.0000]
+- **note**: Rebuilt on the release's own 205-subject workbook, 5 folds seed 20261212, acquisition-level MLP with probabilities averaged within subject. Per-subject predictions are not shippable under the DUA.
+- **source**: official_mlp_20261212 rebuild archive (metrics.json, manifest.json, checksums.sha256, both prediction exports), regenerated
+- **checkable here**: yes
+- **provenance**: archive:official_mlp_20261212
+- **paper**: section 2
+
+### O07
+
+- **outcome**: balanced accuracy, naive slice split
+- **cohort**: Official OASIS-1 release, rebuilt acquisition-level MLP, 205 subjects
+- **denominator**: 205 subjects
+- **estimate**: 0.9929
+- **interval**: [0.9766, 1.0000]
+- **note**: Rebuilt on the release's own 205-subject workbook, 5 folds seed 20261212, acquisition-level MLP with probabilities averaged within subject. Per-subject predictions are not shippable under the DUA.
+- **source**: official_mlp_20261212 rebuild archive (metrics.json, manifest.json, checksums.sha256, both prediction exports), regenerated
+- **checkable here**: yes
+- **provenance**: archive:official_mlp_20261212
+- **paper**: section 2
+
+### O08
+
+- **outcome**: accuracy, patient-grouped split
+- **cohort**: Official OASIS-1 release, rebuilt acquisition-level MLP, 205 subjects
+- **denominator**: 205 subjects
+- **estimate**: 0.6488
+- **interval**: [0.5805, 0.7122]
+- **note**: Rebuilt on the release's own 205-subject workbook, 5 folds seed 20261212, acquisition-level MLP with probabilities averaged within subject. Per-subject predictions are not shippable under the DUA.
+- **source**: official_mlp_20261212 rebuild archive (metrics.json, manifest.json, checksums.sha256, both prediction exports), regenerated
+- **checkable here**: yes
+- **provenance**: archive:official_mlp_20261212
+- **paper**: section 2
+
+### O09
+
+- **outcome**: balanced accuracy, patient-grouped split
+- **cohort**: Official OASIS-1 release, rebuilt acquisition-level MLP, 205 subjects
+- **denominator**: 205 subjects
+- **estimate**: 0.5820
+- **interval**: [0.5166, 0.6485]
+- **note**: Rebuilt on the release's own 205-subject workbook, 5 folds seed 20261212, acquisition-level MLP with probabilities averaged within subject. Per-subject predictions are not shippable under the DUA.
+- **source**: official_mlp_20261212 rebuild archive (metrics.json, manifest.json, checksums.sha256, both prediction exports), regenerated
+- **checkable here**: yes
+- **provenance**: archive:official_mlp_20261212
+- **paper**: section 2
+
+### O10
+
+- **outcome**: per-class recall, both splits
+- **cohort**: Official OASIS-1 release, rebuilt acquisition-level MLP, 205 subjects
+- **denominator**: 205 subjects
+- **estimate**: naive 1.0000 control and 0.9857 impaired; grouped 0.7926 control and 0.3714 impaired
+- **note**: Rebuilt on the release's own 205-subject workbook, 5 folds seed 20261212, acquisition-level MLP with probabilities averaged within subject. Per-subject predictions are not shippable under the DUA.
+- **source**: official_mlp_20261212 rebuild archive (metrics.json, manifest.json, checksums.sha256, both prediction exports), regenerated
+- **checkable here**: yes
+- **provenance**: archive:official_mlp_20261212
+- **paper**: section 2
+
+### O11
+
+- **outcome**: cost of the naive split, in points
+- **cohort**: Official OASIS-1 release, rebuilt acquisition-level MLP, 205 subjects
+- **denominator**: 205 subjects
+- **estimate**: 34.6 accuracy points and 41.1 balanced-accuracy points
+- **note**: Subtracting the grouped cells from the naive ones.
+- **source**: official_mlp_20261212 rebuild archive (metrics.json, manifest.json, checksums.sha256, both prediction exports), regenerated
+- **checkable here**: yes
+- **provenance**: archive:official_mlp_20261212
+- **paper**: section 2
+
+### O12
+
+- **outcome**: McNemar between splits, paired at subject level
+- **cohort**: Official OASIS-1 release, rebuilt acquisition-level MLP, 205 subjects
+- **denominator**: 205 subjects
+- **estimate**: 71 against 0
+- **interval**: exact p = 8.5e-22
+- **note**: The grouped split gets nothing right that the naive split gets wrong. The published arm reported no McNemar at all.
+- **source**: official_mlp_20261212 rebuild archive (metrics.json, manifest.json, checksums.sha256, both prediction exports), regenerated
+- **checkable here**: yes
+- **provenance**: archive:official_mlp_20261212
+- **paper**: section 2
+
+### O13
+
+- **outcome**: where the published cells fall relative to the rebuilt intervals
+- **cohort**: rebuilt cells against the published cells
+- **estimate**: published grouped 0.607 and 0.549 inside the rebuilt grouped intervals; published naive 0.937 and 0.924 below the rebuilt naive intervals, so the naive half of the gap is larger in the rebuild rather than merely noisier
+- **note**: A re-implementation that lands above the published cells, not a reproduction of them.
+- **source**: arithmetic over O01 to O09, derived
+- **checkable here**: yes
+- **provenance**: path:claims/claim_table.csv
+- **paper**: section 2
+
+### E01
+
+- **outcome**: seed-averaged movement, exposed against unexposed arm
+- **cohort**: 347 subjects, matched exposure
+- **denominator**: 30 fits, three seeds, five folds
+- **estimate**: accuracy +0.0041; balanced accuracy +0.0560
+- **interval**: [-0.017, +0.026] and [+0.030, +0.088]
+- **note**: Reproduced by the delivered code on the same zip, 30 fits: +0.0041 [-0.0173, +0.0259] accuracy and +0.0560 [+0.0298, +0.0876] balanced accuracy.
+- **source**: exposure_control_rebuild_2026-12-12, results/run2_comparison.md and results/run2_cells.json (delivered experiments/09 code, unmodified), regenerated
+- **checkable here**: no
+- **provenance**: archive:exposure_control_rebuild
+- **paper**: section 2
+
+### E02
+
+- **outcome**: balanced-accuracy and accuracy difference at fold-seed level
+- **cohort**: ten same-basin fold-seed pairs
+- **denominator**: 10 pairs
+- **estimate**: balanced accuracy +0.0747 with sd 0.1344; accuracy +0.0115
+- **interval**: t95 [-0.0214, +0.1709] and [-0.0211, +0.0440], sign test p 0.172
+- **note**: Reproduced: +0.0747 with sd 0.1344 and t95 [-0.0215, +0.1709], positive in 7 of 10 at sign test p 0.172; accuracy +0.0115, t95 [-0.0211, +0.0440]. The balanced lower bound lands 0.0001 below the published -0.0214; every other cell is identical at published precision.
+- **source**: exposure_control_rebuild_2026-12-12, results/run2_comparison.md and results/run2_cells.json (delivered experiments/09 code, unmodified), regenerated
+- **checkable here**: no
+- **provenance**: archive:exposure_control_rebuild
+- **paper**: section 2
+
+### E03
+
+- **outcome**: paired difference between the two movements
+- **cohort**: ten same-basin fold-seed pairs
+- **denominator**: 10 pairs
+- **estimate**: +0.0633
+- **interval**: t95 [-0.0321, +0.1586]
+- **note**: Reproduced exactly: +0.0633, t95 [-0.0321, +0.1586].
+- **source**: exposure_control_rebuild_2026-12-12, results/run2_comparison.md and results/run2_cells.json (delivered experiments/09 code, unmodified), regenerated
+- **checkable here**: no
+- **provenance**: archive:exposure_control_rebuild
+- **paper**: section 2
+
+### E04
+
+- **outcome**: per-class direction agreement with the audit
+- **cohort**: four CDR classes, matched exposure
+- **denominator**: four classes
+- **estimate**: Pearson r 0.81
+- **note**: Reproduced: Pearson r 0.814, which is the published 0.81 at two decimals. 25 of 30 fits collapse to Non Demented and 10 of 15 fold-seed pairs agree, both as published.
+- **source**: exposure_control_rebuild_2026-12-12, results/run2_comparison.md and results/run2_cells.json (delivered experiments/09 code, unmodified), regenerated
+- **checkable here**: no
+- **provenance**: archive:exposure_control_rebuild
+- **paper**: section 2
+
+### S01
+
+- **outcome**: flip predicted by the signed similarity difference, held-out AUC
+- **cohort**: Official OASIS-1 release, 205 subjects at CDR 0 or 0.5, 70 matched pairs, 65 targeted
+- **denominator**: 140 subjects, two folds
+- **estimate**: 0.815 and 0.792
+- **interval**: per fold, no interval
+- **note**: Script ships at experiments/05_magnitude/held_out_graded.py and grades both the signed difference and the magnitude; its input, measures_per_subject.csv, is withheld under the OASIS-1 agreement, so the values are the ones the script recorded when written and the run's own CSV.
+- **source**: experiments/05_magnitude/held_out_graded.py, regenerated
+- **checkable here**: yes
+- **provenance**: path:experiments/05_magnitude/held_out_graded.py
+- **paper**: section 4
+
+### S02
+
+- **outcome**: flip predicted by the magnitude of the similarity gap, held-out AUC
+- **cohort**: Official OASIS-1 release, 205 subjects at CDR 0 or 0.5, 70 matched pairs, 65 targeted
+- **denominator**: 140 subjects, two folds
+- **estimate**: 0.470 and 0.453
+- **interval**: per fold, no interval
+- **note**: Script ships at experiments/05_magnitude/held_out_graded.py and grades both the signed difference and the magnitude; its input, measures_per_subject.csv, is withheld under the OASIS-1 agreement, so the values are the ones the script recorded when written and the run's own CSV.
+- **source**: experiments/05_magnitude/held_out_graded.py, regenerated
+- **checkable here**: yes
+- **provenance**: path:experiments/05_magnitude/held_out_graded.py
+- **paper**: section 4
+
+### F01
+
+- **outcome**: thresholds fixed before any number existed, at 07:10
+- **cohort**: the magnitude prediction test
+- **estimate**: out-of-sample R squared at least 0.05 in both directions, bootstrap lower bound above zero, out-of-sample MAE below the training-mean baseline; fails if R squared is at or below zero in either direction
+- **note**: The thresholds as written in PRE_REGISTRATION_predictive.md at 07:10 IST, before any number existed.
+- **source**: routeA-predictive-20261212 run archive (predictive.json, folds.csv, predictions_oos.csv, PRE_REGISTRATION_predictive.md, checksums.sha256), regenerated
+- **checkable here**: yes
+- **provenance**: archive:routeA-predictive-20261212
+- **paper**: section 4
+
+### F02
+
+- **outcome**: split construction
+- **cohort**: the magnitude prediction test
+- **denominator**: 162 subjects in two halves
+- **estimate**: pairs split together, so both members of a matched pair stay in one half; the 81/81 class balance holds in both halves; nothing from the held-out half enters the fit, standardisation statistics included; 40 pairs and 80 people in one half against 41 pairs and 82 in the other
+- **note**: From PRE_REGISTRATION_predictive.md and out/folds.csv: 40 pairs / 80 people against 41 pairs / 82 people, each half balanced 40/40 and 41/41, the standardisation computed on the training half only.
+- **source**: routeA-predictive-20261212 run archive (predictive.json, folds.csv, predictions_oos.csv, PRE_REGISTRATION_predictive.md, checksums.sha256), regenerated
+- **checkable here**: yes
+- **provenance**: archive:routeA-predictive-20261212
+- **paper**: section 4
+
+### F03
+
+- **outcome**: out-of-sample R squared and MAE, both directions
+- **cohort**: full-frame export, magnitude prediction test
+- **denominator**: two directions
+- **estimate**: minus 0.170 [-0.320, -0.064] with MAE 0.534 against a 0.503 baseline; plus 0.046 [-0.057, +0.156] with MAE 0.532 against 0.546
+- **interval**: bootstrap, per direction
+- **note**: Two of the twelve cells: export full frame, direction 1 and direction 2, with their bootstrap intervals and MAE against the training-mean baseline.
+- **source**: routeA-predictive-20261212 run archive (predictive.json, folds.csv, predictions_oos.csv, PRE_REGISTRATION_predictive.md, checksums.sha256), regenerated
+- **checkable here**: yes
+- **provenance**: archive:routeA-predictive-20261212
+- **paper**: section 4
+
+### F04
+
+- **outcome**: distribution of out-of-sample R squared across splits
+- **cohort**: full-frame export, twenty alternative pair-level splits
+- **denominator**: twenty splits
+- **estimate**: median minus 0.079, range minus 0.459 to plus 0.046
+- **note**: From r2_median_over_splits, r2_min_over_splits and r2_max_over_splits: 21 splits recorded, the primary plus 20 alternatives, and no split with both directions positive.
+- **source**: routeA-predictive-20261212 run archive (predictive.json, folds.csv, predictions_oos.csv, PRE_REGISTRATION_predictive.md, checksums.sha256), regenerated
+- **checkable here**: yes
+- **provenance**: archive:routeA-predictive-20261212
+- **paper**: section 4
+
+### F05
+
+- **outcome**: out-of-sample R squared, both directions and the split median
+- **cohort**: native RAW full frame
+- **denominator**: two directions, twenty splits
+- **estimate**: minus 0.166 and plus 0.028; median minus 0.058
+- **note**: Two of the twelve cells plus the split summary: native RAW full frame, both directions, and the median over the 20 alternatives.
+- **source**: routeA-predictive-20261212 run archive (predictive.json, folds.csv, predictions_oos.csv, PRE_REGISTRATION_predictive.md, checksums.sha256), regenerated
+- **checkable here**: yes
+- **provenance**: archive:routeA-predictive-20261212
+- **paper**: section 4
+
+### F06
+
+- **outcome**: out-of-sample R squared, both directions and the split median
+- **cohort**: per-acquisition RAW full frame
+- **denominator**: two directions, twenty splits
+- **estimate**: minus 0.219 and plus 0.030; median minus 0.056
+- **note**: Two of the twelve cells plus the split summary: per-acquisition RAW full frame, both directions, and the median over the 20 alternatives.
+- **source**: routeA-predictive-20261212 run archive (predictive.json, folds.csv, predictions_oos.csv, PRE_REGISTRATION_predictive.md, checksums.sha256), regenerated
+- **checkable here**: yes
+- **provenance**: archive:routeA-predictive-20261212
+- **paper**: section 4
+
+### F07
+
+- **outcome**: why the linear relation cannot be evaluated
+- **cohort**: brain-interior arm, magnitude prediction test
+- **denominator**: 80 training people
+- **estimate**: the logistic saturates, the training-half movement becomes near-constant, the slope explodes, and held-out R squared runs from minus ten to minus a hundred thousand; the six brain-interior cells run from minus 40.96 to minus 239976.77, which the paper writes as minus 41 to minus 240,000
+- **note**: The six brain-interior cells: export minus 40.96 and minus 11341.67, native minus 201499.55 and minus 423.47, per-acquisition minus 239976.77 and minus 231.85. They are large negatives because the relation is not estimable at 80 training people: the logistic saturates, the training-half movement becomes near-constant and the slope explodes. The write-up quotes the range as minus 41 to minus 240,000. No brain-interior figure may be quoted without that qualifier.
+- **source**: routeA-predictive-20261212 run archive (predictive.json, folds.csv, predictions_oos.csv, PRE_REGISTRATION_predictive.md, checksums.sha256), regenerated
+- **checkable here**: yes
+- **provenance**: archive:routeA-predictive-20261212
+- **paper**: section 4
+
+### F08
+
+- **outcome**: mean movement among fitted people against unseen people
+- **cohort**: movement as a fit-dependent quantity
+- **estimate**: 0.40 to 0.45 among the people a model was fitted on; 0.05 to 0.25 among people that model never saw
+- **note**: From m_train_mean and m_test_mean on the full-frame arms: 0.451 and 0.249, 0.401 and 0.052, 0.429 and 0.192, 0.398 and 0.063, 0.435 and 0.153, 0.395 and 0.059.
+- **source**: routeA-predictive-20261212 run archive (predictive.json, folds.csv, predictions_oos.csv, PRE_REGISTRATION_predictive.md, checksums.sha256), regenerated
+- **checkable here**: yes
+- **provenance**: archive:routeA-predictive-20261212
+- **paper**: section 4
+
+### F09
+
+- **outcome**: whether the association reappears inside a held-out half
+- **cohort**: full-frame export, inside a held-out half
+- **estimate**: plus 0.19 one way and minus 0.12 the other
+- **note**: From r_test on the export full frame: plus 0.189 in direction 1 and minus 0.123 in direction 2.
+- **source**: routeA-predictive-20261212 run archive (predictive.json, folds.csv, predictions_oos.csv, PRE_REGISTRATION_predictive.md, checksums.sha256), regenerated
+- **checkable here**: yes
+- **provenance**: archive:routeA-predictive-20261212
+- **paper**: section 4
+
+### F10
+
+- **outcome**: the leak caught in the first version of the run
+- **cohort**: the magnitude prediction test
+- **estimate**: the first version refitted the logistic inside the held-out half; the run caught it before reporting anything; the leak-free version is the one reported and it fails
+- **note**: Stated in the write-up in the paper's own voice. The routeA package does not carry this note, so the row remains quoted and the gap is named.
+- **source**: the run's own account of its first version; not documented in the routeA package, quoted
+- **checkable here**: no
+- **provenance**: unverified:the run’s own account
+- **paper**: section 4
+
+### X01
+
+- **outcome**: bootstrap convention carried by the metric columns
+- **cohort**: every arm in the document
+- **estimate**: 2,000 subject or person resamples, seed 20261212, wherever an interval is reported
+- **note**: The construction table states it once per arm rather than repeating it in prose.
+- **source**: provenance records and the two run archives, regenerated
+- **checkable here**: yes
+- **provenance**: path:runs/provenance/claim_table.json
+- **paper**: section 6
+
+### X02
+
+- **outcome**: model hyperparameters as recorded in the run manifest
+- **cohort**: MLP-3D, official release
+- **estimate**: MLP(256) with alpha 1e-3 and max_iter 800, random_state 1000; PCA 120 components with random_state 0
+- **note**: Recorded in the archive's recipe block.
+- **source**: official_mlp_20261212 rebuild archive, manifest.json, regenerated
+- **checkable here**: yes
+- **provenance**: archive:official_mlp_20261212
+- **paper**: section 6
+
+### X03
+
+- **outcome**: alternative split seeds
+- **cohort**: Route A arms and the magnitude test
+- **estimate**: seeds 0 and 100 to 119, twenty alternative pair-level splits beside the primary
+- **note**: folds.csv materialises every fold assignment for every seed.
+- **source**: routeA-predictive-20261212 run archive, folds.csv, regenerated
+- **checkable here**: yes
+- **provenance**: archive:routeA-predictive-20261212
+- **paper**: section 6
+
+### X04
+
+- **outcome**: published accuracy under patient-aware evaluation of the Kaggle-hosted collection
+- **cohort**: prior work on OASIS leakage
+- **estimate**: accuracy falling from 100 to about 46 under patient-aware evaluation
+- **note**: Cited as prior work the document extends, not as something it overturns.
+- **source**: Santhoshkumar and Lanitha, Scientific Reports, 14 November 2026, doi 10.1038/s41598-026-77108-1, citation
+- **checkable here**: yes
+- **provenance**: unverified:the publication itself
+- **paper**: section 3
+
+### X05
+
+- **outcome**: published inflation from slice-level splits
+- **cohort**: prior work on OASIS leakage
+- **estimate**: slice-level inflation of 28 to 45 points on OASIS
+- **note**: Experimental demonstration, cited as prior work.
+- **source**: Yagis et al., Scientific Reports 11:22544 (2021), doi 10.1038/s41598-021-01681-w, citation
+- **checkable here**: yes
+- **provenance**: unverified:the publication itself
+- **paper**: section 3
+
+### X06
+
+- **outcome**: published split-quality survey
+- **cohort**: prior work on OASIS leakage
+- **estimate**: subject-wise splits at 66 to 90 percent against 95 to 99 in high-risk ones
+- **note**: Review of 44 studies, cited as prior work.
+- **source**: Young et al., Diagnostics 15(18):2348 (2025), citation
+- **checkable here**: yes
+- **provenance**: unverified:the publication itself
+- **paper**: section 3
+
+### X07
+
+- **outcome**: the narrower claim the document makes
+- **cohort**: this document
+- **estimate**: the asymmetry: the accuracy difference does not survive correction while the balanced-accuracy difference does
+- **note**: The document does not claim that OASIS leakage is unstudied or that it is the first to show it.
+- **source**: scope
+- **checkable here**: no
+- **provenance**: path:docs/writeup.md
+- **paper**: section 3
+
+### X08
+
+- **outcome**: published direction of the effect of training exposure
+- **cohort**: prior work on what training exposure does
+- **estimate**: training exposure moves predictions with its sign
+- **note**: Cited as prior work; restored after a revision dropped it for layout.
+- **source**: Knolle et al., arXiv 2609.17223, citation
+- **checkable here**: yes
+- **provenance**: unverified:the publication itself
+- **paper**: section 3
+
+### H01
+
+- **outcome**: the external-site cohort
+- **cohort**: ON-Harmony, OpenNeuro ds004712
+- **denominator**: participants
+- **estimate**: 20 participants, 165 T1w volumes, eight scanner instances at five sites and three vendors
+- **source**: onh_run_20261212, results.json (dataset), manifest_sessions.csv, cohort
+- **checkable here**: yes
+- **provenance**: archive:onh_run_20261212
+- **paper**: section 5
+
+### H02
+
+- **outcome**: cross-scanner rank-1 identity recovery, 1-NN
+- **cohort**: the four scanners that scanned all 20 participants
+- **denominator**: 20 participants
+- **estimate**: 0.5292 closed-set rank-1, twelve ordered pairs, galleries of 20 images, 240 person-queries
+- **interval**: chance 0.05
+- **note**: The cross-scanner headline, and the only independent cross-scanner estimate in this arm. Mean rank of the true match 3.46 of 20; shuffled-label control 0.044 and derangement 0.033, both below chance. Read out of the delivered run package.
+- **source**: onh_run_20261212, results.json, X4, regenerated
+- **checkable here**: yes
+- **provenance**: archive:onh_run_20261212
+- **paper**: section 5
+
+### H03
+
+- **outcome**: cross-scanner similarity on the frozen features
+- **cohort**: 20 participants, 165 volumes
+- **denominator**: person pairs
+- **estimate**: same-person cosine +0.328, different-person -0.232, contrast +0.560, AUC 0.925, shuffled control 0.494
+- **interval**: [0.250, 0.408] on the same-person cosine, [0.495, 0.623] on the contrast, [0.892, 0.955] on AUC
+- **note**: Read out of the delivered run package.
+- **source**: onh_run_20261212, pair_sim.json, cross_4shared and permutation, regenerated
+- **checkable here**: yes
+- **provenance**: archive:onh_run_20261212
+- **paper**: section 5
+
+### H04
+
+- **outcome**: where the degradation happens
+- **cohort**: same-vendor and different-vendor pairs
+- **denominator**: person pairs
+- **estimate**: same-vendor AUC 0.984 at mean same-person cosine +0.790; different-vendor AUC 0.896 at +0.097
+- **note**: Similarity collapses at the vendor change while the rank order survives it. Read out of the delivered run package.
+- **source**: onh_run_20261212, pair_sim.json, vendor_group, regenerated
+- **checkable here**: yes
+- **provenance**: archive:onh_run_20261212
+- **paper**: section 5
+
+### H05
+
+- **outcome**: vendor against institution
+- **cohort**: twelve ordered scanner pairs
+- **denominator**: ordered pairs
+- **estimate**: perfectly confounded across the twelve ordered pairs
+- **note**: The two cannot be separated in this design. Read out of the delivered run package.
+- **source**: onh_run_20261212, README_RUN.md and pair_sim.json, vendor_group, regenerated
+- **checkable here**: no
+- **provenance**: archive:onh_run_20261212
+- **paper**: section 5
+
+### H06
+
+- **outcome**: same-scanner against cross-scanner advantage
+- **cohort**: nine people with genuine repeats, five acquisitions each
+- **denominator**: nine people
+- **estimate**: rank-1 0.6889 same-scanner to 0.500 cross-scanner, drop 0.189; cosine contrast drop 0.219; AUC drop 0.067; 270 person-queries at a mean chance of 0.0667, and a chance of 0.10 where the gallery is 10 images
+- **interval**: [0.011, 0.352] on the rank-1 drop, [-0.023, 0.458] on the cosine contrast drop, [-0.079, 0.249] on the AUC drop
+- **note**: The 0.500 exists only as the cross-scanner side of this pairing and is not a second cross-scanner estimate: it averages thirty ordered pairs per person, galleries of 20 images where the scanner is one of the four shared ones and 10 where it is phase-specific, 270 person-queries at a mean chance of 0.0667. Restricting the twelve-pair measurement to these same nine people gives 0.6296, so the difference between the two figures is the wider scanner set and the smaller galleries, not the panel. Three of the nine repeat on scanners only ten people visited, so their reference has a 10-image gallery and a chance of 0.10, and two of the five gallery scanners in their cross condition are also 10-image; the drop is paired per person so this does not bias it, but the reference is not measured against one gallery size across the nine. Positive on every measure; only the coarsest measure interval excludes zero. Read out of the delivered run package.
+- **source**: onh_run_20261212, results.json (same_scanner, paired_cross, drop) and pair_sim.json, repeat_matched, regenerated
+- **checkable here**: yes
+- **provenance**: archive:onh_run_20261212
+- **paper**: section 5
+
+### H07
+
+- **outcome**: where the match nearly fails
+- **cohort**: GE scanner arms, n=10
+- **denominator**: ten people
+- **estimate**: AUC 0.556 to 0.844 depending on direction
+- **note**: Read out of the delivered run package.
+- **source**: onh_run_20261212, results.json, XA and XB, regenerated
+- **checkable here**: yes
+- **provenance**: archive:onh_run_20261212
+- **paper**: section 5
+
+### H08
+
+- **outcome**: the PCA condition on the cross-scanner number
+- **cohort**: 20 participants, 165 volumes
+- **denominator**: components
+- **estimate**: gallery-fit PCA, nineteen components: contrast +0.560 and AUC 0.925; fit on all 165 volumes: contrast 0.000 and AUC 0.505
+- **note**: The person signal in this feature space lives entirely in the low-rank subspace the gallery defines. The same recipe as OASIS and Dallas, so the comparison is like for like and the condition is stated with the number. Read out of the delivered run package.
+- **source**: onh_run_20261212, pair_sim.json, cross_4shared and cross_4shared_pca_all, regenerated
+- **checkable here**: yes
+- **provenance**: archive:onh_run_20261212
+- **paper**: section 5
