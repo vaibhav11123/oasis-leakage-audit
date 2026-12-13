@@ -1,0 +1,207 @@
+{
+  "probe": "smoothing_crossover_20261213",
+  "spec_status": "pre-registered",
+  "spec_written": "2026-12-13",
+  "run_date": "2026-12-13",
+  "spec_note": "",
+  "inputs": {
+    "data_root": "OASIS_AUDIT_DATA_ROOT",
+    "hashes": {
+      "imagesoasis.zip": "441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1c3ecec5c9b3d0",
+      "kaggle/Data": "86437 slices, 1417 series, 347 subjects; unpacked from the zip above"
+    },
+    "code": {
+      "experiments/04_smoothing_tolerance/extract.py": "the repository's own extractor, unmodified",
+      "experiments/04_smoothing_tolerance/analyze.py": "the repository's own measurement, unmodified",
+      "experiments/04_smoothing_tolerance/boot.py": "the repository's own sigma-6/sigma-4 paired bootstrap, unmodified",
+      "experiments/04_smoothing_tolerance/route_a.py": "the repository's own 81-pair widened panel, unmodified"
+    }
+  },
+  "params": {
+    "python": "3.10.12",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "scikit_learn": "1.7.2",
+    "pillow": "12.3.0",
+    "extract_res": 24,
+    "extract_shards": 12,
+    "downsample_res": 12,
+    "representations": [
+      "full",
+      "interior"
+    ],
+    "readout": "logistic",
+    "logistic_C": 1.0,
+    "logistic_max_iter": 3000,
+    "sigmas_voxels_of_24cubed": [
+      0,
+      4,
+      6,
+      8
+    ],
+    "sigma_unit": "voxels of the 24^3 grid, not millimetres",
+    "folds": "patient-grouped 5-fold, fixed, not resampled",
+    "bootstrap_draws": 2000,
+    "bootstrap_seed_boot_py": 0,
+    "bootstrap_seed_route_a_py": 1,
+    "bootstrap_seed_analyze_boot_ci": 0,
+    "pairs_58": 58,
+    "pairs_81": 81,
+    "evaluation_scans_58": 116,
+    "evaluation_scans_81": 162,
+    "unrelated_control_subjects": 46,
+    "primary_representation": "interior",
+    "seed_note": "no seed is chosen here: every seed is the script's own default, recorded above",
+    "code_sha256": {
+      "experiments/04_smoothing_tolerance/extract.py": "28111bab616f382eab81cb71479313954dbdd4737e29c30ae281d605b34f5492",
+      "experiments/04_smoothing_tolerance/analyze.py": "1c27564e6df8941bc8323235168e043398a580c3c19a6c507d0a3000bb77b76e",
+      "experiments/04_smoothing_tolerance/boot.py": "074151a2d6cd35d3c233a22667609f144409571dd4456c86ccc007a6d82fbab9",
+      "experiments/04_smoothing_tolerance/route_a.py": "b8f1b7f5c80f8cf46b05500f7136494833e1098aeeb47b208d4a1d934e64ec76"
+    }
+  },
+  "claim_map": {
+    "V01": {
+      "estimate": [
+        [
+          "arms.full.blur0.transfer_w",
+          0
+        ],
+        [
+          "arms.full.blur8.transfer_w",
+          1
+        ]
+      ],
+      "interval": []
+    },
+    "V02": {
+      "estimate": [
+        [
+          "arms.full.blur8.cv_auc",
+          0
+        ],
+        [
+          "arms.full.blur0.cv_auc",
+          1
+        ]
+      ],
+      "interval": []
+    },
+    "V03": {
+      "estimate": [
+        [
+          "boot.interior.4.d_auc",
+          0
+        ],
+        [
+          "boot.full.4.d_auc",
+          1
+        ]
+      ],
+      "interval": []
+    },
+    "V04": {
+      "estimate": [
+        [
+          "abs(boot.interior.6.d_transfer)",
+          0
+        ],
+        [
+          "abs(boot.full.6.d_transfer)",
+          1
+        ],
+        [
+          "boot.interior.6.d_auc",
+          2
+        ],
+        [
+          "boot.full.6.d_auc",
+          3
+        ]
+      ],
+      "interval": [
+        [
+          "literal:0.20",
+          0
+        ],
+        [
+          "boot.interior.6.d_auc_ci.1",
+          1
+        ],
+        [
+          "boot.full.6.d_auc_ci.1",
+          2
+        ],
+        [
+          "literal:0.02",
+          3
+        ]
+      ]
+    },
+    "N25": {
+      "estimate": [
+        [
+          "abs(boot.interior.6.d_transfer)",
+          0
+        ],
+        [
+          "abs(boot.full.6.d_transfer)",
+          1
+        ],
+        [
+          "boot.interior.6.d_auc",
+          2
+        ],
+        [
+          "boot.full.6.d_auc",
+          3
+        ],
+        [
+          "boot.interior.6.d_auc_ci.1",
+          4
+        ],
+        [
+          "boot.full.6.d_auc_ci.1",
+          5
+        ],
+        [
+          "literal:0.20",
+          6
+        ],
+        [
+          "literal:0.02",
+          7
+        ],
+        [
+          "literal:0.06",
+          8
+        ]
+      ],
+      "interval": []
+    },
+    "N41": {
+      "estimate": [
+        [
+          "boot.interior.6.auc_panel_0",
+          0
+        ],
+        [
+          "route_a.interior.6.auc_panel_0",
+          2
+        ]
+      ],
+      "interval": []
+    }
+  },
+  "outputs": [
+    "outputs/arms.json",
+    "outputs/boot.json",
+    "outputs/route_a.json",
+    "outputs/claim_rows.json"
+  ],
+  "delivered_sha256": {
+    "outputs/arms.json": "a25181737e7183fc159d28204a84c28f3241e6fa96764b08699187e6b2c2f2ff",
+    "outputs/boot.json": "0fc9255027973bf4c4bd63f2d7fa020c1e7ca19c217e3c27d2942967052671a2",
+    "outputs/claim_rows.json": "73c3660f5e3e9567f4ec3b5a9c623179c7b4efac44d3433831a0a4794f4317d7",
+    "outputs/route_a.json": "abb0f37cb6bed092c7224828904578af386653d258ef7380915cdbdc9038d435"
+  }
+}

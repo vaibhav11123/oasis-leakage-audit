@@ -928,9 +928,9 @@ this page: edit the CSV and run `make claims`.
 - **estimate**: 0.946 to 0.411
 - **interval**: none reported
 - **note**: 0.343 appears in no delivered file except inside an unrelated interval; 0.411 is the endpoint with a record behind it. Earlier drafts carried 0.947 to 0.343.
-- **source**: crossover_2026-12-12, quoted
-- **checkable here**: no
-- **provenance**: unverified:crossover_2026-12-12; the smoothing arms were never delivered, and experiments/20_crossover_mechanism holds only the sigma-0 2x2 panel, which its own README says does not change these rows [no artefact can exist: the run's own outputs were never kept]
+- **source**: smoothing_crossover_20261213, regenerated
+- **checkable here**: yes
+- **provenance**: path:research/smoothing_crossover_20261213/outputs/claim_rows.json
 - **paper**: section 4-5
 
 ### V02
@@ -941,9 +941,9 @@ this page: edit the CSV and run `make claims`.
 - **estimate**: 0.830 vs 0.834
 - **interval**: none reported
 - **note**: Utility preserved while the cue is cut.
-- **source**: representation_intervention_2026-12-12, quoted
-- **checkable here**: no
-- **provenance**: unverified:representation_intervention_2026-12-12; the run's outputs were never delivered, and experiments/15_routeA_smoothing holds a different smoothing run (magnitude AUROC at sigma 3.5, 0.6438 and 0.6074), not this pair [no artefact can exist: the run's own outputs were never kept]
+- **source**: smoothing_crossover_20261213, regenerated
+- **checkable here**: yes
+- **provenance**: path:research/smoothing_crossover_20261213/outputs/claim_rows.json
 - **paper**: section 4-5
 
 ### V03
@@ -954,9 +954,9 @@ this page: edit the CSV and run `make claims`.
 - **estimate**: minus 0.064 and minus 0.066
 - **interval**: both intervals exclude zero
 - **note**: Two folds. A detected cost, so moderate smoothing is a tradeoff rather than a repair.
-- **source**: crossover_2026-12-12, quoted
-- **checkable here**: no
-- **provenance**: unverified:crossover_2026-12-12; the smoothing arms were never delivered, and experiments/20_crossover_mechanism holds only the sigma-0 2x2 panel, which its own README says does not change these rows [no artefact can exist: the run's own outputs were never kept]
+- **source**: smoothing_crossover_20261213, regenerated
+- **checkable here**: yes
+- **provenance**: path:research/smoothing_crossover_20261213/outputs/claim_rows.json
 - **paper**: section 4-5
 
 ### V04
@@ -967,9 +967,9 @@ this page: edit the CSV and run `make claims`.
 - **estimate**: transfer 0.336 and 0.446; AUROC minus 0.02 and minus 0.00
 - **interval**: transfer intervals clear 0.20; AUROC upper bounds plus 0.026 and plus 0.060 against a 0.02 tolerance
 - **note**: The 0.02 tolerance was not testable at 58 pairs, so the cost is a bounded absence within about 0.06, not zero.
-- **source**: crossover_2026-12-12, quoted
-- **checkable here**: no
-- **provenance**: unverified:crossover_2026-12-12; the smoothing arms were never delivered, and experiments/20_crossover_mechanism holds only the sigma-0 2x2 panel, which its own README says does not change these rows [no artefact can exist: the run's own outputs were never kept]
+- **source**: smoothing_crossover_20261213, regenerated
+- **checkable here**: yes
+- **provenance**: path:research/smoothing_crossover_20261213/outputs/claim_rows.json
 - **paper**: section 4-5
 
 ### V05
@@ -1324,9 +1324,9 @@ this page: edit the CSV and run `make claims`.
 - **denominator**: 58 pairs
 - **estimate**: transfer 0.336 and 0.446; AUROC -0.02 and -0.00; upper bounds +0.026 and +0.060; 0.20 bar; 0.02 tolerance; bound within 0.06
 - **note**: A bounded absence at this sample size, not a demonstration that the cost is zero.
-- **source**: crossover run (not in the delivered files), quoted
-- **checkable here**: no
-- **provenance**: unverified:crossover_2026-12-12; the smoothing arms were never delivered, and experiments/20_crossover_mechanism holds only the sigma-0 2x2 panel, which its own README says does not change these rows [no artefact can exist: the run's own outputs were never kept]
+- **source**: smoothing_crossover_20261213, regenerated
+- **checkable here**: yes
+- **provenance**: path:research/smoothing_crossover_20261213/outputs/claim_rows.json
 - **paper**: section 4
 
 ### N26
@@ -1510,9 +1510,9 @@ this page: edit the CSV and run `make claims`.
 - **denominator**: 58 and 81 pairs
 - **estimate**: 0.777 on the 58-pair panel, 0.758 on the 81-pair panel
 - **note**: Not to be differenced: the panel and the clinical contrast both changed.
-- **source**: crossover and widened-panel runs, quoted
-- **checkable here**: no
-- **provenance**: unverified:crossover_2026-12-12; the smoothing arms were never delivered, and experiments/20_crossover_mechanism holds only the sigma-0 2x2 panel, which its own README says does not change these rows [no artefact can exist: the run's own outputs were never kept]
+- **source**: smoothing_crossover_20261213, regenerated
+- **checkable here**: yes
+- **provenance**: path:research/smoothing_crossover_20261213/outputs/claim_rows.json
 - **paper**: section 4
 
 ### N42
@@ -1520,8 +1520,8 @@ this page: edit the CSV and run `make claims`.
 - **outcome**: provenance split of the table's rows
 - **cohort**: the claim table itself, all of it
 - **denominator**: 212 rows
-- **estimate**: 79 path, 72 archive, 5 quoted, 55 unverified, 1 unsupported
-- **note**: The census the paper's production note quotes, counted with this row included, so a reader who counts the table finds these numbers and not one fewer. The field is machine-checked by scripts/check_provenance.py, and the counts by scripts/check_census.py, so a row that points nowhere stops the build and a census that drifts from its own table stops it too. History, each move dated: 183 rows on 2026-12-13 when N19 was re-provenanced to the delivered archive and N43 and N44 were added from it; 193 rows when the border and shell rows N45 to N54 were added from a reported run with no folder in the tree; 212 rows when the task 2 anatomy rows were merged in. The closure of 2026-12-13 then moved 27 rows off unverified and left every number in the table untouched. The AFIDs anatomy delivery was migrated into research/anatomy_afids_20261213 and seven of its eighteen rows now name the file that carries each number. The border, mask and widened-panel delivery was migrated into research/border_auroc_20261213 and nine more rows name it, six border readouts, the ring composition, and V05 and V06, which reproduce to every digit. N16, N17 and N18 now name the gate sweep's results, which carry their adoption and pull values exactly. Five rows that quote a publication are counted as quoted, each with its citation and locator. N51 and N52 were reconciled from the run's own arm means, which give the rows' numbers and show the delivery's summary d-values to be the transcription, and P37's sentence was corrected against the placement file that contradicted it. The 55 rows still unverified each carry a sentence saying what is missing and whether an artefact could exist at all. So of the 212 rows, 79 name a path in the repository, 72 a run package listed in provenance/archives.txt, 5 a published source, 55 a run no one has re-run here and 1 nothing at all; that last one is N24.
+- **estimate**: 85 path, 72 archive, 5 quoted, 49 unverified, 1 unsupported
+- **note**: The census the paper's production note quotes, counted with this row included, so a reader who counts the table finds these numbers and not one fewer. The field is machine-checked by scripts/check_provenance.py, and the counts by scripts/check_census.py, so a row that points nowhere stops the build and a census that drifts from its own table stops it too. History, each move dated: 183 rows on 2026-12-13 when N19 was re-provenanced to the delivered archive and N43 and N44 were added from it; 193 rows when the border and shell rows N45 to N54 were added from a reported run with no folder in the tree; 212 rows when the task 2 anatomy rows were merged in. The closure of 2026-12-13 then moved 27 rows off unverified and left every number in the table untouched. The AFIDs anatomy delivery was migrated into research/anatomy_afids_20261213 and seven of its eighteen rows now name the file that carries each number. The border, mask and widened-panel delivery was migrated into research/border_auroc_20261213 and nine more rows name it, six border readouts, the ring composition, and V05 and V06, which reproduce to every digit. N16, N17 and N18 now name the gate sweep's results, which carry their adoption and pull values exactly. Five rows that quote a publication are counted as quoted, each with its citation and locator. N51 and N52 were reconciled from the run's own arm means, which give the rows' numbers and show the delivery's summary d-values to be the transcription, and P37's sentence was corrected against the placement file that contradicted it. The 49 rows still unverified each carry a sentence saying what is missing and whether an artefact could exist at all. So of the 212 rows, 85 name a path in the repository, 72 a run package listed in provenance/archives.txt, 5 a published source, 49 a run no one has re-run here and 1 nothing at all; that last one is N24. Last, the crossover run's six smoothing rows, V01 to V04, N25 and N41, were re-measured by research/smoothing_crossover_20261213 on the public Kaggle archive with the tree's own four scripts: all six reproduce at the precision they are written, so each now names that probe's outputs and the count moves from 55 to 49 unverified and from 79 to 85 path.
 - **source**: count over this table, summary
 - **checkable here**: no
 - **provenance**: path:claims/claim_table.csv
