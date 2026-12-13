@@ -70,8 +70,11 @@ cancellation remains unverified, and the contribution is the measured sensitivit
 inflation to choices the original run never recorded, not the cancellation itself.
 
 On her notebook's own configuration, unmodified. Run as it ships, with only the dataset path
-corrected, it gives an accuracy inflation of 16.98 points: 1.000 at image level with recall 1.0 on
-all four classes, against 0.8302 with the split made by subject. The published minus 0.3 does not
+corrected, it gives an accuracy inflation of between 13.21 and 16.98 points, and which reading holds
+is not settled: both agree on the image-level arm, 1.000 with recall 1.0 on all four classes, and
+part only in the grouped arm, 0.8302 against 0.8679, the first transcribed from the run's truncated
+console and the second read from its own committed version's log, with a second committed run in
+flight. The published minus 0.3 does not
 reproduce on her own configuration either, and the gap is of the same kind and order as our
 rebuild of the documented recipe at plus 22.8. The balanced-accuracy half cannot be tested on this
 split at all: the grouped test set holds 53 subjects and no subject of one of the four classes, so
@@ -277,7 +280,7 @@ signature. The deadline is 20 December, with no time of day and no timezone.
 Every number in this paper resolves to a row of `claims/claim_table.csv`, and every row carries a
 provenance field naming where its artefact lives.
 
-The table's own census row puts the split as 125 path, 72 archive, 5 quoted, 30 no artefact in repo, 1 unsupported: 111 rows
+The table's own census row puts the split as 126 path, 72 archive, 5 quoted, 30 no artefact in repo, 1 unsupported: the path rows
 name a file in the repository, 72 a run package that ships with the record, 5 a published source
 with its citation and locator, 29 a number that exists and was run where this repository does not
 hold what a reviewer would need to regenerate it, the script with the exact settings or the input

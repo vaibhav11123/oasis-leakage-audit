@@ -1,6 +1,6 @@
 # Claim table, one row per anchor
 
-Generated from `claims/claim_table.csv` by `scripts/render_claims.py`; 233 rows.
+Generated from `claims/claim_table.csv` by `scripts/render_claims.py`; 234 rows.
 Every row is a heading, so `#l01` and `#v05` are stable links to that row. Do not edit
 this page: edit the CSV and run `make claims`.
 
@@ -1521,7 +1521,7 @@ this page: edit the CSV and run `make claims`.
 - **outcome**: provenance split of the table's rows
 - **cohort**: the claim table itself, all of it
 - **denominator**: 212 rows
-- **estimate**: 125 path, 72 archive, 5 quoted, 30 no artefact in repo, 1 unsupported
+- **estimate**: 126 path, 72 archive, 5 quoted, 30 no artefact in repo, 1 unsupported
 - **note**: The census the paper's production note quotes, counted with this row included, so a reader who counts the table finds these numbers and not one fewer. The field is machine-checked by scripts/check_provenance.py, and the counts by scripts/check_census.py, so a row that points nowhere stops the build and a census that drifts from its own table stops it too. History, each move dated: 183 rows on 2026-12-13 when N19 was re-provenanced to the delivered archive and N43 and N44 were added from it; 193 rows when the border and shell rows N45 to N54 were added from a reported run with no folder in the tree; 212 rows when the task 2 anatomy rows were merged in. The closure of 2026-12-13 then moved 27 rows off unverified and left every number in the table untouched. The AFIDs anatomy delivery was migrated into research/anatomy_afids_20261213 and seven of its eighteen rows now name the file that carries each number. The border, mask and widened-panel delivery was migrated into research/border_auroc_20261213 and nine more rows name it, six border readouts, the ring composition, and V05 and V06, which reproduce to every digit. N16, N17 and N18 now name the gate sweep's results, which carry their adoption and pull values exactly. Five rows that quote a publication are counted as quoted, each with its citation and locator. N51 and N52 were reconciled from the run's own arm means, which give the rows' numbers and show the delivery's summary d-values to be the transcription, and P37's sentence was corrected against the placement file that contradicted it. The 55 rows still unverified each carry a sentence saying what is missing and whether an artefact could exist at all. P27 then closed from the public AFIDs-OASIS release, committed with a sha256 manifest, which reproduces its 26.4 and 1.4 exactly over all 30 subjects and shows its old denominator of 27 to have been the export subset. N01 then closed from the starter notebook itself, pulled from the email that delivered it and quoted at its one split function, which returns 70.00 / 15.00 / 15.00 at its own seed. So of the 212 rows, 81 name a path in the repository, 72 a run package listed in provenance/archives.txt, 5 a published source, 53 a run no one has re-run here and 1 nothing at all; that last one is N24.
 - **source**: count over this table, summary
 - **checkable here**: no
@@ -1940,6 +1940,18 @@ this page: edit the CSV and run `make claims`.
 - **checkable here**: yes
 - **provenance**: no artefact in repo: the per-query table and both scripts are in the strategy agent's /downloads/prereg/scanner/onharmony/, with onharmony-margin-results.md as the write-up of record; not in this tree
 - **paper**: section 5
+
+### N77
+
+- **outcome**: the accuracy inflation the notebook produces, read from the log of its own committed version
+- **cohort**: the Kaggle export, 347 subjects, the notebook's own split at SEED 0
+- **denominator**: 347 subjects at image level, 53 at subject level
+- **estimate**: image level: accuracy 1.0 and balanced accuracy 1.0, recall 1.0 on all four classes; subject grouped: accuracy 0.8679, recall by class 0.3333, undefined, 0.9756, 0.5556; accuracy inflation 13.21 points. The second reading of the same notebook against N72's 16.98: the two agree on the whole image-level arm and on every split size, and differ only in the grouped arm
+- **note**: Read from the committed version's own log, which prints each arm's results line. N72 carries the console transcription of the same run. A second committed run is in flight to settle which reading holds, so neither is stated as settled in the documents.
+- **source**: kaggle_notebookab8fa5af0c_v1, regenerated
+- **checkable here**: yes
+- **provenance**: path:research/pooled_oof_20261213/outputs/kaggle_version1_results.json
+- **paper**: section 2
 
 ### I01
 
