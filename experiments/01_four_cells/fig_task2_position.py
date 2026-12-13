@@ -51,6 +51,7 @@ def curve(root):
     i_lo, i_hi = diff.index(min(diff)), diff.index(max(diff))
     assert pos[i_lo] == 160 and pos[i_hi] == 120, (pos[i_lo], pos[i_hi])
     assert abs(min(diff) - 0.055) < 0.001 and abs(max(diff) - 0.147) < 0.001, (min(diff), max(diff))
+    assert abs(sum(diff) / len(diff) - 0.101) < 0.001, sum(diff) / len(diff)
     return dict(pos=pos, diff=diff, lo=lo, hi=hi, i_lo=i_lo, i_hi=i_hi,
                 n=len(pos), slices=slices.pop(), subjects=subjects.pop())
 
@@ -142,9 +143,9 @@ def main() -> int:
             color=INK, va="center")
     ax.text(52.0, 7.8, "balanced-accuracy points on this export.", fontsize=SCALE["label"],
             color=INK, va="center")
-    ax.text(52.0, 5.9, "Position moves about nine, on the arm that is quoted:", fontsize=SCALE["footer"],
+    ax.text(52.0, 5.9, "Position, same measure: +0.055 to +0.147 across the 61", fontsize=SCALE["footer"],
             color=MUTED, va="center")
-    ax.text(52.0, 4.4, "second order, and real.", fontsize=SCALE["footer"], color=MUTED, va="center")
+    ax.text(52.0, 4.4, "positions, mean +0.101.", fontsize=SCALE["footer"], color=MUTED, va="center")
 
     rule(ax, 3.2, 88.8, 3.4, color=RULE, width=1.0)
     ax.text(3.2, 1.4, "How it was measured  ·  Trace the result", fontsize=SCALE["footer"],
