@@ -98,7 +98,7 @@ and its own page, with the caveat that the published model's weights are not ava
 attribution is from our reconstruction; the confound work is the wrong-label, donor, gate and
 intervention probes; the write-up you are reading is the three-page copy, with a longer version
 in the repository; the repository carries a written spec, a verifier and a registry row for
-every probe, and ships no data; and the AI-use note records four cases where the tool gave a
+every probe, and ships no data; and the AI-use note records five cases where the tool gave a
 confident answer that turned out to be false, each with the row that corrects it.
 
 **The effect is not an artefact of one readout.** Five rules, from a parameter-free nearest
@@ -131,7 +131,7 @@ against an unrelated person whose label was flipped the same way: the effect is 
 larger because it mixes two populations, not because the effect is larger, which is the kind of
 arithmetic this audit exists to catch.
 
-**Where the tool was wrong.** The AI-use note records four cases, and one is worth repeating
+**Where the tool was wrong.** The AI-use note records five cases, and one is worth repeating
 because it is the shape of the whole exercise. The obvious way to test whether a model reads the
 image border is to black it out. Blacking it out moved the model's own-class score by 0.028,
 which reads as the model barely using the border. Swapping in another subject's border moved the
