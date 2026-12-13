@@ -37,6 +37,16 @@ earlier run's number. Its per-slice predictions were never retained, so those ce
 rather than regenerated, and [section 4](#4--what-reproduced-and-where-the-trail-stops) shows
 what 51 reconstructions of its unrecorded choices produced instead.
 
+How a slice score becomes a person's prediction is the other half of the arithmetic: 86,437
+slice scores average within the subject, class by class, and the argmax becomes one row, while
+the wrong-label experiment's five readouts share one feature chain and differ only in the
+decision rule. The walkthrough draws both chains at the lines that hold them.
+
+![How one person becomes one prediction](docs/figures/fig_model_walk.png)
+
+The fits that fed them are not in this tree, and `docs/models.md` says exactly where the record
+stops.
+
 ## 2 · Can a wrong training label follow the person?
 
 205 subjects at CDR 0 or 0.5, with at least three raw MPRAGE repeats, give 70 disjoint
@@ -77,9 +87,11 @@ Trace the result: [claim rows N15-N19](claims/claim_table.csv)
 **Task 2 · where in the stack the result changes.** The linear arm's paired gap by slice
 position runs from +0.055 at position 160 to +0.147 at 120, and all 61 intervals exclude zero;
 attribution mass is 0.089 to 0.108 across slice deciles. The stored index is not an anatomical
-coordinate, and the figure's schematic is labelled as a schematic rather than as anatomy.
+coordinate, and the figure draws that absence instead of an axis it did not measure: the 30 to
+35 indices of spread between people sit on the strip as a dashed band, with no two-scan
+comparison behind them to put them on anatomy.
 
-![Paired gap by slice position, linear arm](docs/figures/fig_linear_slice_position.png)
+![Paired gap by slice position, linear arm](docs/figures/fig_task2_position.png)
 
 How it was measured: [stored index, and what it is not](docs/pages/task2-slice-position.md) ·
 Trace the result: [claim rows P01-P17 and M04-M06](claims/claim_table.csv)
@@ -88,8 +100,9 @@ Trace the result: [claim rows P01-P17 and M04-M06](claims/claim_table.csv)
 run: the intensity control, Gaussian blur, which moves wrong-label transfer from 0.950 to
 0.495 on the brain interior while unseen-person AUROC falls only 0.011. Heavy smoothing
 removes most of the transfer and costs almost nothing, which is the tradeoff the page is
-about. The border edit and the mask were declared and never run, and the page draws them as
-empty rather than borrowing a result. Head geometry, which the write-up quotes at 0.35 to 0.42
+about. The border edit and the mask were declared and never run, and the page draws both as
+declared-not-run, in the dashed mark the other figures use for an absence, rather than
+borrowing a result. Head geometry, which the write-up quotes at 0.35 to 0.42
 balanced accuracy against 0.25 chance, comes from the research map (M07) and is quoted here
 rather than recomputed.
 
@@ -110,7 +123,7 @@ One number, all the way back: from the plotted point to the claim row, the metri
 predictions and their hash, the configuration, the input manifest, and the command that re-runs
 it. The earlier CNN's pair is drawn beside it, stopping where the delivered material stops.
 
-![One result traced back to its run](docs/figures/fig4_trace.png)
+![One result traced back to its run](docs/figures/fig_evidence_trace.png)
 
 51 reconstructions of the CNN arm's unrecorded choices all produce a positive accuracy gap,
 +3.2 to +48.7 points; the earlier run's −0.3 sits beside them as a reference, not as a result,
@@ -158,6 +171,10 @@ names its scripts against the paper's own names for the table, figure or sentenc
 | to know what changed in the code | `CHANGES.md` |
 | what was withheld, and why | `docs/withheld.md` |
 | the row-by-row claim check on the delivered exports | `docs/claim-check.md` |
+| how one person becomes one prediction | `docs/models.md` |
+| the evidence behind each headline number, and the rows with none | `docs/evidence.md` |
+| the wrong-label arms, in the order they were run | `docs/wrong-label.md` |
+| slice position, and which shortcut controls were actually run | `docs/image-analysis.md` |
 
 ## What you need before you run anything
 
