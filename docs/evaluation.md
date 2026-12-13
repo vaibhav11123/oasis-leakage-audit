@@ -53,8 +53,8 @@ realised by `experiments/01_four_cells/make_splits.py`; the seed is 20261212, an
 seed set drives the models, the bootstrap and the paired test.
 
 Under the slice-random split, slices are dealt to folds one at a time, so a person's own
-slices land on both sides of a fold boundary: 127 of the 347 subjects have at least one slice
-in their own fold's training set. Under the patient-grouped split, people are assigned first
+slices land on both sides of a fold boundary: 347 of the 347 subjects have at least one slice
+in their own fold's training set, which is every subject in the panel. Under the patient-grouped split, people are assigned first
 and their slices follow, so the number is 0. The script computes both numbers and prints
 them rather than asserting the zero, which is the difference between a construction and a
 claim: `experiments/01_four_cells/run_spec.json` records the realised overlap in its

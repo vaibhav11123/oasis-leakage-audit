@@ -25,9 +25,9 @@ How it was measured: [the split and the scoring units](docs/check-split.md) · T
 ## 1 · What changes when you split by person?
 
 The split decides what the model can see before any number is computed. Slices dealt to folds
-one at a time put a person's own slices on both sides: 127 of the 347 people have a slice in
+one at a time put a person's own slices on both sides: 347 of the 347 people have a slice in
 their own fold's training set under the slice-random split, and none does under the grouped
-one. The realised overlap is printed by `make_splits.py` and recorded in
+one. That is every subject in the panel, not most of them. The realised overlap is printed by `make_splits.py` and recorded in
 [the run spec](experiments/01_four_cells/run_spec.json).
 
 The score follows. The linear arm's accuracy falls from 0.859 to 0.755 when people are grouped,
