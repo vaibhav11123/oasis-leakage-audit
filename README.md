@@ -340,7 +340,7 @@ All four are enforced in `experiments/01_four_cells/metrics.py` and stated in
 ## AI use
 
 An AI assistant was used throughout: to run experiments, to write and refactor code, and to
-draft prose. Three cases where it was wrong, and how each was caught. Four more are set out with
+draft prose. Three cases where it was wrong, and how each was caught. Five more are set out with
 the claim row behind each number in [the AI-use note](docs/ai-use.md); the strongest is the border
 blackout, where the obvious probe gave an answer seven times too small in the reassuring direction.
 
@@ -422,8 +422,31 @@ OpenNeuro ds004856 (Park et al.) and ds004712 (Warrington et al.), both CC0.
 
 ## Release and data handling
 
-The private working repository is not the artifact for public release. When
-a release is approved, build and inspect a clean export of the reviewed tip
-without `.git`; do not make this repository or its history public. Exclude
-clinical tables, subject- or slice-level outcomes, and derived arrays. See
+This repository is the artefact. It is published as it stands, history included: there is no
+separate export to build, and the commits behind the tip are part of what a reader is shown.
+Visibility is the author's switch and it can be closed again; nothing in the tree depends on
+it staying open.
+
+The licence covers the code, the figures and the text of the three documents: [MIT](LICENSE).
+It does not cover the data. No OASIS-1 image, clinical table, subject- or slice-level outcome
+or derived feature array is in the tree at any commit, because OASIS-1 is under a data use
+agreement that permits redistribution only under the same terms, and a per-subject predictions
+file is a row per person with their diagnosis on it. The Kaggle upload's Apache-2.0 label does
+not change that. `docs/data-availability.md` names every dataset the runs used with its
+licence, size, access route and hash, and [CREDITS.md](CREDITS.md) carries the terms in full
+and the acknowledgement the agreement requires.
+
+The limits a reader should carry are the ones the documents state rather than hide: the
+published accuracy cancellation is unverified rather than refuted; one experiment's code is a
+reconstruction from an archived transcript, not a delivered working copy; the CNN cells are
+quoted rather than regenerated; and the attribution analysis is of this repository's rebuild
+of the CNN, not of the published model, whose weights are not available. Section 4 and
+`docs/withheld.md` say which numbers those sentences touch.
+
+History was swept read-only before the switch. No credential, token, key or private key
+appears at any commit, no home directory, sandbox path or machine identifier, no personal
+email address and no phone number. The one address in history is Dr Bhat's institutional
+address, published deliberately as the provenance of the assignment attachment. The delivered
+code's original data roots do appear, in `CHANGES.md` and `runs/path-normalisation.tsv` by
+design: documenting the substitution is what those two files are for. See
 [the results map](RESULTS_TO_CODE.md) and [reproduction instructions](REPRODUCE.md).
