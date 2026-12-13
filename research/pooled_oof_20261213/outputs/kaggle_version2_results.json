@@ -1,0 +1,40 @@
+{
+ "source": "Kaggle version 2 of notebookab8fa5af0c, read from the versions page and the run's own output on 2026-12-13",
+ "version_url": "https://www.kaggle.com/code/vaibhavsinghismysir/notebookab8fa5af0c/versions/2",
+ "runtime": "58m 41s, GPU T4 x2; the version page reports '3521.2 second run - successful'",
+ "image_level": {
+  "accuracy": 1.0,
+  "balanced_accuracy": 1.0,
+  "recall_by_class": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "n_subjects": 347,
+  "n_train": 60505,
+  "n_val": 12966,
+  "n_test": 12966,
+  "arm": "image_level"
+ },
+ "subject_grouped": {
+  "accuracy": 0.8490566037735849,
+  "balanced_accuracy": null,
+  "recall_by_class": [
+   0.3333333333333333,
+   null,
+   0.975609756097561,
+   0.4444444444444444
+  ],
+  "n_subjects": 53,
+  "n_train": 60512,
+  "n_val": 12627,
+  "n_test": 13298,
+  "arm": "subject_grouped"
+ },
+ "inflation": {
+  "accuracy_inflation_points": 15.094339622641506,
+  "balanced_accuracy_inflation_points": null
+ },
+ "read_from": "the notebook's printed arm lines on the version page of a 3521.2 s successful GPU T4 x2 run: 'image_level {\"accuracy\": 1.0, \"balanced_accuracy\": 1.0, \"recall_by_class\": [1.0, 1.0, 1.0, 1.0], \"n_subjects\": 347}' and 'subject_grouped {\"accuracy\": 0.8490566037735849, \"balanced_accuracy\": NaN, \"recall_by_class\": [0.3333333333333333, NaN, 0.975609756097561, 0.4444444444444444], \"n_subjects\": 53}', then 'INFLATION {\"accuracy_inflation_points\": 15.094339622641506, \"balanced_accuracy_inflation_points\": NaN}'"
+}

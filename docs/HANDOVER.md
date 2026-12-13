@@ -28,8 +28,8 @@ the repository public.
 
 One question in the science is still genuinely open, and it is not paperwork. The published
 accuracy cancellation, the claim that accuracy inflation is minus 0.3 points, does not reproduce
-anywhere we can run: on her own notebook configuration the same comparison gives plus 16.98 points,
-and our rebuild of the documented recipe gives plus 22.8. So the cancellation stands unverified
+anywhere we can run: on her own notebook configuration the same comparison gives between plus 13.21 and plus 16.98
+points across three readings, and our rebuild of the documented recipe gives plus 22.8. So the cancellation stands unverified
 rather than refuted, and the missing piece is the original arm's own artefacts, which do not exist
 in the package. Until someone produces them, the honest statement is that the published figure has
 no reproduction behind it, and section 2 says exactly that rather than choosing a number.

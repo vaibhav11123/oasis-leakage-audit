@@ -30,7 +30,7 @@ Five things, and they answer different questions.
 
 | path | what it is |
 | --- | --- |
-| `claims/claim_table.csv` | 243 rows, one per number the documents assert: cohort, denominator, estimate, interval, the run behind it, and where its artefact lives. 132 name a path in this tree, 72 an archive that ships with it, 5 a published source, 33 no artefact, 1 nothing at all (N42) |
+| `claims/claim_table.csv` | 244 rows, one per number the documents assert: cohort, denominator, estimate, interval, the run behind it, and where its artefact lives. 133 name a path in this tree, 72 an archive that ships with it, 5 a published source, 33 no artefact, 1 nothing at all (N42) |
 | `claims/declared_limits.csv` | the 22 rows that name a file which does not carry their headline number, each with the reason it cannot; the build fails on any other such row |
 | `docs/` | the three documents, their markdown, the build script, and the note on AI use; `docs/RUNS.md` is the register of runs, `docs/HANDOVER.md` is the state of the tree |
 | `research/` | 19 probes. Each has a spec written before its run, a config with the pinned hashes, a `run.py` that regenerates the output, a `verify.py` that `make check` runs, and a README. `research/REGISTRY.md` is the one-row-per-probe table |
@@ -99,9 +99,11 @@ a pair-preserving permutation at −0.035 to 0.025. Section 4's fit-level accoun
 
 **The published accuracy cancellation does not survive.** Published −0.3 points; our rebuild of the
 documented recipe gives +22.8, and her notebook's own configuration gives a grouped arm that reads
-0.8302 in the console transcription and 0.8679 in the committed version's log, so an inflation
-between 13.21 and 16.98 points and not a cancellation. `research/pooled_oof_20261213`, rows
-C01-C07, N09-N11, N72, N77.
+0.8302 in the console reconstruction, 0.8679 in Version 1's log and 0.8491 in Version 2's, so an
+inflation between 13.21 and 16.98 points across three readings and not a cancellation. The last two
+are committed runs of the same kernel with the same code, settings, inputs and accelerator, so the
+grouped arm is not reproducible run to run at about four points. `research/pooled_oof_20261213`,
+rows C01-C07, N09-N11, N72, N77, N86.
 
 Next: `docs/writeup.md` sections 2, 3 and 4, which carry each of these in full.
 
@@ -138,11 +140,13 @@ own-mask effect clears the random-mask floor, 1.2719 and 0.7785 against own-mask
 and 0.6277. So the mask carries some information but not more than an arbitrary mask of the same
 area does, and the heatmaps carry no attribution claim (N81-N83).
 
-**Her notebook's grouped arm has two readings.** 0.8302 with recalls 0.0, undefined, 0.9512 and
-0.5556 from the console transcription, and 0.8679 with 0.3333, undefined, 0.9756 and 0.5556 from
-the committed version's own log, so an inflation between 13.21 and 16.98 points. A second committed
-run was started to settle whether the grouped arm is not reproducible run to run or the
-transcription was wrong; until it reports, neither reading is stated as settled (N72, N77).
+**Her notebook's grouped arm is not reproducible run to run.** Three readings: 0.8302 with recalls
+0.0, undefined, 0.9512 and 0.5556 from the console reconstruction, 0.8679 with 0.3333, undefined,
+0.9756 and 0.5556 from Version 1's own log, and 0.8491 with 0.3333, undefined, 0.9756 and 0.4444
+from Version 2's, so an inflation between 13.21 and 16.98 points with 15.09 between them. The
+image-level arm and every split size are identical across the three, so the spread sits in the
+grouped arm, about four points, and it is a property of the arm rather than of the execution: the
+box was measured deterministic first (N72, N77, N86).
 
 **The documents exceed her page ask.** She asked for 2 to 3 pages and got a 3-page submission,
 which is the one written to that limit; the long copy runs 21 pages and the short copy 12, both of
