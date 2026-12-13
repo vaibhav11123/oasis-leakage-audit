@@ -1889,7 +1889,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Run on Kaggle from a private copy of the notebook, GPU, no data upload: her five cells byte-identical, one added cell resetting DATA_ROOT for Kaggle's current mount layout. The published minus 0.3 does not reproduce on her own configuration either; the gap is of the same kind and order as the rebuild's plus 22.8 (N67). The undefined recall is a split artefact, not a missing measurement: the grouped test split has no subject of that class. The nan is structural, not a missing measurement: a class's grouped recall is the mean over the test subjects carrying that class, so with none it is the mean of an empty series, and balanced accuracy is the mean over the four recalls. The artefact records only the final aggregation (arm, n_train, n_val, n_test, accuracy, balanced_accuracy, recall_by_class, n_subjects), so no reconstruction can be diverged from it step by step.
 - **source**: starter_notebook_run_20261213, regenerated
 - **checkable here**: yes
-- **provenance**: path:docs/pipeline.md
+- **provenance**: path:research/pooled_oof_20261213/outputs/historical_results_archive.json
 - **paper**: section 2
 
 ### N73
@@ -1901,7 +1901,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Supports are reproduced from the recorded split parameters, not read from the run: the artefact carries accuracy, balanced accuracy, recall by class and subject counts only. The replay reproduces 60505, 12966 and 12966 image-level and 60512, 12627 and 13298 grouped over 242, 52 and 53 subjects, and is identical under the archive's own file order and a sorted order. Exact fold membership remains unverifiable from the artefact. Two moderate subjects over 347 means at most two of five disjoint folds can carry one, so the missing test class is structural.
 - **source**: starter_notebook_run_20261213, regenerated
 - **checkable here**: yes
-- **provenance**: path:docs/pipeline.md
+- **provenance**: path:research/pooled_oof_20261213/outputs/historical_results_archive.json
 - **paper**: section 2
 
 ### N74
