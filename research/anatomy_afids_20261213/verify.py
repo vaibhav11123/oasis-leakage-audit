@@ -71,7 +71,30 @@ def p37_contradiction(probe_dir, config):
     return "20 incomplete, 5 of them annotated"
 
 
+def afids_release_intact(probe_dir, config):
+    """The 138 public annotation files still hash to the manifest, and there are 138 of them."""
+    import hashlib
+    base = os.path.join(probe_dir, "afids_release")
+    manifest = os.path.join(base, "SHA256SUMS")
+    if not os.path.exists(manifest):
+        raise ValueError("no afids_release/SHA256SUMS")
+    n = 0
+    for line in open(manifest, encoding="utf-8"):
+        want, _, rel = line.strip().partition("  ")
+        path = os.path.join(base, rel)
+        if not os.path.exists(path):
+            raise ValueError("missing annotation file %s" % rel)
+        h = hashlib.sha256(open(path, "rb").read()).hexdigest()
+        if h != want:
+            raise ValueError("annotation file changed: %s" % rel)
+        n += 1
+    if n != 138:
+        raise ValueError("manifest lists %d files, expected 138" % n)
+    return "138 files match the manifest"
+
+
 EXTRA = [
+    ("the public AFIDs release is intact", afids_release_intact),
     ("the delivered files have the row counts the page names", shape),
     ("P28's 58 and 26 are displacement from zero, not from the mean", p28_definition),
     ("P37's 'none of them annotated' is contradicted: 5 of the 20 are annotated",

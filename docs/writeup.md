@@ -495,9 +495,9 @@ process produced errors a check caught and reading did not: an early version cla
 accuracy was stable across model class, and four readouts gave a spread that withdrew the claim.
 Which cells regenerate is listed per arm in the claim table, one row per number with the run that
 carries it and a provenance field saying where each artefact lives. The table's own census row puts the split as
-79 path, 72 archive, 5 quoted, 55 unverified, 1 unsupported ({{anchor:census}}): 79 rows name a path in the repository, 72 a
+80 path, 72 archive, 5 quoted, 54 unverified, 1 unsupported ({{anchor:census}}): 80 rows name a path in the repository, 72 a
 run package that ships with it, 5 a published source with the citation and the locator it is
-quoted from, 55 a run nobody has re-run here and each carrying a sentence saying what is
+quoted from, 54 a run nobody has re-run here and each carrying a sentence saying what is
 missing, and one, N24, names nothing at all. The field is machine-checked, and so is that sentence, so a row that points nowhere, or a
 document that states an older census, stops the build. Four of the cases where the tool was wrong,
 and the number each one turned on, are set out in `docs/ai-use.md`: a border blackout that read as
