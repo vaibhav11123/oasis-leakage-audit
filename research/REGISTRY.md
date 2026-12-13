@@ -13,6 +13,7 @@ not run yet belongs here too, with `not run` as its verdict and `none` for the a
 | `gate_wronglabel_20261213` | 2026-12-13 | At a fixed identity accuracy, how far does a wrong-label corruption move each readout, and what predicts that movement? | Identity accuracy is the wrong axis. Pull runs from 0.651 to 1.000 among readouts that all sit at identity 1.000, and one model family moves from 0.507 to 0.161 by temperature alone at a fixed 0.786. What orders the movement is the share of the readout's decision that rests on the person's own records: 1 of 1, 2 of 2, 2 of 3 and 2 of 5 predict 1.000, 1.000, 0.667 and 0.400 against measured 1.000, 1.000, 0.651 and 0.391. Adoption has to travel beside every movement number. | ef636aed9739a74e5eb170b6fb001aaf6a006e8f2ec311d74b7df4ec560522c1 | N15, N16, N17, N18, N19, T01, T02, T03, T04 |
 | `interventions_20261213` | 2026-12-13 | Do a per-slice bounding-box crop or a threshold-derived head mask remove the wrong-label transfer? | No. The head mask stays within 0.03 of baseline on every readout and the crop within 0.06, so neither intervention removes the transfer. The baseline column reproduces the delivered Table 2 cells to three decimals through a second code path, which is the reconstruction check for those four rows. | ef636aed9739a74e5eb170b6fb001aaf6a006e8f2ec311d74b7df4ec560522c1 | N16, N17, N18, N19 |
 | `path3_out` | 2026-12-13 | How far does corrupting a person's own record move a deterministic 5-NN vote against a direction-matched unrelated comparator, and is a label permutation available from the retained scores? | 0.200 [0.105, 0.297] on the 33 direction-matched subjects, sign-flip p 0.0002 over 20,000 draws and 2.161e-4 enumerated exactly over 2^33. The all-65 figure of 0.391 is 0.191 higher because the unmatched 32 contribute 0.289 of it: a difference between two populations, not an inflation of one. No label permutation is computable from the retained scores, and the withdrawn 0.033 does not reproduce under any scheme. On N19: the row's quoted interval [+0.323, +0.464] reproduces from neither folder. This probe gives [0.318, 0.468] and the gate sweep gives [0.315, 0.440], while the point estimate 0.391 is identical in both, so the interval is bootstrap draws rather than a different quantity. | 04cb6590302dae569a768054ec1a3266ce9d721c78b5bb60ccbbc92c4b2e4b3e | N19 |
+| `anatomy_afids_20261213` | 2026-12-13 | Which of the anatomy page's numbers do the four files the AFIDs run delivered actually carry, and do they reproduce? | Seven of the eighteen rows reproduce in full from the delivery and now name it: P23, P26, P28, P31, P33, P36 and P38. Two defects came out with them. P28's 58 and 26 per cent are displacement from zero, which is what the figure's box says, and not from the cohort mean, which is what the sentence says; centred on the mean they are 56.27 and 21.71. P37's 20 subjects without a complete series reproduces but its 'none of them annotated' is contradicted: five of the 27 annotated subjects are among them, which is why P33 says 22 of the 27. The other eleven rows need artefacts the delivery does not hold, named one by one in the probe's spec. | none | P23, P26, P28, P31, P33, P36, P38 |
 
 ## The archives
 
@@ -34,3 +35,29 @@ it, so a migrated file cannot be edited in place without failing `make check`.
 The gate sweep produces four more with no row: 0.651, 0.861, 0.507 and 0.161. They are
 recorded here and in each probe's spec, which is where a reader will find them, and the claim
 table does not pretend to carry them.
+
+## The anatomy delivery
+
+`anatomy_afids_20261213` arrived as four attached files rather than a tarball, so its row above
+has `none` for an archive and the four files are pinned individually, in the probe's
+`config.json` and here:
+
+| file | sha256 | rows |
+| --- | --- | --- |
+| `afids_overlap.csv` | `609bce8ec5d2d9ce812d34c41ff87607a1bffba3d9a73bb1c71e106b265d160d` | 30 |
+| `afids_landmark_spread.csv` | `3ddbf91c308622f2f8af2c1644a84dd2a0a6f296ce9e926a6bf661053fe5fb0b` | 32 |
+| `head_placement_shift.csv` | `94d718dce579f375715bd3077463987cdd5e7b29cf4381c640f2d6fe724f5ef3` | 327 |
+| `fig_mapping_spread.png` | `4c4e5feb0fac889e8e51615a928b2fa0c7c01cb82f9e4396faf9345d5f8f124b` | figure |
+
+The seven claim rows that now name the delivery point at the file that carries each number,
+not at the folder, so a reader who wants 14.4 opens `head_placement_shift.csv` and a reader
+who wants the landmark SDs opens `afids_landmark_spread.csv`.
+
+## Anatomy rows this registry does not carry
+
+Eleven rows from the same run stay `unverified`, and the registry does not pretend otherwise:
+P20, P21, P29, P34 and P35 need the gated native OASIS-1 volumes; P22 needs the per-pair
+rater disagreement over 85 pairs; P24 and P25 need the 138 released annotation files; P27
+needs the three-dimensional AC-PC distance; P32's standard error reproduces but its second
+clause needs the mean head centre; P37 is contradicted by the delivery. Each row's provenance
+carries its own sentence.

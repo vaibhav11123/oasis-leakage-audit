@@ -209,7 +209,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: The arm's configuration is unsourced. Its architecture, input pipeline, seed, budget and aggregation are asserted in this note and in the repository's notes, but no code, run record or log stands behind any of them, and the two documents that state them cite this note as their source. Its per-slice predictions were not retained, so the cell is permanently quoted, not pending. The grouped cells do regenerate, from the delivered subject scores (C03, C04).
 - **source**: cnn_cancellation_2026-12-12, quoted
 - **checkable here**: yes
-- **provenance**: unverified:cnn_cancellation_2026-12-12
+- **provenance**: unverified:cnn_cancellation_2026-12-12; the run's own outputs were never delivered and no folder in the tree holds them: experiments/16_cnn_reconstruction_sweep/results/run1_comparison.md restates these cells as its published column, and its rebuild lands at 0.870 accuracy and 0.514 balanced against 0.772 and 0.567
 - **paper**: section 1
 
 ### C02
@@ -222,7 +222,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: The arm per-slice predictions were not retained, so this is permanently quoted, not pending.
 - **source**: cnn_cancellation_2026-12-12, quoted
 - **checkable here**: yes
-- **provenance**: unverified:cnn_cancellation_2026-12-12
+- **provenance**: unverified:cnn_cancellation_2026-12-12; the run's own outputs were never delivered and no folder in the tree holds them: experiments/16_cnn_reconstruction_sweep/results/run1_comparison.md restates these cells as its published column, and its rebuild lands at 0.870 accuracy and 0.514 balanced against 0.772 and 0.567
 - **paper**: section 1
 
 ### C03
@@ -261,7 +261,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: No direction at all, against the linear model's 36 vs 0.
 - **source**: cnn_cancellation_2026-12-12, quoted
 - **checkable here**: no
-- **provenance**: unverified:cnn_cancellation_2026-12-12
+- **provenance**: unverified:cnn_cancellation_2026-12-12; the run's own outputs were never delivered and no folder in the tree holds them: experiments/16_cnn_reconstruction_sweep/results/run1_comparison.md restates these cells as its published column, and its rebuild lands at 0.870 accuracy and 0.514 balanced against 0.772 and 0.567
 - **paper**: section 1
 
 ### C06
@@ -274,7 +274,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: C01 - C03. The point of the page-one result. Derived from C01 and C03, so it inherits the unretained arm.
 - **source**: cnn_cancellation_2026-12-12, quoted
 - **checkable here**: no
-- **provenance**: unverified:cnn_cancellation_2026-12-12
+- **provenance**: unverified:cnn_cancellation_2026-12-12; the run's own outputs were never delivered and no folder in the tree holds them: experiments/16_cnn_reconstruction_sweep/results/run1_comparison.md restates these cells as its published column, and its rebuild lands at 0.870 accuracy and 0.514 balanced against 0.772 and 0.567
 - **paper**: section 1
 
 ### C07
@@ -287,7 +287,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: C02 - C04, against the linear model's 32.9. Derived from C01 and C03, so it inherits the unretained arm.
 - **source**: cnn_cancellation_2026-12-12, quoted
 - **checkable here**: no
-- **provenance**: unverified:cnn_cancellation_2026-12-12
+- **provenance**: unverified:cnn_cancellation_2026-12-12; the run's own outputs were never delivered and no folder in the tree holds them: experiments/16_cnn_reconstruction_sweep/results/run1_comparison.md restates these cells as its published column, and its rebuild lands at 0.870 accuracy and 0.514 balanced against 0.772 and 0.567
 - **paper**: section 1
 
 ### C08
@@ -586,7 +586,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Separate from the anatomy run; reported in the living research map.
 - **source**: research map, page 44, quoted
 - **checkable here**: no
-- **provenance**: unverified:research map export-to-native alignment, page 44
+- **provenance**: unverified:research map export-to-native alignment, page 44; the research map document is not in the repository, so the page number locates a document a reader cannot open here
 - **paper**: section 7
 
 ### P20
@@ -598,7 +598,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Independent reconstruction from the Kaggle export and the WUSTL open directory, not a rerun of repository code. The offset on the slice axis is zero.
 - **source**: anatomy_afids_20261213, quoted
 - **checkable here**: no
-- **provenance**: unverified:AFIDs anatomy run 2026-12-13, no artefact in this repository
+- **provenance**: unverified:AFIDs anatomy run 2026-12-13; needs the gated native OASIS-1 volumes the index comparison was made on, which the delivery does not include
 - **paper**: section 7
 
 ### P21
@@ -609,7 +609,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: The series tokens in the filenames are not shuffled.
 - **source**: anatomy_afids_20261213, quoted
 - **checkable here**: no
-- **provenance**: unverified:AFIDs anatomy run 2026-12-13, no artefact in this repository
+- **provenance**: unverified:AFIDs anatomy run 2026-12-13; needs the gated native OASIS-1 volumes the series tokens were matched against, which the delivery does not include
 - **paper**: section 7
 
 ### P22
@@ -621,7 +621,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Matched frames only: the 23 files in a different frame are excluded from the disagreement and counted in P24.
 - **source**: anatomy_afids_20261213, quoted
 - **checkable here**: no
-- **provenance**: unverified:AFIDs anatomy run 2026-12-13, no artefact in this repository
+- **provenance**: unverified:AFIDs anatomy run 2026-12-13; needs the per-pair rater disagreement over 85 pairs; the delivered landmark file carries only its per-landmark summary, from which the pooled median and 90th percentile cannot be recovered
 - **paper**: section 7
 
 ### P23
@@ -632,7 +632,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: The commissures are the tightest structures and the indusium griseum the worst.
 - **source**: anatomy_afids_20261213, quoted
 - **checkable here**: no
-- **provenance**: unverified:AFIDs anatomy run 2026-12-13, no artefact in this repository
+- **provenance**: path:research/anatomy_afids_20261213/delivered/afids_landmark_spread.csv
 - **paper**: section 7
 
 ### P24
@@ -644,7 +644,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: The rigid transforms reach 6 degrees of rotation and 34 mm of translation. Taken at face value the misplaced files put every landmark out by centimetres.
 - **source**: anatomy_afids_20261213, quoted
 - **checkable here**: no
-- **provenance**: unverified:AFIDs anatomy run 2026-12-13, no artefact in this repository
+- **provenance**: unverified:AFIDs anatomy run 2026-12-13; needs the 138 released annotation files, which are not in the tree
 - **paper**: section 7
 
 ### P25
@@ -655,7 +655,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: The release was made on scanner geometry the distribution does not carry. The OpenNeuro mirror is deleted as a duplicate, the git-annex objects were never published to a remote, and the ANALYZE headers carry no scanner origin.
 - **source**: anatomy_afids_20261213, quoted
 - **checkable here**: no
-- **provenance**: unverified:AFIDs anatomy run 2026-12-13, no artefact in this repository
+- **provenance**: unverified:AFIDs anatomy run 2026-12-13; the claim is the absence of a transform, and the fcsv coordinates and ANALYZE grids it was tested against are not in the tree
 - **paper**: section 7
 
 ### P26
@@ -667,7 +667,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Anatomy is the tight term in the comparison on the anatomical page.
 - **source**: anatomy_afids_20261213, quoted
 - **checkable here**: no
-- **provenance**: unverified:AFIDs anatomy run 2026-12-13, no artefact in this repository
+- **provenance**: path:research/anatomy_afids_20261213/delivered/afids_landmark_spread.csv
 - **paper**: section 7
 
 ### P27
@@ -679,7 +679,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: The sanity check that the annotation coordinates are millimetres.
 - **source**: anatomy_afids_20261213, quoted
 - **checkable here**: no
-- **provenance**: unverified:AFIDs anatomy run 2026-12-13, no artefact in this repository
+- **provenance**: unverified:AFIDs anatomy run 2026-12-13; the AC-PC distance is three-dimensional and the delivered landmark file carries only the superior-inferior component, PC at minus 2.6 mm from AC
 - **paper**: section 7
 
 ### P28
@@ -691,7 +691,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Measured by aligning each subject's head cross-section profile to the cohort mean profile.
 - **source**: anatomy_afids_20261213, quoted
 - **checkable here**: no
-- **provenance**: unverified:AFIDs anatomy run 2026-12-13, no artefact in this repository
+- **provenance**: path:research/anatomy_afids_20261213/delivered/head_placement_shift.csv
 - **paper**: section 7
 
 ### P29
@@ -703,7 +703,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Validates the profile measure against the volumes rather than against itself.
 - **source**: anatomy_afids_20261213, quoted
 - **checkable here**: no
-- **provenance**: unverified:AFIDs anatomy run 2026-12-13, no artefact in this repository
+- **provenance**: unverified:AFIDs anatomy run 2026-12-13; needs the native head-centre index for the 38 subjects, which was never delivered
 - **paper**: section 7
 
 ### P30
@@ -726,7 +726,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: The 18-index band is the reading's own width as relayed on 2026-12-13 and is not defined in this tree; the tree's bands are 7 to 8 positions wide, so the comparison strengthens on P30.
 - **source**: anatomy_afids_20261213, derived
 - **checkable here**: no
-- **provenance**: unverified:AFIDs anatomy run 2026-12-13, no artefact in this repository
+- **provenance**: path:research/anatomy_afids_20261213/outputs/anatomy_summary.json
 - **paper**: section 7
 
 ### P32
@@ -737,7 +737,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: The mean is well determined and the peak sits where the ventricles are on average. That is a cohort statement, not a per-subject one.
 - **source**: anatomy_afids_20261213, derived
 - **checkable here**: no
-- **provenance**: unverified:AFIDs anatomy run 2026-12-13, no artefact in this repository
+- **provenance**: unverified:AFIDs anatomy run 2026-12-13; the standard error reproduces from the delivered placement file, but the 3.5-index offset needs the mean head centre, which no delivered file carries
 - **paper**: section 7
 
 ### P33
@@ -749,7 +749,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: The annotated set is representative on the spread. The lower mean placement does not touch the spread.
 - **source**: anatomy_afids_20261213, quoted
 - **checkable here**: no
-- **provenance**: unverified:AFIDs anatomy run 2026-12-13, no artefact in this repository
+- **provenance**: path:research/anatomy_afids_20261213/outputs/anatomy_summary.json
 - **paper**: section 7
 
 ### P34
@@ -761,7 +761,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: The spread is not a scaling artefact.
 - **source**: anatomy_afids_20261213, quoted
 - **checkable here**: no
-- **provenance**: unverified:AFIDs anatomy run 2026-12-13, no artefact in this repository
+- **provenance**: unverified:AFIDs anatomy run 2026-12-13; needs the native superior-inferior extent for the 38 subjects, which was never delivered
 - **paper**: section 7
 
 ### P35
@@ -772,7 +772,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: The direction is verified rather than assumed: increasing index is superior.
 - **source**: anatomy_afids_20261213, quoted
 - **checkable here**: no
-- **provenance**: unverified:AFIDs anatomy run 2026-12-13, no artefact in this repository
+- **provenance**: unverified:AFIDs anatomy run 2026-12-13; needs the native axial slices the index direction was checked on, which are gated
 - **paper**: section 7
 
 ### P36
@@ -783,7 +783,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Explains the quoted figure and keeps its quoted provenance instead of making it a third unexplained number.
 - **source**: anatomy_afids_20261213, derived
 - **checkable here**: no
-- **provenance**: unverified:AFIDs anatomy run 2026-12-13, no artefact in this repository
+- **provenance**: path:research/anatomy_afids_20261213/delivered/head_placement_shift.csv
 - **paper**: section 7
 
 ### P37
@@ -795,7 +795,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: The export carries four MPRAGE series and participants.tsv names the session, not the series, so the annotation-to-slice chain keeps one unidentified link.
 - **source**: anatomy_afids_20261213, quoted
 - **checkable here**: no
-- **provenance**: unverified:AFIDs anatomy run 2026-12-13, no artefact in this repository
+- **provenance**: unverified:AFIDs anatomy run 2026-12-13; contradicted by the delivery: five of the 27 annotated subjects are among the 20 without a complete series, so 'none of them annotated' is false; the 20 itself reproduces as 347 minus 327
 - **paper**: section 7
 
 ### P38
@@ -807,7 +807,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Three of the 30 are absent from the export. The single class contrast inside the annotated set is that one subject, which is why the class comparison was never the point.
 - **source**: anatomy_afids_20261213, quoted
 - **checkable here**: no
-- **provenance**: unverified:AFIDs anatomy run 2026-12-13, no artefact in this repository
+- **provenance**: path:research/anatomy_afids_20261213/delivered/afids_overlap.csv
 - **paper**: section 7
 
 ### M01
@@ -818,7 +818,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: From the research map; the record prints these beside its four subject-level cells.
 - **source**: research map, generation 32, quoted
 - **checkable here**: no
-- **provenance**: unverified:research map generation 32, revision 01M9KPEBCM1GNTYPBK1VCBXJ6B
+- **provenance**: unverified:research map generation 32; the research map document (revision 01M9KPEBCM1GNTYPBK1VCBXJ6B) is not in the repository, so this number exists only in that document
 - **paper**: section 1
 
 ### M02
@@ -829,7 +829,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: The number that makes the CNN grouped cell honest; absent from earlier versions of the record.
 - **source**: research map, generation 32, quoted
 - **checkable here**: no
-- **provenance**: unverified:research map generation 32, revision 01M9KPEBCM1GNTYPBK1VCBXJ6B
+- **provenance**: unverified:research map generation 32; the research map document (revision 01M9KPEBCM1GNTYPBK1VCBXJ6B) is not in the repository, so this number exists only in that document
 - **paper**: section 1
 
 ### M03
@@ -840,7 +840,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: The map does not resample within class; this record does, after the correction in 7c92906, and C04 records it. The map should adopt the narrower bounds rather than the record widening.
 - **source**: research map, generation 32, quoted
 - **checkable here**: no
-- **provenance**: unverified:research map generation 32, revision 01M9KPEBCM1GNTYPBK1VCBXJ6B
+- **provenance**: unverified:research map generation 32; the research map document (revision 01M9KPEBCM1GNTYPBK1VCBXJ6B) is not in the repository, so this number exists only in that document
 - **paper**: section 1
 
 ### M04
@@ -851,7 +851,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Research map E5. This record recomputes the same quantity from the delivered export at 0.872 [0.834, 0.895] for the same decile, and reports all 61 positions as well.
 - **source**: research map, generation 32, quoted
 - **checkable here**: no
-- **provenance**: unverified:research map generation 32, revision 01M9KPEBCM1GNTYPBK1VCBXJ6B
+- **provenance**: unverified:research map generation 32; the research map document (revision 01M9KPEBCM1GNTYPBK1VCBXJ6B) is not in the repository, so this number exists only in that document
 - **paper**: section 7
 
 ### M05
@@ -862,7 +862,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Research map E5. Recomputed here at 0.811 and 0.818 with a gap of 0.066 to 0.131.
 - **source**: research map, generation 32, quoted
 - **checkable here**: no
-- **provenance**: unverified:research map generation 32, revision 01M9KPEBCM1GNTYPBK1VCBXJ6B
+- **provenance**: unverified:research map generation 32; the research map document (revision 01M9KPEBCM1GNTYPBK1VCBXJ6B) is not in the repository, so this number exists only in that document
 - **paper**: section 7
 
 ### M06
@@ -873,7 +873,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Research map E5, by logit contribution, exact for a linear model. Flat mass is the result.
 - **source**: research map, generation 32, quoted
 - **checkable here**: no
-- **provenance**: unverified:research map generation 32, revision 01M9KPEBCM1GNTYPBK1VCBXJ6B
+- **provenance**: unverified:research map generation 32; the research map document (revision 01M9KPEBCM1GNTYPBK1VCBXJ6B) is not in the repository, so this number exists only in that document
 - **paper**: section 7
 
 ### M07
@@ -884,7 +884,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Research map task 3. The earlier record wrongly said head position was untested; this row is the correction.
 - **source**: research map, generation 32, quoted
 - **checkable here**: no
-- **provenance**: unverified:research map generation 32, revision 01M9KPEBCM1GNTYPBK1VCBXJ6B
+- **provenance**: unverified:research map generation 32; the research map document (revision 01M9KPEBCM1GNTYPBK1VCBXJ6B) is not in the repository, so this number exists only in that document
 - **paper**: section 7
 
 ### M08
@@ -895,7 +895,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Research map task 3, image probe. A different experiment from this record's brain-interior equivalence arm, which is reported beside it.
 - **source**: research map, generation 32, quoted
 - **checkable here**: no
-- **provenance**: unverified:research map generation 32, revision 01M9KPEBCM1GNTYPBK1VCBXJ6B
+- **provenance**: unverified:research map generation 32; the research map document (revision 01M9KPEBCM1GNTYPBK1VCBXJ6B) is not in the repository, so this number exists only in that document
 - **paper**: section 7
 
 ### M09
@@ -906,7 +906,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Research map task 3. Read as identity exploitation rather than a class shortcut; the earlier record wrongly said borders had no dedicated probe.
 - **source**: research map, generation 32, quoted
 - **checkable here**: no
-- **provenance**: unverified:research map generation 32, revision 01M9KPEBCM1GNTYPBK1VCBXJ6B
+- **provenance**: unverified:research map generation 32; the research map document (revision 01M9KPEBCM1GNTYPBK1VCBXJ6B) is not in the repository, so this number exists only in that document
 - **paper**: section 7
 
 ### M10
@@ -917,7 +917,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Research map task 3. The filenames carry no class shortcut.
 - **source**: research map, generation 32, quoted
 - **checkable here**: no
-- **provenance**: unverified:research map generation 32, revision 01M9KPEBCM1GNTYPBK1VCBXJ6B
+- **provenance**: unverified:research map generation 32; the research map document (revision 01M9KPEBCM1GNTYPBK1VCBXJ6B) is not in the repository, so this number exists only in that document
 - **paper**: section 7
 
 ### V01
@@ -930,7 +930,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: 0.343 appears in no delivered file except inside an unrelated interval; 0.411 is the endpoint with a record behind it. Earlier drafts carried 0.947 to 0.343.
 - **source**: crossover_2026-12-12, quoted
 - **checkable here**: no
-- **provenance**: unverified:crossover_2026-12-12
+- **provenance**: unverified:crossover_2026-12-12; the smoothing arms were never delivered, and experiments/20_crossover_mechanism holds only the sigma-0 2x2 panel, which its own README says does not change these rows
 - **paper**: section 4-5
 
 ### V02
@@ -943,7 +943,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Utility preserved while the cue is cut.
 - **source**: representation_intervention_2026-12-12, quoted
 - **checkable here**: no
-- **provenance**: unverified:representation_intervention_2026-12-12
+- **provenance**: unverified:representation_intervention_2026-12-12; the run's outputs were never delivered, and experiments/15_routeA_smoothing holds a different smoothing run (magnitude AUROC at sigma 3.5, 0.6438 and 0.6074), not this pair
 - **paper**: section 4-5
 
 ### V03
@@ -956,7 +956,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Two folds. A detected cost, so moderate smoothing is a tradeoff rather than a repair.
 - **source**: crossover_2026-12-12, quoted
 - **checkable here**: no
-- **provenance**: unverified:crossover_2026-12-12
+- **provenance**: unverified:crossover_2026-12-12; the smoothing arms were never delivered, and experiments/20_crossover_mechanism holds only the sigma-0 2x2 panel, which its own README says does not change these rows
 - **paper**: section 4-5
 
 ### V04
@@ -969,7 +969,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: The 0.02 tolerance was not testable at 58 pairs, so the cost is a bounded absence within about 0.06, not zero.
 - **source**: crossover_2026-12-12, quoted
 - **checkable here**: no
-- **provenance**: unverified:crossover_2026-12-12
+- **provenance**: unverified:crossover_2026-12-12; the smoothing arms were never delivered, and experiments/20_crossover_mechanism holds only the sigma-0 2x2 panel, which its own README says does not change these rows
 - **paper**: section 4-5
 
 ### V05
@@ -982,7 +982,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Primary reading at the widened contrast; the AUROC upper bound sits below the 0.045 tolerance.
 - **source**: widened-panel mechanism run (not in the delivered files), quoted
 - **checkable here**: no
-- **provenance**: unverified:widened-panel mechanism run
+- **provenance**: unverified:widened-panel mechanism run; the 81-pair panel's outputs were never delivered, and experiments/12 and 15 hold the 205-subject magnitude and smoothing runs, which are a different panel
 - **paper**: section 4
 
 ### V06
@@ -995,7 +995,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Upper bound clears the tolerance by three thousandths, so it is not the number to lean on.
 - **source**: widened-panel mechanism run (not in the delivered files), quoted
 - **checkable here**: no
-- **provenance**: unverified:widened-panel mechanism run
+- **provenance**: unverified:widened-panel mechanism run; the 81-pair panel's outputs were never delivered, and experiments/12 and 15 hold the 205-subject magnitude and smoothing runs, which are a different panel
 - **paper**: section 4
 
 ### V07
@@ -1045,7 +1045,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: The fault the audit answers. The notebook's own make_splits, run unmodified at its SEED 0 on the export's verified per-class slice counts (67,222 / 13,725 / 5,002 / 488), gives 60,505 / 12,966 / 12,966 on 86,437 slices, 70.0 / 15.0 / 15.0 per cent, stratified on class. The row claims the ratio, not an assignment of individual images: the frame's row order comes from a directory walk of the mounted dataset, which this tree does not hold. Notebook attached to the assignment email.
 - **source**: OASIS1 starter notebook.ipynb, the make_splits cell, run unmodified at its own SEED 0, regenerated
 - **checkable here**: no
-- **provenance**: unverified:OASIS1 starter notebook.ipynb (assignment email attachment)
+- **provenance**: unverified:OASIS1 starter notebook.ipynb; the notebook is an email attachment and no file in the tree holds its make_splits cell
 - **paper**: section 1
 
 ### N02
@@ -1056,7 +1056,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Not the delivered export: the dump pins one series per subject by design.
 - **source**: embedding dump, one series pinned per subject (research record, section 3), cohort
 - **checkable here**: no
-- **provenance**: unverified:embedding dump, one series pinned per subject (research record, section 3)
+- **provenance**: unverified:embedding dump, one series pinned per subject; the dump was never delivered, so the 347 by 61 gallery exists only in the record
 - **paper**: section 1
 
 ### N03
@@ -1068,7 +1068,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Published slice-level accuracies near 0.99 are consistent with this retrieval rate.
 - **source**: nearest-neighbour gallery over the embedding dump (run not in the delivered files), quoted
 - **checkable here**: no
-- **provenance**: unverified:nearest-neighbour gallery over the embedding dump
+- **provenance**: unverified:nearest-neighbour gallery over the embedding dump; the gallery run's outputs were never delivered, and experiments/21_reconstructions/recon_gallery.py needs feat258_compact.npz, which is not shipped
 - **paper**: section 1
 
 ### N04
@@ -1079,7 +1079,7 @@ this page: edit the CSV and run `make claims`.
 - **estimate**: 0.9918
 - **source**: nearest-neighbour gallery over the embedding dump (run not in the delivered files), quoted
 - **checkable here**: no
-- **provenance**: unverified:nearest-neighbour gallery over the embedding dump
+- **provenance**: unverified:nearest-neighbour gallery over the embedding dump; the gallery run's outputs were never delivered, and experiments/21_reconstructions/recon_gallery.py needs feat258_compact.npz, which is not shipped
 - **paper**: section 1
 
 ### N05
@@ -1147,7 +1147,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Same arm as C01 and C02: quoted, not re-derivable from the delivered exports.
 - **source**: CNN slice-random run (not in the delivered files), quoted
 - **checkable here**: no
-- **provenance**: unverified:CNN slice-random run
+- **provenance**: unverified:CNN slice-random run; the run's per-class recall was never delivered, and the CNN rebuild in experiments/16 reports different cells
 - **paper**: section 2
 
 ### N11
@@ -1219,7 +1219,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Both terms are measured on the same 65 targeted subjects: the control is the equal-count unrelated swap on the targeted set, not over the whole resampled set. The paired movement contrast does not reproduce exactly: a fresh run on the same recipe gives +0.954 [+0.927, +0.979], each point estimate inside the other interval. Rerun against the public mirror (archive:table2_oasis_2026-12-12) settles the adoption half: 0.9846 targeted and 0.0400 untouched reproduce to three decimals. It does not settle the movement: the rerun's corresponding cell, positive_control/mlp/diff, is +0.954 [+0.927, +0.979], which is 0.019 higher than the +0.935 published here, with overlapping intervals. Adoption settled, movement not, and the miss is 0.019 rather than rounding.
 - **source**: wrong-label transfer run (not in the delivered files), quoted
 - **checkable here**: no
-- **provenance**: unverified:wrong-label transfer run
+- **provenance**: path:research/gate_wronglabel_20261213/delivered/gate_results.json
 - **paper**: section 3
 
 ### N17
@@ -1232,7 +1232,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Both terms are measured on the same 65 targeted subjects: the control is the equal-count unrelated swap on the targeted set, not over the whole resampled set. The paired movement contrast does not reproduce exactly: +0.392 [+0.292, +0.475] against +0.417 [+0.303, +0.523], each point estimate inside the other interval. Rerun against the public mirror (archive:table2_oasis_2026-12-12) settles the adoption half: 0.7385 and 0.2000 reproduce to three decimals. The movement, +0.417, has no counterpart in that package's results_final.json: no column there is 0.417 at three decimals, and the rerun reports only the MLP movement row. Neither confirmed nor contradicted.
 - **source**: wrong-label transfer run (not in the delivered files), quoted
 - **checkable here**: no
-- **provenance**: unverified:wrong-label transfer run
+- **provenance**: path:research/gate_wronglabel_20261213/delivered/gate_results.json
 - **paper**: section 3
 
 ### N18
@@ -1245,7 +1245,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Both terms are measured on the same 65 targeted subjects: the control is the equal-count unrelated swap on the targeted set, not over the whole resampled set. The paired movement contrast does not reproduce exactly: +0.391 [+0.314, +0.462] against +0.406 [+0.324, +0.486], each point estimate inside the other interval. Rerun against the public mirror (archive:table2_oasis_2026-12-12) settles the adoption half: 0.8000 and 0.2133 reproduce to three decimals. The movement, +0.406, has no counterpart in that package's results_final.json, which reports only the MLP movement row. Neither confirmed nor contradicted.
 - **source**: wrong-label transfer run (not in the delivered files), quoted
 - **checkable here**: no
-- **provenance**: unverified:wrong-label transfer run
+- **provenance**: path:research/gate_wronglabel_20261213/delivered/gate_results.json
 - **paper**: section 3
 
 ### N19
@@ -1326,7 +1326,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: A bounded absence at this sample size, not a demonstration that the cost is zero.
 - **source**: crossover run (not in the delivered files), quoted
 - **checkable here**: no
-- **provenance**: unverified:crossover run
+- **provenance**: unverified:crossover_2026-12-12; the smoothing arms were never delivered, and experiments/20_crossover_mechanism holds only the sigma-0 2x2 panel, which its own README says does not change these rows
 - **paper**: section 4
 
 ### N26
@@ -1337,7 +1337,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: move_toward_donor_label: correct-arm score minus donor-arm score, mean over all 140 evaluation subjects, every donor CDR 0. MLP, nearest centroid and logistic predict a single class for all 140. Not per-targeted and not control-adjusted. No delivered package carries donor-arm code, a donor assignment or donor scores, and the assignment rule was never recorded, so a rerun would be a reconstruction with a rule this tree invented rather than the code that ran. The original donor-arm code or its assignment is what would close this row.
 - **source**: donor arm rerun (not in the delivered files), quoted
 - **checkable here**: no
-- **provenance**: unverified:donor arm rerun
+- **provenance**: unverified:donor arm rerun; the arm's outputs were never delivered and no file in the tree carries its balanced accuracies or its movement range
 - **paper**: section 5
 
 ### N27
@@ -1348,7 +1348,7 @@ this page: edit the CSV and run `make claims`.
 - **estimate**: all aged 19 to 34, all non-demented
 - **source**: reliability subset of the release (not in the delivered files), cohort
 - **checkable here**: no
-- **provenance**: unverified:reliability subset of the release
+- **provenance**: unverified:reliability subset of the release; no file in the tree lists which 20 held-out people make up the subset
 - **paper**: section 5
 
 ### N28
@@ -1359,7 +1359,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Repeated from the arm's own description, which has no artefact behind it: the only thing delivered from that arm is subject-level scores for the grouped partition, which carry no slice count for it. Recorded as unverified rather than path-backed, because the file this row used to cite cites this table.
 - **source**: CNN run design (not in the delivered files), cohort
 - **checkable here**: no
-- **provenance**: unverified:claim table note, no artefact behind it
+- **provenance**: unverified:claim table note; the CNN run's every-fourth-slice subsample is recorded nowhere in the tree
 - **paper**: section 5
 
 ### N29
@@ -1381,7 +1381,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Recorded as withdrawn, with the ordering kept.
 - **source**: readout comparison (not in the delivered files), quoted
 - **checkable here**: no
-- **provenance**: unverified:readout comparison
+- **provenance**: unverified:readout comparison; the comparison's outputs were never delivered, so the withdrawn pair it describes exists only in the record
 - **paper**: section 5
 
 ### N31
@@ -1440,7 +1440,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Every readout at chance, which is what makes the arm A ceiling credible.
 - **source**: identity_cross_session_2026-12-12, quoted
 - **checkable here**: no
-- **provenance**: unverified:identity_cross_session_2026-12-12
+- **provenance**: unverified:identity_cross_session_2026-12-12; the run's outputs were never delivered, and the withheld-person readouts in the tree (identity_2afc_summary.json) run 0.068 to 0.516, not the range this row quotes
 - **paper**: section 5
 
 ### N36
@@ -1452,7 +1452,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Chance as well: the score tracks agreement between deranged and true labels, so this confirms the scoring path rather than identity.
 - **source**: identity_cross_session_2026-12-12, quoted
 - **checkable here**: no
-- **provenance**: unverified:identity_cross_session_2026-12-12
+- **provenance**: unverified:identity_cross_session_2026-12-12; the deranged-label arm's outputs were never delivered; identity_2afc_summary.json carries a deranged arm of its own but not this range
 - **paper**: section 5
 
 ### N37
@@ -1464,7 +1464,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: A different quantity from the donor-class movement in N26; it is the only donor number that may be called wrong-label movement. No delivered package carries donor-arm code, a donor assignment or donor scores, and the assignment rule was never recorded, so a rerun would be a reconstruction with a rule this tree invented rather than the code that ran. The original donor-arm code or its assignment is what would close this row.
 - **source**: donor settlement (not in the delivered files), quoted
 - **checkable here**: no
-- **provenance**: unverified:donor settlement
+- **provenance**: unverified:donor arm rerun; the arm's outputs were never delivered and no file in the tree carries its balanced accuracies or its movement range
 - **paper**: section 5
 
 ### N38
@@ -1476,7 +1476,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Holds on four of five readouts; logistic falls. Person-specific movement needs no control, so this is the primary form of the claim. A fresh run reproduces the 65-swap column, 1.0000, 0.3754, 0.4411, 0.4478 and 0.9559, but the per-subject table behind the published 65-subject value was withheld from the package and the 140-subject figure it does carry is a different denominator, so the row stays quoted. Rerun against the public mirror (archive:table2_oasis_2026-12-12): the 5-NN first number, 0.375, matches main/5nn/d3m at 0.3754 and the nearest-centroid first number, 0.441, matches main/centroid/d3m at 0.4411. The second number of every pair (1.000, 0.388, 0.455, 0.397, 0.952) has no column in that file at three decimals, and neither do the logistic first number 0.448 nor the MLP pair. Two cells reproduce, the rest have no counterpart.
 - **source**: wrong-label transfer export (not in the delivered files), quoted
 - **checkable here**: no
-- **provenance**: unverified:wrong-label transfer export
+- **provenance**: unverified:wrong-label transfer export; the 65-swap column reproduces from experiments/14_table2_and_identity/table2_oasis/wrong_label/out/results_final.json, but the 140-swap column it is quoted against was never delivered
 - **paper**: section 3
 
 ### N39
@@ -1488,7 +1488,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Secondary reading: the 140-swap arm has no magnitude-matched control, so these are computed against a 65-flip control of half the size and are indicative rather than like-for-like. The Table 2 re-run computes this quantity in its diff field: 1.0000, 0.3782, 0.3922, 0.3907 and 0.9540 against the published 1.000, 0.391, 0.417, 0.406 and 0.935. That is the same small shift T04 records as within noise, so the row keeps the published numbers rather than the fresh ones. No counterpart at all. The rerun's results_final.json carries per-readout d3m, d42 and diff columns and none of them is any of these numbers; its control-adjusted column is the 65-flip control, which is the reading N38 carries, not this 140-swap one. Unverified, and the package cannot settle it.
 - **source**: wrong-label transfer export (not in the delivered files), quoted
 - **checkable here**: no
-- **provenance**: unverified:wrong-label transfer export
+- **provenance**: unverified:wrong-label transfer export; the 65-swap column reproduces from the gate sweep's pull values in research/gate_wronglabel_20261213/delivered/gate_results.json, but the 140-swap column it is quoted against was never delivered
 - **paper**: section 3
 
 ### N40
@@ -1500,7 +1500,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: A different clinical contrast from the 58-pair run: same measurement, different task.
 - **source**: pre-registration for the widened run, citation
 - **checkable here**: no
-- **provenance**: unverified:pre-registration for the widened run
+- **provenance**: unverified:pre-registration for the widened run; the document is not in the tree: docs/pre-registration/ holds the dallas-magnitude, cue-swap, probe-mask, adni1-scanner and mr-art pre-registrations and no widened-panel one
 - **paper**: section 4
 
 ### N41
@@ -1512,16 +1512,16 @@ this page: edit the CSV and run `make claims`.
 - **note**: Not to be differenced: the panel and the clinical contrast both changed.
 - **source**: crossover and widened-panel runs, quoted
 - **checkable here**: no
-- **provenance**: unverified:crossover and widened-panel runs
+- **provenance**: unverified:crossover_2026-12-12; the smoothing arms were never delivered, and experiments/20_crossover_mechanism holds only the sigma-0 2x2 panel, which its own README says does not change these rows
 - **paper**: section 4
 
 ### N42
 
 - **outcome**: provenance split of the table's rows
 - **cohort**: the claim table itself, all of it
-- **denominator**: 181 rows
-- **estimate**: 57 path, 72 archive, 82 unverified, 1 unsupported
-- **note**: The census the paper's production note quotes, counted with this row included, so a reader who counts the table finds these numbers and not one fewer. 54 rows name a path in this repository, 69 a run package listed in provenance/archives.txt, 55 a run no one has re-run here and 1 nothing at all; that last one is N24. The field is machine-checked by scripts/check_provenance.py, so a row that points nowhere stops the build. Moved on 2026-12-13 when N19 was re-provenanced to the delivered archive and N43 and N44 were added from it: 183 rows. 56 rows name a path in the repository, 72 a run package listed in provenance/archives.txt, 54 are quoted from a run whose outputs are not here, and 1 has nothing behind it. Moved again on 2026-12-13 when the border and shell rows N45 to N54 were added from a reported run with no folder in the tree: 193 rows. Merged with the task 2 anatomy rows on 2026-12-13: 212 rows.
+- **denominator**: 212 rows
+- **estimate**: 67 path, 72 archive, 5 quoted, 67 unverified, 1 unsupported
+- **note**: The census the paper's production note quotes, counted with this row included, so a reader who counts the table finds these numbers and not one fewer. The field is machine-checked by scripts/check_provenance.py, and the counts by scripts/check_census.py, so a row that points nowhere stops the build and a census that drifts from its own table stops it too. History, each move dated: 183 rows on 2026-12-13 when N19 was re-provenanced to the delivered archive and N43 and N44 were added from it; 193 rows when the border and shell rows N45 to N54 were added from a reported run with no folder in the tree; 212 rows when the task 2 anatomy rows were merged in. The closure of 2026-12-13 then did four things and left every number in the table untouched. The AFIDs anatomy delivery was migrated into research/anatomy_afids_20261213 and seven of its eighteen rows now name the file that carries each number; N16, N17 and N18 now name the gate sweep's results, which carry their adoption and pull values exactly; five rows that quote a publication are counted as quoted, each with its citation and locator; and the 67 rows still unverified each carry a sentence saying what is missing. So of the 212 rows, 67 name a path in the repository, 72 a run package listed in provenance/archives.txt, 5 a published source, 67 a run no one has re-run here and 1 nothing at all; that last one is N24.
 - **source**: count over this table, summary
 - **checkable here**: no
 - **provenance**: path:claims/claim_table.csv
@@ -1563,7 +1563,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Class-stratified interval. Raw-accuracy framing against a 0.7666 majority baseline was the wrong denominator for a 266/58/21/2 panel.
 - **source**: border and shell probes 2026-12-13, quoted
 - **checkable here**: no
-- **provenance**: unverified:border and shell probe run, reported 2026-12-13
+- **provenance**: unverified:border and shell probe run; the run reported these numbers without delivering an artefact, and no folder in the tree holds its outputs
 - **paper**: section 7
 
 ### N46
@@ -1576,7 +1576,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Class-stratified interval.
 - **source**: border and shell probes 2026-12-13, quoted
 - **checkable here**: no
-- **provenance**: unverified:border and shell probe run, reported 2026-12-13
+- **provenance**: unverified:border and shell probe run; the run reported these numbers without delivering an artefact, and no folder in the tree holds its outputs
 - **paper**: section 7
 
 ### N47
@@ -1589,7 +1589,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: The ring is inside the head and outside the eroded interior; it is not brain-free.
 - **source**: border and shell probes 2026-12-13, quoted
 - **checkable here**: no
-- **provenance**: unverified:border and shell probe run, reported 2026-12-13
+- **provenance**: unverified:border and shell probe run; the run reported these numbers without delivering an artefact, and no folder in the tree holds its outputs
 - **paper**: section 7
 
 ### N48
@@ -1602,7 +1602,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Class-stratified interval.
 - **source**: border and shell probes 2026-12-13, quoted
 - **checkable here**: no
-- **provenance**: unverified:border and shell probe run, reported 2026-12-13
+- **provenance**: unverified:border and shell probe run; the run reported these numbers without delivering an artefact, and no folder in the tree holds its outputs
 - **paper**: section 7
 
 ### N49
@@ -1615,7 +1615,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Class-stratified interval.
 - **source**: border and shell probes 2026-12-13, quoted
 - **checkable here**: no
-- **provenance**: unverified:border and shell probe run, reported 2026-12-13
+- **provenance**: unverified:border and shell probe run; the run reported these numbers without delivering an artefact, and no folder in the tree holds its outputs
 - **paper**: section 7
 
 ### N50
@@ -1628,7 +1628,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: The only interval that excludes chance, and it excludes it downward.
 - **source**: border and shell probes 2026-12-13, quoted
 - **checkable here**: no
-- **provenance**: unverified:border and shell probe run, reported 2026-12-13
+- **provenance**: unverified:border and shell probe run; the run reported these numbers without delivering an artefact, and no folder in the tree holds its outputs
 - **paper**: section 7
 
 ### N51
@@ -1641,7 +1641,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: 93.4 per cent of subjects negative in the class-weighted model. Decisions follow the donor class 0.784 against 0.354.
 - **source**: border and shell probes 2026-12-13, quoted
 - **checkable here**: no
-- **provenance**: unverified:border and shell probe run, reported 2026-12-13
+- **provenance**: unverified:border and shell probe run; the run reported these numbers without delivering an artefact, and no folder in the tree holds its outputs
 - **paper**: section 7
 
 ### N52
@@ -1654,7 +1654,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Three times smaller than the donor swap on the balanced model and seven times smaller on the original; a blackout-only design would have concluded the model barely uses the border.
 - **source**: border and shell probes 2026-12-13, quoted
 - **checkable here**: no
-- **provenance**: unverified:border and shell probe run, reported 2026-12-13
+- **provenance**: unverified:border and shell probe run; the run reported these numbers without delivering an artefact, and no folder in the tree holds its outputs
 - **paper**: section 7
 
 ### N53
@@ -1666,7 +1666,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: FSL FAST labels, the pipeline own head and interior rule, median over the middle half of each volume. Axial only, and FAST derives from the session-average volume, so it is not independent of the release preprocessing.
 - **source**: border and shell probes 2026-12-13, quoted
 - **checkable here**: no
-- **provenance**: unverified:border and shell probe run, reported 2026-12-13
+- **provenance**: unverified:border and shell probe run; the run reported these numbers without delivering an artefact, and no folder in the tree holds its outputs
 - **paper**: section 7
 
 ### N54
@@ -1678,7 +1678,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Offset zero. Neighbouring indices are clearly worse, so the match is a match and not a plateau.
 - **source**: border and shell probes 2026-12-13, quoted
 - **checkable here**: no
-- **provenance**: unverified:border and shell probe run, reported 2026-12-13
+- **provenance**: unverified:border and shell probe run; the run reported these numbers without delivering an artefact, and no folder in the tree holds its outputs
 - **paper**: section 7
 
 ### I01
@@ -1691,7 +1691,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: A forty-cell sweep over the four undocumented choices, declared before the run, none of which reaches the published values, so the row is uncheckable from the record rather than contradicted. The largest lever is which MR2 acquisition is the probe, which moves 1-NN between 0.70 and 0.88, and a gallery of one scan against four moves it 0.88 against 0.70 to 0.85.
 - **source**: identity_cross_session_2026-12-12, quoted
 - **checkable here**: no
-- **provenance**: unverified:identity_cross_session_2026-12-12
+- **provenance**: unverified:identity_cross_session_2026-12-12; the run's outputs were never delivered, and the identity artefacts in the tree are a different protocol: experiments/14_table2_and_identity/identity_oasis/out carries 1-NN at 0.516 with the person withheld, not this row's 20 held-out MR2 subjects
 - **paper**: section 5
 
 ### I02
@@ -1704,7 +1704,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: A forty-cell sweep over the four undocumented choices, declared before the run, none of which reaches the published values, so the row is uncheckable from the record rather than contradicted. The best cell over the whole grid is 1-NN 0.88 and MLP 0.84 against 1.000 and 1.000 published, and no cell has both.
 - **source**: identity_cross_session_2026-12-12, quoted
 - **checkable here**: no
-- **provenance**: unverified:identity_cross_session_2026-12-12
+- **provenance**: unverified:identity_cross_session_2026-12-12; the run's outputs were never delivered, and the identity artefacts in the tree are a different protocol: experiments/14_table2_and_identity/identity_oasis/out carries 1-NN at 0.516 with the person withheld, not this row's 20 held-out MR2 subjects
 - **paper**: section 5
 
 ### I03
@@ -1717,7 +1717,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: A forty-cell sweep over the four undocumented choices, declared before the run, none of which reaches the published values, so the row is uncheckable from the record rather than contradicted. The brain-only mask moves nothing beyond about 0.02 with a one-scan gallery, and up to 0.12 for 1-NN and 0.23 for the MLP with four scans, where it is the largest lever and still leaves the best cell at 0.84, short of 1.000.
 - **source**: identity_cross_session_2026-12-12, quoted
 - **checkable here**: no
-- **provenance**: unverified:identity_cross_session_2026-12-12
+- **provenance**: unverified:identity_cross_session_2026-12-12; the run's outputs were never delivered, and the identity artefacts in the tree are a different protocol: experiments/14_table2_and_identity/identity_oasis/out carries 1-NN at 0.516 with the person withheld, not this row's 20 held-out MR2 subjects
 - **paper**: section 5
 
 ### I04
@@ -1730,7 +1730,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: A forty-cell sweep over the four undocumented choices, declared before the run, none of which reaches the published values, so the row is uncheckable from the record rather than contradicted. The brain-only mask moves nothing beyond about 0.02 with a one-scan gallery, and up to 0.12 for 1-NN and 0.23 for the MLP with four scans, where it is the largest lever and still leaves the best cell at 0.84, short of 1.000. The same/different pair formulation collapses logistic to exactly 0.500 in all twenty of its cells, which is degenerate rather than chance and is not evidence in either direction.
 - **source**: identity_cross_session_2026-12-12, quoted
 - **checkable here**: no
-- **provenance**: unverified:identity_cross_session_2026-12-12
+- **provenance**: unverified:identity_cross_session_2026-12-12; the run's outputs were never delivered, and the identity artefacts in the tree are a different protocol: experiments/14_table2_and_identity/identity_oasis/out carries 1-NN at 0.516 with the person withheld, not this row's 20 held-out MR2 subjects
 - **paper**: section 5
 
 ### I05
@@ -1743,7 +1743,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: A forty-cell sweep over the four undocumented choices, declared before the run, none of which reaches the published values, so the row is uncheckable from the record rather than contradicted. Five seeds per cell.
 - **source**: identity_cross_session_2026-12-12, quoted
 - **checkable here**: no
-- **provenance**: unverified:identity_cross_session_2026-12-12
+- **provenance**: unverified:identity_cross_session_2026-12-12; the run's outputs were never delivered, and the identity artefacts in the tree are a different protocol: experiments/14_table2_and_identity/identity_oasis/out carries 1-NN at 0.516 with the person withheld, not this row's 20 held-out MR2 subjects
 - **paper**: section 5
 
 ### D01
@@ -1970,7 +1970,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: So both eight-year arms cross a change of scanner as well as the interval.
 - **source**: publication, MRI Data acquisition section, read 12 December 2026, citation
 - **checkable here**: yes
-- **provenance**: unverified:the publication itself
+- **provenance**: quoted:Park et al., Scientific Data 2025, doi 10.1038/s41597-025-04847-7 | MRI Data acquisition section, read 12 December 2026
 - **paper**: section 5
 
 ### D20
@@ -2004,7 +2004,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Rules out both a single global intensity map and a per-slice max-to-255 rule. The native-RAW rebuild is a separate confirmation from the release side and has not landed; this row does not rest on it.
 - **source**: per-slice maxima measured by the agent holding the crossover export, on the 183 JPEGs it packed (not in the delivered files), quoted
 - **checkable here**: no
-- **provenance**: unverified:per-slice maxima measured by the agent holding the crossover export, on the 183 JPEGs it packed
+- **provenance**: unverified:per-slice maxima; the 183 JPEGs and the measurement made on them are both absent from the tree
 - **paper**: section 4
 
 ### D23
@@ -2374,7 +2374,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Stated in the write-up in the paper's own voice. The routeA package does not carry this note, so the row remains quoted and the gap is named.
 - **source**: the run's own account of its first version; not documented in the routeA package, quoted
 - **checkable here**: no
-- **provenance**: unverified:the run’s own account
+- **provenance**: unverified:the run's own account; a narrative with no artefact behind it, and the routeA package documents no first version
 - **paper**: section 4
 
 ### X01
@@ -2418,7 +2418,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Cited as prior work the document extends, not as something it overturns.
 - **source**: Santhoshkumar and Lanitha, Scientific Reports, 14 November 2026, doi 10.1038/s41598-026-77108-1, citation
 - **checkable here**: yes
-- **provenance**: unverified:the publication itself
+- **provenance**: quoted:Santhoshkumar and Lanitha, Scientific Reports, 14 November 2026, doi 10.1038/s41598-026-77108-1 | the accuracy it reports under patient-aware evaluation
 - **paper**: section 3
 
 ### X05
@@ -2429,7 +2429,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Experimental demonstration, cited as prior work.
 - **source**: Yagis et al., Scientific Reports 11:22544 (2021), doi 10.1038/s41598-021-01681-w, citation
 - **checkable here**: yes
-- **provenance**: unverified:the publication itself
+- **provenance**: quoted:Yagis et al., Scientific Reports 11:22544 (2021), doi 10.1038/s41598-021-01681-w | the slice-level inflation it reports on OASIS
 - **paper**: section 3
 
 ### X06
@@ -2440,7 +2440,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Review of 44 studies, cited as prior work.
 - **source**: Young et al., Diagnostics 15(18):2348 (2025), citation
 - **checkable here**: yes
-- **provenance**: unverified:the publication itself
+- **provenance**: quoted:Young et al., Diagnostics 15(18):2348 (2025) | the split-quality survey it reports
 - **paper**: section 3
 
 ### X07
@@ -2462,7 +2462,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Cited as prior work; restored after a revision dropped it for layout.
 - **source**: Knolle et al., arXiv 2609.17223, citation
 - **checkable here**: yes
-- **provenance**: unverified:the publication itself
+- **provenance**: quoted:Knolle et al., arXiv 2609.17223 | the direction of the training-exposure effect it reports
 - **paper**: section 3
 
 ### H01

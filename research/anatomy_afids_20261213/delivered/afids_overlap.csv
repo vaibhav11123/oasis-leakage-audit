@@ -1,0 +1,31 @@
+oasis_id,afids_participant,source_volume,sex,age,mmse,in_export,export_sessions,export_series,export_class
+OAS1_0010,sub-0010,OAS1_0010_MR1,M,74,30,yes,MR1,mpr-1|mpr-2|mpr-3|mpr-4,Non Demented
+OAS1_0086,sub-0086,OAS1_0086_MR1,F,47,30,yes,MR1,mpr-1|mpr-2|mpr-3|mpr-4,Non Demented
+OAS1_0101,sub-0101,OAS1_0101_MR2,M,29,30,yes,MR1|MR2,mpr-1|mpr-2|mpr-3|mpr-4|mpr-1|mpr-2|mpr-3|mpr-4,Non Demented
+OAS1_0109,sub-0109,OAS1_0109_MR1,F,61,30,yes,MR1,mpr-1|mpr-2|mpr-3|mpr-4,Non Demented
+OAS1_0114,sub-0114,OAS1_0114_MR1,M,62,30,yes,MR1,mpr-1|mpr-2|mpr-3|mpr-4,Non Demented
+OAS1_0117,sub-0117,OAS1_0117_MR2,M,25,30,yes,MR1|MR2,mpr-1|mpr-2|mpr-3|mpr-4|mpr-1|mpr-2|mpr-3|mpr-4,Non Demented
+OAS1_0145,sub-0145,OAS1_0145_MR1,M,34,30,yes,MR1|MR2,mpr-1|mpr-2|mpr-3|mpr-4|mpr-1|mpr-2|mpr-3|mpr-4,Non Demented
+OAS1_0177,sub-0177,OAS1_0177_MR1,F,54,30,yes,MR1,mpr-1|mpr-2|mpr-3,Non Demented
+OAS1_0180,sub-0180,OAS1_0180_MR1,F,80,30,yes,MR1,mpr-1|mpr-2|mpr-3|mpr-4,Non Demented
+OAS1_0188,sub-0188,OAS1_0188_MR1,M,48,30,yes,MR1,mpr-1|mpr-2|mpr-3,Non Demented
+OAS1_0200,sub-0200,OAS1_0200_MR1,F,60,30,yes,MR1,mpr-1|mpr-2|mpr-3|mpr-4,Non Demented
+OAS1_0203,sub-0203,OAS1_0203_MR1,F,71,30,yes,MR1,mpr-1|mpr-2|mpr-3|mpr-4,Non Demented
+OAS1_0216,sub-0216,OAS1_0216_MR1,F,71,30,yes,MR1,mpr-1|mpr-2|mpr-3|mpr-4,Non Demented
+OAS1_0239,sub-0239,OAS1_0239_MR1,F,29,30,yes,MR1|MR2,mpr-1|mpr-2|mpr-3|mpr-4|mpr-1|mpr-2|mpr-3|mpr-4,Non Demented
+OAS1_0249,sub-0249,OAS1_0249_MR2,F,28,30,yes,MR1|MR2,mpr-1|mpr-2|mpr-3|mpr-4|mpr-1|mpr-2|mpr-3|mpr-4,Non Demented
+OAS1_0255,sub-0255,OAS1_0255_MR1,F,71,30,yes,MR1,mpr-1|mpr-2|mpr-3|mpr-4,Non Demented
+OAS1_0256,sub-0256,OAS1_0256_MR1,M,70,30,yes,MR1,mpr-1|mpr-2|mpr-3|mpr-4,Non Demented
+OAS1_0263,sub-0263,OAS1_0263_MR1,M,79,30,yes,MR1,mpr-1|mpr-2|mpr-3|mpr-4,Very mild Dementia
+OAS1_0266,sub-0266,OAS1_0266_MR1,M,51,30,yes,MR1,mpr-1|mpr-2|mpr-3|mpr-4,Non Demented
+OAS1_0274,sub-0274,OAS1_0274_MR1,F,58,30,yes,MR1,mpr-1|mpr-2|mpr-3|mpr-4,Non Demented
+OAS1_0284,sub-0284,OAS1_0284_MR1,F,89+,30,yes,MR1,mpr-1|mpr-2|mpr-3|mpr-4,Non Demented
+OAS1_0303,sub-0303,OAS1_0303_MR1,F,67,30,yes,MR1,mpr-1|mpr-2|mpr-3|mpr-4,Non Demented
+OAS1_0343,sub-0343,OAS1_0343_MR1,M,68,30,yes,MR1,mpr-1|mpr-2|mpr-3|mpr-4,Non Demented
+OAS1_0345,sub-0345,OAS1_0345_MR1,F,54,30,yes,MR1,mpr-1|mpr-2|mpr-3|mpr-4,Non Demented
+OAS1_0357,sub-0357,OAS1_0357_MR1,F,55,30,yes,MR1,mpr-1|mpr-2|mpr-3|mpr-4,Non Demented
+OAS1_0365,sub-0365,OAS1_0365_MR1,M,74,30,yes,MR1,mpr-1|mpr-2|mpr-3|mpr-4,Non Demented
+OAS1_0371,sub-0371,OAS1_0371_MR1,F,70,30,yes,MR1,mpr-1|mpr-2|mpr-3|mpr-4,Non Demented
+OAS1_0395,sub-0395,OAS1_0395_MR1,F,26,30,no,,,
+OAS1_0398,sub-0398,OAS1_0398_MR1,M,71,30,no,,,
+OAS1_0456,sub-0456,OAS1_0456_MR1,M,61,30,no,,,

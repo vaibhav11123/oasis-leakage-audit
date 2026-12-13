@@ -1,0 +1,41 @@
+{
+  "probe": "anatomy_afids_20261213",
+  "spec_status": "reconstructed-after-run",
+  "spec_written": "2026-12-13",
+  "run_date": "2026-12-13",
+  "spec_note": "The run was made on 2026-12-13 and delivered three CSVs and one figure, with no spec, no code, no seed and no parameter file. Sections 1 to 5 were written from what the run's outputs show it did. The probe therefore pins the run's outputs and reproduces the page's arithmetic over them; it cannot re-derive the CSVs from images, because the images are gated and the code was never delivered.",
+  "inputs": {
+    "delivered": "delivered/",
+    "note": "No data root. The four files under delivered/ are the run's outputs and this probe's only inputs; every one is pinned in delivered_sha256 below.",
+    "hashes": {
+      "afids_overlap.csv": "609bce8ec5d2d9ce812d34c41ff87607a1bffba3d9a73bb1c71e106b265d160d",
+      "afids_landmark_spread.csv": "3ddbf91c308622f2f8af2c1644a84dd2a0a6f296ce9e926a6bf661053fe5fb0b",
+      "head_placement_shift.csv": "94d718dce579f375715bd3077463987cdd5e7b29cf4381c640f2d6fe724f5ef3",
+      "fig_mapping_spread.png": "4c4e5feb0fac889e8e51615a928b2fa0c7c01cb82f9e4396faf9345d5f8f124b"
+    }
+  },
+  "params": {
+    "seed": null,
+    "seed_note": "None delivered. Every number here is a deterministic function of the delivered CSVs, so no seed is needed to reproduce the summary; a seed would be needed to reproduce the CSVs from images, and that code is not in the tree.",
+    "band_indices": 18,
+    "band_indices_note": "The reading's own band width, as relayed on 2026-12-13 and used on the anatomy page. It is an input to the arithmetic, not a quantity this probe measures.",
+    "tree_band_indices": 8,
+    "tree_band_indices_note": "The widest band in results/slice_position_bands.csv, the tree's own definition.",
+    "peak_index": 132,
+    "peak_index_note": "The stored-index peak the anatomy page discusses; used only to label the record.",
+    "cohort_subjects": 347,
+    "cohort_subjects_note": "The export's subject count, as carried in the table's cohort fields and in results/slice_position.csv. It is the denominator P37 counts the 20 against.",
+    "quoted_spread_low": 30,
+    "quoted_spread_high": 35,
+    "quoted_spread_note": "The 30 to 35 index spread P19 quotes; P36 asks how many standard deviations that is."
+  },
+  "outputs": [
+    "outputs/anatomy_summary.json"
+  ],
+  "delivered_sha256": {
+    "delivered/afids_overlap.csv": "609bce8ec5d2d9ce812d34c41ff87607a1bffba3d9a73bb1c71e106b265d160d",
+    "delivered/afids_landmark_spread.csv": "3ddbf91c308622f2f8af2c1644a84dd2a0a6f296ce9e926a6bf661053fe5fb0b",
+    "delivered/head_placement_shift.csv": "94d718dce579f375715bd3077463987cdd5e7b29cf4381c640f2d6fe724f5ef3",
+    "delivered/fig_mapping_spread.png": "4c4e5feb0fac889e8e51615a928b2fa0c7c01cb82f9e4396faf9345d5f8f124b"
+  }
+}
