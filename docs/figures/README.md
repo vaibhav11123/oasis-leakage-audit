@@ -23,6 +23,7 @@ are byte-identical; they are five copies of one module, not five modules.
 | `fig_provenance` | `experiments/03_wrong_label_adoption/fig_provenance.py` | `runs/provenance/`, `docs/data-availability.md`, `docs/input-schema.md`, `panel_definition.md` |
 | `vote_trace` (interactive) | `experiments/03_wrong_label_adoption/make_vote_trace.py` | `docs/interactive/vote_trace.json` |
 | `fig_shortcut_sheet`, `fig_shortcut_baselines` | `experiments/04_smoothing_tolerance/fig_shortcuts.py` | `claims/claim_table.csv` rows V05, V06, N23, N24 |
+| `fig_model_walk` | `experiments/01_four_cells/fig_model_walk.py` | `docs/models.md`, `aggregate_slices.py:81-86`, `exp2.py:34`, `claims/claim_table.csv` rows C01, C13 |
 | `fig_pos_curve`, `fig_pos_drift` | `experiments/16_cnn_reconstruction_sweep/code/fig_pos.py` | `results/position_curve.csv` |
 
 `fig_pos.py` and `fig_shortcuts.py` were each run here. `fig_shortcuts.py` was rewritten in
