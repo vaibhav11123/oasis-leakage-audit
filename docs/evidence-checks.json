@@ -1,10 +1,30 @@
 {
-  "note": "What was done to check each number, as distinct from what backs it. Assertion and rerun are computed at build time from the tree: assertion from the figure scripts that assert the values they draw, rerun from the claim table's own source_kind. Only the independent reconstructions are declared here, because a reconstruction cannot be inferred from a file's presence.",
+  "note": "What was done to check each number, as distinct from what backs it. Assertion and rerun are computed at build time from the tree; only reconstructions are declared here. The identity rows point at the independence audit, which rebuilt the protocol from the written description, and its scope is stated because it reproduces the 205-panel result rather than the 20-person rows. experiments/14_table2_and_identity/identity_oasis/ is not cited: it holds 25-seed means of different quantities and disagrees with these rows.",
   "reconstruction": {
-    "I01": {"artefact": "experiments/14_table2_and_identity/identity_oasis/", "basis": "the identity protocol rebuilt from the written description rather than from the delivered code"},
-    "I02": {"artefact": "experiments/14_table2_and_identity/identity_oasis/", "basis": "the identity protocol rebuilt from the written description rather than from the delivered code"},
-    "I03": {"artefact": "experiments/14_table2_and_identity/identity_oasis/", "basis": "the identity protocol rebuilt from the written description rather than from the delivered code"},
-    "I04": {"artefact": "experiments/14_table2_and_identity/identity_oasis/", "basis": "the identity protocol rebuilt from the written description rather than from the delivered code"},
-    "I05": {"artefact": "experiments/14_table2_and_identity/identity_oasis/", "basis": "the identity protocol rebuilt from the written description rather than from the delivered code"}
+    "I01": {
+      "artefact": "experiments/06_identity_205_and_audit/audit/",
+      "scope": "the protocol and the 205-panel result, not these rows",
+      "basis": "the identity protocol rebuilt from the written pipeline description without reading the original implementation (experiments/06_identity_205_and_audit/audit/), which lands on 204 of 205 with the same single error, subject 0330 retrieving 0345; it reconstructs the protocol and the 205-panel result, not the 20-person cross-session rows themselves, whose design the tree does not describe"
+    },
+    "I02": {
+      "artefact": "experiments/06_identity_205_and_audit/audit/",
+      "scope": "the protocol and the 205-panel result, not these rows",
+      "basis": "the identity protocol rebuilt from the written pipeline description without reading the original implementation (experiments/06_identity_205_and_audit/audit/), which lands on 204 of 205 with the same single error, subject 0330 retrieving 0345; it reconstructs the protocol and the 205-panel result, not the 20-person cross-session rows themselves, whose design the tree does not describe"
+    },
+    "I03": {
+      "artefact": "experiments/06_identity_205_and_audit/audit/",
+      "scope": "the protocol and the 205-panel result, not these rows",
+      "basis": "the identity protocol rebuilt from the written pipeline description without reading the original implementation (experiments/06_identity_205_and_audit/audit/), which lands on 204 of 205 with the same single error, subject 0330 retrieving 0345; it reconstructs the protocol and the 205-panel result, not the 20-person cross-session rows themselves, whose design the tree does not describe"
+    },
+    "I04": {
+      "artefact": "experiments/06_identity_205_and_audit/audit/",
+      "scope": "the protocol and the 205-panel result, not these rows",
+      "basis": "the identity protocol rebuilt from the written pipeline description without reading the original implementation (experiments/06_identity_205_and_audit/audit/), which lands on 204 of 205 with the same single error, subject 0330 retrieving 0345; it reconstructs the protocol and the 205-panel result, not the 20-person cross-session rows themselves, whose design the tree does not describe"
+    },
+    "I05": {
+      "artefact": "experiments/06_identity_205_and_audit/audit/",
+      "scope": "the protocol and the 205-panel result, not these rows",
+      "basis": "the identity protocol rebuilt from the written pipeline description without reading the original implementation (experiments/06_identity_205_and_audit/audit/), which lands on 204 of 205 with the same single error, subject 0330 retrieving 0345; it reconstructs the protocol and the 205-panel result, not the 20-person cross-session rows themselves, whose design the tree does not describe"
+    }
   }
 }
