@@ -113,11 +113,27 @@ artefact, not a rounding effect, and it is what a subject-level split does to a 
 with 347 people in it. A model that scores 0.830 while never getting one class right is not 83 per
 cent of anything clinically meaningful.
 
-The decomposition of that gap into per-class contributions is not attempted. It needs the support
-of each class in both test sets, the artefact does not carry them, and the split code that would
-produce them is recorded in the notebook but not its output. Rebuilding the split would give a
-reconstruction rather than a reading, and a decomposition resting on a rebuilt split cannot sit
-beside numbers read from artefacts.
+The composition is what makes the missing class structural rather than unlucky: the export holds
+266 non-demented subjects, 58 very mild, 21 mild and 2 moderate, so across five disjoint folds at
+most two can carry a moderate subject and three must report none.
+
+The gap decomposes by class. The supports are reproduced from the recorded split parameters rather
+than read from the artefact, which carries accuracy, balanced accuracy, recall by class and subject
+counts and no supports: 21 mild subjects against 3, 2 moderate against none, 266 non-demented
+against 41, 58 very mild against 9. Recalls are 1.000 against 0.000, 1.000 against absent, 1.000
+against 0.9512 and 1.000 against 0.5556. Weighting each class's recall by its own arm's prevalence
+gives contributions of 6.05, 0.58, 3.07 and 7.28 points, which sum to 16.98 and are the artefact's
+16.98. Holding the image arm's prevalence fixed and applying only the recall change gives 17.80
+instead; the difference between the two figures is the prevalence term, because the two arms score
+different subject populations, 347 against 53. The 16.98 is the decomposition of the artefact's
+number and the 17.80 is what a reader gets by holding prevalence fixed.
+
+The replay behind those supports reproduces the run's counts exactly, 60505, 12966 and 12966 at
+image level and 60512, 12627 and 13298 over 242, 52 and 53 subjects when the split is made by
+subject. It is also insensitive to the order the files are read in: replaying from the archive's
+own order and from a sorted order gives identical splits, which closes the input-ordering question
+rather than leaving it open. Exact membership of the original folds is still not verifiable from
+the artefact, and that limit stands.
 
 The mechanism is arithmetic: a leaky split inflates precisely the
 classes the honest model cannot separate: mild from 0.095 to 0.857, very mild from
@@ -746,7 +762,7 @@ provenance field naming where its artefact lives. This section says what that fi
 what happened when the rows with nothing behind them were rerun.
 
 The table's own census row puts the split as
-122 path, 72 archive, 5 quoted, 29 no artefact in repo, 1 unsupported ({{anchor:census}}): 111 rows name a path in the repository, 72 a
+123 path, 72 archive, 5 quoted, 29 no artefact in repo, 1 unsupported ({{anchor:census}}): 111 rows name a path in the repository, 72 a
 run package that ships with it, 5 a published source with the citation and the locator it is
 quoted from, 29 a number that exists and was run where this repository does not hold what a
 reviewer would need to regenerate it, the script with the exact settings or the input it was

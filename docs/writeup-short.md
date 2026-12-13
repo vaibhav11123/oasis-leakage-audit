@@ -83,9 +83,16 @@ split without a whole class is a split artefact,
 and a model that scores 0.830 while never getting one class right is not 83 per cent of anything
 clinically meaningful.
 
-The decomposition of that gap into per-class contributions is not attempted: it needs each class's
-support in both test sets, the artefact does not carry them, and rebuilding the split would give a
-reconstruction rather than a reading.
+The composition makes that structural: 266 non-demented subjects, 58 very mild, 21 mild and 2
+moderate, so at most two of five disjoint folds can carry a moderate subject. The gap decomposes by
+class on supports reproduced from the recorded split parameters, since the artefact carries no
+supports: 21 mild against 3, 2 moderate against none, 266 non-demented against 41, 58 very mild
+against 9, with recalls 1.000 against 0.000, 1.000 against absent, 1.000 against 0.9512 and 1.000
+against 0.5556. Weighted by each arm's own prevalence the contributions are 6.05, 0.58, 3.07 and
+7.28 points, summing to the artefact's 16.98; holding the image arm's prevalence fixed gives 17.80,
+and the difference is the prevalence term, the two arms scoring 347 subjects against 53. The replay
+reproduces the run's counts exactly and is insensitive to file ordering, so the input-ordering
+question is closed, while exact fold membership remains unverifiable from the artefact.
 
 ## 3. A deliberately wrong label, on a scan the model never saw
 
@@ -257,7 +264,7 @@ signature. The deadline is 20 December, with no time of day and no timezone.
 Every number in this paper resolves to a row of `claims/claim_table.csv`, and every row carries a
 provenance field naming where its artefact lives.
 
-The table's own census row puts the split as 122 path, 72 archive, 5 quoted, 29 no artefact in repo, 1 unsupported: 111 rows
+The table's own census row puts the split as 123 path, 72 archive, 5 quoted, 29 no artefact in repo, 1 unsupported: 111 rows
 name a file in the repository, 72 a run package that ships with the record, 5 a published source
 with its citation and locator, 29 a number that exists and was run where this repository does not
 hold what a reviewer would need to regenerate it, the script with the exact settings or the input
