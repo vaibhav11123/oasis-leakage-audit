@@ -145,8 +145,9 @@ seven times too small, and it erred in the reassuring direction. Every claim in 
 was properly checked came out smaller or weaker than the first reading of it.
 
 **Where this is still limited.** Three things are genuinely blocked rather than merely
-unfinished. The native OASIS-1 volumes behind the anatomy rows are gated, so several landmark
-rows cannot be re-derived here and are marked unverified rather than assumed. The wrong-label
+unfinished. The native OASIS-1 volumes behind six of the anatomy rows are gated, so those six cannot
+be re-derived here and are marked unverified rather than assumed; the landmark-disagreement
+row is not one of them and comes from the delivered landmark spread file. The wrong-label
 effect size is a stated limit: the direction is measured on five readouts and the magnitude is
 not, so no sentence in this document quotes a magnitude for it. And the published CNN's weights
 do not exist in the repository, which is why the attribution work is on our own reconstruction
