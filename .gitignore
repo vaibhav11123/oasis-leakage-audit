@@ -44,6 +44,8 @@ docs/build/
 !experiments/03_wrong_label_adoption/figure_wrong_label_transfer.png
 # the visuals under docs/figures are committed, unlike every other png here
 !docs/figures/*.png
+# the working research map is a shipped record, kept as delivered and never re-rendered
+!research/research-map-*.pdf
 # the interactive's two anchor states, committed because GitHub serves the page as source
 !docs/interactive/*.png
 # a delivered run's own figure is an artefact the probe pins by sha256, so it ships
