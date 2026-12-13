@@ -33,7 +33,12 @@ def check_disagreement(probe_dir, config):
         if len(d["positions"]) != 16:
             raise ValueError("%s: %d positions, expected 16 from the every-fourth sample"
                              % (arm, len(d["positions"])))
-    return "gradient flat, occlusion peaked, profiles anti-correlated"
+        sat = d["saturation"]
+        if sat["mean_max_prob"] > 0.95 or sat["frac_above_0_99"] > 0.5:
+            raise ValueError("%s: outputs are now saturated (mean max %r, above 0.99 %r), so the "
+                             "spec's account of the disagreement no longer holds"
+                             % (arm, sat["mean_max_prob"], sat["frac_above_0_99"]))
+    return "gradient flat, occlusion peaked, profiles anti-correlated, outputs not saturated"
 
 
 def check_cells(probe_dir, config):
