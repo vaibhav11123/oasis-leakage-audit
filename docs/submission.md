@@ -1,4 +1,4 @@
-# OASIS-1 slice leakage: what an image-level split buys, and what it costs
+# Leakage in the OASIS-1 slice benchmark: what a random-image split hides and what a subject-level split holds
 
 Prepared for Dr Sheethal Bhat. Every number below resolves to a row of `claims/claim_table.csv`
 in the accompanying repository.
