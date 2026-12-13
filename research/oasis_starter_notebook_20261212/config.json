@@ -1,0 +1,25 @@
+{
+  "probe": "oasis_starter_notebook_20261212",
+  "spec_status": "reconstructed-after-run",
+  "spec_written": "2026-12-13",
+  "run_date": "2026-12-13",
+  "spec_note": "The notebook was never run here: it is an email attachment, its dataset is not in the tree, and what this probe does is execute the quoted make_splits cell at its own seed to show the arithmetic and the parameters. Sections 1 to 5 describe the cell, not a run of the notebook.",
+  "inputs": {
+    "notebook": "email attachment, not redistributed",
+    "notebook_sha256": "bf84556255ed98e7878e717d8cd215d8e21c785bac6745b166f818565ac10e0d",
+    "hashes": {}
+  },
+  "params": {
+    "seed": 0,
+    "test_size": 0.15,
+    "val_size_of_remainder": 0.176471,
+    "n_subjects": 347,
+    "slice_counts_source": "the Kaggle data card for ninadaithal/imagesoasis; the export's own total of 86,437 is the sum"
+  },
+  "outputs": [
+    "outputs/split.json"
+  ],
+  "delivered_sha256": {
+    "make_splits_cell.py": "e9f898f6a8bc8bcf90d484dd3a0a5e7a85ec091b41a69da850db2dd7bbc7f755"
+  }
+}

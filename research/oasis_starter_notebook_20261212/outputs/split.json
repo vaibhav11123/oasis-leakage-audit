@@ -1,0 +1,18 @@
+{
+ "level": "image",
+ "params": {
+  "random_state": 0,
+  "stratified": true,
+  "test_size": 0.15,
+  "val_size_of_remainder": 0.176471
+ },
+ "rows": 86437,
+ "seed": 0,
+ "subjects_shared_across_splits": 1041,
+ "test": 12965,
+ "test_share": 0.15,
+ "train": 60507,
+ "train_share": 0.7,
+ "val": 12965,
+ "val_share": 0.15
+}
