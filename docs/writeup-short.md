@@ -9,7 +9,7 @@
 | task 3, shortcut and confound probing | the record, section 7, and section 4 here | masking and mean intensity here; head position and extent tested in the record |
 | the write-up | this document | |
 | the repository, with reproduction instructions | the record, section 6, and the repository README | what ships, what does not, how to rebuild each table |
-| the AI-use note | `docs/ai-use.md`, and the note on how this was produced in the record | four cases where the tool was wrong, each with the claim row behind its numbers |
+| the AI-use note | `docs/ai-use.md`, and the note on how this was produced in the record | five cases where the tool was wrong, each with the claim row behind its numbers, including a retained arm total read as the wrong arm |
 
 ## 1. The assigned audit
 
@@ -68,6 +68,17 @@ or exceed the published balanced-accuracy gap, both at the four-block capacity: 
 +28.6 with accuracy +45.0, and mean logits at +34.2 with accuracy +48.7. The original
 cancellation remains unverified, and the contribution is the measured sensitivity of the
 inflation to choices the original run never recorded, not the cancellation itself.
+
+On her notebook's own configuration, unmodified. Run as it ships, with only the dataset path
+corrected, it gives an accuracy inflation of 16.98 points: 1.000 at image level with recall 1.0 on
+all four classes, against 0.8302 with the split made by subject. The published minus 0.3 does not
+reproduce on her own configuration either, and the gap is of the same kind and order as our
+rebuild of the documented recipe at plus 22.8. The balanced-accuracy half cannot be tested on this
+split at all: the grouped test set holds 53 subjects and no subject of one of the four classes, so
+that class's recall is undefined and balanced accuracy with it, the raw recalls being 0.0,
+undefined, 0.9512 and 0.5556. A 53-subject test split without a whole class is a split artefact,
+and a model that scores 0.830 while never getting one class right is not 83 per cent of anything
+clinically meaningful.
 
 ## 3. A deliberately wrong label, on a scan the model never saw
 
@@ -239,7 +250,7 @@ signature. The deadline is 20 December, with no time of day and no timezone.
 Every number in this paper resolves to a row of `claims/claim_table.csv`, and every row carries a
 provenance field naming where its artefact lives.
 
-The table's own census row puts the split as 121 path, 72 archive, 5 quoted, 29 no artefact in repo, 1 unsupported: 111 rows
+The table's own census row puts the split as 122 path, 72 archive, 5 quoted, 29 no artefact in repo, 1 unsupported: 111 rows
 name a file in the repository, 72 a run package that ships with the record, 5 a published source
 with its citation and locator, 29 a number that exists and was run where this repository does not
 hold what a reviewer would need to regenerate it, the script with the exact settings or the input

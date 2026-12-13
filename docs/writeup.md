@@ -9,7 +9,7 @@
 | task 3, shortcut and confound probing | section 7 item by item, and section 4 | Masking and mean intensity are covered. Head position and extent were tested: 0.35 to 0.42 balanced accuracy against 0.25 chance, with the splits differing by 0.004. |
 | the write-up | this document | the shorter version in the repository is the submission copy |
 | the repository, with reproduction instructions | section 6, and the repository README | what is shipped, what is deliberately not, and how to rebuild each table |
-| the AI-use note | `docs/ai-use.md`, and the note on how this was produced in section 6 | four cases where the tool was wrong, each with the number that was wrong and the claim row that corrects it: the border blackout, a withdrawn permutation, a share of effect, and a mislabelled re-run comparison |
+| the AI-use note | `docs/ai-use.md`, and the note on how this was produced in section 6 | five cases where the tool was wrong, each with the number that was wrong and the claim row that corrects it: the border blackout, a withdrawn permutation, a share of effect, a mislabelled re-run comparison, and a retained arm total read as the wrong arm |
 
 ## 1. The assigned audit
 
@@ -92,6 +92,21 @@ earlier environment is not reproduced by this one either. Each of the six claim 
 three readings, the published value, the rebuild's and this run's, because two of the three would
 support the wrong conclusion; the record does not settle which a reader should prefer. What it
 does settle is that the cancellation does not survive a change of machine.
+
+**On her notebook's own configuration, unmodified.** Run as it ships, with only the dataset path
+corrected for Kaggle's current mount layout, the starter notebook gives an accuracy inflation of
+16.98 points: 1.000 at image level, with recall 1.0 on all four classes, against 0.8302 with the
+same configuration and the split made by subject. So the published minus 0.3 does not reproduce on
+her own configuration either, and the gap is of the same kind and order as our rebuild of the
+documented recipe at plus 22.8. The balanced-accuracy half of the published claim cannot be tested
+on this split at all: the grouped test set holds 53 subjects and no subject of one of the four
+classes, so that class's recall is undefined and balanced accuracy with it. The raw per-class
+recalls are 0.0, undefined, 0.9512 and 0.5556.
+
+The missing class is its own finding. A 53-subject test split without a whole class is a split
+artefact, not a rounding effect, and it is what a subject-level split does to a four-class problem
+with 347 people in it. A model that scores 0.830 while never getting one class right is not 83 per
+cent of anything clinically meaningful.
 
 The mechanism is arithmetic: a leaky split inflates precisely the
 classes the honest model cannot separate: mild from 0.095 to 0.857, very mild from
@@ -720,7 +735,7 @@ provenance field naming where its artefact lives. This section says what that fi
 what happened when the rows with nothing behind them were rerun.
 
 The table's own census row puts the split as
-121 path, 72 archive, 5 quoted, 29 no artefact in repo, 1 unsupported ({{anchor:census}}): 111 rows name a path in the repository, 72 a
+122 path, 72 archive, 5 quoted, 29 no artefact in repo, 1 unsupported ({{anchor:census}}): 111 rows name a path in the repository, 72 a
 run package that ships with it, 5 a published source with the citation and the locator it is
 quoted from, 29 a number that exists and was run where this repository does not hold what a
 reviewer would need to regenerate it, the script with the exact settings or the input it was

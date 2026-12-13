@@ -70,6 +70,14 @@ added cell between her first and second cells that resets `DATA_ROOT` to the rea
 commented as environment only. Her five cells are byte-identical and no configuration
 parameter changed.
 
+One check is recorded here because it caught something rather than because it passed. The first
+clean-checkout pass over the vote trace probe found that two 65-swap contrasts and the arm-identity
+line had been added to the committed output by a separate patch instead of being computed by
+`run.py`, so a fresh clone reproduced the run but not the whole file. They are computed in the run
+now, and the second pass comes out byte-identical to the committed output, aggregate and private
+trace both. The check is a `git clone` into an empty directory, the probe run there, and a diff
+against what the repository carries.
+
 ## What is not here, and why
 
 - **No images, no subject identifiers, no per-subject predictions.** OASIS-1 is

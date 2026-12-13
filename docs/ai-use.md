@@ -1,6 +1,6 @@
-# AI use: four cases where the tool was wrong
+# AI use: five cases where the tool was wrong
 
-This audit was produced with an AI assistant. Four places where it gave a confident answer that
+This audit was produced with an AI assistant. Five places where it gave a confident answer that
 turned out to be false are recorded here, because a note that lists only what the tool did well is
 not a note. Each number below names the claim row that carries it.
 
@@ -33,6 +33,20 @@ arms, which turned a re-run that reproduces the delivered numbers into a page of
 across the values it compares. With the binding corrected, no value disagrees and every one was an
 artefact of the script, `experiments/03_wrong_label_adoption/verify_movement_rows.py`.
 
-The pattern across all four is the same. Every claim that was properly checked came out smaller.
+**The arm identity.** A recomputation of the 5-NN wrong-label decomposition came out at 0.3877
+where the retained contrast was 0.375, and it was reported as sitting between the two retained
+terms with the difference put down to a rank tie at the fifth neighbour. The totals were never in
+doubt: 224, 102 and 97 changed-class votes were right as recorded. What was wrong was the reading
+of which arm the 224 belonged to. Taking it for the 140-swap made the recomputation look four
+votes off, and the tie was a plausible explanation that nobody had tested. A per-target trace over
+one held neighbour list settled it: no target has a tie at the fifth neighbour, and the same list
+reproduces 102 and 97 exactly, which leaves the arm labels as the only remaining difference. The
+224 is the 65-target swap, and read as that arm the recomputation reproduces all four contrasts
+exactly, 0.37538 and 0.38769 own minus recorded, 0.39077 and 0.40308 own minus unrelated (N70).
+The wrong number stood in this document for twenty minutes before the trace was run.
+
+The pattern across the first four is the same. Every claim that was properly checked came out smaller.
+The fifth runs the other way, and is the more useful one to leave in: a right number attached to
+the wrong arm, corrected only because a check was run that could have broken it.
 That is the argument for the harness in `research/`, which requires a written spec before the
 numbers exist and a declared value behind every figure, rather than an argument for the tool.
