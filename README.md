@@ -274,10 +274,11 @@ The layout under it, one directory per experiment that needs working files:
 
 Every row of `claims/claim_table.csv` also carries a `provenance` column naming where its
 artefact lives: a path in this repository, a run package listed in
-`provenance/archives.txt`, a run reported by another agent and not held here, or
-`unsupported` for a number with nothing behind it. `scripts/check_provenance.py` fails
-if a path does not resolve or an archive is not listed, and prints every unverified row
-so the count cannot grow quietly. `docs/spec-provenance.md` is the spec. What it proves
+`provenance/archives.txt`, a number that exists and was run whose script with the exact
+settings is not in this repository and is marked `no artefact in repo`, so a reviewer cannot
+regenerate it here, or `unsupported` for a number with nothing behind it.
+`scripts/check_provenance.py` fails if a path does not resolve or an archive is not listed,
+and prints every `no artefact in repo` row so the count cannot grow quietly. `docs/spec-provenance.md` is the spec. What it proves
 is that a named path exists, and nothing about whether the numbers in the row came from
 it.
 

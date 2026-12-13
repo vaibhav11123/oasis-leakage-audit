@@ -198,10 +198,11 @@ cohort, the intensity signature, the sigma fit, the threshold contamination and 
 construction record are all there, each with its row.
 
 Every number in this paper resolves to a row in that table, and every row carries where its
-value came from. The table's own census row puts the split as 105 path, 72 archive, 5 quoted, 29 unverified, 1 unsupported: 105 rows
+value came from. The table's own census row puts the split as 105 path, 72 archive, 5 quoted, 29 no artefact in repo, 1 unsupported: 105 rows
 name a file in the repository, 72 a run package that ships with the record, 5 a published source
-with its citation and locator, 29 a run nobody has re-run here and each carrying a sentence
-saying what is missing, and one, N24, names nothing at all. Two scripts guard the gap
+with its citation and locator, 29 a number that exists and was run where this repository does not
+hold what a reviewer would need to regenerate it, the script with the exact settings or the input
+it was computed from, and one, N24, names nothing at all. Two scripts guard the gap
 between text and table: one re-extracts the numeric tokens from the paper and fails if any has no
 row, the other fails if either document stops quoting that census row, so a stale census cannot
 pass a green build.
