@@ -1,0 +1,259 @@
+{
+ "arms": {
+  "correct": {
+   "accuracy_140": {
+    "1nn": 1.0,
+    "5nn": 0.7642857142857142,
+    "centroid": 0.7857142857142857,
+    "logistic": 0.7857142857142857,
+    "mlp": 0.9714285714285714
+   },
+   "mean_score": {
+    "1nn": 0.5,
+    "5nn": 0.4442857142857143,
+    "centroid": 0.5160897277700227,
+    "logistic": 0.42547374888760636,
+    "mlp": 0.477542998691985
+   }
+  },
+  "donor": {
+   "balanced_accuracy_140": {
+    "1nn": 0.5,
+    "5nn": 0.5071428571428571,
+    "centroid": 0.5,
+    "logistic": 0.5,
+    "mlp": 0.5
+   },
+   "mean_score": {
+    "1nn": 0.14285714285714285,
+    "5nn": 0.11,
+    "centroid": 0.13218755397478488,
+    "logistic": 0.031961117301171994,
+    "mlp": 0.013991647205277185
+   },
+   "movement_toward_donor_140": {
+    "1nn": 0.35714285714285715,
+    "5nn": 0.3342857142857143,
+    "centroid": 0.3839021737952378,
+    "logistic": 0.3935126315864344,
+    "mlp": 0.46355135148670795
+   },
+   "movement_vs_unrelated_control_65": {
+    "1nn": 0.46153846153846156,
+    "5nn": 0.17538461538461542,
+    "centroid": 0.20816874265948065,
+    "logistic": 0.1690320865323879,
+    "mlp": 0.45434917753857573
+   }
+  },
+  "swap140": {
+   "control_adjusted_65": {
+    "1nn": 1.0,
+    "5nn": 0.4030769230769231,
+    "centroid": 0.43057511091440515,
+    "logistic": 0.3554382035319355,
+    "mlp": 0.9312893866725849
+   },
+   "mean_score": {
+    "1nn": 0.5,
+    "5nn": 0.38999999999999996,
+    "centroid": 0.5080955945162093,
+    "logistic": 0.4025567855453159,
+    "mlp": 0.4748189571116498
+   },
+   "person_specific_65": {
+    "1nn": 1.0,
+    "5nn": 0.3876923076923077,
+    "centroid": 0.4546853570912095,
+    "logistic": 0.396849882254564,
+    "mlp": 0.9522574701243021
+   }
+  },
+  "swap65": {
+   "control_adjusted_65": {
+    "1nn": 1.0,
+    "5nn": 0.39076923076923076,
+    "centroid": 0.4169823931563186,
+    "logistic": 0.40634504035364216,
+    "mlp": 0.9349794294336201
+   },
+   "mean_score": {
+    "1nn": 0.5071428571428571,
+    "5nn": 0.4171428571428572,
+    "centroid": 0.5244842637473509,
+    "logistic": 0.44485336363275213,
+    "mlp": 0.481356462804536
+   },
+   "person_specific_65": {
+    "1nn": 1.0,
+    "5nn": 0.37538461538461537,
+    "centroid": 0.4410926393331229,
+    "logistic": 0.4477567190762707,
+    "mlp": 0.9559475128853373
+   }
+  },
+  "unrelated": {
+   "control_140": {
+    "1nn": 0.0,
+    "5nn": -0.0028571428571428476,
+    "centroid": 0.04886907895761231,
+    "logistic": 0.05701448471387394,
+    "mlp": 0.0019508463423422479
+   },
+   "control_65": {
+    "1nn": 0.0,
+    "5nn": -0.015384615384615379,
+    "centroid": 0.02411024617680437,
+    "logistic": 0.04141167872262851,
+    "mlp": 0.02096808345171721
+   },
+   "mean_score": {
+    "1nn": 0.5,
+    "5nn": 0.61,
+    "centroid": 0.49190440548379066,
+    "logistic": 0.5974432361069457,
+    "mlp": 0.5241346290057924
+   }
+  }
+ },
+ "inputs": {
+  "feature_arrays": 796,
+  "features_sha256_of_sorted_list": "5ce7e6f34d9539514eba8cd99da0c7b268d1111404204bd06a0455557ae02bd3",
+  "sessions_parquet_sha256": "968d85744a634a2f3e77fa7d37a83469800a65a3980e33c71000179866d944ff"
+ },
+ "n": {
+  "evaluation_subjects": 140,
+  "targeted": 65,
+  "targeted_control": 33,
+  "targeted_impaired": 32,
+  "untouched_in_evaluation": 75
+ },
+ "naive_diff_control_over_140": {
+  "swap140": {
+   "1nn": 1.0,
+   "5nn": 0.39054945054945056,
+   "centroid": 0.40581627813359716,
+   "logistic": 0.3398353975406901,
+   "mlp": 0.9503066237819598
+  },
+  "swap65": {
+   "1nn": 1.0,
+   "5nn": 0.3782417582417582,
+   "centroid": 0.3922235603755106,
+   "logistic": 0.39074223436239675,
+   "mlp": 0.9539966665429951
+  }
+ },
+ "params": {
+  "arm_definitions": "correct = recorded labels; swap65 = both training acquisitions of the 65 targeted relabelled; swap140 = both training acquisitions of all 140 evaluation subjects relabelled; unrelated = both training acquisitions of the 65 unpaired CDR 0 controls relabelled; donor = each targeted subject's training images replaced by a matched unpaired CDR 0 subject's, carrying the subject's own label",
+  "arms": [
+   "correct",
+   "swap65",
+   "swap140",
+   "unrelated",
+   "donor"
+  ],
+  "balanced_accuracy": "(recall class 0 + recall class 1) / 2 on the 140 held-out evaluation scans, predicted class from p > 0.5",
+  "bootstrap_draws": 2000,
+  "bootstrap_seed": 11,
+  "control_adjusted_65": "person_specific_65 minus the same expression under the unrelated-swap arm on the same 65 subjects, which is definitions.md's control",
+  "evaluation_acquisition": "the last raw repeat, never trained on",
+  "logistic": "L-BFGS-B on the class-balanced-free cross-entropy, L2 1e-3",
+  "mlp": "64 components, 400 Adam epochs, learning rate 1e-2, L2 1e-3",
+  "movement_toward_donor_140": "mean over all 140 evaluation subjects of correct-arm score minus donor-arm score, as row N26's note defines it",
+  "movement_vs_unrelated_control_65": "mean over the 65 targeted subjects of sign_i * (donor score - unrelated-swap score), sign_i = +1 for CDR 0 and -1 for CDR 0.5; equal to the donor movement minus the control on the same 65",
+  "panel": "205 documented OASIS-1 subjects at CDR 0 or 0.5 with at least three raw MPRAGE repeats: 70 disjoint same-sex nearest-age pairs (140 evaluation subjects) plus 65 unpaired CDR 0 controls",
+  "person_specific_65": "mean over the 65 targeted subjects of sign_i * (arm score - correct score)",
+  "readout_fit_seeds": [
+   0,
+   1,
+   2
+  ],
+  "readouts": [
+   "1nn",
+   "5nn",
+   "centroid",
+   "logistic",
+   "mlp"
+  ],
+  "sign_convention": "sign_i = +1 for CDR 0, -1 for CDR 0.5",
+  "targeted_composition": "32 CDR 0.5 and 33 CDR 0",
+  "targeted_draw": "numpy.random.default_rng(7).choice(pset, 65, replace=False)",
+  "targeted_seed": 7,
+  "train_acquisitions": "mpr-1 and mpr-2"
+ },
+ "probe": "donor_140swap_20261213",
+ "reproduction": {
+  "floats_compared": 140,
+  "max_abs_diff_against_tree_file": 0.0,
+  "note": "exp2.py re-run against the public mirror, compared with the copy of its output that the tree already holds; every float in both acquisition configurations is compared.",
+  "results_final_json_sha256": "25d4228c0a87029c8db61c79cd1b08e62b194b3304e6938f6b60274da946b5db"
+ },
+ "rows": {
+  "N26": {
+   "balanced_accuracy_140": {
+    "1nn": 0.5,
+    "5nn": 0.5071428571428571,
+    "centroid": 0.5,
+    "logistic": 0.5,
+    "mlp": 0.5
+   },
+   "movement_toward_donor_140": {
+    "1nn": 0.35714285714285715,
+    "5nn": 0.3342857142857143,
+    "centroid": 0.3839021737952378,
+    "logistic": 0.3935126315864344,
+    "mlp": 0.46355135148670795
+   },
+   "range": [
+    0.3342857142857143,
+    0.46355135148670795
+   ]
+  },
+  "N37": {
+   "movement_vs_unrelated_control_65": {
+    "1nn": 0.46153846153846156,
+    "5nn": 0.17538461538461542,
+    "centroid": 0.20816874265948065,
+    "logistic": 0.1690320865323879,
+    "mlp": 0.45434917753857573
+   },
+   "range": [
+    0.1690320865323879,
+    0.46153846153846156
+   ]
+  },
+  "N38": {
+   "swap140_person_specific": {
+    "1nn": 1.0,
+    "5nn": 0.3876923076923077,
+    "centroid": 0.4546853570912095,
+    "logistic": 0.396849882254564,
+    "mlp": 0.9522574701243021
+   },
+   "swap65_person_specific": {
+    "1nn": 1.0,
+    "5nn": 0.37538461538461537,
+    "centroid": 0.4410926393331229,
+    "logistic": 0.4477567190762707,
+    "mlp": 0.9559475128853373
+   }
+  },
+  "N39": {
+   "swap140_control_adjusted": {
+    "1nn": 1.0,
+    "5nn": 0.4030769230769231,
+    "centroid": 0.43057511091440515,
+    "logistic": 0.3554382035319355,
+    "mlp": 0.9312893866725849
+   },
+   "swap65_control_adjusted": {
+    "1nn": 1.0,
+    "5nn": 0.39076923076923076,
+    "centroid": 0.4169823931563186,
+    "logistic": 0.40634504035364216,
+    "mlp": 0.9349794294336201
+   }
+  }
+ }
+}
