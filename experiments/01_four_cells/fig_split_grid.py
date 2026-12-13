@@ -31,7 +31,7 @@ from matplotlib.patches import Rectangle
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..",
                                 "03_wrong_label_adoption"))
-from fig_frozen_scan import GROUND, INK, MUTED, NAVY, RULE  # noqa: E402
+from figstyle import GROUND, INK, MUTED, NAVY, RULE, SCALE  # noqa: E402
 
 plt.rcParams.update({
     "font.family": "DejaVu Sans",
@@ -85,7 +85,7 @@ def grid(ax, x0, y0, pattern, highlight):
         y = y0 + (ROWS - 1 - r) * (CELL + GAP)
         for c, filled in enumerate(row):
             square(ax, x0 + c * (CELL + GAP), y, filled)
-        ax.text(x0 - 1.2, y + CELL / 2, f"person {r + 1}", fontsize=6.8, color=MUTED,
+        ax.text(x0 - 1.2, y + CELL / 2, f"person {r + 1}", fontsize=SCALE["label"], color=MUTED,
                 ha="right", va="center")
     y_hi = y0 + (ROWS - 1 - highlight) * (CELL + GAP)
     ax.add_patch(Rectangle((x0 - 0.45, y_hi - 0.22), COLS * (CELL + GAP) - GAP + 0.9, CELL + 0.44,
@@ -112,51 +112,51 @@ def main() -> int:
     ax.axis("off")
 
     ax.text(3.2, 64.2, "Can the model see the same person twice?",
-            fontsize=14.0, fontweight="bold", color=INK, va="center")
+            fontsize=SCALE["display"], fontweight="bold", color=INK, va="center")
     ax.text(3.2, 60.8,
             "Slice-random puts one person on both sides of the split; patient-grouped never does.",
-            fontsize=8.4, color=MUTED, va="center")
+            fontsize=SCALE["body"], color=MUTED, va="center")
 
     # ---- the two grids -------------------------------------------------------
     sr = [[(r + c) % 3 != 0 for c in range(COLS)] for r in range(ROWS)]
     pg = [[r != 2 for _ in range(COLS)] for r in range(ROWS)]
 
-    ax.text(9.0, 55.6, "slice-random split", fontsize=9.0, fontweight="bold",
+    ax.text(9.0, 55.6, "slice-random split", fontsize=SCALE["title"], fontweight="bold",
             color=INK, va="center")
-    ax.text(9.0, 53.4, "every person appears on both sides", fontsize=7.2,
+    ax.text(9.0, 53.4, "every person appears on both sides", fontsize=SCALE["label"],
             color=MUTED, va="center")
     grid(ax, 9.0, 42.6, sr, highlight=2)
 
-    ax.text(52.0, 55.6, "patient-grouped split", fontsize=9.0, fontweight="bold",
+    ax.text(52.0, 55.6, "patient-grouped split", fontsize=SCALE["title"], fontweight="bold",
             color=INK, va="center")
-    ax.text(52.0, 53.4, "each person is wholly on one side", fontsize=7.2,
+    ax.text(52.0, 53.4, "each person is wholly on one side", fontsize=SCALE["label"],
             color=MUTED, va="center")
     grid(ax, 52.0, 42.6, pg, highlight=2)
 
     # the legend: fill and outline, so the marking survives a printout
     ax.add_patch(Rectangle((9.0, 38.0), 1.15, 1.15, facecolor=NAVY, edgecolor=NAVY,
                            linewidth=1.0))
-    ax.text(11.0, 38.6, "in training", fontsize=7.2, color=MUTED, va="center")
+    ax.text(11.0, 38.6, "in training", fontsize=SCALE["label"], color=MUTED, va="center")
     ax.add_patch(Rectangle((21.0, 38.0), 1.15, 1.15, facecolor=GROUND, edgecolor=NAVY,
                            linewidth=1.0))
-    ax.text(23.0, 38.6, "held out", fontsize=7.2, color=MUTED, va="center")
+    ax.text(23.0, 38.6, "held out", fontsize=SCALE["label"], color=MUTED, va="center")
     ax.add_patch(Rectangle((31.0, 37.9), 1.6, 1.35, facecolor="none", edgecolor="#b45309",
                            linewidth=1.2, linestyle=(0, (3, 2))))
-    ax.text(33.4, 38.6, "the person in question", fontsize=7.2, color=MUTED, va="center")
+    ax.text(33.4, 38.6, "the person in question", fontsize=SCALE["label"], color=MUTED, va="center")
 
     ax.plot([3.2, 88.8], [35.6, 35.6], color=RULE, linewidth=1.0)
 
     # ---- the measured matrix -------------------------------------------------
     ax.text(3.2, 32.4, "What the split does to the score",
-            fontsize=9.6, fontweight="bold", color=INK, va="center")
+            fontsize=SCALE["title"], fontweight="bold", color=INK, va="center")
     ax.text(3.2, 30.0,
             "linear model on the Kaggle slice export, 347 subjects, 86,437 slices per partition",
-            fontsize=7.2, color=MUTED, va="center")
+            fontsize=SCALE["label"], color=MUTED, va="center")
 
     col_x = (30.0, 56.0)
-    ax.text(col_x[0], 26.6, "slice-random", fontsize=8.2, color=INK, ha="center",
+    ax.text(col_x[0], 26.6, "slice-random", fontsize=SCALE["title"], color=INK, ha="center",
             va="center", fontweight="bold")
-    ax.text(col_x[1], 26.6, "patient-grouped", fontsize=8.2, color=INK, ha="center",
+    ax.text(col_x[1], 26.6, "patient-grouped", fontsize=SCALE["title"], color=INK, ha="center",
             va="center", fontweight="bold")
     ax.plot([col_x[0] - 12, col_x[1] + 12], [24.9, 24.9], color=RULE, linewidth=1.0)
 
@@ -165,28 +165,28 @@ def main() -> int:
         ("score every person", 13.2, v["person_row"]),
     )
     for label, y, (acc_sr, acc_pg, bal_sr, bal_pg) in row_specs:
-        ax.text(3.2, y + 0.9, label, fontsize=8.6, color=INK, va="center")
+        ax.text(3.2, y + 0.9, label, fontsize=SCALE["body"], color=INK, va="center")
         for x, acc, bal in ((col_x[0], acc_sr, bal_sr), (col_x[1], acc_pg, bal_pg)):
-            ax.text(x, y + 1.4, f"{acc:.3f}", fontsize=15.5, color=INK, ha="center",
+            ax.text(x, y + 1.4, f"{acc:.3f}", fontsize=SCALE["value"], color=INK, ha="center",
                     va="center")
-            ax.text(x, y - 1.5, f"balanced accuracy {bal:.3f}", fontsize=7.0,
+            ax.text(x, y - 1.5, f"balanced accuracy {bal:.3f}", fontsize=SCALE["label"],
                     color=MUTED, ha="center", va="center")
 
     ax.text(3.2, 8.6,
             f"At person level the split costs {v['gap_acc']:.1f} accuracy points and "
             f"{v['gap_bal']:.1f} balanced-accuracy points (L10, L11).",
-            fontsize=7.6, color=INK, va="center")
+            fontsize=SCALE["body"], color=INK, va="center")
     ax.text(3.2, 6.6,
             "The scoring unit moves accuracy by about a point in both splits; the split is "
             "what collapses balanced accuracy.",
-            fontsize=7.6, color=MUTED, va="center")
+            fontsize=SCALE["body"], color=MUTED, va="center")
 
     ax.plot([3.2, 88.8], [4.6, 4.6], color=RULE, linewidth=1.0)
     ax.text(3.2, 2.9,
             "347 subjects, four classes, 2,000 subject resamples per cell  ·  intervals in the "
             "methods page",
-            fontsize=6.9, color=MUTED, va="center")
-    ax.text(3.2, 1.3, "How it was measured  ·  Trace the result", fontsize=6.9,
+            fontsize=SCALE["footer"], color=MUTED, va="center")
+    ax.text(3.2, 1.3, "How it was measured  ·  Trace the result", fontsize=SCALE["footer"],
             color=NAVY, va="center")
 
     for ext in ("png", "pdf"):
