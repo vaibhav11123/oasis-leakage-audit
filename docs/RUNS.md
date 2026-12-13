@@ -44,6 +44,7 @@ Two conventions, so a row cannot be read as more than it is:
 | `research/vote_trace_20261213` | ~2026-12-13 08:45 | `box` | `research/vote_trace_20261213/run.py` | one held 5-NN neighbour list over 65 targets and 325 vote slots | `research/vote_trace_20261213/outputs/vote_trace.json` (2.3 kB) | the 224 changed-class votes are the 65-target swap; with that arm identity every contrast reproduces, own minus recorded 0.37538 on the 65 and 0.38769 on the 140 | N70 | in the tree |
 | `research/pooled_oof_20261213` | ~2026-12-13 09:15 | `box` | `research/pooled_oof_20261213/run.py` | documented CNN recipe, five outer folds over 347 patients; parameters in `research/pooled_oof_20261213/config.json` | `research/pooled_oof_20261213/outputs/pooled.json` (1.8 kB), `historical_results_archive.json` (631 B) | pooled out-of-fold balanced accuracy 0.2957, accuracy 0.7723, recalls 0.9925 / 0.0000 / 0.1905 / 0.0000, moderate recall 0 over 2 | N74 | in the tree |
 | `research/retrieval_1616_20261213` | ~2026-12-13 11:19 | `box` | his own script, `/downloads/FAU_OASIS_Export_Retrieval_Check-28de6563.py`, run through a `file_digest` shim; wrapper at `research/retrieval_1616_20261213/run2.py` | Kaggle export, path hash `de596a5f` and pixel hash `28f3950d` both matched his | `research/retrieval_1616_20261213/outputs/his_script_results.json` (617 B) | 21,165 self-only, 21,154 with adjacent positions excluded, 20,878 for different series at matched index, each of 21,167 queries with zero ties | N75 | in the tree |
+| `research/split_replay_20261213` | ~2026-12-13 11:43 | `box` | `research/split_replay_20261213/run.py`, which runs `scripts/manifest_from_zip.py` and `scripts/make_splits.py` unmodified | the Kaggle export, sha256 `441c77909d9d` pinned in `research/split_replay_20261213/config.json` | `research/split_replay_20261213/outputs/split_replay.json` (1.6 kB) | 86,437 slices, 347 subjects, 1,417 series, five folds, overlap 0 under grouping and 347 under the image-level split, with the manifest and both fold files hashed | none: it backs the split rule and the counts the documents state | in the tree |
 | `experiments/01_four_cells` | 2026-12-13 05:48 | `delivered-box` | `experiments/01_four_cells/reproduce.py` | three prediction exports, named with digests in `REPRODUCE.md` | none kept: the numbers are quoted from the delivery, code at `experiments/01_four_cells/` | Table 1's four cells and the inflation intervals | L01-L11, C01-C07, N06-N09, N34 | not in the tree |
 | `experiments/02_accuracy_cancellation` | 2026-12-12 16:58 | `delivered-box` | `experiments/02_accuracy_cancellation/run_spec.json` | the same exports | none kept: code at `experiments/02_accuracy_cancellation/` | the published cancellation, -0.3 points, which does not reproduce anywhere this project can run | C01-C07, N09-N11 | not in the tree |
 | `experiments/03_wrong_label_adoption` | 2026-12-13 05:58 | `delivered-box` | `experiments/03_wrong_label_adoption/exp.py`, `exp2.py`, `cnn.py` | 258-feature arrays and the clinical table | `experiments/03_wrong_label_adoption/manifest_run.json`, `vote_fractions.json` | adoption 1.000 / 0.985 / 0.800 / 0.754 / 0.738 and movement +1.000 / +0.935 / +0.406 / +0.391 / +0.417 across the five readouts | T01-T04, N14-N22, N26, N32, N33, N37-N39 | in the tree |
@@ -96,7 +97,11 @@ missing row.
 ## What this register does not hold
 
 Runs whose record nobody can point at are not listed, because a row invented from memory is
-worse than a gap. Two examples, both from the wider project rather than this repository: a
-first `up64` write that misaligned its maps and was rebuilt, and a run described as a CPU split
-replay whose artefact has not been identified. If either belongs here, the artefact that
-replaced it names the row.
+worse than a gap. One example, from the wider project rather than this repository: a first
+`up64` write that misaligned its maps and was rebuilt. Nothing in this tree or in this agent's
+record identifies it, so it stays declared rather than invented; if it belongs here, the
+artefact that replaced it names the row.
+
+The CPU split replay used to be the second example. It now has a folder of its own,
+`research/split_replay_20261213`, because the replay reproduces the splits exactly and that is a
+result rather than a non-event.

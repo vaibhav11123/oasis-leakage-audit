@@ -1,0 +1,29 @@
+{
+  "probe": "split_replay_20261213",
+  "spec_status": "reconstructed-after-run",
+  "spec_written": "2026-12-13",
+  "run_date": "2026-12-13",
+  "spec_note": "The replay was first run earlier on 2026-12-13 to check that the splits reproduce, and re-run from the export while this folder was written so that the artefact exists in the tree rather than in a working directory. The spec describes the second run, which is the one the declared values come from, and cannot claim a pre-registration of the first.",
+  "inputs": {
+    "imagesoasis.zip": "441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1c3ecec5c9b3d0",
+    "scripts/manifest_from_zip.py": "the repository's own, unmodified",
+    "scripts/make_splits.py": "the repository's own, unmodified",
+    "hashes": {
+      "imagesoasis.zip": "441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1c3ecec5c9b3d0"
+    }
+  },
+  "params": {
+    "seed": 20261212,
+    "folds": 5,
+    "zip_bytes": 1322017985,
+    "series_per_subject_note": "1,417 series of 61 slices, one series per acquisition"
+  },
+  "outputs": [
+    "outputs/split_replay.json"
+  ],
+  "derived_outputs": {
+    "folds_slice_random.csv": "not shipped: a row per slice with its subject, rebuilt by run.py",
+    "folds_patient_grouped.csv": "not shipped: a row per slice with its subject, rebuilt by run.py",
+    "images.csv": "not shipped: a row per slice, rebuilt by run.py"
+  }
+}
