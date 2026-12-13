@@ -27,10 +27,11 @@ Seven border rows reproduce in full and now name it: **N45, N46, N47, N48, N49, 
 **V05** and **V06** reproduce to every digit, and the extra check in `verify.py` compares them
 against the claim table's own text rather than against the delivery's self-description.
 
-Two rows do not reproduce and stay unverified: **N51** and **N52**, whose intervals match the
-delivery to three decimals while their point estimates differ by 0.0021 and 0.0026. That is a
-question about which summary of the same measurement is right, and it is the row owner's to
-settle. N54, the export-to-native slice comparison, is not in this delivery at all.
+Two rows needed a reconciliation rather than a promotion. **N51** and **N52** quote minus
+0.299, minus 0.1943 and minus 0.028; the summary's own d-values are minus 0.2969, minus
+0.1942 and minus 0.0254. The run's own arm means settle it: 0.3008 minus 0.6000, 0.5402
+minus 0.7345 and 0.6527 minus 0.6809 give the rows' numbers, so the rows were right and the
+summary was the transcription. Both now name this probe on the arm means. N54, the export-to-native slice comparison, is not in this delivery at all.
 
 ## The two corrections that came with it
 

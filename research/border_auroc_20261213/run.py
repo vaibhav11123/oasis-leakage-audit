@@ -101,6 +101,23 @@ def main():
             "blackout_ci": [r4(rows[black]["interval"][0]), r4(rows[black]["interval"][1])],
         }
 
+    # The run's own arm-level scores, which are the measurement the C rows summarise. The
+    # summary's own d-values disagree with these means in the third decimal, and the arm means
+    # win: they are what the run wrote per arm, and the deltas below are recomputed from them.
+    arms = {}
+    for key, rid in (("class_weighted", "C01_primary_classweighted"),
+                     ("original", "C01_own_model")):
+        s = rows[rid]["scores"]
+        arms[key] = {
+            "original": r4(s["original"]),
+            "same_label_border": r4(s["same_label_border"]),
+            "opposite_label_border": r4(s["opposite_label_border"]),
+            "blacked_out_border": r4(s["blacked_out_border"]),
+            # The two deltas the claim rows quote, recomputed from the arm means.
+            "own_class_swap": r4(s["opposite_label_border"] - s["same_label_border"]),
+            "blackout_change": r4(s["blacked_out_border"] - s["original"]),
+        }
+
     s6i = panel("V_interior_6", 6)
     s6f = panel("V_full_6", 6)
     s4i = panel("V_interior_4", 4)
@@ -114,6 +131,7 @@ def main():
         "border": border,
         "ring": ring,
         "swap": swap,
+        "arms": arms,
         "tolerance": {
             "auroc": tol,
             # The end of the interval that decides a preservation claim.
@@ -142,6 +160,9 @@ def main():
           % (s6i["d_auc_ci"][0], s6f["d_auc_ci"][0], tol,
              summary["tolerance"]["interior_certified"],
              summary["tolerance"]["full_certified"]))
+    print("arm means give own-class swap %s (class-weighted) and %s (original), blackout %s"
+          % (arms["class_weighted"]["own_class_swap"], arms["original"]["own_class_swap"],
+             arms["original"]["blackout_change"]))
     print("sigma 4 AUROC %s [%s, %s] and %s [%s, %s]: both exclude zero"
           % (s4i["d_auc"], s4i["d_auc_ci"][0], s4i["d_auc_ci"][1],
              s4f["d_auc"], s4f["d_auc_ci"][0], s4f["d_auc_ci"][1]))

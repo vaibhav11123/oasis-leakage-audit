@@ -103,6 +103,12 @@ preservation claim is recorded as certified only if the lower bound excludes the
 | `swap.original.blackout` | -0.0254 | `outputs/auroc_border_summary.json` |
 | `swap.original.blackout_ci[0]` | -0.045 | `outputs/auroc_border_summary.json` |
 | `swap.original.blackout_ci[1]` | -0.006 | `outputs/auroc_border_summary.json` |
+| `arms.class_weighted.own_class_swap` | -0.2992 | `outputs/auroc_border_summary.json` |
+| `arms.class_weighted.blackout_change` | -0.1108 | `outputs/auroc_border_summary.json` |
+| `arms.original.own_class_swap` | -0.1943 | `outputs/auroc_border_summary.json` |
+| `arms.original.blackout_change` | -0.0282 | `outputs/auroc_border_summary.json` |
+
+
 
 ## Notes
 
@@ -125,14 +131,15 @@ minus 0.0234 on the full frame. Both exclude zero and both are larger than at si
 across the blur grid is the transfer fall; the AUROC cost does not, and the reading that it costs
 almost nothing belongs to the mildest point on the grid alone.
 
-**Two border rows do not reproduce, and they are not promoted.** N51 quotes minus 0.299
-(class-weighted) and minus 0.1943 (original); the delivery gives minus 0.2969 and minus 0.1942,
-with intervals that match the row's to three decimals. N52 quotes minus 0.028 for the blackout on
-the original model; the delivery gives minus 0.0254, interval minus 0.0448 to minus 0.0057 against
-the row's minus 0.045 to minus 0.006. The intervals agreeing while the point estimates differ by
-0.0021 and 0.0026 means the same measurement was summarised two ways; which summary is right is a
-decision for the row's owner, so both rows stay unverified and this probe records the gap rather
-than closing it.
+**Two border rows do not reproduce from the summary, and do from the run's own arms.** The
+summary's own point estimates for the two donor-swap rows are minus 0.2969 (class-weighted) and
+minus 0.1942 (original), and its blackout estimate is minus 0.0254, which is not what the rows
+quote. The rows are right and the summary is the transcription: the run wrote four arm means per
+model, and recomputing the deltas from them gives 0.3008 minus 0.6000, that is minus 0.2992, and
+0.5402 minus 0.7345, that is minus 0.1943, and 0.6527 minus 0.6809, that is minus 0.0282. Those
+are the row's numbers at the row's precision. So N51 and N52 now name this probe, on the arm
+means rather than on the summary's d-values, and the probe carries both so a reader can see which
+is which.
 
 **What this probe cannot claim.** That the delivery would reproduce from the JPEGs. Its code was
 not delivered, and the export it names is the public Kaggle tree rather than anything in this

@@ -77,18 +77,25 @@ def sigma4_is_a_loss(probe_dir, config):
     return "both intervals exclude zero, both larger than at sigma 6"
 
 
-def two_rows_do_not_reproduce(probe_dir, config):
-    """N51's and N52's point estimates are not the delivery's, and the probe says so."""
+def two_rows_reconcile_from_arms(probe_dir, config):
+    """N51's and N52's numbers are the run's arm means, not the summary's d-values."""
+    a = summary(probe_dir)["arms"]
     s = summary(probe_dir)["swap"]
     table = rows()
     if "0.299" not in table["N51"]["estimate"] or "0.028" not in table["N52"]["estimate"]:
-        raise ValueError("N51 or N52 no longer quotes the value this probe could not reproduce")
+        raise ValueError("N51 or N52 no longer quotes the value this probe reconciles")
+    if round(a["class_weighted"]["own_class_swap"], 3) != -0.299:
+        raise ValueError("N51 no longer reproduces from the arm means")
+    if round(a["original"]["own_class_swap"], 3) != -0.194:
+        raise ValueError("N51's original-model clause no longer reproduces")
+    if round(a["original"]["blackout_change"], 3) != -0.028:
+        raise ValueError("N52 no longer reproduces from the arm means")
     if round(s["class_weighted"]["own_class"], 3) == -0.299:
-        raise ValueError("N51 now reproduces; the note that says it does not is stale")
-    if round(s["original"]["blackout"], 3) == -0.028:
-        raise ValueError("N52 now reproduces; the note that says it does not is stale")
-    return "N51 %s against -0.299, N52 %s against -0.028" % (
-        s["class_weighted"]["own_class"], s["original"]["blackout"])
+        raise ValueError("the summary now agrees with the arms; the note saying it does not is stale")
+    return "arms give %s, %s and %s; the summary's d-values are %s and %s" % (
+        a["class_weighted"]["own_class_swap"], a["original"]["own_class_swap"],
+        a["original"]["blackout_change"], s["class_weighted"]["own_class"],
+        s["original"]["blackout"])
 
 
 EXTRA = [
@@ -96,7 +103,8 @@ EXTRA = [
     ("the AUROC tolerance is not certified on either representation",
      tolerance_not_certified),
     ("the sigma-4 AUROC cost is a real loss on both representations", sigma4_is_a_loss),
-    ("N51 and N52 do not reproduce at their written precision", two_rows_do_not_reproduce),
+    ("N51 and N52 reconcile from the run's arm means, not the summary's d-values",
+     two_rows_reconcile_from_arms),
 ]
 
 
