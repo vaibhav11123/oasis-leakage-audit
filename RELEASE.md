@@ -67,3 +67,19 @@ prevent.
 `.github/workflows/checks.yml` runs `make check test` on every push and every pull request.
 It does not replace the local run: it makes the run happen when nobody remembered to ask for
 it, and it makes a red branch visible to whoever is about to merge it.
+
+## Continuous integration: pending
+
+The probe harness arrived with `.github/workflows/checks.yml`, which would run `make check
+test` on every push. It is not on this branch. The push credential does not carry the
+`workflow` scope GitHub requires to create a workflow file, and GitHub refuses the whole
+push rather than the file:
+
+    refusing to allow a Personal Access Token to create or update workflow
+    `.github/workflows/checks.yml` without `workflow` scope
+
+Nothing is lost by leaving it out. The same checks run on demand with `make check test`,
+which is the command this repository has always used and which the release rule above
+requires before a fast-forward. Restoring CI is one commit: add the file back once a token
+carries the scope, or add it through the GitHub web interface, which does not go through the
+token.
