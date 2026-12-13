@@ -83,7 +83,7 @@ ships no data of any kind, and no per-subject predictions.
   which is a scaling artefact in the export itself.
 - Cross-session identity, I01: 1-NN recovers the person from the other acquisition at 1.000,
   20 of 20.
-- Anatomy, P23: AFIDs raters agreed within 0.32 mm at the commissures and 0.72–0.76 mm at the
+- Anatomy: AFIDs raters agreed within 0.32 mm at the commissures and 0.72–0.76 mm at the
   frontal horns (P23). These are rater-agreement measurements. Mapping the landmarks to exported
   slices still requires access to the native volumes and a validated registration.
 - Smoothing, V01: control-subtracted transfer falls from 0.946 to 0.411 by sigma 8, so the cue
