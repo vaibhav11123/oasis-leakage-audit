@@ -1,7 +1,7 @@
 # Handover
 
 The deliverable is three documents in `docs/` and the repository that produces them: the long
-copy at 21 pages, the short copy at 12, and the submission copy at 3, which is the one written to
+copy at 21 pages, the short copy at 13, and the submission copy at 3, which is the one written to
 her page limit and the one to send. The head is the commit that carries this note, and `git log -1` in a clone gives it: a file
 cannot name the commit that contains it, so this note does not try. The bundle shipped with it is
 cut from that commit, `git clone` of it runs `make check` and `make test` clean, and nothing has

@@ -62,3 +62,15 @@ metric the published fold cannot form, not as a reproduction of it.
 | `recall_pooled[1]` | 0.0 | `outputs/pooled.json` |
 | `recall_pooled[2]` | 0.19047619047619047 | `outputs/pooled.json` |
 | `recall_pooled[3]` | 0.0 | `outputs/pooled.json` |
+
+## The three readings of the notebook, and where each lives
+
+| reading | run id | artefact |
+| --- | --- | --- |
+| 16.98 accuracy points, grouped accuracy 0.8302 | the console reconstruction, before the notebook had a saved version | `outputs/historical_results_archive.json` |
+| 13.21 accuracy points, grouped accuracy 0.8679 | `kaggle_notebookab8fa5af0c_v1` | `outputs/kaggle_version1_results.json` |
+| 15.09 accuracy points, grouped accuracy 0.8491 | `kaggle_notebookab8fa5af0c_v2` | `outputs/kaggle_version2_results.json` |
+
+The two committed runs are the same kernel with the same code, settings, inputs and accelerator, and their grouped
+accuracies differ by 1.89 points, which is the same 1.89 by which their inflations differ. The range across the three
+readings is 13.21 to 16.98 accuracy points. Claim rows N72, N77 and N86 carry the three.

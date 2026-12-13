@@ -1,0 +1,42 @@
+{
+ "own_saliency_mask": {
+  "accuracy_mean": 0.7226,
+  "accuracy_per_fold": [
+   0.6776,
+   0.7692,
+   0.7836,
+   0.6359,
+   0.7468
+  ],
+  "macro_auc_mean": 0.6636,
+  "macro_auc_per_fold": [
+   0.6017,
+   0.6275,
+   0.7212,
+   0.6604,
+   0.707
+  ]
+ },
+ "position_area_matched_control": {
+  "accuracy_mean": 0.7776,
+  "accuracy_per_fold": [
+   0.7667,
+   0.7713,
+   0.7673,
+   0.7795,
+   0.8034
+  ],
+  "macro_auc_mean": 0.5007,
+  "macro_auc_per_fold": [
+   0.4986,
+   0.5003,
+   0.5161,
+   0.4926,
+   0.4957
+  ]
+ },
+ "majority_class_rate": 0.7777,
+ "n_slices": 22672,
+ "n_subjects": 347,
+ "note": "Probe = multinomial logistic regression on the 256 binary mask cells, patient-grouped 5-fold CV using the run's own grouped folds. Control masks carry the same area (64 of 256 cells) drawn from the empirical position density of the real masks, so the position and area margins match in expectation and only the arrangement differs."
+}

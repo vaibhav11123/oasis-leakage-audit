@@ -1,0 +1,58 @@
+{
+ "arm": "grouped",
+ "fold": 4,
+ "train": 18032,
+ "eval": 4640,
+ "epochs": 3,
+ "batch": 64,
+ "lr": 0.001,
+ "torch_seed": 1234,
+ "perm_seed": 1004,
+ "init_state_sha256": "8285a6ec5d2b98b0bf6b9d241b08e139053c3f1c6d8fe3fc6d04728d1a7dcac9",
+ "layer": "b3.2, the ReLU output of conv block 3 (Conv2d 32->64, 3x3, pad 1; BatchNorm; ReLU). Native activation grid 16x16 at 64x64 input (the block's MaxPool2d then takes it to 8x8, which global average pooling reduces to the 64-dim head input).",
+ "preprocessing": {
+  "decode": "PIL Image.open(...).convert('L')",
+  "resize": "BILINEAR 64x64",
+  "dtype": "uint8",
+  "train_scale": "float32 / 255.0",
+  "sample": "every 4th slice of each series, 16 of 61 per series, 22672 total"
+ },
+ "score_target": {
+  "positive": "impaired = class 1 (very_mild) + 2 (mild) + 3 (moderate) summed",
+  "control": "class 0 (non_demented)",
+  "score": "P(impaired) - P(non_demented)",
+  "also": "per-class softmax and logits retained for every eval slice"
+ },
+ "pos": 54144,
+ "batches": 846,
+ "secs": 77.2,
+ "done": true,
+ "batch_order": {
+  "perm_seed": 1004,
+  "perm_sha256": "c07d35afe7dd70cb8790c2bb3f4698a43d5bf05aa65ddc15717f7fe4b4171b45",
+  "first_batches": {
+   "first_batch_rows": [
+    6407,
+    9483,
+    2819,
+    18359,
+    11126,
+    665,
+    1756,
+    14414
+   ],
+   "first_batch_order_positions": [
+    5047,
+    7483,
+    2227,
+    14679,
+    8614,
+    473,
+    1292,
+    11598
+   ],
+   "first_loss": 1.5246447324752808,
+   "first_update_l1_norm": 0.011999813839793205
+  }
+ }
+}

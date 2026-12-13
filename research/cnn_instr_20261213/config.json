@@ -1,0 +1,107 @@
+{
+ "probe": "cnn_instr_20261213",
+ "spec_status": "reconstructed-after-run",
+ "spec_written": "2026-12-13",
+ "run_date": "2026-12-13",
+ "device": {
+  "recorded": "README.md, the run's own statement; no artefact in the package carries a device field",
+  "value": "CPU, one vCPU"
+ },
+ "inputs": {
+  "X.NPY": {
+   "sha256": "df8dcfff80667b1eef38cc841f6ecd614cedbec4950d2804421ac6eed8952e76",
+   "slices": 22672,
+   "subjects": 347,
+   "shipped": false,
+   "why": "the per-slice input array is not committed; the hash is how the row names it"
+  },
+  "folds": "scripts/make_splits.py at seed 20261212, both arms"
+ },
+ "design": {
+  "recipe": "the pinned from-scratch CNN of experiments/16_cnn_reconstruction_sweep, 64x64 grayscale, conv 16/32/64 + BN/ReLU/maxpool, GAP, linear 4",
+  "optimiser": "Adam 1e-3, batch 64, 3 epochs, unweighted cross-entropy",
+  "torch_seed": 1234,
+  "batch_order": "1000 + fold",
+  "sampling": "every fourth slice, 22,672 of them",
+  "arms": [
+   "image_level",
+   "subject_grouped"
+  ],
+  "fits": "one per fold per arm, ten meta.json files retained"
+ },
+ "result": {
+  "grouped": {
+   "accuracy": 0.723342939481268,
+   "balanced_accuracy": 0.3454649554921787,
+   "n_subjects": 347,
+   "n_slices": 22672
+  },
+  "random": {
+   "accuracy": 0.7694524495677233,
+   "balanced_accuracy": 0.2543103448275862,
+   "n_subjects": 347,
+   "n_slices": 22672
+  },
+  "inflation": {
+   "accuracy_points": 4.61,
+   "balanced_points": -9.12
+  },
+  "mcnemar": {
+   "random_only_right": 43,
+   "grouped_only_right": 27,
+   "p_exact": 0.07223792719176259,
+   "significant_at_0.05": false
+  }
+ },
+ "verdict": "the random arm collapsed to the majority class on both devices (recalls 1.0 / 0.0172 / 0 / 0, accuracy 0.7694524495677233 = 267 of 347 against a do-nothing baseline of 266 of 347 at balanced accuracy 0.25), so the difference between the arms measures class collapse and not leakage, and this configuration cannot be used to measure leakage at all",
+ "deviations": [
+  "The spec was written after the run from artifacts/metrics.json and the ten meta.json files; the package carried no spec and no declared values.",
+  "The README's first version said the device was recorded in every meta.json. It is not: the ten files carry eighteen fields each and no device field. Corrected in README.md, and the device line now rests on the run's own statement.",
+  "The README's first version listed artefacts that were never in the package: split/, checkpoint.pt, slices.npz, attr_native.npz, attr_up64.npz, row8_cancellation.json, control_A_mask_probe.json, control_B_frozen_edits.json, verify_attr.json and verify_attr_slice.png. Corrected to the files that are actually here."
+ ],
+ "outputs": [
+  "artifacts/baseline.json",
+  "artifacts/control_A_mask_probe.json",
+  "artifacts/control_B_frozen_edits.json",
+  "artifacts/grouped_0/meta.json",
+  "artifacts/grouped_1/meta.json",
+  "artifacts/grouped_2/meta.json",
+  "artifacts/grouped_3/meta.json",
+  "artifacts/grouped_4/meta.json",
+  "artifacts/metrics.json",
+  "artifacts/random_0/meta.json",
+  "artifacts/random_1/meta.json",
+  "artifacts/random_2/meta.json",
+  "artifacts/random_3/meta.json",
+  "artifacts/random_4/meta.json",
+  "artifacts/row8_cancellation.json",
+  "artifacts/verify_attr.json",
+  "artifacts.sha256"
+ ],
+ "spec_note": "the package arrived with a README and the code and no spec and no declared values; this spec was written from artifacts/metrics.json and the ten meta.json files once they were in hand, so it declares what the run produced rather than what it was required to produce",
+ "baseline": {
+  "what": "answering non-demented for every subject",
+  "file": "artifacts/baseline.json",
+  "written_by": "code/baseline_check.py, from manifest/sample.csv and the per-fold slices.npz",
+  "n_subjects": 347,
+  "non_demented": 266,
+  "classes": "266 non-demented, 58 very mild, 21 mild, 2 moderate",
+  "accuracy": 0.7665706051873199,
+  "balanced_accuracy": 0.25,
+  "random_correct": 267,
+  "random_per_class": [
+   266,
+   1,
+   0,
+   0
+  ],
+  "grouped_correct": 251,
+  "grouped_per_class": [
+   223,
+   26,
+   2,
+   0
+  ]
+ },
+ "limit": "LIMIT.md"
+}

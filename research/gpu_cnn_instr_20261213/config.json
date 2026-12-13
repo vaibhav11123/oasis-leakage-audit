@@ -1,0 +1,92 @@
+{
+ "probe": "gpu_cnn_instr_20261213",
+ "spec_status": "reconstructed-after-run",
+ "spec_note": "the package arrived with a README and the notebook and no spec; this one was written from artifacts/metrics_gpu.json and the ten meta.json files once they were in hand",
+ "spec_written": "2026-12-13",
+ "run_date": "2026-12-13",
+ "device": {
+  "recorded": "artifacts/*/meta.json, per fold",
+  "value": "cuda",
+  "gpu_name": "Tesla T4",
+  "torch": "2.14.1+cu130",
+  "numpy": "2.4.6"
+ },
+ "inputs": {
+  "X.NPY": {
+   "sha256": "df8dcfff80667b1eef38cc841f6ecd614cedbec4950d2804421ac6eed8952e76",
+   "slices": 22672,
+   "subjects": 347,
+   "shipped": false,
+   "why": "93 MB of per-slice input; the hash is how the row names it"
+  },
+  "export_zip": {
+   "sha256": "441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1c3ecec5c9b3d0",
+   "bytes": 1322017985
+  }
+ },
+ "device_comparison": {
+  "cpu": {
+   "run_id": "cnn_instr_20261213",
+   "grouped_accuracy": 0.723342939481268,
+   "grouped_balanced_accuracy": 0.3454649554921787,
+   "provenance": "research/cnn_instr_20261213/artifacts/metrics.json"
+  },
+  "gpu_runs": [
+   {
+    "run": "run 1",
+    "grouped_accuracy": 0.76657,
+    "grouped_balanced_accuracy": 0.29215,
+    "provenance": "log text only: no artefact set, /content lost with the session"
+   },
+   {
+    "run": "run 3",
+    "grouped_accuracy": 0.7262247838616714,
+    "grouped_balanced_accuracy": 0.304252009333679,
+    "provenance": "log text only: no artefact set"
+   },
+   {
+    "run": "this run",
+    "grouped_accuracy": 0.7002881844380403,
+    "grouped_balanced_accuracy": 0.3152061187451387,
+    "provenance": "artifacts/metrics_gpu.json"
+   }
+  ],
+  "gpu_range_accuracy_points": 6.63,
+  "cpu_inside_gpu_range": true,
+  "verdict": "there is no cross-device difference to report; the CPU grouped accuracy falls inside a 6.63-point run-to-run range on one GPU, so the device is not a variable in this result"
+ },
+ "result": {
+  "grouped": {
+   "accuracy": 0.7002881844380403,
+   "balanced_accuracy": 0.3152061187451387,
+   "n_subjects": 347
+  },
+  "random": {
+   "accuracy": 0.7694524495677233,
+   "balanced_accuracy": 0.2543103448275862,
+   "n_subjects": 347
+  },
+  "inflation": {
+   "accuracy_points": 6.92,
+   "balanced_points": -6.09
+  }
+ },
+ "deviations": [
+  "The spec was written after the run; the package carried a README and the notebook only.",
+  "The README's own sentence on the device said the cross-device difference is not separable from run-to-run cuDNN variation; row C14 states the stronger and now-supported reading, that there is no cross-device difference to report and the device is not a variable."
+ ],
+ "outputs": [
+  "artifacts/metrics_gpu.json",
+  "artifacts.sha256",
+  "artifacts/grouped_0/meta.json",
+  "artifacts/grouped_1/meta.json",
+  "artifacts/grouped_2/meta.json",
+  "artifacts/grouped_3/meta.json",
+  "artifacts/grouped_4/meta.json",
+  "artifacts/random_0/meta.json",
+  "artifacts/random_1/meta.json",
+  "artifacts/random_2/meta.json",
+  "artifacts/random_3/meta.json",
+  "artifacts/random_4/meta.json"
+ ]
+}

@@ -1,0 +1,187 @@
+{
+ "cohort": {
+  "subjects": 347,
+  "slices": 22672,
+  "class_subjects": {
+   "non_demented": 266,
+   "very_mild": 58,
+   "mild": 21,
+   "moderate": 2
+  },
+  "class_slices": [
+   17632,
+   3600,
+   1312,
+   128
+  ]
+ },
+ "rows": [
+  {
+   "claim_id": "C01",
+   "quantity": "accuracy, slice-random, subject level",
+   "historical": 0.772,
+   "historical_interval": [
+    0.729,
+    0.816
+   ],
+   "new": 0.7695,
+   "new_interval": [
+    0.729,
+    0.8156
+   ],
+   "difference": -0.0025
+  },
+  {
+   "claim_id": "C02",
+   "quantity": "balanced accuracy, slice-random, subject level",
+   "historical": 0.567,
+   "historical_interval": [
+    0.515,
+    0.793
+   ],
+   "new": 0.2543,
+   "new_interval": [
+    0.25,
+    0.3434
+   ],
+   "difference": -0.3127
+  },
+  {
+   "claim_id": "C03",
+   "quantity": "accuracy, patient-grouped, subject level",
+   "historical": 0.775,
+   "new": 0.7233,
+   "new_interval": [
+    0.6772,
+    0.7723
+   ],
+   "difference": -0.0517
+  },
+  {
+   "claim_id": "C04",
+   "quantity": "balanced accuracy, patient-grouped, subject level",
+   "historical": 0.285,
+   "new": 0.3455,
+   "new_interval": [
+    0.3014,
+    0.4845
+   ],
+   "difference": 0.0605
+  },
+  {
+   "claim_id": "C05",
+   "quantity": "McNemar, slice-random vs patient-grouped, subject level",
+   "historical": [
+    49,
+    50,
+    1.0
+   ],
+   "new": [
+    43,
+    27,
+    0.07223792719176259
+   ],
+   "difference": "direction reversed"
+  },
+  {
+   "claim_id": "C06",
+   "quantity": "accuracy inflation, points",
+   "historical": -0.3,
+   "new": 4.61,
+   "difference": 4.91
+  },
+  {
+   "claim_id": "C07",
+   "quantity": "balanced-accuracy inflation, points",
+   "historical": 28.2,
+   "new": -9.12,
+   "difference": -37.32
+  },
+  {
+   "claim_id": "N10",
+   "quantity": "per-class recall, slice-random, subject level",
+   "historical": {
+    "non_demented": 0.808,
+    "very_mild": 0.603,
+    "mild": 0.857,
+    "moderate": 0.0
+   },
+   "new": {
+    "non_demented": 1.0,
+    "very_mild": 0.0172,
+    "mild": 0.0,
+    "moderate": 0.0
+   },
+   "difference": {
+    "non_demented": 0.192,
+    "very_mild": -0.5858,
+    "mild": -0.857,
+    "moderate": 0.0
+   }
+  }
+ ],
+ "class_contribution_to_accuracy_difference_from_N10": {
+  "parts": {
+   "non_demented": {
+    "n_subjects": 266,
+    "historical_recall": 0.808,
+    "new_recall": 1.0,
+    "recall_change": 0.192,
+    "accuracy_contribution": 0.1472
+   },
+   "very_mild": {
+    "n_subjects": 58,
+    "historical_recall": 0.603,
+    "new_recall": 0.0172,
+    "recall_change": -0.5858,
+    "accuracy_contribution": -0.0979
+   },
+   "mild": {
+    "n_subjects": 21,
+    "historical_recall": 0.857,
+    "new_recall": 0.0,
+    "recall_change": -0.857,
+    "accuracy_contribution": -0.0519
+   },
+   "moderate": {
+    "n_subjects": 2,
+    "historical_recall": 0.0,
+    "new_recall": 0.0,
+    "recall_change": 0.0,
+    "accuracy_contribution": 0.0
+   }
+  },
+  "sum": -0.0026,
+  "check_against_C01_difference": -0.0025
+ },
+ "class_contribution_to_accuracy_inflation": {
+  "parts": {
+   "non_demented": {
+    "n_subjects": 266,
+    "random_recall": 1.0,
+    "grouped_recall": 0.8383,
+    "accuracy_contribution_points": 12.39
+   },
+   "very_mild": {
+    "n_subjects": 58,
+    "random_recall": 0.0172,
+    "grouped_recall": 0.4483,
+    "accuracy_contribution_points": -7.2
+   },
+   "mild": {
+    "n_subjects": 21,
+    "random_recall": 0.0,
+    "grouped_recall": 0.0952,
+    "accuracy_contribution_points": -0.58
+   },
+   "moderate": {
+    "n_subjects": 2,
+    "random_recall": 0.0,
+    "grouped_recall": 0.0,
+    "accuracy_contribution_points": 0.0
+   }
+  },
+  "sum_points": 4.61,
+  "inflation_points": 4.61
+ }
+}

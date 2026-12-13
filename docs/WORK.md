@@ -30,7 +30,7 @@ Five things, and they answer different questions.
 
 | path | what it is |
 | --- | --- |
-| `claims/claim_table.csv` | 246 rows, one per number the documents assert: cohort, denominator, estimate, interval, the run behind it, and where its artefact lives. 134 name a path in this tree, 72 an archive that ships with it, 5 a published source, 34 no artefact, 1 nothing at all (N42) |
+| `claims/claim_table.csv` | 249 rows, one per number the documents assert: cohort, denominator, estimate, interval, the run behind it, and where its artefact lives. 137 name a path in this tree, 72 an archive that ships with it, 5 a published source, 34 no artefact, 1 nothing at all (N42) |
 | `claims/declared_limits.csv` | the 22 rows that name a file which does not carry their headline number, each with the reason it cannot; the build fails on any other such row |
 | `docs/` | the three documents, their markdown, the build script, and the note on AI use; `docs/RUNS.md` is the register of runs, `docs/HANDOVER.md` is the state of the tree |
 | `research/` | 19 probes. Each has a spec written before its run, a config with the pinned hashes, a `run.py` that regenerates the output, a `verify.py` that `make check` runs, and a README. `research/REGISTRY.md` is the one-row-per-probe table |
@@ -149,7 +149,7 @@ grouped arm, about four points, and it is a property of the arm rather than of t
 box was measured deterministic first (N72, N77, N86).
 
 **The documents exceed her page ask.** She asked for 2 to 3 pages and got a 3-page submission,
-which is the one written to that limit; the long copy runs 21 pages and the short copy 12, both of
+which is the one written to that limit; the long copy runs 21 pages and the short copy 13, both of
 which are repository documents rather than the submission.
 
 **One experiment's code is a reconstruction.** `experiments/09_exposure_control` was rebuilt from an

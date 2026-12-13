@@ -1,0 +1,80 @@
+{
+ "n_subjects": 347,
+ "note": "Frozen CNN = the saved checkpoint for the fold that held the slice out. Effect = unperturbed score minus perturbed score, score = P(impaired) - P(non_demented). Mask = top quartile (64 of 256) of the slice's own HiResCAM on the native 16x16 grid, applied at 4x4-pixel blocks. Donor mask = same-size mask from a derangement of ascending subject ids (seed 13) at the matched slice quantile. Position control = 64 cells drawn from the empirical position density. Shifted sham = the own mask rolled by 8 cells in both axes. Null sham = the same input through the same code path.",
+ "zero_own": {
+  "mean": -0.402446,
+  "ci": [
+   -0.499547,
+   -0.304988
+  ]
+ },
+ "zero_donor": {
+  "mean": -0.212415,
+  "ci": [
+   -0.289284,
+   -0.134551
+  ]
+ },
+ "zero_position_control": {
+  "mean": -0.36475,
+  "ci": [
+   -0.450964,
+   -0.275614
+  ]
+ },
+ "zero_shifted_sham": {
+  "mean": -0.259364,
+  "ci": [
+   -0.33724,
+   -0.178208
+  ]
+ },
+ "zero_own_minus_donor": {
+  "mean": -0.190031,
+  "ci": [
+   -0.246639,
+   -0.13202
+  ],
+  "excludes_zero": true
+ },
+ "blur_own": {
+  "mean": 0.292085,
+  "ci": [
+   0.232419,
+   0.348056
+  ]
+ },
+ "blur_donor": {
+  "mean": 0.29526,
+  "ci": [
+   0.258826,
+   0.331945
+  ]
+ },
+ "blur_position_control": {
+  "mean": 0.216175,
+  "ci": [
+   0.177956,
+   0.254801
+  ]
+ },
+ "blur_shifted_sham": {
+  "mean": 0.167988,
+  "ci": [
+   0.14233,
+   0.196238
+  ]
+ },
+ "blur_own_minus_donor": {
+  "mean": -0.003176,
+  "ci": [
+   -0.048195,
+   0.044775
+  ],
+  "excludes_zero": false
+ },
+ "null_sham": {
+  "max_abs": 0.0,
+  "mean": 0.0
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "arm": "grouped",
+ "fold": 2,
+ "device": "cuda",
+ "train": 18272,
+ "eval": 4400,
+ "epochs": 3,
+ "batch": 64,
+ "lr": 0.001,
+ "torch_seed": 1234,
+ "perm_seed": 1002,
+ "gpu_name": "Tesla T4",
+ "torch": "2.14.1+cu130",
+ "numpy": "2.4.6",
+ "python": "3.13.18",
+ "init_state_sha256": "8285a6ec5d2b98b0bf6b9d241b08e139053c3f1c6d8fe3fc6d04728d1a7dcac9",
+ "first_batch": {
+  "first_loss": 1.543316125869751,
+  "first_update_l1_norm": 0.011999827809631824,
+  "first_batch_rows": [
+   9941,
+   15232,
+   18932,
+   7610,
+   228,
+   15947,
+   2047,
+   11844
+  ]
+ },
+ "pos": 54848,
+ "batches": 857,
+ "secs": 6.5,
+ "input_listing_sha256": "872de93f584fb6dcd26255be00927537b8a58b7dde312881f1005969b3101c2e",
+ "layer": "b3.2 ReLU output of conv block 3; native grid 16x16 at 64x64 input",
+ "preprocessing": {
+  "decode": "PIL convert('L')",
+  "resize": "BILINEAR 64x64",
+  "scale": "/255 float32"
+ }
+}

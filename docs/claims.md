@@ -1,6 +1,6 @@
 # Claim table, one row per anchor
 
-Generated from `claims/claim_table.csv` by `scripts/render_claims.py`; 246 rows.
+Generated from `claims/claim_table.csv` by `scripts/render_claims.py`; 249 rows.
 Every row is a heading, so `#l01` and `#v05` are stable links to that row. Do not edit
 this page: edit the CSV and run `make claims`.
 
@@ -360,6 +360,42 @@ this page: edit the CSV and run `make claims`.
 - **checkable here**: no
 - **provenance**: archive:oasis-reconstruction-sweep
 - **paper**: section 6
+
+### C14
+
+- **outcome**: whether the device changes the grouped arm
+- **cohort**: the pinned from-scratch CNN, both arms, on one CPU and three GPU runs
+- **denominator**: 347 subjects, 22,672 slices, both arms
+- **estimate**: there is no cross-device difference to report: the CPU grouped accuracy 0.723342939481268 falls inside a 6.63-point run-to-run range across three GPU runs on identical input and identical initialisation (0.76657, 0.7262247838616714, 0.7002881844380403), so the device is not a variable in this result
+- **note**: Run 1, 0.76657 with balanced 0.29215, is log text and no artefact set: /content was lost with the session and its four numbers were read off the log at five decimals. Run 3, 0.7262247838616714 with 0.304252009333679, is log text only as well. The run whose artefacts are in the tree is 0.7002881844380403 with balanced 0.3152061187451387, at research/gpu_cnn_instr_20261213. The CPU cell is research/cnn_instr_20261213. All of them are the same code, the same input hash df8dcfff and the same first losses on all five folds, so the spread is run to run and not device to device.
+- **source**: cnn_instr_20261213 and gpu_cnn_instr_20261213, regenerated
+- **checkable here**: yes
+- **provenance**: path:research/gpu_cnn_instr_20261213/config.json
+- **paper**: section 2
+
+### C15
+
+- **outcome**: the do-nothing line the pinned CNN arms are measured against
+- **cohort**: the 347-subject export, 266 non-demented, 58 very mild, 21 mild, 2 moderate
+- **denominator**: 347 subjects
+- **estimate**: answering non-demented for every subject: 266 of 347, accuracy 0.7665706051873199, balanced accuracy 0.25
+- **note**: Written by code/baseline_check.py from manifest/sample.csv and the per-fold slices.npz, so the line is an artefact rather than arithmetic in a note. The random arm scores 267 of 347, one above it, and the grouped arm 251, fifteen below.
+- **source**: cnn_instr_20261213, derived
+- **checkable here**: yes
+- **provenance**: path:research/cnn_instr_20261213/artifacts/baseline.json
+- **paper**: section 2
+
+### C16
+
+- **outcome**: whether the arms' difference is a leakage measurement
+- **cohort**: the instrumented three-epoch pinned CNN, both devices
+- **denominator**: 347 subjects, 22,672 slices
+- **estimate**: 267 of 347 correct on the random arm against a do-nothing line of 266, recalls 1.0 / 0.0172 / 0 / 0, balanced accuracy 0.2543 at chance 0.25, and 251 of 347 on the grouped arm: the random arm collapsed to the majority class on both devices, so the arms differ by 4.61 accuracy points of class collapse and not by leakage, and no leakage estimate may be taken from this configuration
+- **note**: The collapse is a property of this instrumented three-epoch configuration and not of the work as a whole: the documented-recipe rebuild's random arm sits at balanced accuracy 0.4892 and the published arm's at 0.567, both far above the 0.25 chance line and neither collapsed. The same cells are identical on the CPU and GPU runs, which is why the finding is about the configuration and not about a device. Rows C14 and C15 carry the device comparison and the do-nothing line.
+- **source**: cnn_instr_20261213 and gpu_cnn_instr_20261213, derived
+- **checkable here**: yes
+- **provenance**: path:research/cnn_instr_20261213/artifacts/baseline.json
+- **paper**: section 2
 
 ### P01
 
@@ -1532,9 +1568,9 @@ this page: edit the CSV and run `make claims`.
 
 - **outcome**: provenance split of the table's rows
 - **cohort**: the claim table itself, all of it
-- **denominator**: 246 rows
-- **estimate**: 134 path, 72 archive, 5 quoted, 34 no artefact in repo, 1 unsupported
-- **note**: The census the paper's production note quotes, counted with this row included, so a reader who counts the table finds these numbers and not one fewer. The field is machine-checked by scripts/check_provenance.py, and the counts by scripts/check_census.py, so a row that points nowhere stops the build and a census that drifts from its own table stops it too. History, each move dated: 183 rows on 2026-12-13 when N19 was re-provenanced to the delivered archive and N43 and N44 were added from it; 193 rows when the border and shell rows N45 to N54 were added from a reported run with no folder in the tree; 212 rows when the task 2 anatomy rows were merged in. The closure of 2026-12-13 then moved 27 rows off unverified and left every number in the table untouched. The AFIDs anatomy delivery was migrated into research/anatomy_afids_20261213 and seven of its eighteen rows now name the file that carries each number. The border, mask and widened-panel delivery was migrated into research/border_auroc_20261213 and nine more rows name it, six border readouts, the ring composition, and V05 and V06, which reproduce to every digit. N16, N17 and N18 now name the gate sweep's results, which carry their adoption and pull values exactly. Five rows that quote a publication are counted as quoted, each with its citation and locator. N51 and N52 were reconciled from the run's own arm means, which give the rows' numbers and show the delivery's summary d-values to be the transcription, and P37's sentence was corrected against the placement file that contradicted it. The 55 rows still unverified each carry a sentence saying what is missing and whether an artefact could exist at all. P27 then closed from the public AFIDs-OASIS release, committed with a sha256 manifest, which reproduces its 26.4 and 1.4 exactly over all 30 subjects and shows its old denominator of 27 to have been the export subset. N01 then closed from the starter notebook itself, pulled from the email that delivered it and quoted at its one split function, which returns 70.00 / 15.00 / 15.00 at its own seed. So of the 212 rows at that point, 81 named a path in the repository, 72 a run package listed in provenance/archives.txt, 5 a published source, 53 a run no one has re-run here and 1 nothing at all; that last one is N24. Later closures moved rows onto files in the tree and left every number untouched. 243 rows on 2026-12-13 when three were added for numbers a committed canvas printed with no row behind them: N84, the 140-swap vote fraction, N85, the k = 4 adoption share, and P39, the mean position difference, all three path-provenanced. 244 rows on 2026-12-13 when N86 was added for the second committed Kaggle run, path-provenanced like the three before it; 246 rows when N87 and N88 were added for the two cohorts that would settle what section 5 leaves open, one quoted from a public release and one path-provenanced to the pre-registration that cites it. Of the 246 rows, 134 name a path in the repository, 72 a run package listed in provenance/archives.txt, 5 a published source, 34 a number that exists and was run where this repository does not hold what a reviewer would need to regenerate it, and 1 nothing at all, N24.
+- **denominator**: 249 rows
+- **estimate**: 137 path, 72 archive, 5 quoted, 34 no artefact in repo, 1 unsupported
+- **note**: The census the paper's production note quotes, counted with this row included, so a reader who counts the table finds these numbers and not one fewer. The field is machine-checked by scripts/check_provenance.py, and the counts by scripts/check_census.py, so a row that points nowhere stops the build and a census that drifts from its own table stops it too. History, each move dated: 183 rows on 2026-12-13 when N19 was re-provenanced to the delivered archive and N43 and N44 were added from it; 193 rows when the border and shell rows N45 to N54 were added from a reported run with no folder in the tree; 212 rows when the task 2 anatomy rows were merged in. The closure of 2026-12-13 then moved 27 rows off unverified and left every number in the table untouched. The AFIDs anatomy delivery was migrated into research/anatomy_afids_20261213 and seven of its eighteen rows now name the file that carries each number. The border, mask and widened-panel delivery was migrated into research/border_auroc_20261213 and nine more rows name it, six border readouts, the ring composition, and V05 and V06, which reproduce to every digit. N16, N17 and N18 now name the gate sweep's results, which carry their adoption and pull values exactly. Five rows that quote a publication are counted as quoted, each with its citation and locator. N51 and N52 were reconciled from the run's own arm means, which give the rows' numbers and show the delivery's summary d-values to be the transcription, and P37's sentence was corrected against the placement file that contradicted it. The 55 rows still unverified each carry a sentence saying what is missing and whether an artefact could exist at all. P27 then closed from the public AFIDs-OASIS release, committed with a sha256 manifest, which reproduces its 26.4 and 1.4 exactly over all 30 subjects and shows its old denominator of 27 to have been the export subset. N01 then closed from the starter notebook itself, pulled from the email that delivered it and quoted at its one split function, which returns 70.00 / 15.00 / 15.00 at its own seed. So of the 212 rows at that point, 81 named a path in the repository, 72 a run package listed in provenance/archives.txt, 5 a published source, 53 a run no one has re-run here and 1 nothing at all; that last one is N24. Later closures moved rows onto files in the tree and left every number untouched. 243 rows on 2026-12-13 when three were added for numbers a committed canvas printed with no row behind them: N84, the 140-swap vote fraction, N85, the k = 4 adoption share, and P39, the mean position difference, all three path-provenanced. 244 rows on 2026-12-13 when N86 was added for the second committed Kaggle run, path-provenanced like the three before it; 246 rows when N87 and N88 were added for the two cohorts that would settle what section 5 leaves open, one quoted from a public release and one path-provenanced to the pre-registration that cites it. 249 rows when C14, C15 and C16 were added for the pinned CNN's device comparison, its do-nothing line and its collapsed random arm, all three path-provenanced. Of the 249 rows, 137 name a path in the repository, 72 a run package listed in provenance/archives.txt, 5 a published source, 34 a number that exists and was run where this repository does not hold what a reviewer would need to regenerate it, and 1 nothing at all, N24.
 - **source**: count over this table, summary
 - **checkable here**: no
 - **provenance**: path:claims/claim_table.csv
@@ -2066,7 +2102,7 @@ this page: edit the CSV and run `make claims`.
 - **outcome**: the accuracy inflation the notebook produces, read from the log of its second committed version
 - **cohort**: the Kaggle export, 347 subjects, the notebook's own split at SEED 0
 - **denominator**: 347 subjects at image level, 53 at subject level
-- **estimate**: image level: accuracy 1.0 and balanced accuracy 1.0, recall 1.0 on all four classes; subject grouped: accuracy 0.8491, recall by class 0.3333, undefined, 0.9756, 0.4444; accuracy inflation 15.09 points. The third reading of the same notebook, against N72's 16.98 and N77's 13.21, from a run with the same code, settings and inputs on the same accelerator
+- **estimate**: image level: accuracy 1.0 and balanced accuracy 1.0, recall 1.0 on all four classes; subject grouped: accuracy 0.8491, recall by class 0.3333, undefined, 0.9756, 0.4444; accuracy inflation 15.09 points. The third reading of the same notebook, against N72's 16.98 and N77's 13.21, from a run with the same code, settings and inputs on the same accelerator, 1.89 points below N77's grouped accuracy and 1.89 points above its inflation
 - **note**: Read from the version's own page: '3521.2 second run - successful', 58m 41s on GPU T4 x2, the same accelerator as N77. Three committed runs of this code now give 16.98 (N72, the console transcription of the first), 13.21 (N77, that run's own committed log) and 15.09 (this one), with the image-level arm and every split size identical in all three, so the spread sits in the grouped arm and is a property of the arm rather than of how it was executed: this repository's box was measured deterministic first, the same fold run three times from an empty state giving byte-identical per-slice probabilities. Inflation is positive in all three runs and no run shows the published minus 0.3.
 - **source**: kaggle_notebookab8fa5af0c_v2, regenerated
 - **checkable here**: yes
