@@ -9,7 +9,7 @@
 | task 3, shortcut and confound probing | section 7 item by item, and section 4 | Masking and mean intensity are covered. Head position and extent were tested: 0.35 to 0.42 balanced accuracy against 0.25 chance, with the splits differing by 0.004. |
 | the write-up | this document | the three-page version in the repository is the submission copy |
 | the repository, with reproduction instructions | section 6, and the repository README | what is shipped, what is deliberately not, and how to rebuild each table |
-| the AI-use note | the note on how this was produced, section 6 | it names the case where the tool was wrong: balanced accuracy claimed stable across model class, withdrawn on four readouts |
+| the AI-use note | `docs/ai-use.md`, and the note on how this was produced in section 6 | four cases where the tool was wrong, each with the number that was wrong and the claim row that corrects it: the border blackout, a withdrawn permutation, a share of effect, and a mislabelled re-run comparison |
 
 ## 1. The assigned audit
 
@@ -485,7 +485,10 @@ carries it and a provenance field saying where each artefact lives. The table's 
 57 path, 72 archive, 82 unverified, 1 unsupported ({{anchor:census}}): 57 rows name a path in the repository, 72 a
 run package that ships with it, 72 a run nobody has re-run here, and one, N24, names nothing at
 all. The field is machine-checked, and so is that sentence, so a row that points nowhere, or a
-document that states an older census, stops the build.
+document that states an older census, stops the build. Four of the cases where the tool was wrong,
+and the number each one turned on, are set out in `docs/ai-use.md`: a border blackout that read as
+seven times too small, a permutation that was withdrawn, a share of effect that the pooled
+arithmetic does not give, and a re-run comparison that was mislabelled.
 
 ## 7. Task 2 and task 3: slice position, and the confounds behind it
 
