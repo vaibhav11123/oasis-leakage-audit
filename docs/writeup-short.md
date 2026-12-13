@@ -116,19 +116,18 @@ untouched cells matching too. It reports one movement row, the MLP's, at +0.954 
 +0.935 here, 0.019 higher with intervals that overlap. The other three movements have no
 counterpart there, so they stand on the earlier run alone.
 
-Where that movement comes from. For 5-NN it decomposes exactly into votes, since a subject's
-movement is the net change in flipped-class votes among its five nearest training rows divided by
-five. Recomputed with the tree's own code, because the retained artefacts carry no neighbour
-identities, the 65 targeted subjects move 0.3877 and their own rows supply 2.0000 of the five
-votes against -0.0615 votes from the rest of the gallery: two of the five neighbours are the
-person's own corrupted rows and the gallery contributes nothing. Both components are votes, which
-is why they sum to five times the movement, 0.400 added by the own rows and 0.0123 subtracted by
-the gallery. Over all 140 evaluation subjects the
-movement is 0.4343, own rows 1.9857 and gallery 0.1857, an own share of 91.4 per cent, and every
-subject holds at least one own row among its five. The retained arm totals fix the labels arithmetically, 224 and 102 changed-class votes over
-325 giving own minus recorded 0.37538 and 224 and 97 giving own minus unrelated 0.39077, and the
-recomputation agrees with both to within four net votes: same 0.400 own contribution, gallery
-residual -0.0123 against retained -0.02462 and -0.00923.
+Where that movement comes from. For 5-NN it decomposes exactly into votes, a subject's movement
+being the net change in flipped-class votes among its five nearest training rows divided by five.
+Recomputed with the tree's own code, because the retained artefacts carry no neighbour identities,
+one held neighbour list reproduces every retained total: 102 changed-class votes over the 325
+slots under recorded labels, 97 with 65 unrelated controls flipped, 224 with the 65 targets
+flipped, of which 130 are the person's own rows and 94 the gallery, and 228 with all 140
+evaluation subjects flipped, 130 own and 98 gallery. The retained 224 is the 65-target swap, and
+read as that arm both contrasts reproduce exactly: own minus recorded 0.37538 on the 65 swap and
+0.38769 on the 140 swap, own minus unrelated 0.39077 and 0.40308. The own rows add 0.400 to the
+movement in both swaps; the gallery supplies the rest. Across all 140 evaluation subjects the own
+share is 91.4 per cent, and every subject holds at least one own row among its five, so the
+movement is the person's own acquisitions coming back rather than a diffusion through the gallery.
 
 Prior art. The audit reconciles fifteen published results against their primary sources: seven
 survive as estimates of subject-level performance, six do not, and two cannot be audited because

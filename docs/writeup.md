@@ -171,31 +171,33 @@ are indicative rather than like-for-like. The person-specific quantity needs no 
 is the primary statement; the adjusted one is the secondary reading.
 
 **Where the movement comes from.** For 5-NN the movement decomposes exactly: a subject's
-movement is the net change in flipped-class votes among its five nearest training rows,
-divided by five, and each changed vote belongs either to the subject's own acquisitions or to
-the rest of the gallery. Recomputed with the tree's own code on the public mirror, because the
-retained artefacts carry per-subject scores and cumulative vote counts but no neighbour
-identities, the 65 targeted subjects move 0.3877: their own rows supply 2.0000 of the five
-votes and the rest of the gallery -0.0615. Two of the five neighbours are the person's own
-corrupted rows, and the gallery contributes nothing, slightly negative. Over all 140 evaluation
-subjects the movement is 0.4343, own rows 1.9857 and gallery 0.1857, an own share of 91.4 per
-cent, and every one of the 140 holds at least one own row among its five neighbours.
+movement is the net change in flipped-class votes among its five nearest training rows, divided by
+five, and each changed vote belongs either to the subject's own acquisitions or to the rest of the
+gallery. Recomputed with the tree's own code on the public mirror, because the retained artefacts
+carry per-subject scores and cumulative vote counts but no neighbour identities, one held
+neighbour list reproduces every retained figure:
 
-Both components are in votes, not in probability units, which is why 2.0000 and -0.0615 sum to
-five times 0.3877: the own rows add 0.400 to the movement and the gallery subtracts 0.0123 from
-it. Read as probabilities the two components would not sum to the movement at all.
+| arm, over 65 targets and 325 vote slots | changed-class votes | from own rows | from the gallery |
+| --- | --- | --- | --- |
+| recorded labels | 102 | 0 | 102 |
+| 65 unrelated controls flipped, the control arm | 97 | 0 | 97 |
+| the 65 targets flipped | 224 | 130 | 94 |
+| all 140 evaluation subjects flipped | 228 | 130 | 98 |
 
-The recorded contrast labels are recoverable from the retained arm totals rather than a matter of
-judgement, on the same 65 targets and five neighbours: the own-corruption arm casts 224 changed-class
-votes, the recorded-label arm 102 and the unrelated-corruption arm 97, over 325 votes, so own minus
-recorded is (224-102)/325 = 0.37538 and own minus unrelated is (224-97)/325 = 0.39077. The
-recomputation agrees with both to within a few gallery votes. Its own contribution is the same
-0.400; its gallery residual is -0.0123, which sits between the retained -0.02462 for own minus
-recorded and -0.00923 for own minus unrelated. The whole difference between 0.3877 and the
-retained 0.37538 is four net votes out of 325, spread across gallery neighbours rather than
-concentrated in any one target, which is the size of difference a rank tie at the fifth
-neighbour can produce. The labels therefore attach as the arm totals say, and the recomputation
-is a check on the mechanism rather than a rival estimate of it.
+The retained 224 is the 65-target swap, and reading it as the 140-swap is what makes it look
+inconsistent. Read as the arm it is, every contrast lands on its published value: own minus
+recorded is (224-102)/325 = 0.37538 on the 65 swap and (228-102)/325 = 0.38769 on the 140 swap,
+own minus unrelated is (224-97)/325 = 0.39077 and (228-97)/325 = 0.40308, which are the 0.375,
+0.388, 0.391 and 0.403 above.
+
+The own rows add 0.400 to the movement in both swaps, since 130 of the 325 slots are the person's
+own corrupted rows; the gallery supplies the remainder, -0.02462 against recorded labels and
+-0.00923 against the control on the 65 swap, -0.0123 and +0.00308 on the 140 swap. So two of the
+five neighbours are the person's own corrupted rows on every one of the 65 targets, and those are
+the votes that move. Across all 140 evaluation subjects the movement is 0.4343, own rows 1.9857
+votes and gallery 0.1857, an own share of 91.4 per cent, and every subject holds at least one own
+row among its five. The movement is not a diffusion through the gallery. It is the person's own
+acquisitions coming back.
 
 **What a fresh run reproduces, and what it does not.** A rerun of the same protocol against the
 mirror's own volumes reproduces the adoption cells to three decimals on all four learned

@@ -1,0 +1,27 @@
+{
+  "probe": "vote_trace_20261213",
+  "spec_status": "reconstructed-after-run",
+  "spec_written": "2026-12-13",
+  "run_date": "2026-12-13",
+  "spec_note": "Recomputed rather than retained: the retained artefacts carry per-subject scores and cumulative vote counts but no neighbour identities or ranks. All arms are recomputed on one held neighbour list with the tree's own code.",
+  "inputs": {
+    "data_root": "OASIS_AUDIT_DATA_ROOT",
+    "dataset": "Hugging Face mirror ProbioticFarmer/oasis-1-lab-processed, public and ungated",
+    "features": "16x32x32 float16 arrays from experiments/03_wrong_label_adoption/feat.py",
+    "hashes": {"feature_rows": 410, "rows_sha256_prefix": "f060c38e66fca5a0"}
+  },
+  "params": {
+    "panel": "205 documented subjects, 70 disjoint pairs, 140 evaluation subjects, 65 leftover controls",
+    "train_acquisitions": "mpr-1 and mpr-2 of every documented subject",
+    "evaluation_acquisition": "the last raw repeat, never trained on",
+    "neighbours": 5,
+    "neighbours_traced": 6,
+    "similarity": "cosine on standardised, L2-normalised features",
+    "tie_rule": "similarity descending, ties broken by ascending gallery row index",
+    "arms": ["recorded", "own (140 flipped)", "own65 (65 targets flipped)", "unrelated (65 controls flipped)"],
+    "targeted_seed": 7
+  },
+  "outputs": ["outputs/vote_trace.json"],
+  "private_outputs": ["~/vote_trace_private.json (per-target trace, names subjects, never committed)"],
+  "delivered_sha256": {}
+}
