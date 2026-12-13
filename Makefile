@@ -56,6 +56,7 @@ check:
 	$(PYTHON) scripts/verify_checksums.py
 	$(PYTHON) scripts/render_claims.py --check
 	$(PYTHON) scripts/anchors.py --check
+	$(PYTHON) scripts/check_links.py
 	$(PYTHON) research/check_probes.py
 
 # The claim table as one anchored page, so every row has a stable link. The target is

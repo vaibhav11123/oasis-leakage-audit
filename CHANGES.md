@@ -416,7 +416,7 @@ hashes to `95b2ac16...`, the same value `README_identity-205.md` records for its
 `predictions_subjects_patient_grouped.csv`, `predictions_samples_slice_random.csv` and
 `predictions_samples_patient_grouped.csv`. Each row carries a subject id, the diagnosis and
 a probability: that is a per-subject prediction file, which this repository does not ship
-for any dataset, and OASIS-1's agreement forbids redistributing it. `out/checksums.sha256`
+for any dataset, and OASIS-1's agreement permits redistribution only under the same terms, which a per-subject prediction file does not satisfy. `out/checksums.sha256`
 is shipped unmodified and names all four, so it is provenance rather than a checkable
 manifest, the same treatment as `06/out`'s and `07`'s manifests. `regenerate.sh` rebuilds
 them from the discs.
@@ -486,7 +486,7 @@ hashes, and the run's own checksums.
 `inputs/features_12cubed_routeA.npz` is 5.3 MB of frozen derived features, and
 `out/predictions_oos.csv` is the per-person held-out predictions with the label on each row.
 This repository ships no per-subject table and no derived feature array for any dataset, and
-OASIS-1's agreement forbids redistributing them. That has a cost worth stating plainly: the
+OASIS-1's agreement permits redistribution only under the same terms, which these do not satisfy. That has a cost worth stating plainly: the
 delivered `README_RUN.md` answers "can it re-run from this package alone?" with yes, and in
 this directory the answer is no, because `regenerate_predictive.sh` reads both withheld
 inputs. The tree's README says that in those words rather than leaving the delivered claim
