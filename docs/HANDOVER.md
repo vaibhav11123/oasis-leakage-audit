@@ -10,6 +10,12 @@ is as it was. Pushing the repository and making it public are his decision and a
 until then the work sits here, complete and reproducible, with the AI-use note at
 `docs/ai-use.md` naming five cases where the tool was wrong.
 
+One step stands between this repository and a push, and it is not the push itself: the clone's
+`origin` is a bundle file on disk, `/downloads/prov-closure-final-d50c0cb9.bundle`, not a GitHub
+remote, and no GitHub remote is configured at all. A real remote has to be added and the branch
+pushed to it before anything can be visible to anyone; that is separate from the decision to make
+the repository public.
+
 One question in the science is still genuinely open, and it is not paperwork. The published
 accuracy cancellation, the claim that accuracy inflation is minus 0.3 points, does not reproduce
 anywhere we can run: on her own notebook configuration the same comparison gives plus 16.98 points,
