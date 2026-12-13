@@ -1,0 +1,27 @@
+{
+  "probe": "cnn_saliency_20261213",
+  "spec_status": "pre-registered",
+  "spec_written": "2026-12-13",
+  "run_date": "2026-12-13",
+  "spec_note": "The design was fixed before the run: the tree's own CNN recipe, the every-fourth-slice sample, gradient-times-input, the eight bands of the linear arm's page, and leave-one-position-out on the subject-level decision margin. Occlusion was added at 07:58 by instruction, after the first method's numbers were visible, and is recorded as a later addition rather than as part of the pre-registered design. The two methods are reported side by side and never averaged.",
+  "inputs": {
+    "data_root": "OASIS_ZIP",
+    "dataset": "Kaggle 2D slice export, 1,322,017,985 bytes, sha256 441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1c3ecec5c9b3d0",
+    "manifest": "built from the zip listing by experiments/16_cnn_reconstruction_sweep/code/manifest_from_zip.py, 86,437 slices, 347 subjects, 1,417 series"
+  },
+  "params": {
+    "model": "64x64 grayscale, conv blocks 16/32/64 with batch norm and max pool, global average pool, linear to 4 classes, Adam 1e-3, batch 64, 3 epochs, unweighted cross-entropy, no pretraining",
+    "torch_seed": 1234,
+    "fold_seed": 20261212,
+    "folds": 5,
+    "sample": "every fourth slice within each subject-session-series, 22,672 slices",
+    "splits": ["slice_random", "patient_grouped"],
+    "attribution_gradient": "gradient of the true-class logit with respect to the 64x64 input, summed absolute value",
+    "attribution_occlusion": "true-class probability drop when the slice is replaced by a blank 64x64 field",
+    "bands": 8,
+    "positions_per_series": 16,
+    "lopo": "subject-level decision margin with that position's slices replaced by their occluded probabilities, minus the full margin"
+  },
+  "outputs": ["outputs/cells.json", "outputs/saliency_random.json", "outputs/saliency_grouped.json"],
+  "delivered_sha256": {}
+}

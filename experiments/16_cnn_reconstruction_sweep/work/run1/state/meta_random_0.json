@@ -1,0 +1,13 @@
+{
+ "arm": "random",
+ "fold": 0,
+ "train": 18217,
+ "eval": 4455,
+ "epochs": 3,
+ "batch": 64,
+ "lr": 0.001,
+ "torch_seed": 1234,
+ "perm_seed": 1000,
+ "pos": 54656,
+ "secs_total_this_call": 23.2
+}

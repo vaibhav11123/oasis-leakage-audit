@@ -1,0 +1,15 @@
+{
+ "run": "cnn_saliency_20261213",
+ "n_subjects": 347,
+ "slice_rows": 45344,
+ "cells": {
+  "slice_random": {
+   "accuracy": 0.8703,
+   "balanced_accuracy": 0.514
+  },
+  "patient_grouped": {
+   "accuracy": 0.6744,
+   "balanced_accuracy": 0.3312
+  }
+ }
+}

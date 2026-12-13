@@ -62,6 +62,36 @@ of that file that leaves the archive.
         --slices <archive>/predictions/run1_slice_predictions.csv.gz \
         --out results/position_curve.csv
 
+## Attribution from a CNN we trained
+
+The published CNN's weights are not in this repository, so the attribution question is
+answered here on the audit's own reconstruction: 64x64 grayscale, three conv blocks, three
+epochs, the tree's folds, ten fits. Every number in this section is that model's, not the
+published one's. Its four cells are 0.8703 accuracy and 0.5140 balanced on the slice-random
+split and 0.6744 and 0.3312 on the patient-grouped one, which are the values the
+`cnn_rerun` probe recorded for the tree's own rebuild.
+
+Two attribution methods run on every held-out slice, and they disagree. Gradient-times-input
+is flat: its eight band shares run 0.119 to 0.128 in both splits, a max-to-min ratio of 1.09
+at the position level. Occlusion, where the slice is replaced by a blank field and the drop
+in the true-class probability is its importance, is not flat: 0.063 to 0.165 on the
+slice-random split and 0.030 to 0.204 on the patient-grouped one, lowest at the bottom of the
+sampled range and highest in the middle. The two profiles correlate at -0.390 and -0.629
+across the eight bands, so they are not noisy versions of one another.
+
+The disagreement is reported rather than resolved, and the occlusion profile is the one to
+read for which levels carry the decision. A flat gradient beside a peaked occlusion profile
+is the pattern a saturated softmax produces: once the decision sits near a corner, the local
+gradient stops carrying which slice drove it while removing the slice still moves the
+probability. The gradient profile is shown because it was the pre-specified method, and a
+reader who saw only it would be told that position does not matter.
+
+The sample is every fourth slice, so there are sixteen positions per series and the band, not
+the decile, is the honest unit. Leave-one-position-out on the subject-level decision margin,
+recomputed with each position's slices replaced by their occluded probabilities, never moves
+that margin by more than four hundredths in either split, so the aggregate curve above is not
+driven by a single position.
+
 ## Evidence
 
 | what | where |

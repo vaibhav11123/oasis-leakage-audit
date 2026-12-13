@@ -1,0 +1,13 @@
+{
+ "arm": "grouped",
+ "fold": 1,
+ "train": 17984,
+ "eval": 4688,
+ "epochs": 3,
+ "batch": 64,
+ "lr": 0.001,
+ "torch_seed": 1234,
+ "perm_seed": 1001,
+ "pos": 53952,
+ "secs_total_this_call": 8.3
+}
