@@ -1,0 +1,18 @@
+{
+  "probe": "{{NAME}}",
+  "spec_status": "pre-registered",
+  "spec_written": "{{DATE}}",
+  "run_date": "",
+  "spec_note": "",
+  "inputs": {
+    "data_root": "OASIS_AUDIT_DATA_ROOT",
+    "hashes": {}
+  },
+  "params": {
+    "seed": 20261212
+  },
+  "outputs": [
+    "outputs/result.json"
+  ],
+  "delivered_sha256": {}
+}

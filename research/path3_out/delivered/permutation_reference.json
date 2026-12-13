@@ -1,0 +1,69 @@
+{
+ "test": "reference distributions for the direction-matched effect of 0.200",
+ "observed": 0.2,
+ "observed_n": 33,
+ "seed": 20261213,
+ "source": "scores_per_subject.csv",
+ "effect": "v_own - v_unrelated, per subject, changed-class 5-NN vote fraction",
+ "not_a_label_permutation": "None of these is a label permutation. A label permutation at pair level would recompute each subject's score under a corruption assignment that was never run; the retained scores hold only the three conditions that were. Every scheme here substitutes an observed score from a different configuration, so each is a reference distribution for a subset of the panel, not a permutation test of the contrast.",
+ "what_moves_the_p": "Only the eligible population. A, which keeps the observed structure (33 subjects, one per pair, two 0->1 flips each), puts the null at 0.003 and the observed 0.200 far outside it. B and D admit the CDR 0.5 subjects, whose own corruption flips 1->0, and the null centre moves to 0.196, where 0.200 is unremarkable. C draws from the targeted subjects only, whose mean is the observed 0.391, and the null sits on the observation.",
+ "withdrawn": {
+  "reported": "null mean 0.134, sd 0.033, 95th percentile 0.188, one-sided p 0.033, 300 draws",
+  "status": "withdrawn",
+  "why": "It does not reproduce from this CSV under any pair-level scheme. 0.134 is 0.062 below the pooled mean of the panel and 0.131 above the eligible-subject null, and no scheme A-D centres there; with 300 draws the Monte Carlo error on the centre is 0.0019, so the gap is about 32 standard errors, not noise. The derived claim that the own-record component was about 0.066 is withdrawn with it. Do not quote either number."
+ },
+ "schemes": [
+  {
+   "id": "A",
+   "drawn": "33 of the 70 CDR 0 pair members, one per pair",
+   "eligible_population": "the 70 paired subjects eligible for a 0->1 flip",
+   "flips_preserved": "33 subjects, two training scans each, all 0->1",
+   "preserves_observed_structure": true,
+   "null_mean": 0.0027,
+   "null_sd": 0.0422,
+   "null_p95": 0.0727,
+   "p_one_sided": 4.999750012499375e-05,
+   "hits": 0,
+   "draws": 20000
+  },
+  {
+   "id": "B",
+   "drawn": "33 of the 70 pairs, both members pooled, about 66 subjects",
+   "eligible_population": "all 140 paired subjects, both flip directions",
+   "flips_preserved": "no: the CDR 0.5 members bring 1->0 flips into the drawn set",
+   "preserves_observed_structure": false,
+   "null_mean": 0.1958,
+   "null_sd": 0.029,
+   "null_p95": 0.2424,
+   "p_one_sided": 0.44752762361881904,
+   "hits": 8950,
+   "draws": 20000
+  },
+  {
+   "id": "C",
+   "drawn": "33 of the 65 targeted subjects",
+   "eligible_population": "the targeted 65, both flip directions",
+   "flips_preserved": "no: the drawn set mixes 0->1 and 1->0 corruption",
+   "preserves_observed_structure": false,
+   "null_mean": 0.3906,
+   "null_sd": 0.04,
+   "null_p95": 0.4545,
+   "p_one_sided": 1.0,
+   "hits": 20000,
+   "draws": 20000
+  },
+  {
+   "id": "D",
+   "drawn": "33 of the 140 paired subjects",
+   "eligible_population": "all 140 paired subjects, targeted or not",
+   "flips_preserved": "no: draws subjects whose own record was never corrupted",
+   "preserves_observed_structure": false,
+   "null_mean": 0.1958,
+   "null_sd": 0.0569,
+   "null_p95": 0.2909,
+   "p_one_sided": 0.47027648617569123,
+   "hits": 9405,
+   "draws": 20000
+  }
+ ]
+}
