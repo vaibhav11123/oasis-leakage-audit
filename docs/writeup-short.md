@@ -1,4 +1,4 @@
-# Leakage in the OASIS-1 slice benchmark: an audit, an unreproduced cancellation, and a wrong label
+# Leakage in the OASIS-1 slice benchmark: what a random-image split hides and what a subject-level split holds
 
 ## What this document answers, in her numbering
 
@@ -198,11 +198,7 @@ cohort, the intensity signature, the sigma fit, the threshold contamination and 
 construction record are all there, each with its row.
 
 Every number in this paper resolves to a row in that table, and every row carries where its
-value came from. The table's own census row puts the split as 105 path, 72 archive, 5 quoted, 29 no artefact in repo, 1 unsupported: 105 rows
-name a file in the repository, 72 a run package that ships with the record, 5 a published source
-with its citation and locator, 29 a number that exists and was run where this repository does not
-hold what a reviewer would need to regenerate it, the script with the exact settings or the input
-it was computed from, and one, N24, names nothing at all. Two scripts guard the gap
+value came from. Two scripts guard the gap
 between text and table: one re-extracts the numeric tokens from the paper and fails if any has no
 row, the other fails if either document stops quoting that census row, so a stale census cannot
 pass a green build.
@@ -219,6 +215,32 @@ Two requirements sit outside the work itself, in her words.
 One gap named rather than filled: neither message says where the submission goes. No address, form
 or drive link appears in either of them, and the only address they carry is her own, in the
 signature. The deadline is 20 December, with no time of day and no timezone.
+
+## 8. Provenance and reproducibility
+
+Every number in this paper resolves to a row of `claims/claim_table.csv`, and every row carries a
+provenance field naming where its artefact lives.
+
+The table's own census row puts the split as 105 path, 72 archive, 5 quoted, 29 no artefact in repo, 1 unsupported: 105 rows
+name a file in the repository, 72 a run package that ships with the record, 5 a published source
+with its citation and locator, 29 a number that exists and was run where this repository does not
+hold what a reviewer would need to regenerate it, the script with the exact settings or the input
+it was computed from, and one, N24, names nothing at all. 
+
+Two lists follow, and neither is a census of the table. The first two partition the twenty-four
+rows the rerun campaign touched, all of which now name a file in the repository: fourteen came back
+at the value the row states (the donor arm N26, N37, N38 and N39; the smoothing arms V01 to V04,
+N25 and N41; the per-slice maxima D22; the identity readouts I01, I02 and I05), and ten did not (the
+identity rows I03, I04, N35 and N36, where the published centroid and logistic sit below what a fit
+on the twenty produces, and the CNN rows C01, C02, C05, C06, C07 and N10, none of which reproduce
+on a box measured deterministic first). The third list is the thirty rows that name nothing a
+reviewer can open: the twenty-nine marked `no artefact in repo`, of which eleven come from an
+internal document not in the repository, six need the gated native OASIS-1 volumes, three need the
+feature dump the gallery and identity reconstructions read, which is not shipped, six are records
+with nothing to recompute from, one is partly reproduced, and two, P22 and P24, had a rerun attempted that did not reproduce, counted here and not
+in the ten because their attempt's artefact does not carry the row's number; plus the one
+unsupported row, N24. Twenty-four plus thirty is fifty-four, and the remaining 158 rows are the ones
+the campaign did not touch.
 
 ## Sources
 
