@@ -26,8 +26,7 @@ twelve release discs, build the workbook-derived panel, build the feature array,
 names `fetch`, `clinical`, `features`, `train` restart from a partial run.
 
 **Not shipped, and why:** the twelve OASIS-1 discs, the release workbook, the derived cohort and
-panel, and `feat.dat` (32x32x16 uint8 per acquisition). The data use agreement permits
-redistribution only under the same terms, which a public repository cannot satisfy. `out/inputs.sha256`
+panel, and `feat.dat` (32x32x16 uint8 per acquisition). `out/inputs.sha256`
 carries the hash of every one of them, so a rebuild can be checked against this one without the bytes
 changing hands. `fetch.sh` downloads the discs from
 the release and `regenerate.sh` rebuilds everything downstream.
@@ -36,9 +35,7 @@ the release and `regenerate.sh` rebuilds everything downstream.
 `README_RUN.md`, the run's own account, shipped unedited.
 
 **Kept out of the repository, and why:** the run's four prediction files. They pair a subject
-identifier with the CDR label and with the model's prediction, which is what the release's data
-use agreement permits redistribution only under the same terms, which a per-subject prediction file does not satisfy, and it is the same rule that keeps the volumes out. They
-stay in the run tree. Their hashes are recorded here so a rebuild can be compared with this run
+identifier with the CDR label and with the model's prediction, and they stay in the run tree. Their hashes are recorded here so a rebuild can be compared with this run
 without the rows changing hands: predictions_subjects_patient_grouped.csv sha256
 25ce7ea9d9bb189a6d7747678e35b57f21334341d8ec1513f170b8242d6ff056,
 predictions_subjects_slice_random.csv a58bb4a87464df1ed2589cf4e84b386a02e431841981567621257cda6106041e,

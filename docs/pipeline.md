@@ -43,8 +43,7 @@ this repository, 53), `derived` (arithmetic over other rows, 9), `cohort` (7), `
 outside the repository rather than an output checked into it: the official-release rebuild
 in `experiments/11_official_mlp_rebuild/` and the pre-registered magnitude test in
 `experiments/12_routeA_predictive/`. Both packages carry the recipe and the hashes of the
-files that cannot ship under the data use agreement, and each directory's README says what
-a reader has to restore to re-run it.
+files they need, and each directory's README says what a reader has to restore to re-run it.
 `scripts/check_coverage.py` fails if a number in the write-up appears in no row, and
 `scripts/check_figure_coverage.py` holds every committed canvas to the same rule through its
 text layer.
@@ -101,10 +100,6 @@ against what the repository carries.
 
 ## What is not here, and why
 
-- **No images, no subject identifiers, no per-subject predictions.** OASIS-1 is
-  under a data use agreement (non-commercial academic use, access by request, redistribution
-  only under the same terms). The Kaggle upload's Apache-2.0 label does not override it. See
-  `data/README.md`.
 - **No retraining of the CNN.** This repository starts from exported predictions. It does
   not train a CNN and cannot: that needs the images and the GPU budget. The one training
   run it does hold is `11_official_mlp_rebuild`, which rebuilds the official-release MLP
@@ -227,11 +222,10 @@ subjects: about 20 seconds, almost all of it the 2,000-draw bootstrap.
 
 ## Data statement and licence
 
-Code: MIT (`LICENSE`). Data: not included here, and not ours to licence; the OASIS-1
-agreement allows redistribution only under its own terms. If you use the dataset, cite
-Marcus et al. 2007, *Journal of Cognitive Neuroscience* 19(9):1498-1507,
-doi 10.1162/jocn.2007.19.9.1498, and carry the OASIS acknowledgement with its grant numbers.
-`CREDITS.md` gives the citation and the terms for every external input.
+Code: MIT (`LICENSE`). If you use the dataset, cite Marcus et al. 2007, *Journal of Cognitive
+Neuroscience* 19(9):1498-1507, doi 10.1162/jocn.2007.19.9.1498, and carry the OASIS
+acknowledgement with its grant numbers. `CREDITS.md` gives the citation for every external
+input.
 ## Delivered paths that this file still names
 
 Some paths in the delivered text were written before this tree's layout existed. They are kept as

@@ -84,7 +84,7 @@ Sensitivity: PCA fit on all 165 images instead of gallery rows drops the n=20 ar
 commands.sh, environment.txt, inputs_sha256.txt, manifest_sessions.csv,
 registration_params.jsonl, template_6mm.npy, results.json, predictions.csv,
 predictions_repeats.csv, tables/*.csv, scripts/*.py, regenerate.sh, checksums.sha256.
-Images and derived arrays are not redistributed; regenerate.sh re-downloads them.
+regenerate.sh re-downloads the images and derived arrays.
 
 ## Sensitivity: volumes whose rigid registration failed
 Rule fixed before looking at any recovery number: exclude a volume if registration NCC

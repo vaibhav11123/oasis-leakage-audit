@@ -63,9 +63,7 @@ checkable manifest, the same treatment as `06/out`, `07`, `11` and `12`.
   correctness flag.
 
 The rule is the one this repository applies to every dataset: no per-subject predictions and
-no derived arrays, whether or not the source data is redistributable. ds004856 is CC0, so
-this is a house rule rather than a licence term, and `regenerate.sh` rebuilds all fourteen
-from the public bytes in one pass.
+no derived arrays. `regenerate.sh` rebuilds all fourteen from the public bytes in one pass.
 
 ## Running it
 

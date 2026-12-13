@@ -33,16 +33,14 @@ is the same for reading.
 
 ## What is not here, and how it comes back
 
-The Kaggle export is not redistributable and is not shipped. `regenerate.sh` takes it as
+`regenerate.sh` takes the Kaggle export as
 `OASIS_ZIP` and refuses any file whose sha256 is not
 `441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1c3ecec5c9b3d0` (1,322,017,985 bytes).
-The manifest tables do ship, because the verifier reads them: `manifest/images.csv`, the
-86,437-row slice manifest with path, class, subject, session, series and slice; `manifest/sample.csv`,
-the 22,672-row quarter sample with both fold assignments on it; and
-`manifest/splits/folds_slice_random.csv` and `manifest/splits/folds_patient_grouped.csv`, the same
-86,437 rows with the fold each one falls in. They hold no pixel data. The zip they are derived from
-does not ship: `regenerate.sh` rebuilds them from it and asserts the documented counts (86,437
-images, 22,672 in the quarter sample, 347 subjects).
+`manifest/images.csv` is the 86,437-row slice manifest, `manifest/sample.csv` the 22,672-row
+quarter sample with both fold assignments on it, and `manifest/splits/folds_slice_random.csv` and
+`manifest/splits/folds_patient_grouped.csv` the same 86,437 rows with the fold each one falls in.
+`regenerate.sh` rebuilds them from the zip and asserts the documented counts (86,437 images,
+22,672 in the quarter sample, 347 subjects).
 
     OASIS_ZIP=/path/to/imagesoasis.zip ./regenerate.sh /tmp/regen-sweep
 

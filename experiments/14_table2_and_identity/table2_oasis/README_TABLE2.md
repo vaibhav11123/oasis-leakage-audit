@@ -59,9 +59,8 @@ over the 70 pairs.
 | raw volumes | 796 files, 4.0 GB; sha256 of the sorted per-file hash list `86c8406e5c130a19b13e221da545312a4a34864ac8b1d23bd383b7ba0cfcf5f5` |
 | feature arrays | 796 `.npy`, 16x32x32 float16, 29 MB; sha256 of the sorted list `5ce7e6f34d9539514eba8cd99da0c7b268d1111404204bd06a0455557ae02bd3` |
 
-Nothing from the mirror is redistributed here, and the per-subject score files
-(`scores_per_subject.csv`, `label_swaps.csv`, `split_manifest.csv`) stay in the run
-folder, out of any package.
+The per-subject score files (`scores_per_subject.csv`, `label_swaps.csv`,
+`split_manifest.csv`) stay in the run folder, out of any package.
 
 ## Regeneration test, 2026-12-12
 

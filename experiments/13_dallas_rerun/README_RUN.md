@@ -144,6 +144,4 @@ disagreement does not reach D01-D21.
 ## Disk and data handling
 
 660 volumes, 5.0 GB; the data root peaked at 5.1 GB. The raw volumes are deleted once the
-manifests, blocks, features and this tar exist. Nothing is redistributed here: the tar
-carries derived per-subject predictions, not images. ds004856 is CC0, so there is no
-licence obstacle, but the tar still ships no voxels.
+manifests, blocks, features and this tar exist. The tar carries derived per-subject predictions, not images: no voxels.

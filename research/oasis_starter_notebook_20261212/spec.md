@@ -54,7 +54,7 @@ in this tree. scikit-learn is not installed on this box, so the cell's one sklea
 by a shim that reproduces `train_test_split`'s documented behaviour for the arguments the cell
 passes; the arithmetic is what is checked, not sklearn's internals.
 
-**The notebook itself is not redistributed.** It is Dr Bhat's attachment on her own email. This
+**The notebook itself is not in this tree.** It is Dr Bhat's attachment on her own email. This
 probe carries its sha256, the email's identifying details and the one function the row depends on,
 which is what a reader needs to check the row without republishing her file.
 

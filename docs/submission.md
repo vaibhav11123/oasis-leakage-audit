@@ -64,9 +64,7 @@ supported.
 **What is reproducible.** Every number in this document resolves to a row of
 `claims/claim_table.csv`, and each row names the file behind it. Twenty-one probes in `research/`
 carry a written spec, a declared value per figure and a verifier that fails on drift;
-`make check` runs them all, and `make test` runs the pipeline's own assertions. The repository
-ships no images, no volumes and no per-subject predictions; the label and metadata tables it does
-ship are derived from public sources, and the probe that reads each one names it.
+`make check` runs them all, and `make test` runs the pipeline's own assertions.
 
 **What each probe found.**
 
@@ -108,8 +106,7 @@ and its own page, with the caveat that the published model's weights are not ava
 attribution is from our reconstruction; the confound work is the wrong-label, donor, gate and
 intervention probes; the write-up you are reading is the three-page copy, with a longer version
 in the repository; the repository carries a written spec, a verifier and a registry row for
-every probe, and ships no images, volumes or per-subject predictions; and the AI-use note records
-five cases where the tool gave a
+every probe; and the AI-use note records five cases where the tool gave a
 confident answer that turned out to be false, each with the row that corrects it.
 
 **The effect is not an artefact of one readout.** Five rules, from a parameter-free nearest

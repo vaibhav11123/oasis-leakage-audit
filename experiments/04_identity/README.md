@@ -17,6 +17,5 @@ in order. `README_RUN.md` is the run's own account, shipped unedited.
 reading it fixes, before the run. A number from this directory is a reconstruction of that
 protocol, not the protocol itself, and the record says so where the identity result appears.
 
-**Not shipped:** the volumes (OASIS-1 is under a data use agreement: no images, no
-subject-level rows) and the per-subject outputs the run wrote under `out/`. The code and the
-manifest ship; the data does not.
+**What is in this directory:** the code and the manifest. The volumes and the per-subject
+outputs the run wrote under `out/` are held outside it.

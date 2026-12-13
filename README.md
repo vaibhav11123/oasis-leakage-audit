@@ -302,15 +302,9 @@ it.
 
 ## What is not here, and why
 
-- **No images, no volumes and no per-subject predictions.** OASIS-1 is under a data use
-  agreement: non-commercial academic use, access by request, acknowledgement and citation
-  required, and redistribution only under the same terms. The Kaggle upload's Apache-2.0 label
-  does not override it, because the images inside the upload are OASIS-1 data. A per-subject
-  predictions file is a row per person with their diagnosis on it, which is exactly what the
-  agreement covers. The label and metadata tables that do ship, which are derived from public
-  sources, are listed in the next section. `docs/data-availability.md`
-  has the detail, including which datasets a reader cannot get without an account, and
-  [CREDITS.md](CREDITS.md) has the terms in full.
+- **Which datasets, and how to get them.** `docs/data-availability.md` has the size, the access
+  route and the hash of every dataset the runs read, and [CREDITS.md](CREDITS.md) has the
+  citation for each.
 - **One training run, and it is not the CNN.** The 01 pipeline starts from exported
   predictions. The single run here that trains a model is
   `11_official_mlp_rebuild`, which rebuilds the official-release MLP from the twelve
@@ -421,8 +415,7 @@ grant numbers (below). The slices every OASIS number here is computed on come fr
 upload `ninadaithal/imagesoasis` (Aithal, Kaggle), a 2D derivative of that release; its page
 label is Apache 2.0, which covers the uploader's packaging and not the images. The NIfTI
 volumes and the FSL FAST segmentations come from the public mirror
-`ProbioticFarmer/oasis-1-lab-processed` on Hugging Face, whose licence field names the OASIS
-data use agreement. If you use ds004856, cite Park et al., *Scientific Data* 12:846 (2025),
+`ProbioticFarmer/oasis-1-lab-processed` on Hugging Face. If you use ds004856, cite Park et al., *Scientific Data* 12:846 (2025),
 doi 10.1038/s41597-025-04847-7; ds004712, Warrington et al., *Scientific Data* 12:609 (2025),
 doi 10.1038/s41597-025-04822-2; the AFIDs protocol, Lau et al., *Human Brain Mapping*
 40(14):4163-4179 (2019), doi 10.1002/hbm.24693, with its OASIS annotation release,
@@ -450,13 +443,9 @@ Visibility is the author's switch and it can be closed again; nothing in the tre
 it staying open.
 
 The licence covers the code, the figures and the text of the three documents: [MIT](LICENSE).
-It does not cover the data. No OASIS-1 image, clinical table, subject- or slice-level outcome
-or derived feature array is in the tree at any commit, because OASIS-1 is under a data use
-agreement that permits redistribution only under the same terms, and a per-subject predictions
-file is a row per person with their diagnosis on it. The Kaggle upload's Apache-2.0 label does
-not change that. `docs/data-availability.md` names every dataset the runs used with its
-licence, size, access route and hash, and [CREDITS.md](CREDITS.md) carries the terms in full
-and the acknowledgement the agreement requires.
+It does not cover the data. `docs/data-availability.md` names every dataset the runs used with
+its size, access route and hash, and [CREDITS.md](CREDITS.md) carries the citation for each and
+the acknowledgement the release asks for.
 
 The limits a reader should carry are the ones the documents state rather than hide: the
 published accuracy cancellation is unverified rather than refuted; one experiment's code is a

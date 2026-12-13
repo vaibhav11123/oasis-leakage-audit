@@ -33,20 +33,19 @@ from the pinned crossover environment, not a guarantee of matching numbers acros
 ## 2. Get and verify only the inputs your steps need
 
 Paths below are relative to `$OASIS_AUDIT_DATA_ROOT`. A hash authenticates the input bytes
-against this record; it does not give access or permission to redistribute them. If an input
-is missing, skip the affected step. Do not substitute newer or convenient files and call that
+against this record. If an input is missing, skip the affected step. Do not substitute newer or convenient files and call that
 a reproduction. See [dataset access and licences](docs/data-availability.md) for the release
 workbooks, discs and external cohorts, and [prediction schemas](docs/imported/data-inputs.md).
 
 | Input path | Where to get it | Digest of the recorded input |
 | --- | --- | --- |
-| `imagesoasis.zip` | [Kaggle OASIS JPEG export](https://www.kaggle.com/datasets/ninadaithal/imagesoasis), 1,322,017,985 bytes. Use the dataset download subject to its access terms. | SHA-256 `441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1c3ecec5c9b3d0` |
+| `imagesoasis.zip` | [Kaggle OASIS JPEG export](https://www.kaggle.com/datasets/ninadaithal/imagesoasis), 1,322,017,985 bytes. Use the dataset download. | SHA-256 `441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1c3ecec5c9b3d0` |
 | `predictions/subject_predictions.csv` | Holder-only original subject-level prediction export. Ask the study contact or data holder for an authorized way to run against it. No public download; contains restricted rows. | SHA-256 `3c31134d9af95edd3c9074a5c4cce914c799d61225462cb1c122d5ecf9709f8a` |
 | `predictions/subject_from_slices.csv` | Holder-only recorded subject aggregation. `make slices` can build a new aggregate from an authorized slice export; verify before substituting it for the recorded bytes. | SHA-256 `c8dc9a35d0540c0f070a763b93588b7605da3f4ce79228eb33f081d3c6735c3b` |
 | `predictions/slice_predictions.csv` | Holder-only delivered linear-arm per-slice scores. Ask the study contact or data holder for an authorized run. The source JPEG archive is not a substitute. | SHA-256 `777f0d56f43276530f59df58e5cc8072229541bd426201a0bf3176afe1513586` |
 | `feat258_compact.npz` | Derived from the verified Kaggle JPEG tree with `scripts/build_feat258.py`, below. Contains pixels, mean, standard deviation and acquisition keys; keep it local. | Original and verified rebuild: SHA-256 `24bdf5b28e7e253e601ea0795ae805add0b10002d286da4fd482c3a719f3c1df`, 15,734,713 bytes. |
 | `feat258_labels.npz` | Derived from the same JPEG tree with `scripts/build_feat258_labels.py`, after the feature build. Validates all row keys against the compact NPZ. Keep it local. | Verified rebuild: SHA-256 `f0edd3412418952a56287fef40ee342a257f9a594198c0ef04d25ecc7787e249`, 12,450 bytes. The retained original has identical arrays but a different container digest; see below. |
-| `oasis_release/oasis_cross-sectional.csv` | Public [clinical CSV mirror](https://raw.githubusercontent.com/jddunn/dementia-progression-analysis/master/oasis_cross-sectional.csv), not the release workbook. `make clinical-mirror` downloads and verifies it locally. Do not redistribute individual rows. | SHA-256 `2091ee6b8edc0fe2b6d507794cc0e90f0a0b318da497f58a1d357f54a8a9720d`; MD5 `ecd859abdf68c60cf1ab704966bdda6c` |
+| `oasis_release/oasis_cross-sectional.csv` | Public [clinical CSV mirror](https://raw.githubusercontent.com/jddunn/dementia-progression-analysis/master/oasis_cross-sectional.csv), not the release workbook. `make clinical-mirror` downloads and verifies it locally. | SHA-256 `2091ee6b8edc0fe2b6d507794cc0e90f0a0b318da497f58a1d357f54a8a9720d`; MD5 `ecd859abdf68c60cf1ab704966bdda6c` |
 | `kaggle/Data/` | Four class folders from the verified `imagesoasis.zip`, or the same Kaggle dataset mounted in a notebook. Set `OASIS_AUDIT_IMAGES` to the directory containing those folders (step 12). | Verify the ZIP hash above. The directory has no separate recorded content hash. |
 
 For the Kaggle archive:
