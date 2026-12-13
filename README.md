@@ -97,10 +97,15 @@ How it was measured: [stored index, and what it is not](docs/pages/task2-slice-p
 Trace the result: [claim rows P01-P17 and M04-M06](claims/claim_table.csv)
 
 **Task 3 · which part of the input carries the shortcut.** One of the three interventions was
-run: the intensity control, Gaussian blur, which moves wrong-label transfer from 0.950 to
-0.495 on the brain interior while unseen-person AUROC falls only 0.011. Heavy smoothing
-removes most of the transfer and costs almost nothing, which is the tradeoff the page is
-about. The border edit and the mask were declared and never run, and the page draws both as
+run: the intensity control, Gaussian blur. On the brain interior it takes wrong-label transfer
+from 0.950 to 0.495; unseen-person AUROC moves 0.011, which is the observed change and not a
+preservation result, because the paired interval admits a loss of up to 0.055 and no tolerance in
+the tree is that wide. Heavy smoothing removes most of the transfer, and what it costs in
+unseen-person performance stays open. The interior number is provisional for a second reason: the
+brain mask that defines the interior is an average of repeat acquisitions from one session, so
+the held-out scan may have entered it, and that mask input is being traced. That is a different
+object from the sheet's mask row, which is masking the input as an intervention. The border edit
+and the mask intervention were both declared and never run, and the page draws them as
 declared-not-run, in the dashed mark the other figures use for an absence, rather than
 borrowing a result. Head geometry, which the write-up quotes at 0.35 to 0.42
 balanced accuracy against 0.25 chance, comes from the research map (M07) and is quoted here

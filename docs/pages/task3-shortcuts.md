@@ -23,9 +23,25 @@ The intensity row, from `claim_table.csv` V05 and V06 at sigma 6:
 | brain interior (primary) | 0.950 to 0.495 | 0.758 to 0.747, minus 0.0111 |
 | full frame | 0.957 to 0.423 | 0.759 to 0.749, minus 0.0095 |
 
-The tradeoff is the whole point of the row: heavy smoothing removes most of the transfer
-and costs almost nothing in unseen-person performance. The three panels beside those
-numbers are schematics, drawn to no subject's anatomy, and the canvas says so.
+The transfer fall is the measured part: heavy smoothing removes most of it, and both paired
+intervals clear zero. The AUROC cost is the part that has to be read carefully. The change is
+minus 0.0111 on the interior with a paired interval of minus 0.0550 to plus 0.0315, and minus
+0.0095 on the full frame with an interval of minus 0.0636 to plus 0.0420, so the data are
+compatible with a loss of up to 0.055 and 0.064. Preservation needs a tolerance at least that
+wide, and the two in the tree are narrower: plus or minus 0.02 AUROC in the pre-registration
+(V09), on another panel, and the 0.045 the widened-panel note refers to (V05), which is still
+inside the interior interval. So the page reports the change and the interval, and whether the
+AUROC is preserved stays open.
+
+A second limit sits under the interior number. The OASIS-1 brain mask is an average of repeat
+acquisitions from a single session, so the held-out repeat may have contributed to the mask
+that defines the interior. The exact mask input is being traced; until that comes back the
+interior effect size is provisional, and if the held-out scan is in the average the number is
+rerun or withdrawn. This is a different mask from the sheet's mask row, which is masking the
+input as an intervention and was never run.
+
+The three panels beside those numbers are schematics, drawn to no subject's anatomy, and the
+canvas says so.
 
 ## The baselines
 
@@ -55,10 +71,13 @@ reader would fill with an assumption.
 
 ## What this page does and does not claim
 
-It claims that the intensity control is measured and that its tradeoff is favourable on
-the pre-registered bars. It does not claim that border edits or masks were tested, and it
-does not present a covariate baseline as evidence of anything, because the two covariate
-numbers have no script behind them.
+It claims that the intensity control was run, that heavy smoothing removes most of the
+wrong-label transfer, and that the AUROC cost is small as a point estimate and unresolved as a
+question: the interval admits a loss several times the observed change, and no tolerance in the
+tree is wide enough to call it preserved. It does not claim that border edits or masks were
+tested, it does not treat the interior result as free of the mask's own provenance until the
+mask input is traced, and it does not present a covariate baseline as evidence of anything,
+because the two covariate numbers have no script behind them.
 
 ## Evidence
 
