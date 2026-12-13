@@ -36,7 +36,7 @@ the release and `regenerate.sh` rebuilds everything downstream.
 
 **Kept out of the repository, and why:** the run's four prediction files. They pair a subject
 identifier with the CDR label and with the model's prediction, which is what the release's data
-use agreement forbids redistributing, and it is the same rule that keeps the volumes out. They
+use agreement permits redistribution only under the same terms, which a per-subject prediction file does not satisfy, and it is the same rule that keeps the volumes out. They
 stay in the run tree. Their hashes are recorded here so a rebuild can be compared with this run
 without the rows changing hands: predictions_subjects_patient_grouped.csv sha256
 25ce7ea9d9bb189a6d7747678e35b57f21334341d8ec1513f170b8242d6ff056,

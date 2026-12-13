@@ -77,7 +77,7 @@ the run log, the run's checksums, and the aggregate redaction of the run's JSON.
 
 **One file ships redacted and four are withheld**, on the same rule as everywhere else in
 this tree: per-person score tables, per-person label tables and data the OASIS agreement
-forbids redistributing.
+permits redistribution of only under the same terms, which none of these satisfy.
 
 `out/smoothing_aggregate.json` is the delivered `out/smoothing.json` with the per-person
 arrays removed and nothing else touched. Three keys were dropped, each of them 36 times,
