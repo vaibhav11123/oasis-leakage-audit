@@ -54,8 +54,8 @@ position, band shares 0.119 to 0.128, while occlusion peaks in the middle of the
 0.030 to 0.204, and the two methods correlate at -0.390. Taking every fourth slice reduced the CNN
 workload while preserving a regular grid across the stored range: 16 positions per series and
 22,672 slices in total. The disagreement is reported rather
-than resolved, and the model is our reconstruction, not the published one: its four cells are
-0.8588 and 0.4892, so it is labelled as ours everywhere it appears. The occlusion peak also
+than resolved. I ran attribution on my reconstructed CNN because the original model weights were
+unavailable. The occlusion peak also
 moves between splits, 132 to 136 against 140 to 144, so a single position claim is not
 supported.
 
@@ -85,7 +85,8 @@ ships no data of any kind, and no per-subject predictions.
   20 of 20.
 - Anatomy: AFIDs raters agreed within 0.32 mm at the commissures and 0.72–0.76 mm at the
   frontal horns (P23). These are rater-agreement measurements. Mapping the landmarks to exported
-  slices still requires access to the native volumes and a validated registration.
+  slices still requires access to the native volumes and a validated registration. Whether the
+  model uses anatomical cues remains open.
 - Smoothing, V01: control-subtracted transfer falls from 0.946 to 0.411 by sigma 8, so the cue
   can be weakened but not removed for free.
 - Split-half movement, N55: a person's movement toward a wrong label under one fit correlates
