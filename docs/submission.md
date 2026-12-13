@@ -39,8 +39,13 @@ documented recipe on this machine does not reproduce it: the rebuild gives 0.858
 where the paper's rows say 0.772 and 0.567, and its own accuracy inflation is +22.8 points
 against a published -0.3. Nothing here shows the original run is wrong; what is shown is that
 the recipe as documented does not regenerate it, so the cancellation stands as an unverified
-claim rather than a refuted one. A comparability run of the starter notebook's own
-configuration is in progress for exactly this reason.
+claim rather than a refuted one. The comparability run that would settle it has since finished. Three readings of the starter
+notebook's own configuration, two of them committed runs of the same kernel with the same code,
+settings, inputs and accelerator, put the inflation between 13.21 and 16.98 accuracy points, and the
+two committed runs differ from each other by 1.89 points, so the grouped arm is not reproducible run
+to run while the inflation stays positive in every reading and never approaches the published minus
+0.3. Nothing in this document depends on it: the leakage claim rests on the linear arm and on the
+nearest-neighbour count, not on any CNN run.
 
 **Where in the volume the model looks.** The leakage question has a second half: if the model
 is reading the person, it should also read a part of the volume that carries person identity
@@ -53,7 +58,7 @@ moves between splits, 132 to 136 against 140 to 144, so a single position claim 
 supported.
 
 **What is reproducible.** Every number in this document resolves to a row of
-`claims/claim_table.csv`, and each row names the file behind it. Thirteen probes in `research/`
+`claims/claim_table.csv`, and each row names the file behind it. Twenty-one probes in `research/`
 carry a written spec, a declared value per figure and a verifier that fails on drift;
 `make check` runs them all, and `make test` runs the pipeline's own assertions. The repository
 ships no data of any kind, and no per-subject predictions.

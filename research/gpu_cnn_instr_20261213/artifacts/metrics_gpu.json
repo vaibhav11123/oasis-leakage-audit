@@ -1,0 +1,35 @@
+{
+ "run_id": "gpu_cnn_instr_20261213",
+ "device": "cuda",
+ "cells": {
+  "grouped": {
+   "accuracy": 0.7002881844380403,
+   "balanced_accuracy": 0.3152061187451387,
+   "recall": {
+    "non_demented": 0.8421,
+    "very_mild": 0.2759,
+    "mild": 0.1429,
+    "moderate": 0.0
+   },
+   "n_subjects": 347,
+   "slice_accuracy": 0.7002470007057163
+  },
+  "random": {
+   "accuracy": 0.7694524495677233,
+   "balanced_accuracy": 0.2543103448275862,
+   "recall": {
+    "non_demented": 1.0,
+    "very_mild": 0.0172,
+    "mild": 0.0,
+    "moderate": 0.0
+   },
+   "n_subjects": 347,
+   "slice_accuracy": 0.8015172900494001
+  }
+ },
+ "inflation": {
+  "accuracy_points": 6.92,
+  "balanced_points": -6.09
+ },
+ "note": "McNemar computed in score_run.py on the pulled-back arrays."
+}

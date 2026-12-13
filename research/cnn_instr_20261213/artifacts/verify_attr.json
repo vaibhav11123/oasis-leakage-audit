@@ -1,0 +1,21 @@
+{
+ "arm": "grouped",
+ "fold": 0,
+ "slice_index_in_eval": 137,
+ "dataset_row": 681,
+ "path": "Data/Non Demented/OAS1_0013_MR1_mpr-1_136.jpg",
+ "subject": "OAS1_0013",
+ "predicted_class": 1,
+ "max_abs_diff_hirescam_native": 0.0,
+ "max_abs_diff_gradcam_native": 0.0,
+ "max_abs_diff_hirescam_up64_uint8": 0,
+ "native_grid": [
+  16,
+  16
+ ],
+ "up64_grid": [
+  64,
+  64
+ ],
+ "alignment": "each native cell is 4x4 pixels of the 64x64 input; the upsampled map is bilinear to 64x64 and is displayed at the input's own scale"
+}

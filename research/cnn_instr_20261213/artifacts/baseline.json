@@ -1,0 +1,44 @@
+{
+ "run_id": "cnn_instr_20261213",
+ "subject_counts": {
+  "non_demented": 266,
+  "very_mild": 58,
+  "mild": 21,
+  "moderate": 2
+ },
+ "n_subjects": 347,
+ "do_nothing": {
+  "rule": "answer non_demented for every subject",
+  "correct": 266,
+  "accuracy": 0.7665706051873199,
+  "balanced_accuracy": 0.25
+ },
+ "arms": {
+  "random": {
+   "correct": 267,
+   "accuracy": 0.7694524495677233,
+   "balanced_accuracy": 0.2543103448275862,
+   "per_class_correct": {
+    "non_demented": 266,
+    "very_mild": 1,
+    "mild": 0,
+    "moderate": 0
+   },
+   "correct_minus_do_nothing": 1,
+   "balanced_minus_do_nothing": 0.004310344827586188
+  },
+  "grouped": {
+   "correct": 251,
+   "accuracy": 0.723342939481268,
+   "balanced_accuracy": 0.3454649554921787,
+   "per_class_correct": {
+    "non_demented": 223,
+    "very_mild": 26,
+    "mild": 2,
+    "moderate": 0
+   },
+   "correct_minus_do_nothing": -15,
+   "balanced_minus_do_nothing": 0.0954649554921787
+  }
+ }
+}
