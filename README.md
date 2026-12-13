@@ -252,8 +252,9 @@ The layout under it, one directory per experiment that needs working files:
                                  claim-table.md, withheld.md, claim-check.md, input-schema.md,
                                  evaluation.md, pipeline.md, data-availability.md,
                                  spec-provenance.md, check-split.md, RUNS.md, the register
-                                 of every run and where its numbers went, pages/, figures/,
-                                 interactive/, pre-registration/
+                                 of every run and where its numbers went, WORK.md, the brief
+                                 that tells a cold reader what was done and where to look,
+                                 pages/, figures/, interactive/, pre-registration/
     src/oasis_audit/             paths.py: the one place the data root is set
     experiments/                 01 to 21, one directory per experiment, each with its README
     runs/                        provenance records, the path-normalisation log, seeds, checksums
