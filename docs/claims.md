@@ -1,6 +1,6 @@
 # Claim table, one row per anchor
 
-Generated from `claims/claim_table.csv` by `scripts/render_claims.py`; 250 rows.
+Generated from `claims/claim_table.csv` by `scripts/render_claims.py`; 253 rows.
 Every row is a heading, so `#l01` and `#v05` are stable links to that row. Do not edit
 this page: edit the CSV and run `make claims`.
 
@@ -1568,9 +1568,9 @@ this page: edit the CSV and run `make claims`.
 
 - **outcome**: provenance split of the table's rows
 - **cohort**: the claim table itself, all of it
-- **denominator**: 250 rows
-- **estimate**: 138 path, 72 archive, 5 quoted, 34 no artefact in repo, 1 unsupported
-- **note**: The census the paper's production note quotes, counted with this row included, so a reader who counts the table finds these numbers and not one fewer. The field is machine-checked by scripts/check_provenance.py, and the counts by scripts/check_census.py, so a row that points nowhere stops the build and a census that drifts from its own table stops it too. History, each move dated: 183 rows on 2026-12-13 when N19 was re-provenanced to the delivered archive and N43 and N44 were added from it; 193 rows when the border and shell rows N45 to N54 were added from a reported run with no folder in the tree; 212 rows when the task 2 anatomy rows were merged in. The closure of 2026-12-13 then moved 27 rows off unverified and left every number in the table untouched. The AFIDs anatomy delivery was migrated into research/anatomy_afids_20261213 and seven of its eighteen rows now name the file that carries each number. The border, mask and widened-panel delivery was migrated into research/border_auroc_20261213 and nine more rows name it, six border readouts, the ring composition, and V05 and V06, which reproduce to every digit. N16, N17 and N18 now name the gate sweep's results, which carry their adoption and pull values exactly. Five rows that quote a publication are counted as quoted, each with its citation and locator. N51 and N52 were reconciled from the run's own arm means, which give the rows' numbers and show the delivery's summary d-values to be the transcription, and P37's sentence was corrected against the placement file that contradicted it. The 55 rows still unverified each carry a sentence saying what is missing and whether an artefact could exist at all. P27 then closed from the public AFIDs-OASIS release, committed with a sha256 manifest, which reproduces its 26.4 and 1.4 exactly over all 30 subjects and shows its old denominator of 27 to have been the export subset. N01 then closed from the starter notebook itself, pulled from the email that delivered it and quoted at its one split function, which returns 70.00 / 15.00 / 15.00 at its own seed. So of the 212 rows at that point, 81 named a path in the repository, 72 a run package listed in provenance/archives.txt, 5 a published source, 53 a run no one has re-run here and 1 nothing at all; that last one is N24. Later closures moved rows onto files in the tree and left every number untouched. 243 rows on 2026-12-13 when three were added for numbers a committed canvas printed with no row behind them: N84, the 140-swap vote fraction, N85, the k = 4 adoption share, and P39, the mean position difference, all three path-provenanced. 244 rows on 2026-12-13 when N86 was added for the second committed Kaggle run, path-provenanced like the three before it; 246 rows when N87 and N88 were added for the two cohorts that would settle what section 5 leaves open, one quoted from a public release and one path-provenanced to the pre-registration that cites it. 249 rows when C14, C15 and C16 were added for the pinned CNN's device comparison, its do-nothing line and its collapsed random arm, all three path-provenanced. 250 rows when N89 was added for the realised split overlap, path-provenanced to the replay that prints it. Of the 250 rows, 138 name a path in the repository, 72 a run package listed in provenance/archives.txt, 5 a published source, 34 a number that exists and was run where this repository does not hold what a reviewer would need to regenerate it, and 1 nothing at all, N24.
+- **denominator**: 253 rows
+- **estimate**: 139 path, 72 archive, 5 quoted, 36 no artefact in repo, 1 unsupported
+- **note**: The census the paper's production note quotes, counted with this row included, so a reader who counts the table finds these numbers and not one fewer. The field is machine-checked by scripts/check_provenance.py, and the counts by scripts/check_census.py, so a row that points nowhere stops the build and a census that drifts from its own table stops it too. History, each move dated: 183 rows on 2026-12-13 when N19 was re-provenanced to the delivered archive and N43 and N44 were added from it; 193 rows when the border and shell rows N45 to N54 were added from a reported run with no folder in the tree; 212 rows when the task 2 anatomy rows were merged in. The closure of 2026-12-13 then moved 27 rows off unverified and left every number in the table untouched. The AFIDs anatomy delivery was migrated into research/anatomy_afids_20261213 and seven of its eighteen rows now name the file that carries each number. The border, mask and widened-panel delivery was migrated into research/border_auroc_20261213 and nine more rows name it, six border readouts, the ring composition, and V05 and V06, which reproduce to every digit. N16, N17 and N18 now name the gate sweep's results, which carry their adoption and pull values exactly. Five rows that quote a publication are counted as quoted, each with its citation and locator. N51 and N52 were reconciled from the run's own arm means, which give the rows' numbers and show the delivery's summary d-values to be the transcription, and P37's sentence was corrected against the placement file that contradicted it. The 55 rows still unverified each carry a sentence saying what is missing and whether an artefact could exist at all. P27 then closed from the public AFIDs-OASIS release, committed with a sha256 manifest, which reproduces its 26.4 and 1.4 exactly over all 30 subjects and shows its old denominator of 27 to have been the export subset. N01 then closed from the starter notebook itself, pulled from the email that delivered it and quoted at its one split function, which returns 70.00 / 15.00 / 15.00 at its own seed. So of the 212 rows at that point, 81 named a path in the repository, 72 a run package listed in provenance/archives.txt, 5 a published source, 53 a run no one has re-run here and 1 nothing at all; that last one is N24. Later closures moved rows onto files in the tree and left every number untouched. 243 rows on 2026-12-13 when three were added for numbers a committed canvas printed with no row behind them: N84, the 140-swap vote fraction, N85, the k = 4 adoption share, and P39, the mean position difference, all three path-provenanced. 244 rows on 2026-12-13 when N86 was added for the second committed Kaggle run, path-provenanced like the three before it; 246 rows when N87 and N88 were added for the two cohorts that would settle what section 5 leaves open, one quoted from a public release and one path-provenanced to the pre-registration that cites it. 249 rows when C14, C15 and C16 were added for the pinned CNN's device comparison, its do-nothing line and its collapsed random arm, all three path-provenanced. 250 rows when N89 was added for the realised split overlap, path-provenanced to the replay that prints it. 253 rows when N90, N91 and N92 were added after a survey of prose-only numbers: N90 is the CNN rerun's grouped cells and its McNemar pair, path-provenanced like the rows around it, and N91 and N92 are two sets of numbers that stood in prose with nothing behind them, the gradient-attribution readouts in README.md and the worked example in docs/evaluation.md, both of which now say so in the sentence that carries the numbers. Of the 253 rows, 139 name a path in the repository, 72 a run package listed in provenance/archives.txt, 5 a published source, 36 a number that exists and was run where this repository does not hold what a reviewer would need to regenerate it, and 1 nothing at all, N24.
 - **source**: count over this table, summary
 - **checkable here**: no
 - **provenance**: path:claims/claim_table.csv
@@ -2143,6 +2143,43 @@ this page: edit the CSV and run `make claims`.
 - **source**: split_replay_20261213, regenerated
 - **checkable here**: yes
 - **provenance**: path:research/split_replay_20261213/outputs/split_replay.json
+- **paper**: section 1
+
+### N90
+
+- **outcome**: accuracy and balanced accuracy, patient-grouped split, and the McNemar pair between the two splits, from-scratch CNN rerun
+- **cohort**: Kaggle 2D slice export: 86,437 slices, 347 subjects, four CDR classes
+- **denominator**: 347 subjects
+- **estimate**: 0.6311 accuracy and 0.3272 balanced accuracy under patient grouping; 105 subjects right under slice-random alone against 26 under patient-grouped alone, exact McNemar p 1.9e-12
+- **interval**: 0.5793-0.6830 accuracy, 0.2944-0.4584 balanced accuracy
+- **note**: The grouped side of the rerun that C01 and C02 record, and the pair docs/WORK.md quotes when it says the CNN arm does not reproduce. Ten fits, 2 arms x 5 folds, 3 epochs, torch seed 1234, the documented recipe. The paired comparison is over the same 347 subjects scored two ways: 105 right under the slice-random split alone, 26 right under patient grouping alone. The tree's own rebuild gives a different pair on the same recipe (0.6744 / 0.3312, McNemar 84 vs 16), which is recorded in C01 and C02 and is a separate row's business, not this one's.
+- **source**: cnn_rerun_20261213, regenerated
+- **checkable here**: yes
+- **provenance**: path:research/cnn_rerun_20261213/results/rerun_cells.json
+- **paper**: section 1
+
+### N91
+
+- **outcome**: share of held-out cases where a gradient-based attribution readout recovered the training scan that drives the prediction
+- **cohort**: the attribution panels the AI-use section names: a near-duplicate panel and a distinct-donor panel
+- **denominator**: not recorded anywhere in the repository
+- **estimate**: TracIn 0.474 and linear influence 0.517 on the near-duplicate panel, 0.500 and 0.440 on the distinct-donor panel; the representer 0.931 on the distinct-donor panel
+- **note**: The AI-use section's third case, and the reason this row exists: the numbers stood in README prose with nothing behind them. No script, output file, run record or probe in the repository produces any of the five, and docs/ai-use.md does not carry them, so README.md is their only statement in the tree. They are readouts an assistant reported during the project, which is what the section is about, but a reader cannot check them and the row says so rather than letting them pass as results. If the run is ever found, this row takes its path and the checkable flag flips.
+- **source**: quoted
+- **checkable here**: no
+- **provenance**: no artefact in repo:the attribution readouts were reported during the project and never delivered; no script, output file or run record in the repository produces any of the five numbers [no artefact can exist: nothing of the run was kept]
+- **paper**: section 1
+
+### N92
+
+- **outcome**: how the same predictions score differently per slice and per person
+- **cohort**: a worked example with invented probabilities, not a subject from the cohort
+- **denominator**: one invented subject, three invented slices
+- **estimate**: slice probabilities 0.70 / 0.20 / 0.09 / 0.01 for the first slice and a mean of 0.4833 / 0.3500 / 0.1567 / 0.0100, giving 0.333 slice-scored and 1.0 person-scored
+- **note**: The worked example in docs/evaluation.md, which shows why the person metric is not the slice metric with a coarser denominator. The probabilities are invented for the arithmetic; they are not a subject's scores, and no per-subject scores ship. The section says so in the same sentence as the numbers. The row is here so the numbers sit in the table as illustrative rather than in prose as if measured.
+- **source**: derived
+- **checkable here**: no
+- **provenance**: no artefact in repo:the probabilities are illustrative by construction, invented to show the arithmetic of the two denominators; no per-subject scores ship [no artefact can exist: the numbers are invented for the example]
 - **paper**: section 1
 
 ### I01

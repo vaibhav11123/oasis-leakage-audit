@@ -242,7 +242,7 @@ The layout under it, one directory per experiment that needs working files:
 ## The tree
 
     README.md  LICENSE  CITATION.cff  CREDITS.md  requirements.txt  Makefile  CHANGES.md
-    claims/claim_table.csv       237 rows: every number, its cohort, denominator, interval, source
+    claims/claim_table.csv       253 rows: every number, its cohort, denominator, interval, source
     docs/                        writeup.md, the long document's markdown, the source of truth
                                  writeup.pdf, the built long document, 14 pages of text and a
                                  7-page evidence appendix
@@ -375,7 +375,9 @@ cannot be tested at all. The section now says both.
 Third, it predicted that gradient-based attribution would recover which training scan drives a
 prediction. It did not: TracIn 0.474 and linear influence 0.517 on the near-duplicate panel, 0.500
 and 0.440 on the distinct-donor panel. Only the representer recovered it, at 0.931, and only on
-the distinct-donor panel.
+the distinct-donor panel. No artefact in this repository holds any of those five numbers (claim row
+N91): they were reported during the project and never delivered, and the row records that rather than
+letting them pass as results.
 
 In each case the correction came from a check specified before the result was seen. Which of those
 checks have code in this repository, and which do not, is stated row by row in

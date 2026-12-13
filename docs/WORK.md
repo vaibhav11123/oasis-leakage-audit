@@ -30,10 +30,10 @@ Five things, and they answer different questions.
 
 | path | what it is |
 | --- | --- |
-| `claims/claim_table.csv` | 250 rows, one per number the documents assert: cohort, denominator, estimate, interval, the run behind it, and where its artefact lives. 138 name a path in this tree, 72 an archive that ships with it, 5 a published source, 34 no artefact, 1 nothing at all (N42) |
+| `claims/claim_table.csv` | 253 rows, one per number the documents assert: cohort, denominator, estimate, interval, the run behind it, and where its artefact lives. 138 name a path in this tree, 72 an archive that ships with it, 5 a published source, 34 no artefact, 1 nothing at all (N42) |
 | `claims/declared_limits.csv` | the 22 rows that name a file which does not carry their headline number, each with the reason it cannot; the build fails on any other such row |
 | `docs/` | the three documents, their markdown, the build script, and the note on AI use; `docs/RUNS.md` is the register of runs, `docs/HANDOVER.md` is the state of the tree |
-| `research/` | 19 probes. Each has a spec written before its run, a config with the pinned hashes, a `run.py` that regenerates the output, a `verify.py` that `make check` runs, and a README. `research/REGISTRY.md` is the one-row-per-probe table |
+| `research/` | 21 probes. Each has a spec written before its run, a config with the pinned hashes, a `run.py` that regenerates the output, a `verify.py` that `make check` runs, and a README. `research/REGISTRY.md` is the one-row-per-probe table |
 | `experiments/` | 22 directories of the delivered code, one per experiment, each with a `run_spec.json` carrying its construction record: input, split rule, seed, model, training budget, artefact |
 | `runs/` | the provenance records, the path-normalisation log, the seeds, the delivered Table 1 aggregate, and the repository's own checksums |
 | `scripts/` | the checks the build runs and the small tools that regenerate tables; `scripts/check_*.py` is the enforcement |
@@ -83,7 +83,7 @@ Each of these replaced something the documents already said.
 
 **The CNN arm does not reproduce.** The six rows that quote it (C01, C02, C05, C06, C07, N10) give
 slice-random 0.772 accuracy and 0.567 balanced; ten fresh fits on the documented recipe give
-0.8588 and 0.4892, patient-grouped 0.6311 and 0.3272, McNemar 105 against 26 where the rows say
+0.8588 and 0.4892, patient-grouped 0.6311 and 0.3272 (N90), McNemar 105 against 26 where the rows say
 49 against 50. The box was measured deterministic first, so this is a difference between machines
 rather than noise. `research/cnn_rerun_20261213`.
 
