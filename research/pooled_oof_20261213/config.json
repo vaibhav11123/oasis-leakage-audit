@@ -1,21 +1,35 @@
 {
-  "probe": "pooled_oof_20261213",
-  "spec_status": "reconstructed-after-run",
-  "spec_written": "2026-12-13",
-  "run_date": "2026-12-13",
-  "spec_note": "Regenerated on the hash-verified export with the documented recipe; the fold construction is this probe's own, built so that every class's recall is computable.",
-  "inputs": {
-    "export_sha256": "441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1c3ecec5c9b3d0",
-    "sample": "every fourth slice, 22672 of 86437",
-    "recipe": "experiments/16_cnn_reconstruction_sweep (documented CNN arm)"
-  },
-  "params": {
-    "folds": 5,
-    "fold_seed": 20261213,
-    "moderate_placement": "the two moderate subjects are placed in outer folds 0 and 2",
-    "validation": "the next fold, carved from the training portion",
-    "epochs": 3, "lr": 0.001, "batch": 64, "torch_seed": 1234, "batch_order_seed": "1000 + fold"
-  },
-  "outputs": ["outputs/pooled.json", "outputs/fold0.npz", "outputs/fold1.npz", "outputs/fold2.npz", "outputs/fold3.npz", "outputs/fold4.npz", "outputs/historical_results_archive.json"],
-  "delivered_sha256": {}
+ "probe": "pooled_oof_20261213",
+ "spec_status": "reconstructed-after-run",
+ "spec_written": "2026-12-13",
+ "run_date": "2026-12-13",
+ "spec_note": "Regenerated on the hash-verified export with the documented recipe; the fold construction is this probe's own, built so that every class's recall is computable.",
+ "inputs": {
+  "export_sha256": "441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1c3ecec5c9b3d0",
+  "sample": "every fourth slice, 22672 of 86437",
+  "recipe": "experiments/16_cnn_reconstruction_sweep (documented CNN arm)"
+ },
+ "params": {
+  "folds": 5,
+  "fold_seed": 20261213,
+  "moderate_placement": "the two moderate subjects are placed in outer folds 0 and 2",
+  "validation": "the next fold, carved from the training portion",
+  "epochs": 3,
+  "lr": 0.001,
+  "batch": 64,
+  "torch_seed": 1234,
+  "batch_order_seed": "1000 + fold"
+ },
+ "outputs": [
+  "outputs/pooled.json",
+  "outputs/historical_results_archive.json"
+ ],
+ "delivered_sha256": {},
+ "derived_outputs": [
+  "outputs/fold0.npz",
+  "outputs/fold1.npz",
+  "outputs/fold2.npz",
+  "outputs/fold3.npz",
+  "outputs/fold4.npz"
+ ]
 }
