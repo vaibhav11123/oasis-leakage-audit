@@ -16,6 +16,8 @@ import json
 import os
 import sys
 
+from decimal import Decimal, ROUND_HALF_EVEN
+
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 
@@ -42,6 +44,11 @@ def num(text):
     return float(text.split("/")[0].strip())
 
 
+def q3(x):
+    """Three decimals by half-even, the rule the claim table quotes 0.7385 as 0.738 by."""
+    return str(Decimal(str(x)).quantize(Decimal("0.001"), rounding=ROUND_HALF_EVEN))
+
+
 def readout(root, out):
     C, trace = load(root)
     targeted = [num(C[cid]["estimate"]) for _, cid in READOUTS]
@@ -55,27 +62,45 @@ def readout(root, out):
     fig.text(0.012, 0.945, "Mechanism: which readout adopts, and where the vote dilutes",
              fontsize=13, fontweight="bold", color=S.INK)
     fig.text(0.012, 0.888,
-             "65 targeted subjects, 75 untouched · wrong-label adoption on the targeted arm, "
-             "with the difference in differences beside it",
+             "65 targeted subjects, 75 untouched · three panels, one quantity each: adoption on "
+             "the targeted arm, the difference in differences, and the vote trace",
              fontsize=7.4, color=S.MUTED)
 
-    ax = fig.add_axes([0.09, 0.30, 0.40, 0.48])
+    ax = fig.add_axes([0.055, 0.30, 0.26, 0.48])
     xs = range(len(READOUTS))
     bars = ax.bar(xs, targeted, width=0.6, color=S.TRAIN, edgecolor="none")
-    for b, v, d in zip(bars, targeted, did):
-        ax.text(b.get_x() + b.get_width() / 2, v + 0.02, f"{v:.3f}", fontsize=6.6,
+    for b, v in zip(bars, targeted):
+        # q3, not an f-string: the table quotes 0.7385 as 0.738 by half-even, and the figure
+        # must not print a different third decimal from the row it draws.
+        ax.text(b.get_x() + b.get_width() / 2, v + 0.02, q3(v), fontsize=6.6,
                 ha="center", color=S.INK)
-        ax.text(b.get_x() + b.get_width() / 2, 0.05, f"DiD {d:.3f}", fontsize=6.0,
-                ha="center", color="white")
     ax.set_xticks(list(xs))
     ax.set_xticklabels([n.replace("nearest centroid", "nearest\ncentroid")
                         for n, _ in READOUTS], fontsize=6.2)
     ax.set_ylim(0, 1.16)
     ax.set_ylabel("adoption rate, targeted", fontsize=7)
+    ax.set_title("adoption, targeted arm", fontsize=7.4, color=S.INK, pad=4)
     ax.tick_params(axis="y", labelsize=6.6)
     S.clean(ax, grid_axis="y")
 
-    ax2 = fig.add_axes([0.60, 0.30, 0.36, 0.48])
+    # The difference in differences is a different quantity on a different scale, so it gets
+    # its own panel rather than a number printed inside the adoption bars.
+    axd = fig.add_axes([0.395, 0.30, 0.235, 0.48])
+    axd.barh(list(xs), did, height=0.6, color=S.ACC, edgecolor="none")
+    for i, d in enumerate(did):
+        axd.text(d + (0.02 if d >= 0 else -0.02), i, f"{d:.3f}", fontsize=6.4,
+                 va="center", ha="left" if d >= 0 else "right", color=S.INK)
+    axd.axvline(0, color=S.GRID, lw=0.8)
+    axd.set_yticks(list(xs))
+    axd.set_yticklabels([n.replace("nearest centroid", "nearest\ncentroid")
+                         for n, _ in READOUTS], fontsize=6.2)
+    axd.set_xlim(min(-0.05, min(did) - 0.15), max(1.0, max(did) + 0.15))
+    axd.set_xlabel("difference in differences on movement", fontsize=6.6)
+    axd.set_title("difference in differences", fontsize=7.4, color=S.INK, pad=4)
+    axd.tick_params(axis="x", labelsize=6.4)
+    S.clean(axd, grid_axis="x")
+
+    ax2 = fig.add_axes([0.72, 0.30, 0.26, 0.48])
     ax2.plot([int(k) for k in ks], adopt, "-o", color=S.BAL, ms=3.6, lw=1.4)
     for i, k in enumerate(ks):
         if tied[i]:
@@ -90,10 +115,11 @@ def readout(root, out):
     ax2.tick_params(labelsize=6.6)
     S.clean(ax2, grid_axis="y")
 
-    fig.text(0.09, 0.175,
-             "the targeted arm adopts under every readout, from 0.738 at nearest centroid to "
-             "1.000 at 1-NN,\nand the untouched arm stays near zero (0.040 at the MLP), which "
-             "is what the difference in differences prices",
+    fig.text(0.055, 0.175,
+             "left: the targeted arm adopts under every readout, from 0.738 at nearest centroid to "
+             "1.000 at 1-NN. middle: the difference in differences prices that against the "
+             "untouched arm,\nwhich stays near zero, 0.040 at the MLP. right: the vote trace, "
+             "which is a different quantity again and is why it has its own axis.",
              fontsize=6.7, color=S.INK, linespacing=1.5)
     fig.text(0.09, 0.085,
              f"the vote trace: k=1 and k=2 are unanimous, k=3 splits 33 / 32, k=4 leaves "
