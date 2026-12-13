@@ -1,0 +1,63 @@
+{
+  "destination": "repo",
+  "destinations": {
+    "repo": {
+      "claims": "docs/claims.md#{anchor}",
+      "page": "{page}#{anchor}"
+    },
+    "snapshot": {
+      "claims": "snapshot/docs/claims.md#{anchor}",
+      "page": "snapshot/{page}#{anchor}"
+    },
+    "github": {
+      "claims": "https://github.com/OWNER/REPO/blob/SHA/docs/claims.md#{anchor}",
+      "page": "https://github.com/OWNER/REPO/blob/SHA/{page}#{anchor}"
+    }
+  },
+  "anchors": {
+    "split": {
+      "anchor": "l01",
+      "label": "claim rows L01-L11"
+    },
+    "cnn-cells": {
+      "anchor": "c01",
+      "label": "claim rows C01-C07"
+    },
+    "adoption": {
+      "anchor": "t01",
+      "label": "claim rows T01-T04"
+    },
+    "crossover": {
+      "anchor": "n14",
+      "label": "claim row N14"
+    },
+    "neighbours": {
+      "anchor": "n15",
+      "label": "claim rows N15-N19"
+    },
+    "position": {
+      "anchor": "p01",
+      "label": "claim rows P01-P17"
+    },
+    "intensity": {
+      "anchor": "v05",
+      "label": "claim row V05"
+    },
+    "sweep": {
+      "anchor": "c08",
+      "label": "claim row C08"
+    },
+    "identity": {
+      "anchor": "i01",
+      "label": "claim rows I01-I05"
+    },
+    "baselines": {
+      "anchor": "n23",
+      "label": "claim row N23"
+    },
+    "census": {
+      "anchor": "n42",
+      "label": "claim row N42"
+    }
+  }
+}

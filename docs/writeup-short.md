@@ -72,7 +72,7 @@ pairs from the 70 CDR 0.5 subjects, 65 targeted by seed, 65 unpaired controls as
 swap pool, training on mpr-1 and mpr-2, evaluation on the last raw repeat, five readouts, a
 2,000-draw subject bootstrap.
 
-Wrong-label adoption on the 65 targeted subjects is 1.000 for 1-NN against 0.000 on the 75
+Wrong-label adoption on the 65 targeted subjects is 1.000 for 1-NN ({{anchor:adoption}}) against 0.000 on the 75
 untouched subjects, and 0.738 to 0.985 against 0.040 to 0.227 across the learned readouts. On
 the targeted subjects the MLP's control-adjusted movement toward the wrong label is +0.935
 [+0.901, +0.963], against a ten-point threshold specified before the run. The untouched group's
@@ -145,7 +145,7 @@ notebook's own configuration, as a comparability arm and never as the original, 
 run that produced the cancellation; if that configuration cancels, the central negative result falls.
 It is the only unknown in this section that can invert a result rather than bound one.
 
-The identity result is an existence proof, not a population estimate: on the 20 reliability
+The identity result is an existence proof, not a population estimate ({{anchor:identity}}): on the 20 reliability
 people, who are young and non-demented because that is what the release provides, 1-NN recovers
 the person at 1.000 against chance 0.500, and every readout falls to chance when those people are
 withheld from training, 0.460 to 0.482, or carry another person's label, 0.494 to 0.512. Two further cohorts put rates on it. The Dallas

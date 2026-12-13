@@ -6,6 +6,28 @@ import html as html_lib
 import re, sys
 src = sys.argv[1] if len(sys.argv) > 1 else 'writeup.md'
 raw=open(src).read()
+# {{anchor:KEY}} tokens become ordinary markdown links at the destination named in
+# docs/evidence-anchors.json, so the printed PDF and the README point at one place.
+try:
+    import importlib.util as _ilu, os as _os
+    _spec = _ilu.spec_from_file_location(
+        "evidence_anchors",
+        _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "scripts", "anchors.py"))
+    _anchors = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_anchors)
+    _spec = _anchors.load()
+    # A path destination cannot travel in a PDF: the renderer bakes an absolute file://
+    # URI pointing at this machine, which resolves for nobody else. So while the
+    # destination is a path, the caption carries the anchor's label as plain text and
+    # prints no link; the moment the destination is a URL, the same tokens become links.
+    _tpl = _spec["destinations"][_spec["destination"]]["claims"]
+    if _tpl.startswith("http"):
+        raw = _anchors.substitute(raw, _spec)
+    else:
+        import re as _re
+        raw = _re.sub(r"\{\{anchor:([A-Za-z0-9_.-]+)\}\}",
+                      lambda m: _spec["anchors"][m.group(1)].get("label", m.group(1)), raw)
+except Exception as _exc:
+    raise SystemExit("anchor substitution failed: %s" % _exc)
 md=raw.split('\n')
 html=['<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css"></head><body>']
 def inline(t):
@@ -14,8 +36,11 @@ def inline(t):
     for i in range(1, len(parts), 2):
         parts[i] = '<code>' + html_lib.escape(parts[i][1:-1]) + '</code>'
     for i in range(0, len(parts), 2):
-        parts[i] = emphasis(parts[i])
+        parts[i] = emphasis(link(parts[i]))
     return ''.join(parts)
+
+def link(t):
+    return re.sub(r'\[([^\]]+)\]\(([^)]+)\)', r'<a href="\2">\1</a>', t)
 
 def emphasis(t):
     t=re.sub(r'\*\*(.+?)\*\*',r'<strong>\1</strong>',t)

@@ -32,7 +32,7 @@ is therefore barely a split at all, and the published accuracies near 0.99 are
 retrieval, not dementia classification.
 
 Table 1 is four cells, two models, one seed set, only the split changing. Subject
-level, 347 subjects, four CDR classes:
+level, 347 subjects, four CDR classes. Trace this result: {{anchor:split}}.
 
 | | Accuracy | Balanced accuracy | McNemar, subject level |
 | --- | --- | --- | --- |
@@ -68,9 +68,9 @@ I expected accuracy to hide a leak and balanced accuracy to show it. The false h
 is the interesting result.
 
 I ran a from-scratch CNN on the same export, the same folds, the same aggregation and
-the same bootstrap. Its accuracy inflation is **minus 0.3 points**: 0.772 slice-random
+the same bootstrap. Its accuracy inflation is **minus 0.3 points** ({{anchor:cnn-cells}}): 0.772 slice-random
 against 0.775 patient-grouped, and its McNemar has no direction at all, 49 against 50
-at p = 1.0. Its balanced-accuracy inflation is **28.2 points**, essentially the linear
+at p = 1.0. Its balanced-accuracy inflation is **28.2 points** ({{anchor:cnn-cells}}), essentially the linear
 model's 32.9. So on that run the leak is undiminished and only the
 accuracy reading has gone blind, and the two models give opposite McNemar directions on the same
 contamination. That reading is exploratory: the 51-construction sweep in section 6 did not reproduce it, and what
@@ -134,7 +134,7 @@ pairs, a donor arm that replaces the person with matched training-only controls,
 an equal-count swap of labels drawn from unrelated people. That last arm is what
 separates a person-specific effect from generic label noise.
 
-Result. Wrong-label adoption on the 65 targeted subjects is 1.000 for 1-NN against
+Result. Wrong-label adoption on the 65 targeted subjects is 1.000 for 1-NN ({{anchor:adoption}}) against
 0.000 on the 75 untouched subjects, and 0.738 to 0.985 against 0.040 to 0.227 across
 the learned readouts. On the targeted subjects the MLP's control-adjusted movement toward the wrong
 label is +0.935 [+0.901, +0.963], against a ten-point threshold specified before the run. The untouched group's control-adjusted
@@ -162,6 +162,8 @@ point estimate moves and the reading does not. The other three movements, +0.417
 +0.391, have no counterpart there at all, because the package reports a single movement row,
 so those three stand on the earlier run alone and a reader who re-runs this will find exactly
 that.
+
+Trace this result: {{anchor:adoption}}.
 
 Table 2. Wrong-label adoption on the held-out acquisition, per readout: the share of
 subjects whose frozen scan is assigned the wrong class, targeted against untouched, then
@@ -199,7 +201,7 @@ sets out. The separation is the contribution. The effect size is not, and neithe
 I specified a rule before computing any per-subject outcome: in the same standardised
 feature space the readouts use, predict a flip toward the wrong label when the
 wrong-labelled acquisition is the more similar of the person's two training scans. It
-predicts 0.725 of the MLP's 280 subject-arm observations, sensitivity 0.729,
+predicts 0.725 of the MLP's 280 subject-arm observations ({{anchor:baselines}}), sensitivity 0.729,
 specificity 0.721, with errors symmetric at 39 and 38 and a permutation p below 0.0005.
 So it predicts *who* flips, and it does not predict *how much*.
 
@@ -318,7 +320,7 @@ are reported as three cohorts, not one number with three estimates.
 **The first identity numbers are measured on the easiest 20 people in the cohort.** All 20
 held-out people are aged 19 to 34 and non-demented, because that is the reliability subset
 the release provides. On masked brain-only features, subject level over 25 seeds,
-1-NN recovers the person at 1.000 and so does the MLP, logistic at 0.758 and nearest
+1-NN recovers the person at 1.000 and so does the MLP ({{anchor:identity}}), logistic at 0.758 and nearest
 centroid at 0.700, against chance 0.500. The controls are what make that credible: with
 those twenty people withheld from training every readout falls to chance, 0.460 to
 0.482, and with them present but each carrying another person's label every readout
