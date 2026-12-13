@@ -51,7 +51,9 @@ nearest-neighbour count, not on any CNN run.
 is reading the person, it should also read a part of the volume that carries person identity
 rather than pathology. Gradient attribution from a CNN we trained ourselves is flat across slice
 position, band shares 0.119 to 0.128, while occlusion peaks in the middle of the sampled range,
-0.030 to 0.204, and the two methods correlate at -0.390. The disagreement is reported rather
+0.030 to 0.204, and the two methods correlate at -0.390. Taking every fourth slice reduced the CNN
+workload while preserving a regular grid across the stored range: 16 positions per series and
+22,672 slices in total. The disagreement is reported rather
 than resolved, and the model is our reconstruction, not the published one: its four cells are
 0.8588 and 0.4892, so it is labelled as ours everywhere it appears. The occlusion peak also
 moves between splits, 132 to 136 against 140 to 144, so a single position claim is not
@@ -67,8 +69,6 @@ ships no data of any kind, and no per-subject predictions.
 
 - Starter notebook, N01: its split is 70/15/15 over images at its own seed, drawn
   before any subject grouping exists. The leak is in the code she was given.
-- CNN rebuild, C01 and C02: the documented recipe reproduces 0.772 and 0.567 only as quoted
-  values; the rebuild itself lands at 0.8588 and 0.4892.
 - Wrong-label adoption, N16: relabelling a person's own training scans moves the MLP's score
   toward the wrong label by +0.935 [0.901, 0.963], so the model is reading the person.
 - Gate sweep, N19: 5-NN adoption is 0.754 and the control-adjusted movement is +0.391, which
@@ -83,10 +83,9 @@ ships no data of any kind, and no per-subject predictions.
   which is a scaling artefact in the export itself.
 - Cross-session identity, I01: 1-NN recovers the person from the other acquisition at 1.000,
   20 of 20.
-- Anatomy, P23: landmark disagreement is 0.32 mm at the commissures and 0.72 to 0.76 mm at the
-  frontal horn, so the anatomy channel is not the leak.
-- Donor arm, N26: replacing a person's scans with a matched stranger's collapses balanced
-  accuracy to 0.500 and 0.507, and movement toward the donor class runs 0.334 to 0.464.
+- Anatomy, P23: AFIDs raters agreed within 0.32 mm at the commissures and 0.72–0.76 mm at the
+  frontal horns (P23). These are rater-agreement measurements. Mapping the landmarks to exported
+  slices still requires access to the native volumes and a validated registration.
 - Smoothing, V01: control-subtracted transfer falls from 0.946 to 0.411 by sigma 8, so the cue
   can be weakened but not removed for free.
 - Split-half movement, N55: a person's movement toward a wrong label under one fit correlates
@@ -95,7 +94,9 @@ ships no data of any kind, and no per-subject predictions.
 - ON-Harmony identity, N76: the paired similarity margin across nine people with genuine repeats
   is +12.84 [5.64, 19.81], leave-one-person-out +11.10 to +15.41, so the direction is resolved and
   the magnitude is not at nine people, and it is not a second test, because with one reference per
-  person a positive margin is exactly a rank-1 hit.
+  person a positive margin is exactly a rank-1 hit. The scanner comparison tests how much of a
+  person's recognisable image signature survives a change in acquisition, which matters because a
+  slice-random split lets the model see that person during training.
 
 **How this maps to the brief.** The leakage and evaluation audit is sections 1 and 2 of the
 long copy and the four-cell table above; the slice-position analysis is the attribution section
@@ -127,9 +128,10 @@ account that needs a particular architecture to explain the leak has to explain 
 perfectly without one.
 
 **What the two controls rule out.** Two designs separate "the model reads the person" from
-"the model reads the label". In the donor arm, a targeted person's training scans are replaced
-by a matched stranger's while the person keeps their own label: balanced accuracy collapses to
-0.500 and 0.507, and the score moves toward the donor's class by 0.334 to 0.464. In the
+"the model reads the label". In the donor rerun, I replaced the scans with those of the
+nearest-age unpaired CDR 0 control, preferring the same sex, while keeping the target's label fixed
+to isolate the effect of changing whose scans the model saw. Balanced accuracy collapses to 0.500
+and 0.507, and the score moves toward the donor's class by 0.334 to 0.464. In the
 direction-matched comparator, a targeted person's label is flipped and the movement is compared
 against an unrelated person whose label was flipped the same way: the effect is 0.200 [0.105,
 0.297] on the 33 subjects the comparator can match, against 0.391 pooled. The pooled figure is
@@ -144,22 +146,19 @@ same score by 0.1943, and by 0.299 on a class-weighted refit. The obvious design
 seven times too small, and it erred in the reassuring direction. Every claim in this audit that
 was properly checked came out smaller or weaker than the first reading of it.
 
-**Where this is still limited.** Three things are genuinely blocked rather than merely
-unfinished. The native OASIS-1 volumes behind six of the anatomy rows are gated, so those six cannot
-be re-derived here and are marked unverified rather than assumed; the landmark-disagreement
-row is not one of them and comes from the delivered landmark spread file. The wrong-label
-effect size is a stated limit: the direction is measured on five readouts and the magnitude is
-not, so no sentence in this document quotes a magnitude for it. And the published CNN's weights
-do not exist in the repository, which is why the attribution work is on our own reconstruction
-and says so wherever it appears.
+**Where this is still limited.** To test whether the attribution disagreement persists, compare
+both methods on the same frozen CNN across all stored positions with matched slice-removal
+controls. To narrow the scanner-margin estimate, use a larger cohort with paired scans within and
+across scanners. To estimate wrong-label transfer in both directions, use documented repeat scans
+with upward and downward flips matched separately to controls.
 
 **What I would change in the notebook.** Keep the image-level split, but only as the comparison
 arm, and never as the headline. Make the subject-level split the default, aggregate slices to a
 person before scoring, and report balanced accuracy beside accuracy, because the accuracy number
-survives a collapse in the minority classes and the balanced number does not. Restrict the
-four-class problem to three: the Moderate class has two subjects in the whole export, so both of
-them land in the same fold in two of five folds and the other three contain no Moderate slice in
-training at all. And treat the border and the scaling as part of the input pipeline, not as
+survives a collapse in the minority classes and the balanced number does not. I kept all four
+export classes so both split strategies were compared on the same assigned cohort. I recommend
+three for follow-up because two Moderate cases give too little support for a stable class-specific
+estimate. And treat the border and the scaling as part of the input pipeline, not as
 details, because both move the score by more than the effect being studied.
 
 **How it was run.** Everything starts from the Kaggle 2D slice export: 86,437 slices, 347
