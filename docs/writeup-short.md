@@ -116,10 +116,10 @@ untouched cells matching too. It reports one movement row, the MLP's, at +0.954 
 +0.935 here, 0.019 higher with intervals that overlap. The other three movements have no
 counterpart there, so they stand on the earlier run alone.
 
-Prior art. The audit reconciles fifteen published results against their released manifests:
-seven reproduced, six did not, and two could not be verified; the publication behind that
-reconciliation is not named here or in the repository, and is recorded as an open attribution
-rather than guessed. Nothing here re-runs anyone's
+Prior art. The audit reconciles fifteen published results against their primary sources: seven
+survive as estimates of subject-level performance, six do not, and two cannot be audited because
+their papers do not state the split. The papers this document quotes are listed under Sources;
+the audit's own table is not in the repository. Nothing here re-runs anyone's
 training, and the slice-level McNemar is descriptive only.
 
 ## 4. The explanation that failed

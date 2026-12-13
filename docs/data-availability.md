@@ -18,7 +18,7 @@ The layout is in `README.md`. The citation for each dataset, and the terms it ca
 | OASIS-1 facts sheet (PDF) | same agreement | not recorded | the OASIS-1 page | **yes: an OASIS account** | `6c792f2db944e7610557fb5bb5689dc2430d0d5c9550ba597adaf9e7a01a4d2d` |
 | Kaggle OASIS-1 2D slice export (`ninadaithal/imagesoasis`, uploaded by Ninad Aithal) | the Kaggle page states Apache 2.0, which covers the uploader's packaging; the images inside it are OASIS-1 and stay under the OASIS-1 agreement, which the label does not override | 1,322,017,985 bytes as a zip; 86,437 JPEG slices, 1,417 acquisitions of 61 slices, 347 subjects | `kaggle.com/datasets/ninadaithal/imagesoasis` | a Kaggle account (free), no OASIS request | `441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1c3ecec5c9b3d0` for the archive |
 | Hugging Face processed volumes (`ProbioticFarmer/oasis-1-lab-processed`) | the card's licence field is `other` with `license_name: oasis-dua`, linking the OASIS data use agreement: non-commercial academic use, acknowledgement, no re-identification, redistribution only under the same terms. The content is OASIS-1, so that agreement governs it | 876 raw volumes, 4.4 GB; the derived features are 31 MB of `.npy` at 16x32x32 float16 | `huggingface.co/datasets/ProbioticFarmer/oasis-1-lab-processed` at commit `9cffa6673dc982ccd2d741379de40e28952da5ed`; volumes at `sessions/<SID>/raw/<SID>_mpr-K_anon.nii.gz`, session metadata at `metadata/sessions.parquet`, FAST segmentations at `sessions/<SID>/fsl_seg/` | **no: public and ungated, verified** | `968d85744a634a2f3e77fa7d37a83469800a65a3980e33c71000179866d944ff` (the session manifest); per-volume hashes not recorded |
-| AFIDs-OASIS annotation release, version 1.0.1 | Zenodo "Other (Open)" with the OASIS data use terms and the release's own imaging and derivatives agreements; the annotations are derivatives of OASIS-1 | 138 `.fcsv` annotation files, shipped here under `research/anatomy_afids_20261213/afids_release/` with a `SHA256SUMS` manifest | `doi:10.5281/zenodo.7641090`, or `github.com/afids/AFIDs-OASIS` at `85b1aab` | no | the 138 files are committed, so `make check` re-verifies them |
+| AFIDs-OASIS annotation release, version 1.0.1 | Zenodo "Other (Open)" with the OASIS data use terms and the release's own imaging and derivatives agreements; the annotations are derivatives of OASIS-1 | 138 `.fcsv` annotation files, shipped here under `research/anatomy_afids_20261213/afids_release/` with a `SHA256SUMS` manifest | `doi:10.5281/zenodo.7641090`, or `github.com/afids/AFIDs-OASIS` at `85b1aad` | no | the 138 files are committed, so `make check` re-verifies them |
 | OpenNeuro ds004856 (Dallas Lifespan Brain Study) | CC0 | 242.6 GB in the bucket, 967 T1w volumes; the run used 412 T1w (2.9 GB) and 248 T2w (2.34 GB) | `https://s3.amazonaws.com/openneuro.org/ds004856/`, DOI `10.18112/openneuro.ds004856.v1.3.0` | **no** | per volume in the run's two manifests, which are not shipped; see below |
 | OpenNeuro ds004712 (ON-Harmony) | CC0 | 165 T1w volumes, 1.5 GB | `https://s3.amazonaws.com/openneuro.org/ds004712/`, DOI `10.18112/openneuro.ds004712.v2.0.1` | **no** | all 165 in `experiments/08_onharmony/inputs_sha256.txt`, shipped |
 | OASIS-1 clinical CSV, public mirror | the mirror repository's own licence; the content is the OASIS-1 clinical table, so the OASIS-1 agreement still applies to it | 436 rows, 416 subjects | `https://github.com/jddunn/dementia-progression-analysis/blob/master/oasis_cross-sectional.csv` | no | `2091ee6b8edc0fe2b6d507794cc0e90f0a0b318da497f58a1d357f54a8a9720d` for the mirror (MD5 `ecd859abdf68c60cf1ab704966bdda6c`) |
@@ -231,18 +231,19 @@ Open Access Series of Imaging Studies (AFIDs-OASIS), version 1.0.1 [computer sof
 *Human Brain Mapping* 2019;40(14):4163-4179, doi 10.1002/hbm.24693, and the release's data
 descriptor is Taha et al., bioRxiv 2022.11.21.516173, doi 10.1101/2022.11.21.516173.
 
-138 annotation files, fetched from `github.com/afids/AFIDs-OASIS` at commit `85b1aab`, are
-committed under `research/anatomy_afids_20261213/afids_release/` with a `SHA256SUMS` manifest
-that `make check` re-verifies. They are here because the anatomy page's numbers are checked
-against them.
+The 138 annotation files are **not redistributed here**. `research/anatomy_afids_20261213/
+afids_release/SHA256SUMS` is their per-file manifest, fetched from `github.com/afids/AFIDs-OASIS`
+at HEAD `85b1aad` on 13 December 2026, and `make check` verifies them: in place if present,
+otherwise by cloning the public release into a temporary directory and checking all 138 hashes,
+with a skip rather than a failure when there is no network.
 
 Terms: the Zenodo record is "Other (Open)" and states that downloading the imaging data means
-agreeing to the OASIS data use terms; the archive carries `IMAGING_DATA_USAGE_AGREEMENT.md` and
-`DERIVATIVES_DATA_USE_AGREEMENT.txt`, and the annotations are derivatives of OASIS-1, so the
-OASIS-1 agreement above is the term that governs them. Whether committing the 138 files is
-permitted by the release's derivatives agreement is an open question recorded in `CREDITS.md`
-and not decided here: the files stay until the author decides, and the numbers they carry are
-not changed either way.
+agreeing to the OASIS data use terms; the archive carries `IMAGING_DATA_USAGE_AGREEMENT.md` for
+the imaging data and `DERIVATIVES_DATA_USE_AGREEMENT.txt` for the annotations, and that second
+file is the Creative Commons Attribution 4.0 International licence, so the annotation files may
+be redistributed with attribution. The imaging data behind them is OASIS-1 and stays under the
+OASIS-1 agreement above. This repository does not redistribute the annotation files either way;
+it fetches and checks them.
 
 ## What is not recorded, and why
 
