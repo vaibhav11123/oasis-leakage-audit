@@ -1,0 +1,65 @@
+{
+ "bands": {
+  "band_18_in_sd": 1.2513,
+  "quadrature_sd": 14.7302,
+  "sd_in_8_index_bands": 1.7981
+ },
+ "landmark": {
+  "interrater": {
+   "commissures": 0.32,
+   "frontal_horn_max": 0.76,
+   "frontal_horn_min": 0.72,
+   "indusium_max": 1.6,
+   "indusium_min": 1.43,
+   "temporal_max": 1.19,
+   "temporal_min": 0.72
+  },
+  "landmarks": 32,
+  "lv_ac_l_mean": 26.15,
+  "lv_ac_l_sd": 2.79,
+  "lv_ac_r_mean": 25.64,
+  "lv_ac_r_sd": 3.17,
+  "subjects": 27,
+  "temporal_sd_max": 3.18,
+  "temporal_sd_min": 2.38
+ },
+ "overlap": {
+  "absent": 3,
+  "afids_subjects": 30,
+  "in_export": 27,
+  "mmse_30_all": 30,
+  "very_mild_in_export": 1
+ },
+ "params": {
+  "band_indices": 18,
+  "peak_index": 132,
+  "tree_band_indices": 8
+ },
+ "placement": {
+  "annotated_mean_below_other": 5.1548,
+  "annotated_sd": 14.5001,
+  "annotated_with_series": 22,
+  "mean_indices": -2.7829,
+  "other_sd": 14.3384,
+  "range_indices": 66,
+  "sd_indices": 14.3851,
+  "se_indices": 0.7955,
+  "share_ge18_from_mean": 21.7125,
+  "share_ge18_indices": 26.2997,
+  "share_ge9_from_mean": 56.2691,
+  "share_ge9_indices": 58.4098,
+  "subjects": 327
+ },
+ "quoted_p19": {
+  "high": 35,
+  "low": 30,
+  "sd_high": 2.4331,
+  "sd_low": 2.0855
+ },
+ "series": {
+  "annotated_incomplete": 5,
+  "complete_series": 327,
+  "incomplete_series": 20,
+  "subjects": 347
+ }
+}

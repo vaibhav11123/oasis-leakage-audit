@@ -1,11 +1,18 @@
 """Check the claim table's provenance column.
 
-Every row names where its artefact lives, in one of four forms:
+Every row names where its artefact lives, in one of five forms:
 
     path:<relpath>        a file in this repository, which must exist
     archive:<name>        a delivered run package, listed in provenance/archives.txt
-    unverified:<name>     a run reported by another agent, with no artefact in this
-                          repository; counted and printed, never silently accepted
+    quoted:<citation> | <locator>
+                          an external source that states the number: a paper, a release
+                          note, a document with a page number. The citation and the locator
+                          are both required, because a citation without a locator is a
+                          reading list rather than provenance
+    unverified:<name>; <what is missing>
+                          a run reported by another agent, with no artefact in this
+                          repository; counted and printed, never silently accepted. The
+                          sentence after the semicolon says what is missing and why
     unsupported           no artefact exists behind the number
 
 An unsupported row may not also carry a path or an archive. A row whose provenance
@@ -24,7 +31,7 @@ ROOT = Path(__file__).resolve().parent.parent
 TABLE = ROOT / "claims/claim_table.csv"
 ARCHIVES = ROOT / "provenance" / "archives.txt"
 
-FORMS = ("path", "archive", "unverified", "unsupported")
+FORMS = ("path", "archive", "quoted", "unverified", "unsupported")
 
 
 def main() -> int:
@@ -39,7 +46,7 @@ def main() -> int:
     if ARCHIVES.exists():
         archives = {ln.strip() for ln in ARCHIVES.read_text().splitlines()
                     if ln.strip() and not ln.startswith("#")}
-    problems, counts, unverified = [], Counter(), []
+    problems, counts, unverified, quoted = [], Counter(), [], []
     for r in rows:
         cid, prov = r["claim_id"], (r.get("provenance") or "").strip()
         if not prov:
@@ -56,14 +63,26 @@ def main() -> int:
         elif form == "archive":
             if value not in archives:
                 problems.append(f"{cid}: archive not listed in provenance/archives.txt: {value}")
+        elif form == "quoted":
+            citation, sep, locator = value.partition(" | ")
+            if not citation.strip() or not sep or not locator.strip():
+                problems.append(f"{cid}: quoted needs a citation and a locator, "
+                                f"as quoted:<citation> | <locator>")
+            quoted.append(f"{cid}: {value}")
         elif form == "unverified":
             if not value:
                 problems.append(f"{cid}: unverified with no name")
+            name, sep, why = value.partition("; ")
+            if not sep or not why.strip():
+                problems.append(f"{cid}: unverified needs one sentence saying what is "
+                                f"missing, as unverified:<name>; <what is missing>")
             unverified.append(f"{cid}: {value}")
         elif form == "unsupported":
             if ":" in prov or value:
                 problems.append(f"{cid}: unsupported row carries a location")
     print(f"{len(rows)} rows; provenance forms: " + ", ".join(f"{k} {v}" for k, v in sorted(counts.items())))
+    for line in quoted:
+        print(f"  QUOTED      {line}")
     for line in unverified:
         print(f"  UNVERIFIED  {line}")
     for p in problems:

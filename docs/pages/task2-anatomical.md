@@ -149,7 +149,13 @@ mapping is unavailable for every subject regardless.
 | the native-slice mapping already reported | `claims/claim_table.csv` P18, P19 |
 
 Every number on this page is one of those rows. The anatomy rows, P20 to P29 and P31 to P38,
-are carried as unverified: the run that produced them delivered its figure and three tables,
-and none of those artefacts is in this repository, so the census counts them where they
-belong. The band widths are the tree's own and regenerate from
+are carried in the claim table against the run that produced them, and that run's figure and
+three tables now live in `research/anatomy_afids_20261213`, with a verifier that recomputes
+every number this page quotes from them. Seven of the rows, P23, P26, P28, P31, P33, P36 and
+P38, name the file that carries their number. Eleven do not, and each says why in its own
+row: five need the gated native volumes, and the rest need the per-pair rater disagreement,
+the released annotation files, the three-dimensional AC-PC distance or the mean head centre.
+P37 is the exception: the delivered placement file puts five of the 27 annotated subjects
+among the 20 without a complete series, so its "none of them annotated" does not hold, and
+the row is left unverified until that is settled rather than quietly repaired. The band widths are the tree's own and regenerate from
 `results/slice_position_bands.csv`.
