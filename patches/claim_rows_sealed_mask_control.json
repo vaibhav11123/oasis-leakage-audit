@@ -1,0 +1,28 @@
+{
+ "schema": "claim-row patch, replaces nothing; adds three rows. Same shape as patches/claim_rows.json.",
+ "rows": [
+  {
+   "claim_id": "M01",
+   "quantity": "mask-only control, own minus donor effect, zero fill, participant level",
+   "value": "+0.00372",
+   "interval": "[+0.00138, +0.00642]",
+   "verdict": "interval excludes zero, own larger than donor",
+   "provenance": "research/mask_control_sealed_20261213, sealed protocol executed 2026-12-13 on the 258-feature dump, 86,437 slices in 347 subjects, resampled over subjects"
+  },
+  {
+   "claim_id": "M02",
+   "quantity": "mask-only control, own minus donor effect, blur fill, participant level",
+   "value": "+0.23653",
+   "interval": "[+0.19700, +0.27710]",
+   "verdict": "interval excludes zero, own larger than donor",
+   "provenance": "same run as M01"
+  },
+  {
+   "claim_id": "M03",
+   "quantity": "mask-only control against its pre-registered null floor, participant level",
+   "value": "own-mask effect 0.7559 (zero fill) and 0.6277 (blur fill) against random-mask 97.5th percentiles of 1.2719 and 0.7785",
+   "verdict": "neither fill clears the floor; the sealed decision rule returns MIXED and no attribution claim is made",
+   "provenance": "same run as M01; the row the write-up cites as a stated limit"
+  }
+ ]
+}
