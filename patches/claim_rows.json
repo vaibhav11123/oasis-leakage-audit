@@ -1,0 +1,87 @@
+{
+ "generated": "2026-12-13",
+ "probe": "research/cross_session_identity_20261213",
+ "output": "research/cross_session_identity_20261213/outputs/identity_grid.json",
+ "basis": "The rows describe a shuffled binary label over the 20 OASIS-1 test-retest subjects with three arms (identity available, person withheld from training, deranged label) and chance 0.500 by construction. Established from docs/writeup.md (all seven numbers with the design attached), experiments/04_identity/README.md, experiments/07_dallas/SPEC.md (protocol source line and E3's arm A/B/D definitions) and experiments/21_reconstructions/recon_identity.py. Chance 0.500 with both controls at chance rules out a 20-class rank-1 gallery, which is how docs/models.md line 32 still describes the row.",
+ "faithful_cell": {
+  "mask": "t88",
+  "gallery": "one",
+  "probe": "mpr-1",
+  "space": "gallery-only"
+ },
+ "rows": [
+  {
+   "claim_id": "I01",
+   "field": "estimate",
+   "original": "1.000",
+   "rerun": 1.0,
+   "difference": 0.0,
+   "verdict": "reproduced",
+   "note": "1-NN 20 of 20 on the t88_masked_gfc volume. On the raw volume and on the threshold-masked raw volume the best cell is 0.778, so the row's 1.000 depends on the registered input."
+  },
+  {
+   "claim_id": "I02",
+   "field": "estimate",
+   "original": "1.000",
+   "rerun": 1.0,
+   "difference": 0.0,
+   "verdict": "reproduced",
+   "note": "MLP-256 20 of 20, same cell as I01."
+  },
+  {
+   "claim_id": "I03",
+   "field": "estimate",
+   "original": "0.700",
+   "rerun": 1.0,
+   "difference": 0.3,
+   "verdict": "not reproduced",
+   "note": "Above, not below. With identity at 20 of 20, a centroid fitted on the 20 people's own gallery rows recovers it. The published 0.700 is below what that fit gives, which points at the learned readouts being fitted on other people (the 205-panel array, which is not in this tree)."
+  },
+  {
+   "claim_id": "I04",
+   "field": "estimate",
+   "original": "0.758",
+   "rerun": 1.0,
+   "difference": 0.242,
+   "verdict": "not reproduced",
+   "note": "Same as I03; logistic also reaches 1.000 when fitted on the 20."
+  },
+  {
+   "claim_id": "I05",
+   "field": "estimate",
+   "original": "0.500",
+   "rerun": 0.5,
+   "difference": 0.0,
+   "verdict": "reproduced",
+   "note": "Chance by construction: the label is binary and balanced, so a constant predictor scores 0.500."
+  },
+  {
+   "claim_id": "N35",
+   "field": "estimate",
+   "original": "0.460 to 0.482",
+   "rerun": "0.388 to 0.452",
+   "difference": "-0.030 on the upper end, -0.072 on the lower",
+   "verdict": "not reproduced",
+   "note": "Every readout at or below chance, as the row says, but below its range: person-level 5-fold over 20 people with 1-NN 0.452, centroid 0.416, logistic 0.388, MLP 0.418."
+  },
+  {
+   "claim_id": "N36",
+   "field": "estimate",
+   "original": "0.494 to 0.512",
+   "rerun": "0.492",
+   "difference": "-0.002",
+   "verdict": "not reproduced",
+   "note": "All four readouts at 0.492, a chance-level result 0.002 under the published floor. Marginal, and reported as outside rather than rounded in."
+  }
+ ],
+ "proposed_row_changes": {
+  "provenance": "path:research/cross_session_identity_20261213/outputs/identity_grid.json",
+  "status": "keep settled; checkable stays no for I03, I04, N35, N36 and becomes yes for I01, I02, I05",
+  "source_kind": "quoted -> regenerated for I01, I02, I05; quoted with a recorded partial rerun for I03, I04, N35, N36"
+ },
+ "not_done": [
+  "No change to claims/claim_table.csv; this file is the patch.",
+  "The learned-readout variant fitted on the 205-panel array was not run: feat.dat is held outside the tree and rebuilding it needs the twelve OASIS-1 discs.",
+  "Nothing pushed; branch prov/identity is local."
+ ]
+}
