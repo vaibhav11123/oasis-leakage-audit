@@ -1,6 +1,6 @@
 # Claim table, one row per anchor
 
-Generated from `claims/claim_table.csv` by `scripts/render_claims.py`; 183 rows.
+Generated from `claims/claim_table.csv` by `scripts/render_claims.py`; 193 rows.
 Every row is a heading, so `#l01` and `#v05` are stable links to that row. Do not edit
 this page: edit the CSV and run `make claims`.
 
@@ -1299,8 +1299,8 @@ this page: edit the CSV and run `make claims`.
 - **outcome**: provenance split of the table's rows
 - **cohort**: the claim table itself, all of it
 - **denominator**: 181 rows
-- **estimate**: 56 path, 72 archive, 54 unverified, 1 unsupported
-- **note**: The census the paper's production note quotes, counted with this row included, so a reader who counts the table finds these numbers and not one fewer. 54 rows name a path in this repository, 69 a run package listed in provenance/archives.txt, 55 a run no one has re-run here and 1 nothing at all; that last one is N24. The field is machine-checked by scripts/check_provenance.py, so a row that points nowhere stops the build. Moved on 2026-12-13 when N19 was re-provenanced to the delivered archive and N43 and N44 were added from it: 183 rows. 56 rows name a path in the repository, 72 a run package listed in provenance/archives.txt, 54 are quoted from a run whose outputs are not here, and 1 has nothing behind it.
+- **estimate**: 56 path, 72 archive, 64 unverified, 1 unsupported
+- **note**: The census the paper's production note quotes, counted with this row included, so a reader who counts the table finds these numbers and not one fewer. 54 rows name a path in this repository, 69 a run package listed in provenance/archives.txt, 55 a run no one has re-run here and 1 nothing at all; that last one is N24. The field is machine-checked by scripts/check_provenance.py, so a row that points nowhere stops the build. Moved on 2026-12-13 when N19 was re-provenanced to the delivered archive and N43 and N44 were added from it: 183 rows. 56 rows name a path in the repository, 72 a run package listed in provenance/archives.txt, 54 are quoted from a run whose outputs are not here, and 1 has nothing behind it. Moved again on 2026-12-13 when the border and shell rows N45 to N54 were added from a reported run with no folder in the tree: 193 rows.
 - **source**: count over this table, summary
 - **checkable here**: no
 - **provenance**: path:claims/claim_table.csv
@@ -1331,6 +1331,134 @@ this page: edit the CSV and run `make claims`.
 - **checkable here**: no
 - **provenance**: archive:oasis_wronglabel_20261213
 - **paper**: section 3
+
+### N45
+
+- **outcome**: balanced accuracy from the full frame
+- **cohort**: 266 / 58 / 21 / 2 panel; balanced accuracy chance 0.25
+- **denominator**: subjects
+- **estimate**: 0.2827
+- **interval**: [0.255, 0.319]
+- **note**: Class-stratified interval. Raw-accuracy framing against a 0.7666 majority baseline was the wrong denominator for a 266/58/21/2 panel.
+- **source**: border and shell probes 2026-12-13, quoted
+- **checkable here**: no
+- **provenance**: unverified:border and shell probe run, reported 2026-12-13
+- **paper**: section 7
+
+### N46
+
+- **outcome**: balanced accuracy from borderfull
+- **cohort**: 266 / 58 / 21 / 2 panel; balanced accuracy chance 0.25
+- **denominator**: subjects
+- **estimate**: 0.2755
+- **interval**: [0.256, 0.299]
+- **note**: Class-stratified interval.
+- **source**: border and shell probes 2026-12-13, quoted
+- **checkable here**: no
+- **provenance**: unverified:border and shell probe run, reported 2026-12-13
+- **paper**: section 7
+
+### N47
+
+- **outcome**: balanced accuracy from the ring
+- **cohort**: 266 / 58 / 21 / 2 panel; balanced accuracy chance 0.25
+- **denominator**: subjects
+- **estimate**: 0.2727
+- **interval**: [0.254, 0.296]
+- **note**: The ring is inside the head and outside the eroded interior; it is not brain-free.
+- **source**: border and shell probes 2026-12-13, quoted
+- **checkable here**: no
+- **provenance**: unverified:border and shell probe run, reported 2026-12-13
+- **paper**: section 7
+
+### N48
+
+- **outcome**: balanced accuracy from the interior
+- **cohort**: 266 / 58 / 21 / 2 panel; balanced accuracy chance 0.25
+- **denominator**: subjects
+- **estimate**: 0.2640
+- **interval**: [0.248, 0.285]
+- **note**: Class-stratified interval.
+- **source**: border and shell probes 2026-12-13, quoted
+- **checkable here**: no
+- **provenance**: unverified:border and shell probe run, reported 2026-12-13
+- **paper**: section 7
+
+### N49
+
+- **outcome**: balanced accuracy from the silhouette
+- **cohort**: 266 / 58 / 21 / 2 panel; balanced accuracy chance 0.25
+- **denominator**: subjects
+- **estimate**: 0.2588
+- **interval**: [0.243, 0.278]
+- **note**: Class-stratified interval.
+- **source**: border and shell probes 2026-12-13, quoted
+- **checkable here**: no
+- **provenance**: unverified:border and shell probe run, reported 2026-12-13
+- **paper**: section 7
+
+### N50
+
+- **outcome**: balanced accuracy from outside the head
+- **cohort**: 266 / 58 / 21 / 2 panel; balanced accuracy chance 0.25
+- **denominator**: subjects
+- **estimate**: 0.2462
+- **interval**: [0.242, 0.249]
+- **note**: The only interval that excludes chance, and it excludes it downward.
+- **source**: border and shell probes 2026-12-13, quoted
+- **checkable here**: no
+- **provenance**: unverified:border and shell probe run, reported 2026-12-13
+- **paper**: section 7
+
+### N51
+
+- **outcome**: donor border swap, own-class score change, class-weighted and original models
+- **cohort**: 266 / 58 / 21 / 2 panel; balanced accuracy chance 0.25
+- **denominator**: subjects
+- **estimate**: minus 0.299 (class-weighted); minus 0.1943 (original)
+- **interval**: [-0.318, -0.276] and [-0.208, -0.179]
+- **note**: 93.4 per cent of subjects negative in the class-weighted model. Decisions follow the donor class 0.784 against 0.354.
+- **source**: border and shell probes 2026-12-13, quoted
+- **checkable here**: no
+- **provenance**: unverified:border and shell probe run, reported 2026-12-13
+- **paper**: section 7
+
+### N52
+
+- **outcome**: blackout of the border, own-class score change, both models
+- **cohort**: 266 / 58 / 21 / 2 panel; balanced accuracy chance 0.25
+- **denominator**: subjects
+- **estimate**: minus 0.028
+- **interval**: [-0.045, -0.006]
+- **note**: Three times smaller than the donor swap on the balanced model and seven times smaller on the original; a blackout-only design would have concluded the model barely uses the border.
+- **source**: border and shell probes 2026-12-13, quoted
+- **checkable here**: no
+- **provenance**: unverified:border and shell probe run, reported 2026-12-13
+- **paper**: section 7
+
+### N53
+
+- **outcome**: composition of the retained ring
+- **cohort**: 266 / 58 / 21 / 2 panel; balanced accuracy chance 0.25
+- **denominator**: nine subjects, three per clinical group
+- **estimate**: 28.3 per cent grey-white (0.230 to 0.356), CSF 14.2, scalp skull and muscle 58.0; 27.2 per cent of slice grey-white inside the ring (23.9 to 31.3) against 81.8 per cent in the interior
+- **note**: FSL FAST labels, the pipeline own head and interior rule, median over the middle half of each volume. Axial only, and FAST derives from the session-average volume, so it is not independent of the release preprocessing.
+- **source**: border and shell probes 2026-12-13, quoted
+- **checkable here**: no
+- **provenance**: unverified:border and shell probe run, reported 2026-12-13
+- **paper**: section 7
+
+### N54
+
+- **outcome**: export slice index equals native slice index
+- **cohort**: 266 / 58 / 21 / 2 panel; balanced accuracy chance 0.25
+- **denominator**: six subjects
+- **estimate**: NCC 0.987 to 0.992 at indices 100, 130 and 145; mpr-1 to mpr-4 each match their native series at 0.988 to 0.989
+- **note**: Offset zero. Neighbouring indices are clearly worse, so the match is a match and not a plateau.
+- **source**: border and shell probes 2026-12-13, quoted
+- **checkable here**: no
+- **provenance**: unverified:border and shell probe run, reported 2026-12-13
+- **paper**: section 7
 
 ### I01
 
