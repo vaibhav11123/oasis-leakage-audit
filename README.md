@@ -302,11 +302,13 @@ it.
 
 ## What is not here, and why
 
-- **No data of any kind.** OASIS-1 is under a data use agreement: non-commercial academic
-  use, access by request, acknowledgement and citation required, and redistribution only under
-  the same terms. The Kaggle upload's Apache-2.0 label does not override it, because the images
-  inside the upload are OASIS-1 data. A per-subject predictions file is a row per person with
-  their diagnosis on it, which is exactly what the agreement covers. `docs/data-availability.md`
+- **No images, no volumes and no per-subject predictions.** OASIS-1 is under a data use
+  agreement: non-commercial academic use, access by request, acknowledgement and citation
+  required, and redistribution only under the same terms. The Kaggle upload's Apache-2.0 label
+  does not override it, because the images inside the upload are OASIS-1 data. A per-subject
+  predictions file is a row per person with their diagnosis on it, which is exactly what the
+  agreement covers. The label and metadata tables that do ship, which are derived from public
+  sources, are listed in the next section. `docs/data-availability.md`
   has the detail, including which datasets a reader cannot get without an account, and
   [CREDITS.md](CREDITS.md) has the terms in full.
 - **One training run, and it is not the CNN.** The 01 pipeline starts from exported
