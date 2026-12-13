@@ -113,6 +113,12 @@ artefact, not a rounding effect, and it is what a subject-level split does to a 
 with 347 people in it. A model that scores 0.830 while never getting one class right is not 83 per
 cent of anything clinically meaningful.
 
+The decomposition of that gap into per-class contributions is not attempted. It needs the support
+of each class in both test sets, the artefact does not carry them, and the split code that would
+produce them is recorded in the notebook but not its output. Rebuilding the split would give a
+reconstruction rather than a reading, and a decomposition resting on a rebuilt split cannot sit
+beside numbers read from artefacts.
+
 The mechanism is arithmetic: a leaky split inflates precisely the
 classes the honest model cannot separate: mild from 0.095 to 0.857, very mild from
 0.052 to 0.603. It bills the class that carries the prior, non-demented from 0.992 down

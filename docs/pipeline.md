@@ -79,6 +79,16 @@ by step: the earliest step the artefact records is the last one, subject aggrega
 would need a notebook that saves those intermediates, which would not be the notebook that ships,
 so that comparison is closed as unachievable rather than left open.
 
+One pass at reading that artefact ran in the notebook's own console, and it is recorded here for
+two reasons. The editor reported a draft auto-save error while the session was open:
+`ConcurrencyViolation Sequence number must match Draft record: KernelId=..., ExpectedSequence=39,
+ActualSequence=37, AuthorUserId=...`, followed by `The above error occurred while auto-saving
+draft` (the account identifiers are redacted here and stand in full in the run note). No cell was
+executed and no cell output changed, and the notebook shows no saved version, but a draft auto-save
+is a write to the account and it errored, which is why no further pass was taken. The support count
+the pass was for returned nothing, because the dataset path yielded no image files in the console
+kernel.
+
 One check is recorded here because it caught something rather than because it passed. The first
 clean-checkout pass over the vote trace probe found that two 65-swap contrasts and the arm-identity
 line had been added to the committed output by a separate patch instead of being computed by
