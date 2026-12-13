@@ -5,13 +5,18 @@
 | her item | where it is answered | note |
 | --- | --- | --- |
 | task 1, leakage and evaluation audit | sections 1 and 2 | the count that needs no model, Table 1, the cancellation, the sweep |
-| task 2, slice position | the nine-page record, section 7 | accuracy and linear attribution reported there; no CNN saliency map because weights are not held |
+| task 2, slice position | the longer record, section 7 | accuracy and linear attribution reported there; no CNN saliency map because weights are not held |
 | task 3, shortcut and confound probing | the record, section 7, and section 4 here | masking and mean intensity here; head position and extent tested in the record |
 | the write-up | this document | |
 | the repository, with reproduction instructions | the record, section 6, and the repository README | what ships, what does not, how to rebuild each table |
 | the AI-use note | `docs/ai-use.md`, and the note on how this was produced in the record | four cases where the tool was wrong, each with the claim row behind its numbers |
 
 ## 1. The assigned audit
+
+The data are OASIS-1, the cross-sectional MRI release (Marcus et al., *Journal of Cognitive
+Neuroscience* 19(9):1498-1507, 2007, doi:10.1162/jocn.2007.19.9.1498), read through the 2D JPEG export uploaded to Kaggle as
+OASIS Alzheimer's Detection (Aithal, kaggle.com/datasets/ninadaithal/imagesoasis). Every
+OASIS number below is computed on that export.
 
 The starter notebook ships the fault. Its split is a plain train_test_split over images at
 70/15/15, stratified on class, seed 0, and she has labelled that cell herself: "NAIVE DEFAULT:
@@ -102,14 +107,19 @@ The fourth column is not the difference between the two adoption columns, which 
 row reads 0.935 where those two columns differ by 0.945: movement is measured against the
 equal-count unrelated swap on the targeted set, not against the whole resampled set.
 
-A rerun of the same protocol against the mirror's own volumes reproduces the adoption cells to
+A rerun of the same protocol against the mirror's own volumes
+(`ProbioticFarmer/oasis-1-lab-processed` on Hugging Face, an unaffiliated upload of the
+lab-processed OASIS-1 release whose licence field names the OASIS agreement) reproduces the
+adoption cells to
 three decimals on all four learned readouts, 0.9846, 0.7385, 0.8000 and 0.7538, with their
 untouched cells matching too. It reports one movement row, the MLP's, at +0.954 against the
 +0.935 here, 0.019 higher with intervals that overlap. The other three movements have no
 counterpart there, so they stand on the earlier run alone.
 
 Prior art. The audit reconciles fifteen published results against their released manifests:
-seven reproduced, six did not, and two could not be verified. Nothing here re-runs anyone's
+seven reproduced, six did not, and two could not be verified; the publication behind that
+reconciliation is not named here or in the repository, and is recorded as an open attribution
+rather than guessed. Nothing here re-runs anyone's
 training, and the slice-level McNemar is descriptive only.
 
 ## 4. The explanation that failed
@@ -157,9 +167,13 @@ The identity result is an existence proof, not a population estimate ({{anchor:i
 people, who are young and non-demented because that is what the release provides, 1-NN recovers
 the person at 1.000 against chance 0.500, and every readout falls to chance when those people are
 withheld from training, 0.460 to 0.482, or carry another person's label, 0.494 to 0.512. Two further cohorts put rates on it. The Dallas
-Lifespan Brain Study gives 162 cognitively normal people aged 60 to 89 on a different scanner and
+Lifespan Brain Study (Park et al., *Scientific Data* 12:846, 2025, doi:10.1038/s41597-025-04847-7; OpenNeuro
+ds004856, CC0)
+gives 162 cognitively normal people aged 60 to 89 on a different scanner and
 institution, rank-1 recovery 49 of 162, 0.3025 [0.2329, 0.3795] against chance 0.0062, and 35 of 86,
-0.407 [0.302, 0.518], after eight years and a change of scanner. ON-Harmony gives 20 participants across eight scanner instances
+0.407 [0.302, 0.518], after eight years and a change of scanner. ON-Harmony (Warrington et al., *Scientific Data* 12:609, 2025, doi:10.1038/s41597-025-04822-2;
+OpenNeuro ds004712, CC0)
+gives 20 participants across eight scanner instances
 at five sites and three vendors, cross-scanner 1-NN 0.5292 against chance 0.05, with the
 frozen-feature cosine contrast at +0.560 [0.495, 0.623] and AUC 0.925 [0.892, 0.955]; identity
 travels, but the feature space is vendor-locked, similarity collapsing at the vendor change while
@@ -176,7 +190,7 @@ the split and by fitting the threshold on out-of-fold predictions from the same 
 
 ## 6. What ships with this
 
-The repository holds the nine-page version of this document, the full construction record for
+The repository holds the longer version of this document, the full construction record for
 every arm, and a claim table with one row per number, each row naming the script, run package or
 path its value was read from and whether that artefact is in the tree. Where this paper is
 shorter than the record, the record is where the detail lives: the donor arm, the restricted
@@ -204,3 +218,23 @@ Two requirements sit outside the work itself, in her words.
 One gap named rather than filled: neither message says where the submission goes. No address, form
 or drive link appears in either of them, and the only address they carry is her own, in the
 signature. The deadline is 20 December, with no time of day and no timezone.
+
+## Sources
+
+OASIS-1: Marcus et al., *J Cogn Neurosci* 19(9):1498-1507, 2007, doi:10.1162/jocn.2007.19.9.1498.
+The 2D export used here: Aithal, Kaggle, kaggle.com/datasets/ninadaithal/imagesoasis, a JPEG
+derivative of that release whose images stay under the OASIS agreement. Prior art: Yagis et al.,
+*Sci Rep* 11:22544, 2021, doi:10.1038/s41598-021-01681-w; Santhoshkumar and Lanitha, *Sci Rep*,
+2026, doi:10.1038/s41598-026-77108-1; Young et al., *Diagnostics* 15(18):2348, 2025,
+doi:10.3390/diagnostics15182348; Knolle et al., arXiv:2609.17223; Matos et al., arXiv:2608.30568.
+Cohorts: Park et al., *Sci Data* 12:846, 2025, doi:10.1038/s41597-025-04847-7 (ds004856, CC0);
+Warrington et al., *Sci Data* 12:609, 2025, doi:10.1038/s41597-025-04822-2 (ds004712, CC0).
+Anatomy and tissue labels: Lau et al., *Hum Brain Mapp* 40(14):4163-4179, 2019,
+doi:10.1002/hbm.24693; AFIDs-OASIS, doi:10.5281/zenodo.7641090; FSL, Jenkinson et al.,
+*NeuroImage* 62(2):782-790, 2012; FAST, Zhang, Brady and Smith, *IEEE TMI* 20(1):45-57, 2001.
+Lab-processed volumes: `ProbioticFarmer/oasis-1-lab-processed`, Hugging Face, commit `9cffa667`.
+Full citations, access routes and terms: `CREDITS.md`.
+
+Acknowledgement, as the OASIS data use agreement requires: "Data were provided [in part] by
+OASIS. Principal Investigators: D. Marcus, R. Buckner, J. Csernansky, J. Morris. Grant numbers:
+P50 AG05681, P01 AG03991, P01 AG026276, R01 AG021910, P20 MH071616, U24 RR021382."

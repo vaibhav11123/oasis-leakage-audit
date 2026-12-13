@@ -2,6 +2,17 @@
 
 The AFIDs anatomy run of 2026-12-13, migrated out of a conversation and into the tree.
 
+**Citations.** The protocol is Lau JC, Parrent AG, Demarco J, Gupta G, Kai J, Stanley OW,
+Kuehn T, Park PJ, Ferko K, Khan AR, Peters TM, *A framework for evaluating correspondence
+between brain images using anatomical fiducials*, *Human Brain Mapping* 2019;40(14):4163-4179,
+doi:10.1002/hbm.24693. The annotation release is Lau JC et al., Open Access Series of Imaging
+Studies (AFIDs-OASIS), version 1.0.1, Zenodo, doi:10.5281/zenodo.7641090, fetched from
+`github.com/afids/AFIDs-OASIS` at commit `85b1aab`; its data descriptor is Taha A et al.,
+*bioRxiv* 2022.11.21.516173. The imaging data behind the annotations is OASIS-1 (Marcus et al.
+2007, doi:10.1162/jocn.2007.19.9.1498) and stays under the OASIS-1 data use agreement; the
+release's own imaging and derivatives agreements govern the 138 annotation files committed here.
+`CREDITS.md` has the terms in full, including the open question about redistributing them.
+
 ## What was delivered
 
 Four files, attached to the delivery rather than packed in an archive, so there is no tarball
