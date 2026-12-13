@@ -110,8 +110,9 @@ def label_tag(ax, cx, cy, text, changed, width, height=2.3, size=6.6):
                                     facecolor="#ffffff", edgecolor="#9c988e",
                                     linewidth=1.0, zorder=4))
         colour = INK
+    pill = dict(boxstyle="round,pad=0.22", facecolor="#fffdf7", edgecolor="none")
     ax.text(cx, cy, text, ha="center", va="center", fontsize=size,
-            color=colour, zorder=6)
+            color=colour, zorder=6, bbox=pill if changed else None)
 
 
 def main() -> int:
@@ -192,8 +193,8 @@ def main() -> int:
 
         # one shared 0-1 scale, drawn per row so the three values line up
         y = yc - 2.7
-        ax.plot([47.0, 80.0], [y, y], color=RULE, linewidth=1.6, zorder=1)
-        xv = 47.0 + 33.0 * r["value"]
+        ax.plot([47.0, 83.0], [y, y], color=RULE, linewidth=1.6, zorder=1)
+        xv = 47.0 + 36.0 * r["value"]
         if r["filled"]:
             ax.plot([xv], [y], marker="o", markersize=6.4, color=NAVY, zorder=6)
         else:
@@ -207,14 +208,14 @@ def main() -> int:
 
     # ---- the shared scale, labelled once --------------------------------------
     y_axis = 11.2
-    ax.plot([47.0, 80.0], [y_axis, y_axis], color="#b8b4a9", linewidth=1.2)
+    ax.plot([47.0, 83.0], [y_axis, y_axis], color="#b8b4a9", linewidth=1.2)
     for t in (0.0, 0.5, 1.0):
-        x = 47.0 + 33.0 * t
+        x = 47.0 + 36.0 * t
         ax.plot([x, x], [y_axis, y_axis - 0.6], color="#b8b4a9", linewidth=1.0)
         ax.text(x, y_axis - 1.6, f"{t:.1f}", ha="center", va="center",
                 fontsize=7.2, color=MUTED)
     ax.text(47.0, y_axis - 3.3,
-            "share of the 65 targeted people whose decision lands on the partner's label",
+            "share of the same 65 targeted people whose decision lands on the partner's label",
             fontsize=7.2, color=MUTED, ha="left", va="center")
 
     # ---- footer: cohort, scoring unit, evidence -------------------------------
