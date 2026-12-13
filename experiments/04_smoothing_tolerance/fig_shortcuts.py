@@ -2,15 +2,19 @@
 """Deeper page 4: the shortcut sheet, and the baselines it is compared against.
 
 Reads
-  claim_table.csv   (V05, V06: the intensity control's score change; N23, N24: the baselines)
+  claim_table.csv   (V05, V06: the intensity control; N23, N24: the baselines)
 
 Writes, under docs/figures/
-  fig_shortcut_sheet.png/.svg       original, intervention, difference, score change
-  fig_shortcut_baselines.png/.svg   the matched-cohort baselines, and what backs them
+  fig_shortcut_sheet.png/.pdf       original, intervention, difference, score change
+  fig_shortcut_baselines.png/.pdf   the matched-cohort baselines, and what backs them
 
-Both canvases draw schematics, never a scan. Where an intervention in the page's own
-design has no claim row and no script behind it, the canvas says so rather than drawing
-a panel that implies a result.
+Both canvases use the shared figure language (figstyle): one type scale, one baseline
+step, dashed amber for something declared but not run, and a red cross where a reader
+would otherwise fill the space with an assumption.
+
+Where an intervention in the page's own design has no claim row and no script behind it,
+the row is drawn as an absence rather than as an empty panel, because an empty panel
+reads as a missing result and an absence reads as a finding.
 """
 import argparse
 import csv
@@ -20,11 +24,16 @@ import sys
 import matplotlib.pyplot as plt
 from matplotlib.patches import Ellipse, FancyBboxPatch
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import style as S  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                "..", "03_wrong_label_adoption"))
+from figstyle import (  # noqa: E402
+    AMBER, AMBER_EDGE, AMBER_INK, FRAME, GROUND, INK, MUTED, NAVY, RULE, SCALE, TILE_EDGE,
+    canvas, footer, rule, save,
+)
 
 COLS = ["original", "intervention", "difference", "score change"]
 ROWS = ["border edit", "mask", "intensity control (Gaussian blur)"]
+RED = "#b3261e"
 
 
 def load(root):
@@ -32,148 +41,178 @@ def load(root):
         return {r["claim_id"]: r for r in csv.DictReader(fh)}
 
 
-def tile(ax, x, y, w, h, edge, face="white", lw=0.9, rings=0, label=""):
+def absent_box(ax, x0, y0, w, h, text):
+    """The same device as the other figures: dashed amber, meaning declared and not run."""
+    ax.add_patch(FancyBboxPatch((x0, y0), w, h, boxstyle="round,pad=0,rounding_size=0.6",
+                                facecolor="none", edgecolor=AMBER_EDGE, linewidth=1.0,
+                                linestyle=(0, (4, 3)), zorder=2))
+    ax.plot([x0 + 2.2], [y0 + h / 2.0], marker="x", markersize=6.6, color=RED,
+            markeredgewidth=1.6, zorder=6)
+    ax.text(x0 + 3.6, y0 + h / 2.0, text, fontsize=SCALE["label"], color=AMBER_INK,
+            va="center", zorder=6)
+
+
+def tile(ax, x, y, w, h, rings=0):
+    """A schematic slice: a rounded frame with a plain interior. Never a scan."""
     ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=0.5",
-                                facecolor=face, edgecolor=edge, linewidth=lw))
-    ax.add_patch(Ellipse((x + w / 2, y + h / 2), w * 0.6, h * 0.7, facecolor="none",
-                         edgecolor=edge, linewidth=0.7, alpha=0.6))
+                                facecolor="#ffffff", edgecolor=TILE_EDGE, linewidth=0.9,
+                                zorder=3))
+    ax.add_patch(Ellipse((x + w / 2, y + h / 2), w * 0.58, h * 0.68, facecolor="none",
+                         edgecolor=TILE_EDGE, linewidth=0.7, alpha=0.55, zorder=4))
     for i in range(rings):
-        ax.add_patch(Ellipse((x + w / 2, y + h / 2), w * (0.6 + 0.09 * (i + 1)),
-                             h * (0.7 + 0.09 * (i + 1)), facecolor="none",
-                             edgecolor=edge, linewidth=0.6, alpha=0.28))
-    if label:
-        ax.text(x + w / 2, y - 2.2, label, fontsize=5.8, color=S.MUTED, ha="center")
+        ax.add_patch(Ellipse((x + w / 2, y + h / 2), w * (0.58 + 0.1 * (i + 1)),
+                             h * (0.68 + 0.1 * (i + 1)), facecolor="none",
+                             edgecolor=TILE_EDGE, linewidth=0.6, alpha=0.26, zorder=4))
 
 
 def sheet(root, out):
     C = load(root)
-    v5, v6 = C["V05"], C["V06"]
-    for row, want in ((v5, ("0.950", "0.495")), (v6, ("0.957", "0.423"))):
+    v5, v6, v9 = C["V05"], C["V06"], C["V09"]
+    for row, want in ((v5, ("0.950 to 0.495", "minus 0.0111")),
+                      (v6, ("0.957 to 0.423", "minus 0.0095"))):
         for w in want:
-            assert w in row["estimate"], (w, row["estimate"])
+            assert w in row["estimate"], (w, row["estimate"][:120])
+    assert "0.02" in v9["estimate"] and "0.05" in v9["estimate"], v9["estimate"][:120]
 
-    fig = plt.figure(figsize=(9.6, 5.0))
-    ax = fig.add_axes([0, 0, 1, 1])
-    ax.set_xlim(0, 100)
-    ax.set_ylim(0, 100)
-    ax.axis("off")
+    fig, ax = canvas(92.0, 74.0)
 
-    ax.text(2, 95.5, "The shortcut sheet: what was run, and what was only declared",
-            fontsize=13, fontweight="bold", color=S.INK)
-    ax.text(2, 90.6,
-            "four columns in the page's own design · one row carries a measurement, two "
-            "carry none · every panel is a schematic, not a scan",
-            fontsize=7.2, color=S.MUTED)
+    ax.text(2, 69.2, "One of three interventions was run. The other two were declared.",
+            fontsize=SCALE["display"], fontweight="bold", color=INK, va="center")
+    ax.text(2, 65.2, "the page's own four-column sheet · sigma 6, 81 pairs, 162 evaluation "
+            "subjects · every panel is a schematic, not a scan",
+            fontsize=SCALE["body"], color=MUTED, va="center")
 
-    x0, w = 17.0, 17.6
+    x0, w, gap = 24.0, 15.0, 2.0
     for c, name in enumerate(COLS):
-        ax.text(x0 + c * (w + 2.2) + w / 2, 85.0, name, fontsize=7.0, color=S.INK,
-                fontweight="bold", ha="center")
+        ax.text(x0 + c * (w + gap), 60.0, name, fontsize=SCALE["label"], color=INK,
+                fontweight="bold", va="center")
 
-    tops = [78.0, 58.0, 38.0]
-    for r, name in enumerate(ROWS):
-        ax.text(2, tops[r] - 7.0, name, fontsize=7.0, color=S.INK, fontweight="bold")
-        if r < 2:
-            ax.add_patch(FancyBboxPatch((x0, tops[r] - 14.5), 4 * w + 3 * 2.2, 13.0,
-                                        boxstyle="round,pad=0,rounding_size=0.6",
-                                        facecolor="#fbfbfc", edgecolor=S.FAINT, lw=0.9))
-            ax.text(x0 + (4 * w + 3 * 2.2) / 2, tops[r] - 8.4,
-                    "declared in the page's design, not run: no claim row, no script, "
-                    "no output in the tree",
-                    fontsize=7.0, color=S.MUTED, ha="center", style="italic")
+    for i, name in enumerate(ROWS[:2]):
+        yc = 51.6 - i * 12.0
+        ax.text(2, yc, name, fontsize=SCALE["title"], color=INK, va="center")
+        absent_box(ax, x0, yc - 4.0, 4 * w + 3 * gap, 8.0,
+                   "declared in the page's design, not run: no claim row, no script, "
+                   "no output in the tree")
 
-    y = tops[2] - 14.5
-    tile(ax, x0, y, w, 12.5, S.FAINT, label="one slice, schematic")
-    tile(ax, x0 + w + 2.2, y, w, 12.5, S.TRAIN, rings=3, label="blurred, sigma 6")
-    tile(ax, x0 + 2 * (w + 2.2), y, w, 12.5, S.BAL, rings=3, label="the change it makes")
+    yc = 25.6
+    ax.text(2, yc, ROWS[2], fontsize=SCALE["title"], color=INK, va="center")
 
-    xs = x0 + 3 * (w + 2.2)
-    ax.text(xs, y + 10.0, "wrong-label transfer", fontsize=6.4, color=S.MUTED)
-    ax.text(xs, y + 6.4, f"brain-interior  {v5['estimate'].split(',')[0].split()[-3]} → "
-                         f"{v5['estimate'].split(',')[0].split()[-1]}", fontsize=6.6,
-            color=S.INK)
-    ax.text(xs, y + 2.6, f"full frame  {v6['estimate'].split(',')[0].split()[-3]} → "
-                         f"{v6['estimate'].split(',')[0].split()[-1]}", fontsize=6.6,
-            color=S.INK)
-    ax.text(xs, y - 2.0, "unseen-person AUROC: minus 0.0111 brain-interior, minus 0.0095 "
-                         "full frame", fontsize=6.0, color=S.MUTED)
+    ty = 18.6
+    tile(ax, x0, ty, w, 11.0)
+    ax.text(x0 + w / 2, ty - 2.0, "one slice, schematic", fontsize=SCALE["label"],
+            color=MUTED, ha="center", va="center")
+    tile(ax, x0 + (w + gap), ty, w, 11.0, rings=3)
+    ax.text(x0 + (w + gap) + w / 2, ty - 2.0, "blurred, sigma 6", fontsize=SCALE["label"],
+            color=MUTED, ha="center", va="center")
+    tile(ax, x0 + 2 * (w + gap), ty, w, 11.0, rings=2)
+    ax.text(x0 + 2 * (w + gap) + w / 2, ty - 2.0, "the change it makes", fontsize=SCALE["label"],
+            color=MUTED, ha="center", va="center")
 
-    ax.text(2, 12.0, "READ THIS SHEET AS A SCOPE STATEMENT", fontsize=6.6, color=S.MUTED,
-            fontweight="bold")
-    ax.text(2, 6.0,
-            "the audit ran one of the three interventions in its own design. Border edits and "
-            "masks have no claim row and no run behind them, so no score change is shown for "
-            "either; the column stays empty rather than borrowing the intensity result.",
-            fontsize=6.6, color=S.INK)
+    xs = x0 + 3 * (w + gap)
+    lines = [
+        ("wrong-label transfer", MUTED),
+        ("brain interior   0.950 to 0.495", INK),
+        ("full frame        0.957 to 0.423", INK),
+        ("unseen-person AUROC", MUTED),
+        ("brain interior   -0.0111", INK),
+        ("full frame        -0.0095", INK),
+    ]
+    for j, (text, colour) in enumerate(lines):
+        ax.text(xs, ty + 10.0 - j * 1.9, text, fontsize=SCALE["footer"], color=colour,
+                va="center")
 
-    S.footer(fig, "Data: claim_table.csv V05, V06 (the intensity control). The two empty rows "
-                  "are empty because nothing backs them. No patient image is shown.", y=0.0)
-    png, svg = S.save(fig, out, "fig_shortcut_sheet")
-    print("wrote", png)
-    print("wrote", svg)
+    rule(ax, 2, 90, 14.6)
+    prose = [
+        "Read this sheet as a scope statement: the audit ran one of the three interventions "
+        "in its own design. Border edits and masks have no claim row",
+        "and no run behind them, so no score change is shown for either.",
+        "The intensity row's tradeoff is the finding: heavy smoothing removes most of the "
+        "transfer and costs 0.0111 of unseen-person AUROC, against",
+        "pre-registered bars of 0.05 and 0.02.",
+    ]
+    for j, text in enumerate(prose):
+        ax.text(2, 12.6 - j * 1.9, text, fontsize=SCALE["footer"], color=INK, va="center")
+
+    footer(ax, 2, 4.0, "claim_table.csv V05, V06, V09")
+    footer(ax, 90, 4.0, "claims/claim_table.csv · rows V05, V06, V09", ha="right")
+    return save(fig, out, "fig_shortcut_sheet")
 
 
 def baselines(root, out):
     C = load(root)
     n23, n24 = C["N23"], C["N24"]
-    sim = float(n23["estimate"].split(",")[0])
-    base = 0.707
-    assert "0.725" in n23["estimate"]
-    assert "0.693 against 0.707" in n24["estimate"]
-    assert "0.721 against 0.707" in n24["estimate"]
+    assert "0.725" in n23["estimate"], n23["estimate"][:120]
+    assert "0.693 against 0.707" in n24["estimate"], n24["estimate"][:160]
+    assert "0.721 against 0.707" in n24["estimate"], n24["estimate"][:160]
+    sim, base = 0.725, 0.707
 
-    fig = plt.figure(figsize=(9.4, 4.3))
-    ax = fig.add_axes([0.085, 0.30, 0.34, 0.48])
-    labels = ["similarity rule\n(N23)", "majority baseline\n(N24)"]
-    vals = [sim, base]
-    bars = ax.bar(range(2), vals, color=[S.TRAIN, S.FAINT], width=0.5, edgecolor="none")
-    for b, v in zip(bars, vals):
-        ax.text(b.get_x() + b.get_width() / 2, v + 0.006, f"{v:.3f}", fontsize=7.2,
-                ha="center", color=S.INK)
-    ax.set_xticks(range(2))
-    ax.set_xticklabels(labels, fontsize=6.6)
-    ax.set_xlim(-0.6, 1.6)
-    ax.set_ylim(0.60, 0.76)
-    ax.set_ylabel("out-of-sample accuracy", fontsize=7)
-    ax.tick_params(axis="y", labelsize=6.6)
-    S.clean(ax, grid_axis="y")
+    fig, ax = canvas(92.0, 54.0)
 
-    fig.text(0.012, 0.945, "The baselines: two that are real, two that are only declared",
-             fontsize=13, fontweight="bold", color=S.INK)
-    fig.text(0.012, 0.888,
-             "matched-cohort comparison, 140 people split in half · can a rule that sees no "
-             "image predict which people flip?",
-             fontsize=7.4, color=S.MUTED)
+    ax.text(2, 49.2, "Two baselines are drawn because two are computed.",
+            fontsize=SCALE["display"], fontweight="bold", color=INK, va="center")
+    ax.text(2, 45.4, "matched-cohort comparison, 140 people split in half · can a rule that "
+            "sees no image predict which people flip?",
+            fontsize=SCALE["body"], color=MUTED, va="center")
 
-    fig.text(0.50, 0.72, "PLOTTED, BECAUSE SOMETHING COMPUTES THEM", fontsize=6.6,
-             color=S.MUTED, fontweight="bold")
-    fig.text(0.50, 0.62,
-             "the similarity rule: 0.725, sensitivity 0.729, specificity 0.721,\n"
-             "confusion 102 / 39 / 38 / 101, permutation p below 0.0005, fixed\n"
-             "before any per-subject outcome was computed (N23)",
-             fontsize=6.6, color=S.INK, linespacing=1.5)
-    fig.text(0.50, 0.50,
-             "the majority baseline: 0.707, the rate a rule that always guesses\n"
-             "the common outcome reaches on the same split (N24)",
-             fontsize=6.6, color=S.INK, linespacing=1.5)
+    axb = fig.add_axes([8 / 92, 12 / 54, 32 / 92, 26 / 54])
+    axb.set_facecolor(GROUND)
+    bars = axb.bar([0, 1], [sim, base], width=0.46,
+                   color=[NAVY, "#ffffff"], edgecolor=[NAVY, MUTED], linewidth=[0.0, 1.1],
+                   zorder=3)
+    for b, v in zip(bars, [sim, base]):
+        axb.text(b.get_x() + b.get_width() / 2, v + 0.0018, f"{v:.3f}",
+                 fontsize=SCALE["label"], ha="center", va="bottom", color=INK)
+    axb.set_xlim(-0.62, 1.62)
+    axb.set_ylim(0.66, 0.75)
+    axb.set_yticks([0.66, 0.68, 0.70, 0.72, 0.74])
+    axb.set_xticks([0, 1])
+    axb.set_xticklabels(["similarity rule", "majority baseline"], fontsize=SCALE["label"])
+    for s in ("top", "right"):
+        axb.spines[s].set_visible(False)
+    for s in ("left", "bottom"):
+        axb.spines[s].set_color(RULE)
+    axb.tick_params(axis="both", labelsize=SCALE["label"], colors=MUTED, length=0)
+    axb.grid(axis="y", color=RULE, linewidth=0.8, zorder=0)
+    axb.set_axisbelow(True)
+    axb.set_ylabel("out-of-sample accuracy", fontsize=SCALE["label"], color=MUTED)
 
-    fig.text(0.50, 0.37, "NOT PLOTTED, BECAUSE NOTHING DOES", fontsize=6.6,
-             color=S.MUTED, fontweight="bold")
-    fig.text(0.50, 0.27,
-             "the near-tie rule and the low-confidence rule are named in N24 with\n"
-             "no script and no output behind them: 0.693 and 0.721 exist only in\n"
-             "the claim table and the write-up, so neither is drawn here",
-             fontsize=6.6, color=S.BAL, linespacing=1.5)
-    fig.text(0.50, 0.13,
-             "age and nWBV, which the page's design names, appear nowhere in\n"
-             "claim_table.csv at all, so no baseline exists for them either",
-             fontsize=6.6, color=S.MUTED, linespacing=1.5)
+    tx = 46.0
+    ax.text(tx, 38.6, "PLOTTED, BECAUSE SOMETHING COMPUTES THEM", fontsize=SCALE["footer"],
+            color=MUTED, fontweight="bold", va="center")
+    ax.text(tx, 34.6, "the similarity rule 0.725: sensitivity 0.729, specificity 0.721,",
+            fontsize=SCALE["footer"], color=INK, va="center")
+    ax.text(tx, 32.7, "confusion 102 / 39 / 38 / 101, permutation p below 0.0005,",
+            fontsize=SCALE["footer"], color=INK, va="center")
+    ax.text(tx, 30.8, "fixed before any per-subject outcome was computed (N23)",
+            fontsize=SCALE["footer"], color=INK, va="center")
+    ax.text(tx, 27.9, "the majority baseline 0.707: the rate of always guessing the",
+            fontsize=SCALE["footer"], color=INK, va="center")
+    ax.text(tx, 26.0, "common outcome on the same split (N24)",
+            fontsize=SCALE["footer"], color=INK, va="center")
 
-    S.footer(fig, "Data: claim_table.csv N23 (similarity rule), N24 (the majority baseline, "
-                  "and the two covariate rules it records as computed by nothing).", y=0.0)
-    png, svg = S.save(fig, out, "fig_shortcut_baselines")
-    print("wrote", png)
-    print("wrote", svg)
+    ax.add_patch(FancyBboxPatch((tx - 1.6, 12.4), 44.0, 11.4,
+                                boxstyle="round,pad=0,rounding_size=0.6",
+                                facecolor="none", edgecolor=AMBER_EDGE, linewidth=1.0,
+                                linestyle=(0, (4, 3)), zorder=2))
+    ax.text(tx, 21.6, "NAMED, NOT DRAWN", fontsize=SCALE["footer"], color=AMBER_INK,
+            fontweight="bold", va="center")
+    ax.text(tx, 19.0, "the near-tie rule 0.693 and the low-confidence rule 0.721 have no",
+            fontsize=SCALE["footer"], color=AMBER_INK, va="center")
+    ax.text(tx, 17.1, "script and no output in the tree: they exist only in the claim table",
+            fontsize=SCALE["footer"], color=AMBER_INK, va="center")
+    ax.text(tx, 15.2, "and the write-up, so no bar is drawn for either",
+            fontsize=SCALE["footer"], color=AMBER_INK, va="center")
+
+    ax.plot([tx - 0.2], [9.6], marker="x", markersize=6.6, color=RED, markeredgewidth=1.6,
+            zorder=6)
+    ax.text(tx + 1.2, 9.6, "age and nWBV, which the page's design names, appear nowhere",
+            fontsize=SCALE["footer"], color=RED, va="center")
+    ax.text(tx + 1.2, 7.7, "in claim_table.csv, so no baseline exists for them either",
+            fontsize=SCALE["footer"], color=RED, va="center")
+
+    footer(ax, 2, 4.2, "claim_table.csv N23, N24")
+    footer(ax, 90, 4.2, "claims/claim_table.csv · rows N23, N24", ha="right")
+    return save(fig, out, "fig_shortcut_baselines")
 
 
 def main():
@@ -182,8 +221,8 @@ def main():
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
     out = args.out or os.path.join(args.root, "docs", "figures")
-    sheet(args.root, out)
-    baselines(args.root, out)
+    for path in sheet(args.root, out) + baselines(args.root, out):
+        print("wrote", path)
 
 
 if __name__ == "__main__":
