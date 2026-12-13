@@ -1,0 +1,36 @@
+{
+ "instrument": "multinomial logistic regression, 258 features, L2 1e-3, 5 grouped folds, seed 20261212",
+ "n_slices": 86437,
+ "n_subjects": 347,
+ "n_pairs": 86437,
+ "fill": {
+  "zero": {
+   "own_mean": 0.7588650831562557,
+   "donor_mean": 0.7551997662499844,
+   "random_p975": 1.9786893180029066,
+   "own_minus_donor": 0.003665316906271372,
+   "own_minus_donor_ci": [
+    0.003209811302213106,
+    0.004157986921776601
+   ],
+   "own_exceeds_null_p975": false
+  },
+  "blur": {
+   "own_mean": 0.6182807527024241,
+   "donor_mean": 0.3894073211254681,
+   "random_p975": 1.9646716251880338,
+   "own_minus_donor": 0.2288734315769561,
+   "own_minus_donor_ci": [
+    0.22416754633646385,
+    0.23388077248442224
+   ],
+   "own_exceeds_null_p975": false
+  }
+ },
+ "deviations": [
+  "The sealed document does not name the control class for a four-class model. Implemented as: positive = the slice's predicted class, control = non_demented, or very_mild when the prediction is non_demented. Recorded here, not decided after the numbers.",
+  "Random-mask null: 100 masks of 64 cells per slice drawn uniformly, seed 13, as section 4 specifies.",
+  "Effects use the refit-on-all-data weights for the mask definition and the out-of-fold probabilities for the unperturbed margin; the perturbed margin is scored with the same refit model. Stated because the sealed text does not separate the two fits."
+ ],
+ "verdict": "mixed: both numbers reported, no claim either way"
+}

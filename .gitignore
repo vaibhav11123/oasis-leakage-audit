@@ -11,6 +11,11 @@ results/
 # carries counts, intervals and hashes only, no per-subject or per-slice scores
 !research/cnn_rerun_20261213/results/
 !research/cnn_rerun_20261213/results/**
+# the sealed mask probe's two outputs are what N81 to N83 cite; the same bare "results/"
+# rule swallowed them, and a fresh clone failed make check on three rows that pointed at a
+# file the tree did not have
+!research/mask_control_sealed_20261213/results/
+!research/mask_control_sealed_20261213/results/**
 *.pyc
 __pycache__/
 .venv/

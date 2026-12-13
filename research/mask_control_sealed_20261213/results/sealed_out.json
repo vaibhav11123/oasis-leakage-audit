@@ -1,0 +1,35 @@
+{
+ "unit": "participant",
+ "n_subjects": 347,
+ "resamples": 1000,
+ "seed": 20261212,
+ "fill": {
+  "zero": {
+   "own_mean_subject_level": 0.755936,
+   "donor_mean_subject_level": 0.752214,
+   "own_minus_donor": 0.003722,
+   "own_minus_donor_ci": [
+    0.001378,
+    0.006417
+   ],
+   "excludes_zero": true,
+   "random_null_subject_p2_5": 0.294531,
+   "random_null_subject_p97_5": 1.271939,
+   "own_exceeds_null_p97_5": false
+  },
+  "blur": {
+   "own_mean_subject_level": 0.627667,
+   "donor_mean_subject_level": 0.391141,
+   "own_minus_donor": 0.236526,
+   "own_minus_donor_ci": [
+    0.196998,
+    0.277095
+   ],
+   "excludes_zero": true,
+   "random_null_subject_p2_5": 0.338202,
+   "random_null_subject_p97_5": 0.778505,
+   "own_exceeds_null_p97_5": false
+  }
+ },
+ "verdict": "mixed: both numbers reported, no claim either way"
+}
