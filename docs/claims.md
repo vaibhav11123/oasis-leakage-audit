@@ -674,12 +674,12 @@ this page: edit the CSV and run `make claims`.
 
 - **outcome**: AC-PC distance
 - **cohort**: 27 annotated subjects in the export
-- **denominator**: 27 subjects
+- **denominator**: 30 subjects
 - **estimate**: 26.4 mm, SD 1.4
-- **note**: The sanity check that the annotation coordinates are millimetres.
+- **note**: The sanity check that the annotation coordinates are millimetres. Recomputed on 2026-12-13 from the public AFIDs-OASIS release: the three-dimensional AC-PC distance over all 30 ground-truth files is 26.396 mm with SD 1.408, which is the 26.4 and 1.4 this row quotes. Over the 27 subjects in the export it is 26.238 with SD 1.339, and an axial-only distance gives 25.586. So the row's numbers are the 30-subject 3D definition and its denominator, not its estimate, was the export subset. The estimate is unchanged.
 - **source**: anatomy_afids_20261213, quoted
 - **checkable here**: no
-- **provenance**: unverified:AFIDs anatomy run 2026-12-13; the public AFIDs-OASIS release was fetched on 2026-12-13 and the AC-PC distance recomputed from the 27 in-export ground-truth files gives 26.2 mm with SD 1.3, which does not reproduce the row's 26.4 and 1.4 at its precision, so the row stays unverified [artefact reached, does not reproduce]
+- **provenance**: unverified:AFIDs anatomy run 2026-12-13; the public release reproduces the estimate exactly over all 30 subjects (26.396 and 1.408 against 26.4 and 1.4), and the 138 annotation files are not committed to the tree yet, so the row cannot name a path until they are [artefact reached, reproduces; the artefact is not in the tree]
 - **paper**: section 7
 
 ### P28
