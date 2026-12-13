@@ -18,7 +18,7 @@ PRED_SUBJECT ?= $(DATA_ROOT)/predictions/subject_predictions.csv
 PRED_SLICES  ?= $(DATA_ROOT)/predictions/subject_from_slices.csv
 SLICES       ?= $(DATA_ROOT)/predictions/slice_predictions.csv
 
-.PHONY: manifest splits position slices all check test data-status clinical-mirror metadata-check reproduce table figure paper checksums clean
+.PHONY: manifest splits position slices all check test data-status clinical-mirror metadata-check reproduce table figure paper checksums clean probe-new probe-verify
 
 # Run the guide's public-only checks, and report what still needs local inputs.
 all: check test paper metadata-check
@@ -55,6 +55,7 @@ check:
 	$(PYTHON) scripts/verify_checksums.py
 	$(PYTHON) scripts/render_claims.py --check
 	$(PYTHON) scripts/anchors.py --check
+	$(PYTHON) research/check_probes.py
 
 # The claim table as one anchored page, so every row has a stable link.
 claims:
@@ -63,6 +64,19 @@ claims:
 # No data needed: arithmetic on hand-computed rows.
 test:
 	$(PYTHON) experiments/01_four_cells/selftest.py
+
+# Research probes. A probe is a folder under research/ that carries a spec written before
+# its run, its parameters, a regeneration entry point and a verifier that fails on drift.
+# `make check` verifies every probe that has outputs and refuses a probe folder that
+# research/REGISTRY.md does not account for. A probe with a spec and no outputs is skipped
+# with a warning: it has not run yet.
+probe-new:
+	@test -n "$(NAME)" || { printf '%s\n' 'usage: make probe-new NAME=<name>'; exit 2; }
+	$(PYTHON) research/check_probes.py --new "$(NAME)"
+
+probe-verify:
+	@test -n "$(NAME)" || { printf '%s\n' 'usage: make probe-verify NAME=<name>'; exit 2; }
+	$(PYTHON) research/check_probes.py --only "$(NAME)"
 
 data-status:
 	$(PYTHON) scripts/data_status.py

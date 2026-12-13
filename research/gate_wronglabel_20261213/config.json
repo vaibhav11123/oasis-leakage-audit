@@ -1,0 +1,110 @@
+{
+  "probe": "gate_wronglabel_20261213",
+  "spec_status": "reconstructed-after-run",
+  "spec_written": "2026-12-13",
+  "run_date": "2026-12-13",
+  "spec_note": "The delivered folder carries no pre-registration. This spec was written on 13 December 2026 from the delivered README, config.json and code, after the run had produced its numbers. It records what the run did; it does not make the readout list, the arms, the subsets or the temperature grid choices that were fixed in advance.",
+  "inputs": {
+    "data_root": "OASIS_AUDIT_DATA_ROOT",
+    "dataset": "ProbioticFarmer/oasis-1-lab-processed at 9cffa6673dc982ccd2d741379de40e28952da5ed, a public mirror of OASIS-1",
+    "metadata_manifest_sha256": "968d85744a634a2f3e77fa7d37a83469800a65a3980e33c71000179866d944ff",
+    "volumes": "615 raw MPRAGE acquisitions staged from the mirror; delivered/inputs_volumes.sha256 hashes all of them",
+    "metadata": "three metadata files, hashed in delivered/inputs_metadata.sha256"
+  },
+  "params": {
+    "delivered_config": "delivered/config.json, copied here unchanged",
+    "targeted_seed": 7,
+    "targeted_rule": "min(70 pairs, 65 unpaired controls)=65 drawn by np.random.default_rng(7).choice(pset,65,replace=False)",
+    "panel": "cdr in {0,0.5} and n_raw_mprage_scans>=3, official OASIS-1 release",
+    "pairs": "70 disjoint same-sex nearest-age, greedy over minority sorted by age",
+    "train_acq": "first two raw repeats",
+    "eval_acq": "last raw repeat",
+    "arms": [
+      "correct",
+      "swapped_140",
+      "arm65",
+      "unrelated_65",
+      "donor"
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "k": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "knn_tie": "k=2 tie resolved to the nearer neighbour",
+    "weighted3nn": "w=1/(1-cosine+0.01) on the top three",
+    "mlp_widths": [
+      4,
+      8,
+      16,
+      64
+    ],
+    "mlp_steps": 400,
+    "mlp_lr": 0.01,
+    "mlp_l2": 0.001,
+    "pca_components": 64,
+    "temperature_grid": [
+      0.5,
+      1.0,
+      2.0,
+      4.0
+    ],
+    "bootstrap_draws": 2000,
+    "bootstrap_seed": 11,
+    "identity_use": "correct-arm accuracy over the 140 paired subjects at p>0.5",
+    "adoption": "share of the 65 targeted whose 65-swap decision is the wrong label",
+    "pull": "mean over the 65 targeted of sign*(p_arm65-p_correct) minus the same under unrelated-swap, probability points"
+  },
+  "outputs": [
+    "delivered/gate_results.json"
+  ],
+  "delivered_sha256": {
+    "delivered/README.md": "4cbec4e2ffdf97e9befd1a8b3b914ba3628d2291155fcf3b149b0ed00c68cd2d",
+    "delivered/checksums.sha256": "366232c8c6023fa11806fffdb72182280fc10299a56896fe6091644a9c8bbe3c",
+    "delivered/config.json": "99c80b1acbefce1adbb33f376cee439d519052aef55243347da725bb4ec5c614",
+    "delivered/gate_results.json": "3987c44ff6994adfa9ebc5a9f1bc1fd90f13be74c05a882cee9da76ce1a27544",
+    "delivered/inputs_metadata.sha256": "9dae69866263a54c4c2324341f890d28906292de36c2edfee162b1424a747f3d",
+    "delivered/inputs_volumes.sha256": "8998abdb1346795ff1b220b05e0922f41354a4e370cf27313a348207b8c81fbe",
+    "delivered/manifest.csv": "5ec5eb6b4b422a1fdf27f571c4eb2d2641115a4b306e429fab0f58b8721c8205",
+    "delivered/regenerate.sh": "49106a961f9f9df1b187e198bc9dd86ed556140ecb92e92f3f87d6f85cd65eb6",
+    "delivered/rerun_out.txt": "1f0f270cda71804f1a746c5d1336c4a73dd6467338f110d34dacdafd1da735f0",
+    "delivered/results_variant_baseline.json": "d9f011034769b32f23016431b59225f2f26b2d99ce6a4894a24a9265ebb4d5c5",
+    "delivered/results_variant_bbox.json": "afcf4c2d297fbfe845fae98ff577051b6588c977d0c243bc52dbb0e89082b0bd",
+    "delivered/results_variant_masked.json": "a626fc0acd122acc8c41f194d17f5b841a9dec9d6b4250f8bfa310ea3cfa98f6",
+    "delivered/upstream.json": "e4dacc7f92018d1bb509732f94971b5a600c249761cb7b15ae6787e462855d37",
+    "delivered/reproduction/exp2.py": "0d69ed506ed61779b5dd2c25ff10036f68eaf3048198cf58ebd1319950dce99b",
+    "delivered/reproduction/main_block.txt": "61a7f4cf48142a126dee4e3d56694f743238188d9d105aded35b6d2684f9dd4b",
+    "delivered/reproduction/output.txt": "91e1f0a46978140701ab683a2cc200322cdc759b2e3e88015b4cfdc70ee6f30c",
+    "delivered/reproduction/output_rerun.txt": "91e1f0a46978140701ab683a2cc200322cdc759b2e3e88015b4cfdc70ee6f30c",
+    "delivered/code/dl.py": "553e10518e447133003eda912f7cc3ad45891d6c88eb8ed9cc56e676fb5e697b",
+    "delivered/code/feat_run.py": "009d397da2a0f9b970ae6e74a68f7e9d5420fe78c2ad6f57d5888c63108faa54",
+    "delivered/code/fetch_meta.py": "436b10915449a5531de69ad156508e9218ef34ff11aa1304eb20ba9befcb9117",
+    "delivered/code/gate.py": "264d30ae49f0a614176e852de8022215deaaa68493499d9884e831cd532a7029",
+    "delivered/code/verify.py": "6553a4486e5f617b066ea100c00e64926657a02f8d0dd3bd3a8f54cdfadf4091",
+    "delivered/rerun_out/config.json": "99c80b1acbefce1adbb33f376cee439d519052aef55243347da725bb4ec5c614",
+    "delivered/rerun_out/gate_results.json": "3987c44ff6994adfa9ebc5a9f1bc1fd90f13be74c05a882cee9da76ce1a27544",
+    "delivered/rerun_out/manifest.csv": "5ec5eb6b4b422a1fdf27f571c4eb2d2641115a4b306e429fab0f58b8721c8205"
+  },
+  "withheld": {
+    "delivered/scores_per_subject.csv": {
+      "sha256": "fdfea806cde762d7524b91c2deff77e2d330ce0b9b8ece329ff9acda7f2b265e",
+      "why": "per-subject decisions for 140 OASIS-1 subjects; withheld from the repository, present in the delivered archive"
+    },
+    "delivered/rerun_out/scores_per_subject.csv": {
+      "sha256": "fdfea806cde762d7524b91c2deff77e2d330ce0b9b8ece329ff9acda7f2b265e",
+      "why": "the rerun wrote a byte-identical copy; withheld with the file above"
+    }
+  },
+  "delivered_edits": {
+    "delivered/code/verify.py": {
+      "original_sha256": "fd7e096d4fa37ac4e938ac468238a82c3a962ecdc35d18fe6be6e931dcd75679",
+      "why": "the printed label said \"MLP pull\" over the d3m field, which is movement on the targeted set; the control-adjusted pull is the diff field. The label was corrected on 2026-12-13. The comparison it makes was not touched."
+    }
+  }
+}
