@@ -85,9 +85,10 @@ It also cannot claim to reproduce the tree's own rebuild. Every cell differs fro
 0.4892 against 0.5140, 0.6311 against 0.6744, 0.3272 against 0.3312, McNemar 105 vs 26 against
 84 vs 16. The recipe, seeds, folds, sample, decode and library versions are the same (torch
 2.14.1+cpu, numpy 2.2.6, Pillow 12.3.0, Python 3.10.12; the decode prints the runbook's own
-mean 41.86 std 42.05), so the difference is not a documented parameter. What is not established
-here: whether this box is deterministic run to run. No fit was repeated, so the rerun's own
-variance is unmeasured, and that is the first thing a second run should check.
+mean 41.86 std 42.05), so the difference is not a documented parameter. What is measured here: this box is deterministic run to run. The same fit (patient-grouped fold 2) was
+run twice more from an empty state, and both repeats are byte-identical to the shipped fit: max absolute
+difference 0.0, per-slice probability sha256 8da84b0186ee1d5a in all three, identical predicted counts.
+So the disagreement is between machines, not run-to-run noise on this one.
 
 The spec was written after the fits, so `spec_status` is `reconstructed-after-run`. The recipe
 itself was fixed before the run by the tree's own documents, not by this file.

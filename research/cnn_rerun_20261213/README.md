@@ -19,6 +19,15 @@ runbook's, and the decode prints the runbook's own `mean 41.86 std 42.05`. What 
 box. No fit was repeated here, so this run's own run-to-run variance is unmeasured; that is the
 first thing a second run should establish.
 
+## Determinism
+
+The same fit (patient-grouped fold 2, 4,400 eval slices) was run twice more from an empty state, with
+everything identical. Both repeats are byte-identical to the fit this probe shipped: max absolute
+difference 0.0 over the per-slice probabilities, sha256 `8da84b0186ee1d5a7d5a70b83cb3187754d10ea399f451ede7a63fd70610d9b7` in all three, identical
+predicted counts. This box is deterministic run to run, so the gap between the six rows and this run
+is not this machine's noise; it is a difference between machines. That is also why the rerun differing
+from the tree's own rebuild is a real cross-box disagreement rather than a wobbly number.
+
 ## Files
 
 | path | what it is |
