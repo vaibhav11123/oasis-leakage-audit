@@ -3,8 +3,8 @@
 The deliverable is three documents in `docs/` and the repository that produces them: the long
 copy at 20 pages, the short copy at 12, and the submission copy at 3, which is the one written to
 her page limit and the one to send. The repository head is `86fa57c`, the bundle is
-`integration-all-86fa57c.bundle` at 19,777,063 bytes with sha256
-`02f9745caa620ce7e5e3d0d639cd1af7e70ddc107696018a9f88579e135da6a4`, a clone of it runs `make
+`integration-all-86fa57c.bundle` at 19,776,215 bytes with sha256
+`f472fe8939601091bfd0da35552c57349ee0348856e22fc193aadc8dff4e0e69`, a clone of it runs `make
 check` and `make test` clean, and nothing has been pushed: the remote is untouched and visibility
 is as it was. Pushing the repository and making it public are his decision and are due on the 16th;
 until then the work sits here, complete and reproducible, with the AI-use note at
