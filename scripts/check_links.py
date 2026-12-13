@@ -68,6 +68,14 @@ def check():
                     problems.append("%s: %s does not exist (%s)" % (doc, target, kind))
                     continue
                 rel = os.path.relpath(resolved, ROOT)
+                # A file that exists only in this working tree is a dead link for a reader of a
+                # clone: the interactive's screenshots were ignored by a `*.png` rule and the
+                # link check passed while the bundle shipped without them.
+                if subprocess.run(["git", "-C", ROOT, "ls-files", "--error-unmatch", "--", rel],
+                                  capture_output=True).returncode != 0:
+                    problems.append("%s: %s exists here but is not tracked by git, so a clone "
+                                    "does not have it" % (doc, target))
+                    continue
                 if frag:
                     if rel.endswith(".md"):
                         if frag.lower() not in headings(resolved):
