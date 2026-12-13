@@ -791,11 +791,11 @@ this page: edit the CSV and run `make claims`.
 - **outcome**: subjects without a complete 61-slice mpr-1 series
 - **cohort**: 347 subjects
 - **denominator**: 347 subjects
-- **estimate**: 20 subjects, none of them annotated
-- **note**: The export carries four MPRAGE series and participants.tsv names the session, not the series, so the annotation-to-slice chain keeps one unidentified link.
+- **estimate**: 20 subjects lack a complete 61-slice mpr-1 series, and 5 of the 20 are among the 27 annotated subjects, which is why the placement measurement covers 22 of the 27
+- **note**: Corrected 2026-12-13 against the delivered placement file, which contradicts the earlier 'none of them annotated': OAS1_0101, 0117, 0145, 0239 and 0249 are absent from the 327-row file. P33 already said 22 of the 27 have a complete series. The export carries four MPRAGE series and participants.tsv names the session, not the series, so the annotation-to-slice chain keeps one unidentified link.
 - **source**: anatomy_afids_20261213, quoted
 - **checkable here**: no
-- **provenance**: unverified:AFIDs anatomy run 2026-12-13; contradicted by the delivery: five of the 27 annotated subjects are among the 20 without a complete series, so 'none of them annotated' is false; the 20 itself reproduces as 347 minus 327 [artefact reached, contradicts the row]
+- **provenance**: path:research/anatomy_afids_20261213/outputs/anatomy_summary.json
 - **paper**: section 7
 
 ### P38
@@ -1520,8 +1520,8 @@ this page: edit the CSV and run `make claims`.
 - **outcome**: provenance split of the table's rows
 - **cohort**: the claim table itself, all of it
 - **denominator**: 212 rows
-- **estimate**: 76 path, 72 archive, 5 quoted, 58 unverified, 1 unsupported
-- **note**: The census the paper's production note quotes, counted with this row included, so a reader who counts the table finds these numbers and not one fewer. The field is machine-checked by scripts/check_provenance.py, and the counts by scripts/check_census.py, so a row that points nowhere stops the build and a census that drifts from its own table stops it too. History, each move dated: 183 rows on 2026-12-13 when N19 was re-provenanced to the delivered archive and N43 and N44 were added from it; 193 rows when the border and shell rows N45 to N54 were added from a reported run with no folder in the tree; 212 rows when the task 2 anatomy rows were merged in. The closure of 2026-12-13 then moved 24 rows off unverified and left every number in the table untouched. The AFIDs anatomy delivery was migrated into research/anatomy_afids_20261213 and seven of its eighteen rows now name the file that carries each number. The border, mask and widened-panel delivery was migrated into research/border_auroc_20261213 and nine more rows name it, six border readouts, the ring composition, and V05 and V06, which reproduce to every digit. N16, N17 and N18 now name the gate sweep's results, which carry their adoption and pull values exactly. Five rows that quote a publication are counted as quoted, each with its citation and locator. The 58 rows still unverified each carry a sentence saying what is missing and whether an artefact could exist at all. So of the 212 rows, 76 name a path in the repository, 72 a run package listed in provenance/archives.txt, 5 a published source, 58 a run no one has re-run here and 1 nothing at all; that last one is N24.
+- **estimate**: 79 path, 72 archive, 5 quoted, 55 unverified, 1 unsupported
+- **note**: The census the paper's production note quotes, counted with this row included, so a reader who counts the table finds these numbers and not one fewer. The field is machine-checked by scripts/check_provenance.py, and the counts by scripts/check_census.py, so a row that points nowhere stops the build and a census that drifts from its own table stops it too. History, each move dated: 183 rows on 2026-12-13 when N19 was re-provenanced to the delivered archive and N43 and N44 were added from it; 193 rows when the border and shell rows N45 to N54 were added from a reported run with no folder in the tree; 212 rows when the task 2 anatomy rows were merged in. The closure of 2026-12-13 then moved 27 rows off unverified and left every number in the table untouched. The AFIDs anatomy delivery was migrated into research/anatomy_afids_20261213 and seven of its eighteen rows now name the file that carries each number. The border, mask and widened-panel delivery was migrated into research/border_auroc_20261213 and nine more rows name it, six border readouts, the ring composition, and V05 and V06, which reproduce to every digit. N16, N17 and N18 now name the gate sweep's results, which carry their adoption and pull values exactly. Five rows that quote a publication are counted as quoted, each with its citation and locator. N51 and N52 were reconciled from the run's own arm means, which give the rows' numbers and show the delivery's summary d-values to be the transcription, and P37's sentence was corrected against the placement file that contradicted it. The 55 rows still unverified each carry a sentence saying what is missing and whether an artefact could exist at all. So of the 212 rows, 79 name a path in the repository, 72 a run package listed in provenance/archives.txt, 5 a published source, 55 a run no one has re-run here and 1 nothing at all; that last one is N24.
 - **source**: count over this table, summary
 - **checkable here**: no
 - **provenance**: path:claims/claim_table.csv
@@ -1638,10 +1638,10 @@ this page: edit the CSV and run `make claims`.
 - **denominator**: subjects
 - **estimate**: minus 0.299 (class-weighted); minus 0.1943 (original)
 - **interval**: [-0.318, -0.276] and [-0.208, -0.179]
-- **note**: 93.4 per cent of subjects negative in the class-weighted model. Decisions follow the donor class 0.784 against 0.354.
+- **note**: 93.4 per cent of subjects negative in the class-weighted model. Decisions follow the donor class 0.784 against 0.354. Reconciled 2026-12-13: the delivery's summary gave -0.2969 and -0.1942, and the run's own arm means give -0.2992 and -0.1943, so the row stands and the summary was the transcription.
 - **source**: border and shell probes 2026-12-13, quoted
 - **checkable here**: no
-- **provenance**: unverified:border and shell probe run; the run reported these numbers without delivering an artefact, and no folder in the tree holds its outputs [artefact reached, point estimate does not reproduce]
+- **provenance**: path:research/border_auroc_20261213/outputs/auroc_border_summary.json
 - **paper**: section 7
 
 ### N52
@@ -1651,10 +1651,10 @@ this page: edit the CSV and run `make claims`.
 - **denominator**: subjects
 - **estimate**: minus 0.028
 - **interval**: [-0.045, -0.006]
-- **note**: Three times smaller than the donor swap on the balanced model and seven times smaller on the original; a blackout-only design would have concluded the model barely uses the border.
+- **note**: Three times smaller than the donor swap on the balanced model and seven times smaller on the original; a blackout-only design would have concluded the model barely uses the border. Reconciled 2026-12-13: the delivery's summary gave -0.0254, and the run's own arm means give -0.0282, so the row stands and the summary was the transcription.
 - **source**: border and shell probes 2026-12-13, quoted
 - **checkable here**: no
-- **provenance**: unverified:border and shell probe run; the run reported these numbers without delivering an artefact, and no folder in the tree holds its outputs [artefact reached, point estimate does not reproduce]
+- **provenance**: path:research/border_auroc_20261213/outputs/auroc_border_summary.json
 - **paper**: section 7
 
 ### N53

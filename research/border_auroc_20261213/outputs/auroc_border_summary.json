@@ -1,4 +1,22 @@
 {
+ "arms": {
+  "class_weighted": {
+   "blacked_out_border": 0.3816,
+   "blackout_change": -0.1108,
+   "opposite_label_border": 0.3008,
+   "original": 0.4924,
+   "own_class_swap": -0.2992,
+   "same_label_border": 0.6
+  },
+  "original": {
+   "blacked_out_border": 0.6527,
+   "blackout_change": -0.0282,
+   "opposite_label_border": 0.5402,
+   "original": 0.6809,
+   "own_class_swap": -0.1943,
+   "same_label_border": 0.7345
+  }
+ },
  "border": {
   "B01_borderfull": 0.2755,
   "B01_full": 0.2827,

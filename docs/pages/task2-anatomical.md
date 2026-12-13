@@ -155,7 +155,8 @@ every number this page quotes from them. Seven of the rows, P23, P26, P28, P31, 
 P38, name the file that carries their number. Eleven do not, and each says why in its own
 row: five need the gated native volumes, and the rest need the per-pair rater disagreement,
 the released annotation files, the three-dimensional AC-PC distance or the mean head centre.
-P37 is the exception: the delivered placement file puts five of the 27 annotated subjects
-among the 20 without a complete series, so its "none of them annotated" does not hold, and
-the row is left unverified until that is settled rather than quietly repaired. The band widths are the tree's own and regenerate from
+P37 was the exception and is now corrected: the delivered placement file puts five of the 27
+annotated subjects among the 20 without a complete series, which is why the placement
+measurement covers 22 of the 27, and the row now says that instead of claiming none of the
+20 is annotated. The band widths are the tree's own and regenerate from
 `results/slice_position_bands.csv`.
