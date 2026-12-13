@@ -1,0 +1,270 @@
+{
+ "N25": {
+  "claim": {
+   "estimate": "transfer 0.336 and 0.446; AUROC -0.02 and -0.00; upper bounds +0.026 and +0.060; 0.20 bar; 0.02 tolerance; bound within 0.06",
+   "interval": "",
+   "outcome": "smoothing detail: transfer fall, AUROC point estimate and upper bound, pre-registered bars"
+  },
+  "clauses": [
+   {
+    "claimed": "0.336",
+    "field": "estimate",
+    "index": 0,
+    "key": "abs(boot.interior.6.d_transfer)",
+    "match": true,
+    "rerun": 0.3361470207889541
+   },
+   {
+    "claimed": "0.446",
+    "field": "estimate",
+    "index": 1,
+    "key": "abs(boot.full.6.d_transfer)",
+    "match": true,
+    "rerun": 0.4456797308851047
+   },
+   {
+    "claimed": "-0.02",
+    "field": "estimate",
+    "index": 2,
+    "key": "boot.interior.6.d_auc",
+    "match": true,
+    "rerun": -0.020511296076099805
+   },
+   {
+    "claimed": "-0.00",
+    "field": "estimate",
+    "index": 3,
+    "key": "boot.full.6.d_auc",
+    "match": true,
+    "rerun": -0.001783590963139181
+   },
+   {
+    "claimed": "+0.026",
+    "field": "estimate",
+    "index": 4,
+    "key": "boot.interior.6.d_auc_ci.1",
+    "match": true,
+    "rerun": 0.02604166666666663
+   },
+   {
+    "claimed": "+0.060",
+    "field": "estimate",
+    "index": 5,
+    "key": "boot.full.6.d_auc_ci.1",
+    "match": true,
+    "rerun": 0.059558467532848054
+   },
+   {
+    "claimed": "0.20",
+    "field": "estimate",
+    "index": 6,
+    "key": "literal:0.20",
+    "match": true,
+    "rerun": 0.2
+   },
+   {
+    "claimed": "0.02",
+    "field": "estimate",
+    "index": 7,
+    "key": "literal:0.02",
+    "match": true,
+    "rerun": 0.02
+   },
+   {
+    "claimed": "0.06",
+    "field": "estimate",
+    "index": 8,
+    "key": "literal:0.06",
+    "match": true,
+    "rerun": 0.06
+   }
+  ],
+  "verdict": "reproduced"
+ },
+ "N41": {
+  "claim": {
+   "estimate": "0.777 on the 58-pair panel, 0.758 on the 81-pair panel",
+   "interval": "",
+   "outcome": "baseline AUROC on the narrow and widened panels"
+  },
+  "clauses": [
+   {
+    "claimed": "0.777",
+    "field": "estimate",
+    "index": 0,
+    "key": "boot.interior.6.auc_panel_0",
+    "match": true,
+    "rerun": 0.7769024970273484
+   },
+   {
+    "claimed": "0.758",
+    "field": "estimate",
+    "index": 2,
+    "key": "route_a.interior.6.auc_panel_0",
+    "match": true,
+    "rerun": 0.7580399329370523
+   },
+   {
+    "field": "estimate",
+    "note": "counts or fixed bars, not measurements; not scored",
+    "unmapped_tokens": [
+     "58",
+     "81"
+    ]
+   }
+  ],
+  "verdict": "reproduced"
+ },
+ "V01": {
+  "claim": {
+   "estimate": "0.946 to 0.411",
+   "interval": "none reported",
+   "outcome": "control-subtracted wrong-label transfer, full-frame logistic readout, baseline and after Gaussian smoothing at sigma 8"
+  },
+  "clauses": [
+   {
+    "claimed": "0.946",
+    "field": "estimate",
+    "index": 0,
+    "key": "arms.full.blur0.transfer_w",
+    "match": true,
+    "rerun": 0.9460284945425976
+   },
+   {
+    "claimed": "0.411",
+    "field": "estimate",
+    "index": 1,
+    "key": "arms.full.blur8.transfer_w",
+    "match": true,
+    "rerun": 0.41116646929116313
+   }
+  ],
+  "verdict": "reproduced"
+ },
+ "V02": {
+  "claim": {
+   "estimate": "0.830 vs 0.834",
+   "interval": "none reported",
+   "outcome": "unseen-person AUC, smoothed against baseline"
+  },
+  "clauses": [
+   {
+    "claimed": "0.830",
+    "field": "estimate",
+    "index": 0,
+    "key": "arms.full.blur8.cv_auc",
+    "match": true,
+    "rerun": 0.8296740553684996
+   },
+   {
+    "claimed": "0.834",
+    "field": "estimate",
+    "index": 1,
+    "key": "arms.full.blur0.cv_auc",
+    "match": true,
+    "rerun": 0.8343621399176955
+   }
+  ],
+  "verdict": "reproduced"
+ },
+ "V03": {
+  "claim": {
+   "estimate": "minus 0.064 and minus 0.066",
+   "interval": "both intervals exclude zero",
+   "outcome": "unseen-person AUROC cost of Gaussian smoothing at sigma 4"
+  },
+  "clauses": [
+   {
+    "claimed": "-0.064",
+    "field": "estimate",
+    "index": 0,
+    "key": "boot.interior.4.d_auc",
+    "match": true,
+    "rerun": -0.06428359096313907
+   },
+   {
+    "claimed": "-0.066",
+    "field": "estimate",
+    "index": 1,
+    "key": "boot.full.4.d_auc",
+    "match": true,
+    "rerun": -0.06614149821640902
+   }
+  ],
+  "verdict": "reproduced"
+ },
+ "V04": {
+  "claim": {
+   "estimate": "transfer 0.336 and 0.446; AUROC minus 0.02 and minus 0.00",
+   "interval": "transfer intervals clear 0.20; AUROC upper bounds plus 0.026 and plus 0.060 against a 0.02 tolerance",
+   "outcome": "transfer fall and unseen-person AUROC cost at sigma 6"
+  },
+  "clauses": [
+   {
+    "claimed": "0.336",
+    "field": "estimate",
+    "index": 0,
+    "key": "abs(boot.interior.6.d_transfer)",
+    "match": true,
+    "rerun": 0.3361470207889541
+   },
+   {
+    "claimed": "0.446",
+    "field": "estimate",
+    "index": 1,
+    "key": "abs(boot.full.6.d_transfer)",
+    "match": true,
+    "rerun": 0.4456797308851047
+   },
+   {
+    "claimed": "-0.02",
+    "field": "estimate",
+    "index": 2,
+    "key": "boot.interior.6.d_auc",
+    "match": true,
+    "rerun": -0.020511296076099805
+   },
+   {
+    "claimed": "-0.00",
+    "field": "estimate",
+    "index": 3,
+    "key": "boot.full.6.d_auc",
+    "match": true,
+    "rerun": -0.001783590963139181
+   },
+   {
+    "claimed": "0.20",
+    "field": "interval",
+    "index": 0,
+    "key": "literal:0.20",
+    "match": true,
+    "rerun": 0.2
+   },
+   {
+    "claimed": "0.026",
+    "field": "interval",
+    "index": 1,
+    "key": "boot.interior.6.d_auc_ci.1",
+    "match": true,
+    "rerun": 0.02604166666666663
+   },
+   {
+    "claimed": "0.060",
+    "field": "interval",
+    "index": 2,
+    "key": "boot.full.6.d_auc_ci.1",
+    "match": true,
+    "rerun": 0.059558467532848054
+   },
+   {
+    "claimed": "0.02",
+    "field": "interval",
+    "index": 3,
+    "key": "literal:0.02",
+    "match": true,
+    "rerun": 0.02
+   }
+  ],
+  "verdict": "reproduced"
+ }
+}

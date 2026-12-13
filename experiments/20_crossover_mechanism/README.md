@@ -1,8 +1,11 @@
 # 20 Crossover mechanism: the 2x2 interaction panel, one unpinned run
 
 **Paper:** none yet as a result of this file. The rows that cite this run are `V01`, `V03`, `V04`,
-`N25`, `N41` and `D22` in `claim_table.csv`, all still `unverified:crossover_2026-12-12`, and this
-directory does not change that: it holds one artefact from one run, not the run package.
+`N25`, `N41` and `D22` in `claim_table.csv`. This directory holds one artefact from one run, not
+the run package, and it changes none of those rows. The six smoothing rows were re-measured on
+2026-12-13 by `research/smoothing_crossover_20261213`, which ran this tree's own arms
+(`experiments/04_smoothing_tolerance`) on the public Kaggle export: all six reproduce, and they
+now name that probe's outputs. `D22` is untouched and still `unverified`.
 
 ## What is here
 
