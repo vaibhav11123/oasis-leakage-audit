@@ -1,0 +1,133 @@
+#!/usr/bin/env python3
+"""The runs register: every probe and every experiment has a row, and every row resolves.
+
+`docs/RUNS.md` is the register of runs, including the ones that produced nothing. This check is
+what stops it going stale the way the handover note did:
+
+1. every folder under `research/` (except `_template`) has a row, and so does every folder under
+   `experiments/`
+2. every repository path a row names in its outputs column exists in the tree
+3. every status is one the register defines
+4. every claim id a row names is a row of `claims/claim_table.csv`
+
+A run whose outputs are not in the tree says so in the outputs column and names the code that
+does exist, so "not in the tree" is a statement about artefacts and never a missing row.
+
+    python3 scripts/check_runs.py          # exit 1 on any problem
+"""
+import csv
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RUNS = os.path.join("docs", "RUNS.md")
+STATUSES = {"in the tree", "not in the tree", "superseded", "failed"}
+CLAIM_ID = re.compile(r"\b([A-Z])(\d{2})\b")
+CLAIM_RANGE = re.compile(r"\b([A-Z])(\d{2})\s*-\s*(?:([A-Z])(\d{2}))\b")
+TICK = re.compile(r"`([^`]+)`")
+
+
+def tables(path):
+    """Return the rows of every pipe table in the file, as lists of cells."""
+    rows = []
+    with open(path, encoding="utf-8") as fh:
+        for line in fh.read().splitlines():
+            line = line.strip()
+            if not line.startswith("|"):
+                continue
+            cells = [c.strip() for c in line.strip("|").split("|")]
+            if all(set(c) <= set("-: ") for c in cells):
+                continue
+            rows.append(cells)
+    return rows
+
+
+def claim_ids():
+    path = os.path.join(ROOT, "claims", "claim_table.csv")
+    if not os.path.exists(path):
+        return set()
+    with open(path, encoding="utf-8") as fh:
+        return {row["claim_id"] for row in csv.DictReader(fh)}
+
+
+def dirs(sub):
+    base = os.path.join(ROOT, sub)
+    if not os.path.isdir(base):
+        return []
+    return [n for n in sorted(os.listdir(base))
+            if os.path.isdir(os.path.join(base, n)) and not n.startswith((".", "_"))
+            and n != "__pycache__"]
+
+
+def expand(cell, ids, problems, run):
+    for m in CLAIM_RANGE.finditer(cell):
+        lo, hi = m.group(1), int(m.group(2))
+        hi2 = int(m.group(4))
+        for n in range(lo and int(m.group(2)), hi2 + 1):
+            cid = "%s%02d" % (m.group(1), n)
+            if cid not in ids:
+                problems.append("%s: landed-in names %s, which is not a row of "
+                                "claims/claim_table.csv" % (run, cid))
+    for m in CLAIM_ID.finditer(CLAIM_RANGE.sub(" ", cell)):
+        cid = m.group(0)
+        if cid not in ids:
+            problems.append("%s: landed-in names %s, which is not a row of "
+                            "claims/claim_table.csv" % (run, cid))
+
+
+def main():
+    path = os.path.join(ROOT, RUNS)
+    if not os.path.exists(path):
+        print("PROBLEM %s is missing; it is the runs register" % RUNS)
+        return 1
+    rows = tables(path)
+    if not rows:
+        print("PROBLEM %s holds no table" % RUNS)
+        return 1
+    # The register is the first table whose header carries the register's own columns; the
+    # machine vocabulary and the failures table follow it.
+    header, reg = None, []
+    for i, r in enumerate(rows):
+        low = [c.lower() for c in r]
+        if "run" in low and "status" in low and "outputs" in low:
+            header = low
+            reg = [x for x in rows[i + 1:] if len(x) == len(header) and x[0].startswith("`")]
+            break
+    if header is None:
+        print("PROBLEM %s: no table carries the register's columns" % RUNS)
+        return 1
+    ids = claim_ids()
+    problems, seen = [], set()
+    i_run, i_out, i_land, i_status = (header.index(k) for k in ("run", "outputs", "landed in", "status"))
+    for r in reg:
+        run = r[i_run].strip("`")
+        seen.add(run)
+        status = r[i_status].strip("`").strip()
+        if status not in STATUSES:
+            problems.append("%s: status %r is not one of %s" % (run, status, sorted(STATUSES)))
+        out = r[i_out]
+        for span in TICK.findall(out):
+            if "/" not in span or span.startswith(("http", "~")):
+                continue
+            if not re.match(r"^[A-Za-z0-9_.-]+/", span):
+                continue
+            if not os.path.exists(os.path.join(ROOT, span)):
+                problems.append("%s: outputs names %s, which does not exist in the tree"
+                                % (run, span))
+        expand(r[i_land], ids, problems, run)
+    for sub in ("research", "experiments"):
+        for name in dirs(sub):
+            want = "%s/%s" % (sub, name)
+            if want not in seen:
+                problems.append("%s: %s has no row in %s" % (sub, want, RUNS))
+    for p in problems:
+        print("PROBLEM " + p)
+    print("runs register: %d row(s), %d probe(s) and %d experiment(s) accounted for, "
+          "%d problem(s)" % (len(reg), len(dirs("research")), len(dirs("experiments")),
+                             len(problems)))
+    return 1 if problems else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -238,7 +238,7 @@ The layout under it, one directory per experiment that needs working files:
 ## The tree
 
     README.md  LICENSE  CITATION.cff  CREDITS.md  requirements.txt  Makefile  CHANGES.md
-    claims/claim_table.csv       212 rows: every number, its cohort, denominator, interval, source
+    claims/claim_table.csv       233 rows: every number, its cohort, denominator, interval, source
     docs/                        writeup.md, the long document's markdown, the source of truth
                                  writeup.pdf, the built long document, 11 pages of text and an
                                  8-page evidence appendix
@@ -248,7 +248,8 @@ The layout under it, one directory per experiment that needs working files:
                                  style.css, the PDF's stylesheet and page margins
                                  claim-table.md, withheld.md, claim-check.md, input-schema.md,
                                  evaluation.md, pipeline.md, data-availability.md,
-                                 spec-provenance.md, check-split.md, pages/, figures/,
+                                 spec-provenance.md, check-split.md, RUNS.md, the register
+                                 of every run and where its numbers went, pages/, figures/,
                                  interactive/, pre-registration/
     src/oasis_audit/             paths.py: the one place the data root is set
     experiments/                 01 to 21, one directory per experiment, each with its README
@@ -262,8 +263,12 @@ The layout under it, one directory per experiment that needs working files:
     make check        the coverage check (every number in the paper has a row), the provenance
                       check (every row says where its artefact lives and a named path resolves),
                       the run-spec check (every experiment directory carries its construction
-                      record with no empty field), and the checksum verification (every shipped
-                      file matches runs/checksums.sha256). The build fails on any of the four.
+                      record with no empty field), the checksum verification (every shipped file
+                      matches runs/checksums.sha256), the link check (every reference in this
+                      file and the handover resolves), the AI-use count check (the note's own
+                      count, asserted against every document that quotes it) and the runs
+                      register (every probe and experiment has a row, and every artefact a row
+                      names exists). The build fails on any of them.
     make test         arithmetic on hand-computed rows, no data needed
     make data-status  which experiments have their inputs under the data root, and which do not
     make all          checks, tests, rebuilt PDFs and the hash-verified public-mirror
