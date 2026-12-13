@@ -23,3 +23,21 @@ minute on one CPU core.
 `outputs/historical_results_archive.json` is the starter notebook's own results.json, kept here
 because the notebook has no saved version: it is a reconstruction from console reads rather than a
 byte copy, since the console truncates output, and its sha256 covers the reconstruction.
+
+## The committed version, read on 2026-12-13
+
+The notebook was committed as Version 1 of `kaggle.com/code/vaibhavsinghismysir/notebookab8fa0c`
+and ran to completion on a GPU T4 x2 in 1h 15m 30s. Its own log prints the two arms' results, and
+`outputs/kaggle_version1_results.json` holds them.
+
+Against the archive in `outputs/historical_results_archive.json`, which was reconstructed from
+console reads because the console truncated its output: the whole image-level arm is identical
+(1.0 / 1.0, recalls all 1.0, 347 subjects, 60,505 / 12,966 / 12,966), every split size in the
+grouped arm is identical (60,512 / 12,627 / 13,298, 53 subjects), and three numbers differ:
+grouped accuracy 0.8679 against 0.8302, non-demented recall 0.3333 against 0.0000, mild recall
+0.9756 against 0.9512, and so the accuracy inflation is 13.21 points against 16.98.
+
+Two explanations fit and this probe does not distinguish them: the archive was transcribed from a
+truncated console and got those three values wrong, or the grouped arm is not reproducible run to
+run. A second committed run separates them. Until then the archive is a reconstruction and the
+version's own log is the notebook speaking for itself.

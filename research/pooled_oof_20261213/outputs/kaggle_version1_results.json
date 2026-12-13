@@ -1,0 +1,40 @@
+{
+ "source": "Kaggle version 1 of notebookab8fa5af0c, read from the version's Logs tab on 2026-12-13",
+ "version_url": "https://www.kaggle.com/code/vaibhavsinghismysir/notebookab8fa5af0c/versions",
+ "runtime": "1h 15m 30s, GPU T4 x2, device cuda",
+ "image_level": {
+  "accuracy": 1.0,
+  "balanced_accuracy": 1.0,
+  "recall_by_class": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "n_subjects": 347,
+  "n_train": 60505,
+  "n_val": 12966,
+  "n_test": 12966,
+  "arm": "image_level"
+ },
+ "subject_grouped": {
+  "accuracy": 0.8679245283018868,
+  "balanced_accuracy": null,
+  "recall_by_class": [
+   0.3333333333333333,
+   null,
+   0.975609756097561,
+   0.5555555555555556
+  ],
+  "n_subjects": 53,
+  "n_train": 60512,
+  "n_val": 12627,
+  "n_test": 13298,
+  "arm": "subject_grouped"
+ },
+ "inflation": {
+  "accuracy_inflation_points": 13.207547169811317,
+  "balanced_accuracy_inflation_points": null
+ },
+ "read_from": "the version's Logs tab, which prints each arm's results.json line at 3327.4s and 4519.2s of a 1h 15m 30s GPU T4 x2 run"
+}
