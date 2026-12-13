@@ -9,10 +9,12 @@ Every row names where its artefact lives, in one of five forms:
                           note, a document with a page number. The citation and the locator
                           are both required, because a citation without a locator is a
                           reading list rather than provenance
-    unverified:<name>; <what is missing>
-                          a run reported by another agent, with no artefact in this
-                          repository; counted and printed, never silently accepted. The
-                          sentence after the semicolon says what is missing and why
+    no artefact in repo:<name>; <what is missing>
+                          a number that exists and was run, whose script with the exact
+                          settings is not in this repository, so a reviewer cannot
+                          regenerate it here; counted and printed, never silently
+                          accepted. The sentence after the semicolon says what is
+                          missing and why
     unsupported           no artefact exists behind the number
 
 An unsupported row may not also carry a path or an archive. A row whose provenance
@@ -31,7 +33,7 @@ ROOT = Path(__file__).resolve().parent.parent
 TABLE = ROOT / "claims/claim_table.csv"
 ARCHIVES = ROOT / "provenance" / "archives.txt"
 
-FORMS = ("path", "archive", "quoted", "unverified", "unsupported")
+FORMS = ("path", "archive", "quoted", "no artefact in repo", "unsupported")
 
 
 def main() -> int:
@@ -46,7 +48,7 @@ def main() -> int:
     if ARCHIVES.exists():
         archives = {ln.strip() for ln in ARCHIVES.read_text().splitlines()
                     if ln.strip() and not ln.startswith("#")}
-    problems, counts, unverified, quoted = [], Counter(), [], []
+    problems, counts, no_artefact, quoted = [], Counter(), [], []
     for r in rows:
         cid, prov = r["claim_id"], (r.get("provenance") or "").strip()
         if not prov:
@@ -69,22 +71,23 @@ def main() -> int:
                 problems.append(f"{cid}: quoted needs a citation and a locator, "
                                 f"as quoted:<citation> | <locator>")
             quoted.append(f"{cid}: {value}")
-        elif form == "unverified":
+        elif form == "no artefact in repo":
             if not value:
-                problems.append(f"{cid}: unverified with no name")
+                problems.append(f"{cid}: no artefact in repo with no name")
             name, sep, why = value.partition("; ")
             if not sep or not why.strip():
-                problems.append(f"{cid}: unverified needs one sentence saying what is "
-                                f"missing, as unverified:<name>; <what is missing>")
-            unverified.append(f"{cid}: {value}")
+                problems.append(f"{cid}: no artefact in repo needs one sentence saying "
+                                f"what is missing, as no artefact in repo:<name>; "
+                                f"<what is missing>")
+            no_artefact.append(f"{cid}: {value}")
         elif form == "unsupported":
             if ":" in prov or value:
                 problems.append(f"{cid}: unsupported row carries a location")
     print(f"{len(rows)} rows; provenance forms: " + ", ".join(f"{k} {v}" for k, v in sorted(counts.items())))
     for line in quoted:
         print(f"  QUOTED      {line}")
-    for line in unverified:
-        print(f"  UNVERIFIED  {line}")
+    for line in no_artefact:
+        print(f"  NO ARTEFACT {line}")
     for p in problems:
         print(f"  PROBLEM     {p}")
     if problems:

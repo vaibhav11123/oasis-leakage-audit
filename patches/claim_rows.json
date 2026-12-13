@@ -3,7 +3,7 @@
  "merged_on": "2026-12-13",
  "note": "Four probe branches each wrote patches/claim_rows.json for the same target. This file is the union: every row a probe proposed appears once in `rows`, in the shape that probe wrote it, and each document's own header is kept verbatim under `sources`.",
  "how_to_apply": "The rows are already applied to claims/claim_table.csv on this branch; claims/claim_table.csv is the record, and `make claims-page` re-renders docs/claims.md from it. scripts/check_census.py fails the build when the census row N42, the table and both write-ups disagree, so any further row change means recomputing N42 and the census sentence.",
- "census_effect": "D22, N26, N37, N38, N39, I01-I05, N35, N36, C01, C02, C05, C06, C07 and N10 left unverified for path on these merges. Recompute the census from the table rather than trusting any count written here.",
+ "census_effect": "D22, N26, N37, N38, N39, I01-I05, N35, N36, C01, C02, C05, C06, C07 and N10 left no-artefact-in-repo for path on these merges. Recompute the census from the table rather than trusting any count written here.",
  "sources": [
   {
    "probe": "oasis_export_maxima_20261213",

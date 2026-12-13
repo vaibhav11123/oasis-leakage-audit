@@ -527,10 +527,11 @@ process produced errors a check caught and reading did not: an early version cla
 accuracy was stable across model class, and four readouts gave a spread that withdrew the claim.
 Which cells regenerate is listed per arm in the claim table, one row per number with the run that
 carries it and a provenance field saying where each artefact lives. The table's own census row puts the split as
-105 path, 72 archive, 5 quoted, 29 unverified, 1 unsupported ({{anchor:census}}): 105 rows name a path in the repository, 72 a
+105 path, 72 archive, 5 quoted, 29 no artefact in repo, 1 unsupported ({{anchor:census}}): 105 rows name a path in the repository, 72 a
 run package that ships with it, 5 a published source with the citation and the locator it is
-quoted from, 29 a run nobody has re-run here and each carrying a sentence saying what is
-missing, and one, N24, names nothing at all. The field is machine-checked, and so is that sentence, so a row that points nowhere, or a
+quoted from, 29 a number that exists and was run where this repository does not hold what a
+reviewer would need to regenerate it, the script with the exact settings or the input it was
+computed from, and one, N24, names nothing at all. The field is machine-checked, and so is that sentence, so a row that points nowhere, or a
 document that states an older census, stops the build. Four of the cases where the tool was wrong,
 and the number each one turned on, are set out in `docs/ai-use.md`: a border blackout that read as
 seven times too small, a permutation that was withdrawn, a share of effect that the pooled

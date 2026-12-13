@@ -41,13 +41,13 @@ def main() -> int:
     # The row must also match the table it summarises. Counting here rather than trusting
     # the row is the whole point: a census that can drift from its own table is the same
     # failure shape as a stale path, and it is the first thing an auditor recomputes.
-    counts = {"path": 0, "archive": 0, "quoted": 0, "unverified": 0, "unsupported": 0}
+    counts = {"path": 0, "archive": 0, "quoted": 0, "no artefact in repo": 0, "unsupported": 0}
     for r in rows:
         form = (r.get("provenance") or "").strip().split(":", 1)[0]
         if form in counts:
             counts[form] += 1
-    expected = "%d path, %d archive, %d quoted, %d unverified, %d unsupported" % (
-        counts["path"], counts["archive"], counts["quoted"], counts["unverified"],
+    expected = "%d path, %d archive, %d quoted, %d no artefact in repo, %d unsupported" % (
+        counts["path"], counts["archive"], counts["quoted"], counts["no artefact in repo"],
         counts["unsupported"])
     if not quote.startswith(expected):
         print("FAIL: %s says %r but the table holds %r"

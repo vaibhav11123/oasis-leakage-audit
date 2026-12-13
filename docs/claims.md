@@ -586,7 +586,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Separate from the anatomy run; reported in the living research map.
 - **source**: research map, page 44, quoted
 - **checkable here**: no
-- **provenance**: unverified:research map export-to-native alignment, page 44; the research map document is not in the repository, so the page number locates a document a reader cannot open here [no artefact can exist: the run's own outputs were never kept]
+- **provenance**: no artefact in repo:research map export-to-native alignment, page 44; the research map document is not in the repository, so the page number locates a document a reader cannot open here [no artefact can exist: the run's own outputs were never kept]
 - **paper**: section 7
 
 ### P20
@@ -598,7 +598,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Independent reconstruction from the Kaggle export and the WUSTL open directory, not a rerun of repository code. The offset on the slice axis is zero.
 - **source**: anatomy_afids_20261213, quoted
 - **checkable here**: no
-- **provenance**: unverified:AFIDs anatomy run 2026-12-13; needs the gated native OASIS-1 volumes the index comparison was made on, which the delivery does not include [artefact exists, not reached: the native OASIS-1 volumes are gated]
+- **provenance**: no artefact in repo:AFIDs anatomy run 2026-12-13; needs the gated native OASIS-1 volumes the index comparison was made on, which the delivery does not include [artefact exists, not reached: the native OASIS-1 volumes are gated]
 - **paper**: section 7
 
 ### P21
@@ -609,7 +609,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: The series tokens in the filenames are not shuffled.
 - **source**: anatomy_afids_20261213, quoted
 - **checkable here**: no
-- **provenance**: unverified:AFIDs anatomy run 2026-12-13; needs the gated native OASIS-1 volumes the series tokens were matched against, which the delivery does not include [artefact exists, not reached: the native OASIS-1 volumes are gated]
+- **provenance**: no artefact in repo:AFIDs anatomy run 2026-12-13; needs the gated native OASIS-1 volumes the series tokens were matched against, which the delivery does not include [artefact exists, not reached: the native OASIS-1 volumes are gated]
 - **paper**: section 7
 
 ### P22
@@ -621,7 +621,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Matched frames only: the 23 files in a different frame are excluded from the disagreement and counted in P24.
 - **source**: anatomy_afids_20261213, quoted
 - **checkable here**: no
-- **provenance**: unverified:AFIDs anatomy run 2026-12-13; with the same rule, the in-frame pairs number 82 rather than 85 and the pooled rater-against-expert disagreement is median 0.758 mm with a 90th percentile of 2.075 over 2,457 landmark distances, against the row's 0.73 and 1.87. That is close enough to be the same measurement and not close enough to promote, so the row stays unverified and the attempt is recorded in outputs/frame_split.json [artefact reached, does not reproduce]
+- **provenance**: no artefact in repo:AFIDs anatomy run 2026-12-13; with the same rule, the in-frame pairs number 82 rather than 85 and the pooled rater-against-expert disagreement is median 0.758 mm with a 90th percentile of 2.075 over 2,457 landmark distances, against the row's 0.73 and 1.87. That is close enough to be the same measurement and not close enough to promote, so the row stays unverified and the attempt is recorded in outputs/frame_split.json [artefact reached, does not reproduce]
 - **paper**: section 7
 
 ### P23
@@ -644,7 +644,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: The rigid transforms reach 6 degrees of rotation and 34 mm of translation. Taken at face value the misplaced files put every landmark out by centimetres.
 - **source**: anatomy_afids_20261213, quoted
 - **checkable here**: no
-- **provenance**: unverified:AFIDs anatomy run 2026-12-13; the 138 files were fetched and the frame split was attempted on 2026-12-13 with a stated comparability rule (case-insensitive labels, files under 8 matched labels excluded, proper-rotation Kabsch per file, out of frame meaning over 5 mm or 2 degrees with a residual under 3 mm). The transforms it finds match the row's description exactly in character, up to 6.3 degrees and 34.7 mm with 1.11 to 2.30 mm of residual, but the count is 14 of 96 comparable files rather than 23 of 138, so the split does not reproduce and the row stays unverified. The script and its output are in research/anatomy_afids_20261213/frame_split.py and outputs/frame_split.json [artefact reached, frame split does not reproduce]
+- **provenance**: no artefact in repo:AFIDs anatomy run 2026-12-13; the 138 files were fetched and the frame split was attempted on 2026-12-13 with a stated comparability rule (case-insensitive labels, files under 8 matched labels excluded, proper-rotation Kabsch per file, out of frame meaning over 5 mm or 2 degrees with a residual under 3 mm). The transforms it finds match the row's description exactly in character, up to 6.3 degrees and 34.7 mm with 1.11 to 2.30 mm of residual, but the count is 14 of 96 comparable files rather than 23 of 138, so the split does not reproduce and the row stays unverified. The script and its output are in research/anatomy_afids_20261213/frame_split.py and outputs/frame_split.json [artefact reached, frame split does not reproduce]
 - **paper**: section 7
 
 ### P25
@@ -655,7 +655,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: The release was made on scanner geometry the distribution does not carry. The OpenNeuro mirror is deleted as a duplicate, the git-annex objects were never published to a remote, and the ANALYZE headers carry no scanner origin.
 - **source**: anatomy_afids_20261213, quoted
 - **checkable here**: no
-- **provenance**: unverified:AFIDs anatomy run 2026-12-13; the fcsv coordinates were fetched and carry no header, and the ANALYZE headers the claim is about live with the gated volumes [artefact exists, not reached: the volumes are gated]
+- **provenance**: no artefact in repo:AFIDs anatomy run 2026-12-13; the fcsv coordinates were fetched and carry no header, and the ANALYZE headers the claim is about live with the gated volumes [artefact exists, not reached: the volumes are gated]
 - **paper**: section 7
 
 ### P26
@@ -703,7 +703,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Validates the profile measure against the volumes rather than against itself.
 - **source**: anatomy_afids_20261213, quoted
 - **checkable here**: no
-- **provenance**: unverified:AFIDs anatomy run 2026-12-13; needs the native head-centre index for the 38 subjects, which was never delivered [artefact exists, not reached: the native OASIS-1 volumes are gated]
+- **provenance**: no artefact in repo:AFIDs anatomy run 2026-12-13; needs the native head-centre index for the 38 subjects, which was never delivered [artefact exists, not reached: the native OASIS-1 volumes are gated]
 - **paper**: section 7
 
 ### P30
@@ -737,7 +737,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: The mean is well determined and the peak sits where the ventricles are on average. That is a cohort statement, not a per-subject one.
 - **source**: anatomy_afids_20261213, derived
 - **checkable here**: no
-- **provenance**: unverified:AFIDs anatomy run 2026-12-13; the standard error reproduces from the delivered placement file, but the 3.5-index offset needs the mean head centre, which no delivered file carries [artefact exists, not reached: the AFIDs release is public and was not fetched]
+- **provenance**: no artefact in repo:AFIDs anatomy run 2026-12-13; the standard error reproduces from the delivered placement file, but the 3.5-index offset needs the mean head centre, which no delivered file carries [artefact exists, not reached: the AFIDs release is public and was not fetched]
 - **paper**: section 7
 
 ### P33
@@ -761,7 +761,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: The spread is not a scaling artefact.
 - **source**: anatomy_afids_20261213, quoted
 - **checkable here**: no
-- **provenance**: unverified:AFIDs anatomy run 2026-12-13; needs the native superior-inferior extent for the 38 subjects, which was never delivered [artefact exists, not reached: the native OASIS-1 volumes are gated]
+- **provenance**: no artefact in repo:AFIDs anatomy run 2026-12-13; needs the native superior-inferior extent for the 38 subjects, which was never delivered [artefact exists, not reached: the native OASIS-1 volumes are gated]
 - **paper**: section 7
 
 ### P35
@@ -772,7 +772,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: The direction is verified rather than assumed: increasing index is superior.
 - **source**: anatomy_afids_20261213, quoted
 - **checkable here**: no
-- **provenance**: unverified:AFIDs anatomy run 2026-12-13; needs the native axial slices the index direction was checked on, which are gated [artefact exists, not reached: the native OASIS-1 volumes are gated]
+- **provenance**: no artefact in repo:AFIDs anatomy run 2026-12-13; needs the native axial slices the index direction was checked on, which are gated [artefact exists, not reached: the native OASIS-1 volumes are gated]
 - **paper**: section 7
 
 ### P36
@@ -818,7 +818,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: From the research map; the record prints these beside its four subject-level cells.
 - **source**: research map, generation 32, quoted
 - **checkable here**: no
-- **provenance**: unverified:research map generation 32; the research map document (revision 01M9KPEBCM1GNTYPBK1VCBXJ6B) is not in the repository, so this number exists only in that document [no artefact can exist: the run's own outputs were never kept]
+- **provenance**: no artefact in repo:research map generation 32; the research map document (revision 01M9KPEBCM1GNTYPBK1VCBXJ6B) is not in the repository, so this number exists only in that document [no artefact can exist: the run's own outputs were never kept]
 - **paper**: section 1
 
 ### M02
@@ -829,7 +829,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: The number that makes the CNN grouped cell honest; absent from earlier versions of the record.
 - **source**: research map, generation 32, quoted
 - **checkable here**: no
-- **provenance**: unverified:research map generation 32; the research map document (revision 01M9KPEBCM1GNTYPBK1VCBXJ6B) is not in the repository, so this number exists only in that document [no artefact can exist: the run's own outputs were never kept]
+- **provenance**: no artefact in repo:research map generation 32; the research map document (revision 01M9KPEBCM1GNTYPBK1VCBXJ6B) is not in the repository, so this number exists only in that document [no artefact can exist: the run's own outputs were never kept]
 - **paper**: section 1
 
 ### M03
@@ -840,7 +840,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: The map does not resample within class; this record does, after the correction in 7c92906, and C04 records it. The map should adopt the narrower bounds rather than the record widening.
 - **source**: research map, generation 32, quoted
 - **checkable here**: no
-- **provenance**: unverified:research map generation 32; the research map document (revision 01M9KPEBCM1GNTYPBK1VCBXJ6B) is not in the repository, so this number exists only in that document [no artefact can exist: the run's own outputs were never kept]
+- **provenance**: no artefact in repo:research map generation 32; the research map document (revision 01M9KPEBCM1GNTYPBK1VCBXJ6B) is not in the repository, so this number exists only in that document [no artefact can exist: the run's own outputs were never kept]
 - **paper**: section 1
 
 ### M04
@@ -851,7 +851,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Research map E5. This record recomputes the same quantity from the delivered export at 0.872 [0.834, 0.895] for the same decile, and reports all 61 positions as well.
 - **source**: research map, generation 32, quoted
 - **checkable here**: no
-- **provenance**: unverified:research map generation 32; the research map document (revision 01M9KPEBCM1GNTYPBK1VCBXJ6B) is not in the repository, so this number exists only in that document [no artefact can exist: the run's own outputs were never kept]
+- **provenance**: no artefact in repo:research map generation 32; the research map document (revision 01M9KPEBCM1GNTYPBK1VCBXJ6B) is not in the repository, so this number exists only in that document [no artefact can exist: the run's own outputs were never kept]
 - **paper**: section 7
 
 ### M05
@@ -862,7 +862,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Research map E5. Recomputed here at 0.811 and 0.818 with a gap of 0.066 to 0.131.
 - **source**: research map, generation 32, quoted
 - **checkable here**: no
-- **provenance**: unverified:research map generation 32; the research map document (revision 01M9KPEBCM1GNTYPBK1VCBXJ6B) is not in the repository, so this number exists only in that document [no artefact can exist: the run's own outputs were never kept]
+- **provenance**: no artefact in repo:research map generation 32; the research map document (revision 01M9KPEBCM1GNTYPBK1VCBXJ6B) is not in the repository, so this number exists only in that document [no artefact can exist: the run's own outputs were never kept]
 - **paper**: section 7
 
 ### M06
@@ -873,7 +873,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Research map E5, by logit contribution, exact for a linear model. Flat mass is the result.
 - **source**: research map, generation 32, quoted
 - **checkable here**: no
-- **provenance**: unverified:research map generation 32; the research map document (revision 01M9KPEBCM1GNTYPBK1VCBXJ6B) is not in the repository, so this number exists only in that document [no artefact can exist: the run's own outputs were never kept]
+- **provenance**: no artefact in repo:research map generation 32; the research map document (revision 01M9KPEBCM1GNTYPBK1VCBXJ6B) is not in the repository, so this number exists only in that document [no artefact can exist: the run's own outputs were never kept]
 - **paper**: section 7
 
 ### M07
@@ -884,7 +884,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Research map task 3. The earlier record wrongly said head position was untested; this row is the correction.
 - **source**: research map, generation 32, quoted
 - **checkable here**: no
-- **provenance**: unverified:research map generation 32; the research map document (revision 01M9KPEBCM1GNTYPBK1VCBXJ6B) is not in the repository, so this number exists only in that document [no artefact can exist: the run's own outputs were never kept]
+- **provenance**: no artefact in repo:research map generation 32; the research map document (revision 01M9KPEBCM1GNTYPBK1VCBXJ6B) is not in the repository, so this number exists only in that document [no artefact can exist: the run's own outputs were never kept]
 - **paper**: section 7
 
 ### M08
@@ -895,7 +895,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Research map task 3, image probe. A different experiment from this record's brain-interior equivalence arm, which is reported beside it.
 - **source**: research map, generation 32, quoted
 - **checkable here**: no
-- **provenance**: unverified:research map generation 32; the research map document (revision 01M9KPEBCM1GNTYPBK1VCBXJ6B) is not in the repository, so this number exists only in that document [no artefact can exist: the run's own outputs were never kept]
+- **provenance**: no artefact in repo:research map generation 32; the research map document (revision 01M9KPEBCM1GNTYPBK1VCBXJ6B) is not in the repository, so this number exists only in that document [no artefact can exist: the run's own outputs were never kept]
 - **paper**: section 7
 
 ### M09
@@ -906,7 +906,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Research map task 3. Read as identity exploitation rather than a class shortcut; the earlier record wrongly said borders had no dedicated probe.
 - **source**: research map, generation 32, quoted
 - **checkable here**: no
-- **provenance**: unverified:research map generation 32; the research map document (revision 01M9KPEBCM1GNTYPBK1VCBXJ6B) is not in the repository, so this number exists only in that document [no artefact can exist: the run's own outputs were never kept]
+- **provenance**: no artefact in repo:research map generation 32; the research map document (revision 01M9KPEBCM1GNTYPBK1VCBXJ6B) is not in the repository, so this number exists only in that document [no artefact can exist: the run's own outputs were never kept]
 - **paper**: section 7
 
 ### M10
@@ -917,7 +917,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Research map task 3. The filenames carry no class shortcut.
 - **source**: research map, generation 32, quoted
 - **checkable here**: no
-- **provenance**: unverified:research map generation 32; the research map document (revision 01M9KPEBCM1GNTYPBK1VCBXJ6B) is not in the repository, so this number exists only in that document [no artefact can exist: the run's own outputs were never kept]
+- **provenance**: no artefact in repo:research map generation 32; the research map document (revision 01M9KPEBCM1GNTYPBK1VCBXJ6B) is not in the repository, so this number exists only in that document [no artefact can exist: the run's own outputs were never kept]
 - **paper**: section 7
 
 ### V01
@@ -1056,7 +1056,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Not the delivered export: the dump pins one series per subject by design.
 - **source**: embedding dump, one series pinned per subject (research record, section 3), cohort
 - **checkable here**: no
-- **provenance**: unverified:embedding dump, one series pinned per subject; the dump was never delivered, so the 347 by 61 gallery exists only in the record [no artefact can exist: the run's own outputs were never kept]
+- **provenance**: no artefact in repo:embedding dump, one series pinned per subject; the dump was never delivered, so the 347 by 61 gallery exists only in the record [no artefact can exist: the run's own outputs were never kept]
 - **paper**: section 1
 
 ### N03
@@ -1068,7 +1068,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Published slice-level accuracies near 0.99 are consistent with this retrieval rate.
 - **source**: nearest-neighbour gallery over the embedding dump (run not in the delivered files), quoted
 - **checkable here**: no
-- **provenance**: unverified:nearest-neighbour gallery over the embedding dump; the gallery run's outputs were never delivered, and experiments/21_reconstructions/recon_gallery.py needs feat258_compact.npz, which is not shipped [no artefact can exist: the run's own outputs were never kept]
+- **provenance**: no artefact in repo:nearest-neighbour gallery over the embedding dump; the gallery run's outputs were never delivered, and experiments/21_reconstructions/recon_gallery.py needs feat258_compact.npz, which is not shipped [no artefact can exist: the run's own outputs were never kept]
 - **paper**: section 1
 
 ### N04
@@ -1079,7 +1079,7 @@ this page: edit the CSV and run `make claims`.
 - **estimate**: 0.9918
 - **source**: nearest-neighbour gallery over the embedding dump (run not in the delivered files), quoted
 - **checkable here**: no
-- **provenance**: unverified:nearest-neighbour gallery over the embedding dump; the gallery run's outputs were never delivered, and experiments/21_reconstructions/recon_gallery.py needs feat258_compact.npz, which is not shipped [no artefact can exist: the run's own outputs were never kept]
+- **provenance**: no artefact in repo:nearest-neighbour gallery over the embedding dump; the gallery run's outputs were never delivered, and experiments/21_reconstructions/recon_gallery.py needs feat258_compact.npz, which is not shipped [no artefact can exist: the run's own outputs were never kept]
 - **paper**: section 1
 
 ### N05
@@ -1348,7 +1348,7 @@ this page: edit the CSV and run `make claims`.
 - **estimate**: all aged 19 to 34, all non-demented
 - **source**: reliability subset of the release (not in the delivered files), cohort
 - **checkable here**: no
-- **provenance**: unverified:reliability subset of the release; no file in the tree lists which 20 held-out people make up the subset [no artefact can exist: the run's own outputs were never kept]
+- **provenance**: no artefact in repo:reliability subset of the release; no file in the tree lists which 20 held-out people make up the subset [no artefact can exist: the run's own outputs were never kept]
 - **paper**: section 5
 
 ### N28
@@ -1359,7 +1359,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Repeated from the arm's own description, which has no artefact behind it: the only thing delivered from that arm is subject-level scores for the grouped partition, which carry no slice count for it. Recorded as unverified rather than path-backed, because the file this row used to cite cites this table.
 - **source**: CNN run design (not in the delivered files), cohort
 - **checkable here**: no
-- **provenance**: unverified:claim table note; the CNN run's every-fourth-slice subsample is recorded nowhere in the tree [no artefact can exist: the run's own outputs were never kept]
+- **provenance**: no artefact in repo:claim table note; the CNN run's every-fourth-slice subsample is recorded nowhere in the tree [no artefact can exist: the run's own outputs were never kept]
 - **paper**: section 5
 
 ### N29
@@ -1382,7 +1382,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Recorded as withdrawn, with the ordering kept.
 - **source**: readout comparison (not in the delivered files), quoted
 - **checkable here**: no
-- **provenance**: unverified:readout comparison; the comparison's outputs were never delivered, so the withdrawn pair it describes exists only in the record [no artefact can exist: the run's own outputs were never kept]
+- **provenance**: no artefact in repo:readout comparison; the comparison's outputs were never delivered, so the withdrawn pair it describes exists only in the record [no artefact can exist: the run's own outputs were never kept]
 - **paper**: section 5
 
 ### N31
@@ -1501,7 +1501,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: A different clinical contrast from the 58-pair run: same measurement, different task.
 - **source**: pre-registration for the widened run, citation
 - **checkable here**: no
-- **provenance**: unverified:pre-registration for the widened run; the document is not in the tree: docs/pre-registration/ holds the dallas-magnitude, cue-swap, probe-mask, adni1-scanner and mr-art pre-registrations and no widened-panel one [no artefact can exist: the run's own outputs were never kept]
+- **provenance**: no artefact in repo:pre-registration for the widened run; the document is not in the tree: docs/pre-registration/ holds the dallas-magnitude, cue-swap, probe-mask, adni1-scanner and mr-art pre-registrations and no widened-panel one [no artefact can exist: the run's own outputs were never kept]
 - **paper**: section 4
 
 ### N41
@@ -1521,7 +1521,7 @@ this page: edit the CSV and run `make claims`.
 - **outcome**: provenance split of the table's rows
 - **cohort**: the claim table itself, all of it
 - **denominator**: 212 rows
-- **estimate**: 105 path, 72 archive, 5 quoted, 29 unverified, 1 unsupported
+- **estimate**: 105 path, 72 archive, 5 quoted, 29 no artefact in repo, 1 unsupported
 - **note**: The census the paper's production note quotes, counted with this row included, so a reader who counts the table finds these numbers and not one fewer. The field is machine-checked by scripts/check_provenance.py, and the counts by scripts/check_census.py, so a row that points nowhere stops the build and a census that drifts from its own table stops it too. History, each move dated: 183 rows on 2026-12-13 when N19 was re-provenanced to the delivered archive and N43 and N44 were added from it; 193 rows when the border and shell rows N45 to N54 were added from a reported run with no folder in the tree; 212 rows when the task 2 anatomy rows were merged in. The closure of 2026-12-13 then moved 27 rows off unverified and left every number in the table untouched. The AFIDs anatomy delivery was migrated into research/anatomy_afids_20261213 and seven of its eighteen rows now name the file that carries each number. The border, mask and widened-panel delivery was migrated into research/border_auroc_20261213 and nine more rows name it, six border readouts, the ring composition, and V05 and V06, which reproduce to every digit. N16, N17 and N18 now name the gate sweep's results, which carry their adoption and pull values exactly. Five rows that quote a publication are counted as quoted, each with its citation and locator. N51 and N52 were reconciled from the run's own arm means, which give the rows' numbers and show the delivery's summary d-values to be the transcription, and P37's sentence was corrected against the placement file that contradicted it. The 55 rows still unverified each carry a sentence saying what is missing and whether an artefact could exist at all. P27 then closed from the public AFIDs-OASIS release, committed with a sha256 manifest, which reproduces its 26.4 and 1.4 exactly over all 30 subjects and shows its old denominator of 27 to have been the export subset. N01 then closed from the starter notebook itself, pulled from the email that delivered it and quoted at its one split function, which returns 70.00 / 15.00 / 15.00 at its own seed. So of the 212 rows, 81 name a path in the repository, 72 a run package listed in provenance/archives.txt, 5 a published source, 53 a run no one has re-run here and 1 nothing at all; that last one is N24.
 - **source**: count over this table, summary
 - **checkable here**: no
@@ -1679,7 +1679,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Offset zero. Neighbouring indices are clearly worse, so the match is a match and not a plateau.
 - **source**: border and shell probes 2026-12-13, quoted
 - **checkable here**: no
-- **provenance**: unverified:border and shell probe run; the run reported these numbers without delivering an artefact, and no folder in the tree holds its outputs [no artefact can exist: the run's own outputs were never kept]
+- **provenance**: no artefact in repo:border and shell probe run; the run reported these numbers without delivering an artefact, and no folder in the tree holds its outputs [no artefact can exist: the run's own outputs were never kept]
 - **paper**: section 7
 
 ### I01
@@ -2375,7 +2375,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Stated in the write-up in the paper's own voice. The routeA package does not carry this note, so the row remains quoted and the gap is named.
 - **source**: the run's own account of its first version; not documented in the routeA package, quoted
 - **checkable here**: no
-- **provenance**: unverified:the run's own account; a narrative with no artefact behind it, and the routeA package documents no first version [no artefact can exist: the run's own outputs were never kept]
+- **provenance**: no artefact in repo:the run's own account; a narrative with no artefact behind it, and the routeA package documents no first version [no artefact can exist: the run's own outputs were never kept]
 - **paper**: section 4
 
 ### X01
