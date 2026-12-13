@@ -98,7 +98,8 @@ were measured on are not in this tree, so they are quoted and not recomputed her
 | the single-position and band accuracies | `claim_table.csv` P02, P03, P06 to P16 |
 | leave-one-position-out change in the margin | `claim_table.csv` P17 |
 | the declared midpoint mapping | `claim_table.csv` P18 |
-| the position curve, both splits | `results/position_curve.csv` |
+| the linear arm's position curves, both splits | `results/slice_position.csv`, `results/slice_position_bands.csv` |
+| the CNN sweep's aggregate table, not in this tree | `results/position_curve.csv`, derived from the run archive |
 | attribution mass by decile, quoted | `claim_table.csv` M06 |
 | the intensity control and the pre-registered bars | `claim_table.csv` V05, V06, V09 |
 | the masking comparison the map carries, unverified | `claim_table.csv` M08 |

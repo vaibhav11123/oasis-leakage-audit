@@ -23,12 +23,13 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import style as S  # noqa: E402
 
 POS_CSV = "results/position_curve.csv"
+MISSING_HINT = ("\n  results/position_curve.csv is not shipped in this repository: the CNN sweep's\n  aggregate table is derived from its 45,344-row per-slice export, which stays in the run\n  archive. The curves the tree does hold are the linear arm's, results/slice_position.csv\n  and results/slice_position_bands.csv, and docs/pages/task2-slice-position.md says so.")
 
 
 def load(root):
     path = os.path.join(root, POS_CSV)
     if not os.path.exists(path):
-        raise SystemExit("missing aggregate table: " + POS_CSV)
+        raise SystemExit("missing aggregate table: " + POS_CSV + MISSING_HINT)
     with open(path, newline="") as fh:
         rows = list(csv.DictReader(fh))
     with open(os.path.join(root, "claims", "claim_table.csv"), newline="") as fh:
