@@ -103,6 +103,11 @@ on this split at all: the grouped test set holds 53 subjects and no subject of o
 classes, so that class's recall is undefined and balanced accuracy with it. The raw per-class
 recalls are 0.0, undefined, 0.9512 and 0.5556.
 
+The mechanism is in the notebook's own scoring. A class's grouped recall is the mean over the test
+subjects carrying that class, so with no such subject it is the mean of an empty series, which is
+nan, and balanced accuracy is the mean over the four recalls, so one absent class makes it nan by
+construction rather than by a missing measurement.
+
 The missing class is its own finding. A 53-subject test split without a whole class is a split
 artefact, not a rounding effect, and it is what a subject-level split does to a four-class problem
 with 347 people in it. A model that scores 0.830 while never getting one class right is not 83 per
