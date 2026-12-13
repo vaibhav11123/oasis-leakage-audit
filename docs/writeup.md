@@ -606,6 +606,14 @@ network, and I have not tested one.
 fitting the threshold on out-of-fold predictions from the same subjects. The argmax
 metrics and the McNemar are unaffected; no sensitivity figure is quoted from that arm.
 
+**The heatmaps carry no attribution claim.** The mask-only control was run on the 258-feature
+linear instrument and returned mixed: the scan's own mask beats another person's mask of the same
+area in both fills, and neither own-mask effect clears the floor an arbitrary mask of the same
+area sets, so the mask carries some information but not more than an arbitrary mask does. Its
+first pass resampled slices rather than subjects; that pass is kept only as a superseded record
+and its narrower intervals are never quoted. This is a result about a linear model over a coarse
+grid and is not evidence about her architecture.
+
 **What would settle what is left.** The identity result now has an older cohort, so what
 it still lacks is an impaired one: ds004856 is cognitively normal throughout, and this
 release's impaired people have no rescan. The magnitude of movement
@@ -808,7 +816,7 @@ provenance field naming where its artefact lives. This section says what that fi
 what happened when the rows with nothing behind them were rerun.
 
 The table's own census row puts the split as
-126 path, 72 archive, 5 quoted, 33 no artefact in repo, 1 unsupported ({{anchor:census}}): the path rows name a file in the repository, 72 a
+129 path, 72 archive, 5 quoted, 33 no artefact in repo, 1 unsupported ({{anchor:census}}): the path rows name a file in the repository, 72 a
 run package that ships with it, 5 a published source with the citation and the locator it is
 quoted from, 32 a number that exists and was run where this repository does not hold what a
 reviewer would need to regenerate it, the script with the exact settings or the input it was

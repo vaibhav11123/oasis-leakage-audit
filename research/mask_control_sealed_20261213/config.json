@@ -1,0 +1,80 @@
+{
+ "probe": "mask_control_sealed_20261213",
+ "sealed_on": "2026-12-12T22:31:58+05:30",
+ "spec": "spec.md (body sha256 63e3afdbca622e6da47a34ea53dfc334e6e481dcb54e3de35775fac3759b0e62)",
+ "inputs": {
+  "feat258_compact.npz": {
+   "sha256": "24bdf5b28e7e253e601ea0795ae805add0b10002d286da4fd482c3a719f3c1df",
+   "bytes": 15734713,
+   "arrays": "px (86437,256) uint8; mean; std; subject; session; mpr; slice",
+   "matrix": "concat(px/255, mean, std)"
+  },
+  "class_by_subject.csv": {
+   "sha256": "52808ba3c02ddf944f186bfdcd28c8a0129ef4960801ba81e151f809f7068aa2",
+   "rows": 347,
+   "label_definition_used": "class_folder",
+   "why": "covers all 347 in the export's own four classes; cdr is documented for 200 and blank for 147, and using it would pool undocumented subjects into CDR 0"
+  }
+ },
+ "design": {
+  "model": "multinomial logistic regression, 258 features, L2 1e-3",
+  "folds": 5,
+  "fold_seed": 20261212,
+  "fold_unit": "subject, group-disjoint, asserted before any fit",
+  "attribution": "weight x input per cell, predicted class, intercept excluded",
+  "mask": "64 highest cells of 256, row-major tie break",
+  "donor": "seed-13 derangement of ascending subject ids, matched slice quantile",
+  "null": "100 uniform masks of 64 cells per slice, seed 13",
+  "fills": [
+   "zero",
+   "blur (Gaussian sigma 2 cells, from the unmasked slice)"
+  ],
+  "effect": "unperturbed minus masked margin; margin = P(predicted class) - P(non_demented, or very_mild when the prediction is non_demented)",
+  "resampling": "1,000 resamples over SUBJECTS, seed 20261212; every slice of a chosen subject stays together (participant level, the unit the seal names)",
+  "superseded": "a first pass resampled slices; its intervals are narrower and are kept only as results/sealed_out_slice_level_superseded.json"
+ },
+ "result": {
+  "zero": {
+   "own_mean_subject_level": 0.755936,
+   "donor_mean_subject_level": 0.752214,
+   "own_minus_donor": 0.003722,
+   "own_minus_donor_ci": [
+    0.001378,
+    0.006417
+   ],
+   "excludes_zero": true,
+   "random_null_subject_p2_5": 0.294531,
+   "random_null_subject_p97_5": 1.271939,
+   "own_exceeds_null_p97_5": false
+  },
+  "blur": {
+   "own_mean_subject_level": 0.627667,
+   "donor_mean_subject_level": 0.391141,
+   "own_minus_donor": 0.236526,
+   "own_minus_donor_ci": [
+    0.196998,
+    0.277095
+   ],
+   "excludes_zero": true,
+   "random_null_subject_p2_5": 0.338202,
+   "random_null_subject_p97_5": 0.778505,
+   "own_exceeds_null_p97_5": false
+  }
+ },
+ "verdict": "mixed: both numbers reported, no claim either way",
+ "n_slices": 86437,
+ "n_subjects": 347,
+ "deviations": [
+  "The sealed document does not name the control class for a four-class model. Implemented as: positive = the slice's predicted class, control = non_demented, or very_mild when the prediction is non_demented. Recorded here, not decided after the numbers.",
+  "Random-mask null: 100 masks of 64 cells per slice drawn uniformly, seed 13, as section 4 specifies.",
+  "Effects use the refit-on-all-data weights for the mask definition and the out-of-fold probabilities for the unperturbed margin; the perturbed margin is scored with the same refit model. Stated because the sealed text does not separate the two fits.",
+  "Participant pairing implemented as specified in the seal: effects averaged within subject, subjects resampled. The earlier slice-level pass is superseded and shipped only as a record."
+ ],
+ "spec_status": "pre-registered",
+ "spec_written": "2026-12-12",
+ "run_date": "2026-12-13",
+ "outputs": [
+  "results/sealed_out.json",
+  "results/sealed_out_slice_level_superseded.json"
+ ]
+}

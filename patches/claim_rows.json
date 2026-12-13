@@ -1,7 +1,7 @@
 {
  "target": "claims/claim_table.csv",
  "merged_on": "2026-12-13",
- "note": "Four probe branches each wrote patches/claim_rows.json for the same target. This file is the union: every row a probe proposed appears once in `rows`, in the shape that probe wrote it, and each document's own header is kept verbatim under `sources`.",
+ "note": "Four probe branches each wrote patches/claim_rows.json for the same target. This file is the union: every row a probe proposed appears once in `rows`, in the shape that probe wrote it, and each document's own header is kept verbatim under `sources`. The sealed mask-control patch arrived with ids M01-M03, which this table already uses for the research map rows; it is merged as N81-N83 and the delivered file is kept verbatim beside this one.",
  "how_to_apply": "The rows are already applied to claims/claim_table.csv on this branch; claims/claim_table.csv is the record, and `make claims-page` re-renders docs/claims.md from it. scripts/check_census.py fails the build when the census row N42, the table and both write-ups disagree, so any further row change means recomputing N42 and the census sentence.",
  "census_effect": "D22, N26, N37, N38, N39, I01-I05, N35, N36, C01, C02, C05, C06, C07 and N10 left no-artefact-in-repo for path on these merges. Recompute the census from the table rather than trusting any count written here.",
  "sources": [
@@ -489,6 +489,78 @@
     "provenance": "Per-class recall at subject level, slice-random arm, CNN, on support 266 / 58 / 21 / 2. Original 0.808 / 0.603 / 0.857 / 0.000, rerun 0.9887 / 0.3966 / 0.5714 / 0.0000, differences +0.1807 / -0.2064 / -0.2857 / 0.0000. The rerun trades recall on both rare classes for near-perfect Non Demented recall: 303 of 347 subjects predicted Non Demented, 29 very mild, 15 mild, 0 moderate. Rerun on 2026-12-13 in research/cnn_rerun_20261213: ten fits, 2 arms x 5 folds, 3 epochs, torch seed 1234, the documented recipe, per-slice probabilities held and hashed in the probe. It does not agree with the row, so the row is not reproduced. The tree's own rebuild at the same recipe differs from the row too (0.8703 / 0.5140, grouped 0.6744 / 0.3312, McNemar 84 vs 16), so the disagreement is not the quoted run alone, and the 51-construction sweep in experiments/16_cnn_reconstruction_sweep never reproduced the published pair either. The original arm's own code, seed, widths, epoch count and fold population were never recorded, so no rerun can be the original run. Determinism, measured rather than assumed: the same fit (patient-grouped fold 2, 4,400 eval slices) was run twice more with everything identical, and both repeats are byte-identical to the run this probe shipped - max absolute difference 0.0, per-slice probability sha256 8da84b0186ee1d5a in all three, identical predicted counts. So the gap between the row and this run is not run-to-run noise on this machine; it is a difference between machines, and what this box does is reproducible to the bit."
    },
    "verdict": "not reproduced"
+  },
+  {
+   "claim_id": "N81",
+   "added": true,
+   "merged_from_patch": "claim_rows_sealed_mask_control.json (delivered as M01)",
+   "row": {
+    "claim_id": "N81",
+    "where": "7",
+    "cohort": "the Kaggle export, 86,437 slices in 347 subjects, the 258-feature linear instrument",
+    "outcome": "mask-only attribution control, own minus donor effect, zero fill, participant level",
+    "denominator": "347 subjects, resampled over participants",
+    "estimate": "own-mask effect 0.7559 against donor 0.7522, a difference of +0.00372 with a 95 per cent interval of +0.00138 to +0.00642, which excludes zero in the own-greater direction; the own-mask effect does not clear the random-mask 97.5th percentile of 1.2719",
+    "interval": "",
+    "source_run": "mask_control_sealed_20261213",
+    "source_kind": "regenerated",
+    "status": "settled",
+    "checkable": "yes",
+    "model": "multinomial logistic regression, 258 features, L2 1e-3",
+    "split": "five group-disjoint folds at seed 20261212",
+    "metric": "own minus donor effect",
+    "level": "subject",
+    "note": "Sealed 2026-12-12 22:31:58 before any mask was applied. Excludes zero and does not clear the null floor, which is the third branch of the sealed rule.",
+    "provenance": "path:research/mask_control_sealed_20261213/results/sealed_out.json"
+   }
+  },
+  {
+   "claim_id": "N82",
+   "added": true,
+   "merged_from_patch": "claim_rows_sealed_mask_control.json (delivered as M02)",
+   "row": {
+    "claim_id": "N82",
+    "where": "7",
+    "cohort": "the Kaggle export, 86,437 slices in 347 subjects, the 258-feature linear instrument",
+    "outcome": "mask-only attribution control, own minus donor effect, blur fill, participant level",
+    "denominator": "347 subjects, resampled over participants",
+    "estimate": "own-mask effect 0.6277 against donor 0.3911, a difference of +0.23653 with a 95 per cent interval of +0.19700 to +0.27710, which excludes zero in the own-greater direction; the own-mask effect does not clear the random-mask 97.5th percentile of 0.7785",
+    "interval": "",
+    "source_run": "mask_control_sealed_20261213",
+    "source_kind": "regenerated",
+    "status": "settled",
+    "checkable": "yes",
+    "model": "multinomial logistic regression, 258 features, L2 1e-3",
+    "split": "five group-disjoint folds at seed 20261212",
+    "metric": "own minus donor effect",
+    "level": "subject",
+    "note": "Same run as N81. The larger effect in this fill still does not clear its own floor.",
+    "provenance": "path:research/mask_control_sealed_20261213/results/sealed_out.json"
+   }
+  },
+  {
+   "claim_id": "N83",
+   "added": true,
+   "merged_from_patch": "claim_rows_sealed_mask_control.json (delivered as M03)",
+   "row": {
+    "claim_id": "N83",
+    "where": "7",
+    "cohort": "the Kaggle export, 86,437 slices in 347 subjects, the 258-feature linear instrument",
+    "outcome": "mask-only attribution control, verdict against the pre-registered null floor",
+    "denominator": "347 subjects, resampled over participants",
+    "estimate": "the sealed decision rule returns MIXED: both fills exclude zero and neither own-mask effect clears its random-mask 97.5th percentile, so the mask carries some information but not more than an arbitrary mask of the same area does, and no attribution claim is made",
+    "interval": "",
+    "source_run": "mask_control_sealed_20261213",
+    "source_kind": "regenerated",
+    "status": "settled",
+    "checkable": "yes",
+    "model": "multinomial logistic regression, 258 features, L2 1e-3",
+    "split": "five group-disjoint folds at seed 20261212",
+    "metric": "verdict",
+    "level": "subject",
+    "note": "The row the write-up cites as a stated limit. A first pass resampled slices; its narrower intervals are kept only as results/sealed_out_slice_level_superseded.json and are never quoted.",
+    "provenance": "path:research/mask_control_sealed_20261213/results/sealed_out.json"
+   }
   }
  ]
 }
