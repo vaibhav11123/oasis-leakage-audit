@@ -233,3 +233,18 @@ this repository, and the figure says so on its face rather than in a footnote.
 | the vote trace | `docs/interactive/vote_trace.json`, `make_vote_trace.py` |
 | the 2x2 interaction rows | `experiments/20_crossover_mechanism/crossover_unpinned_kaggle.jsonl`, and the pinned `crossover_pinned_v2.jsonl` |
 | the scripts that fit the arms | `experiments/03_wrong_label_adoption/exp2.py`, `fig_inputs.py`, `fig.py` |
+
+## 0.2032 and 0.200 are a coincidence, not a corroboration
+
+Two numbers in this repository are almost the same and have nothing to do with each other.
+The experiment 14 rerun's one-scan configuration (train on mpr-1, evaluate on mpr-2) reports
+0.2032 for 5-NN. The delivered path-three archive reports 0.200 for the 33 direction-matched
+CDR 0 targets under the two-scan configuration. They agree to three thousandths and share no
+quantity: one is a whole-arm movement under a different acquisition configuration, the other
+is a restricted subset of a different arm's signed effect. A reader who notices the
+resemblance should not read it as one run confirming the other, and nothing in this tree
+computes either from the other.
+
+The same caution applies to the intervals. The claim table's N19 interval reproduces from
+neither delivered folder, the gate folder giving [+0.315, +0.440] and path3 [+0.318, +0.468]
+for the identical point estimate 0.391; both are recorded there rather than one being chosen.

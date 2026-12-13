@@ -18,3 +18,5 @@ table2_oasis_2026-12-12
 exposure_control_rebuild
 # experiments/17_onharmony_cross_scanner
 onh_run_20261212
+# experiments/03_wrong_label_adoption (path3_out and gate_wronglabel_20261213)
+oasis_wronglabel_20261213
