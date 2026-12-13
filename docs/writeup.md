@@ -95,13 +95,18 @@ does settle is that the cancellation does not survive a change of machine.
 
 **On her notebook's own configuration, unmodified.** Run as it ships, with only the dataset path
 corrected for Kaggle's current mount layout, the starter notebook gives an accuracy inflation of
-16.98 points: 1.000 at image level, with recall 1.0 on all four classes, against 0.8302 with the
-same configuration and the split made by subject. So the published minus 0.3 does not reproduce on
-her own configuration either, and the gap is of the same kind and order as our rebuild of the
-documented recipe at plus 22.8. The balanced-accuracy half of the published claim cannot be tested
-on this split at all: the grouped test set holds 53 subjects and no subject of one of the four
-classes, so that class's recall is undefined and balanced accuracy with it. The raw per-class
-recalls are 0.0, undefined, 0.9512 and 0.5556.
+between 13.21 and 16.98 points, and which reading holds is not settled. Both readings agree on the
+whole image-level arm, 1.000 with recall 1.0 on all four classes, and on every split size; they part
+in the grouped arm, at 0.8302 with recalls 0.0, undefined, 0.9512 and 0.5556 in the first and 0.8679
+with recalls 0.3333, undefined, 0.9756 and 0.5556 in the second. The first was transcribed from the
+run's console, which truncates its output, before the run had a saved version; the second is the log
+of that run's own committed version. A second committed run of the same notebook is in flight to say
+whether the grouped arm is not reproducible run to run or the transcription was wrong. Either way the
+published minus 0.3 does not reproduce on her own configuration, and the gap is of the same kind and
+order as our rebuild of the documented recipe at plus 22.8. The balanced-accuracy half of the
+published claim cannot be tested on this split at all: the grouped test set holds 53 subjects and no
+subject of one of the four classes, so that class's recall is undefined and balanced accuracy with
+it.
 
 The mechanism is in the notebook's own scoring. A class's grouped recall is the mean over the test
 subjects carrying that class, so with no such subject it is the mean of an empty series, which is
@@ -788,7 +793,7 @@ provenance field naming where its artefact lives. This section says what that fi
 what happened when the rows with nothing behind them were rerun.
 
 The table's own census row puts the split as
-125 path, 72 archive, 5 quoted, 30 no artefact in repo, 1 unsupported ({{anchor:census}}): 111 rows name a path in the repository, 72 a
+126 path, 72 archive, 5 quoted, 30 no artefact in repo, 1 unsupported ({{anchor:census}}): the path rows name a file in the repository, 72 a
 run package that ships with it, 5 a published source with the citation and the locator it is
 quoted from, 29 a number that exists and was run where this repository does not hold what a
 reviewer would need to regenerate it, the script with the exact settings or the input it was
