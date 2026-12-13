@@ -1,0 +1,94 @@
+{
+ "decode": "Pillow Image.open on the stored bytes, no resize, no re-encode",
+ "input": {
+  "archive": "kaggle/imagesoasis.zip",
+  "bytes": 1322017985,
+  "sha256": "441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1c3ecec5c9b3d0"
+ },
+ "jpegs_total": 244,
+ "per_slice_values_committed": false,
+ "per_slice_values_note": "The 244 per-slice maxima are computed in memory and not written: this repository ships no per-slice rows and no image data. Every declared value is an aggregate over the 61 slices of a volume, which is what D22 states.",
+ "pinned_at_255_rule": "a slice whose maximum pixel value is exactly 255",
+ "primary": {
+  "count_at_255_by_series": {
+   "mpr-1": 13,
+   "mpr-2": 11,
+   "mpr-3": 12
+  },
+  "count_at_255_max": 13,
+  "count_at_255_min": 11,
+  "maxima_max": 255,
+  "maxima_min": 221,
+  "n_jpegs": 183,
+  "series": [
+   "mpr-1",
+   "mpr-2",
+   "mpr-3"
+  ]
+ },
+ "sensitivity_four_volumes": {
+  "count_at_255_by_series": {
+   "mpr-1": 13,
+   "mpr-2": 11,
+   "mpr-3": 12,
+   "mpr-4": 11
+  },
+  "count_at_255_max": 13,
+  "count_at_255_min": 11,
+  "maxima_max": 255,
+  "maxima_min": 221,
+  "n_jpegs": 244,
+  "series": [
+   "mpr-1",
+   "mpr-2",
+   "mpr-3",
+   "mpr-4"
+  ]
+ },
+ "slices_with_identical_rgb_channels": 244,
+ "subject": {
+  "id": "OAS1_0354",
+  "series": 4,
+  "series_names": [
+   "mpr-1",
+   "mpr-2",
+   "mpr-3",
+   "mpr-4"
+  ],
+  "slices_per_series": 61
+ },
+ "volumes": {
+  "mpr-1": {
+   "count_at_255": 13,
+   "index_max": 160,
+   "index_min": 100,
+   "maxima_max": 255,
+   "maxima_min": 221,
+   "n_slices": 61
+  },
+  "mpr-2": {
+   "count_at_255": 11,
+   "index_max": 160,
+   "index_min": 100,
+   "maxima_max": 255,
+   "maxima_min": 234,
+   "n_slices": 61
+  },
+  "mpr-3": {
+   "count_at_255": 12,
+   "index_max": 160,
+   "index_min": 100,
+   "maxima_max": 255,
+   "maxima_min": 229,
+   "n_slices": 61
+  },
+  "mpr-4": {
+   "count_at_255": 11,
+   "index_max": 160,
+   "index_min": 100,
+   "maxima_max": 255,
+   "maxima_min": 229,
+   "n_slices": 61
+  }
+ }
+}

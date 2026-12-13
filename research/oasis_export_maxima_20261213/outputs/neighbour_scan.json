@@ -1,0 +1,333 @@
+{
+ "count_at_255_max_max": 49,
+ "count_at_255_min_min": 5,
+ "eligible_subjects": 345,
+ "maxima_min_max": 248,
+ "maxima_min_min": 223,
+ "n_exact_matches": 0,
+ "n_subjects_scanned": 40,
+ "rows": [
+  {
+   "count_at_255_max": 24,
+   "count_at_255_min": 13,
+   "maxima_min": 237,
+   "reproduces_the_row": false,
+   "series": 3,
+   "subject": "OAS1_0001"
+  },
+  {
+   "count_at_255_max": 20,
+   "count_at_255_min": 13,
+   "maxima_min": 235,
+   "reproduces_the_row": false,
+   "series": 3,
+   "subject": "OAS1_0010"
+  },
+  {
+   "count_at_255_max": 29,
+   "count_at_255_min": 27,
+   "maxima_min": 230,
+   "reproduces_the_row": false,
+   "series": 3,
+   "subject": "OAS1_0017"
+  },
+  {
+   "count_at_255_max": 28,
+   "count_at_255_min": 28,
+   "maxima_min": 236,
+   "reproduces_the_row": false,
+   "series": 3,
+   "subject": "OAS1_0025"
+  },
+  {
+   "count_at_255_max": 13,
+   "count_at_255_min": 10,
+   "maxima_min": 233,
+   "reproduces_the_row": false,
+   "series": 3,
+   "subject": "OAS1_0033"
+  },
+  {
+   "count_at_255_max": 39,
+   "count_at_255_min": 23,
+   "maxima_min": 242,
+   "reproduces_the_row": false,
+   "series": 3,
+   "subject": "OAS1_0041"
+  },
+  {
+   "count_at_255_max": 18,
+   "count_at_255_min": 14,
+   "maxima_min": 234,
+   "reproduces_the_row": false,
+   "series": 3,
+   "subject": "OAS1_0049"
+  },
+  {
+   "count_at_255_max": 49,
+   "count_at_255_min": 39,
+   "maxima_min": 248,
+   "reproduces_the_row": false,
+   "series": 3,
+   "subject": "OAS1_0056"
+  },
+  {
+   "count_at_255_max": 16,
+   "count_at_255_min": 15,
+   "maxima_min": 233,
+   "reproduces_the_row": false,
+   "series": 3,
+   "subject": "OAS1_0063"
+  },
+  {
+   "count_at_255_max": 16,
+   "count_at_255_min": 12,
+   "maxima_min": 233,
+   "reproduces_the_row": false,
+   "series": 3,
+   "subject": "OAS1_0070"
+  },
+  {
+   "count_at_255_max": 24,
+   "count_at_255_min": 21,
+   "maxima_min": 237,
+   "reproduces_the_row": false,
+   "series": 3,
+   "subject": "OAS1_0077"
+  },
+  {
+   "count_at_255_max": 26,
+   "count_at_255_min": 15,
+   "maxima_min": 240,
+   "reproduces_the_row": false,
+   "series": 3,
+   "subject": "OAS1_0084"
+  },
+  {
+   "count_at_255_max": 22,
+   "count_at_255_min": 18,
+   "maxima_min": 223,
+   "reproduces_the_row": false,
+   "series": 3,
+   "subject": "OAS1_0092"
+  },
+  {
+   "count_at_255_max": 15,
+   "count_at_255_min": 12,
+   "maxima_min": 234,
+   "reproduces_the_row": false,
+   "series": 3,
+   "subject": "OAS1_0101"
+  },
+  {
+   "count_at_255_max": 27,
+   "count_at_255_min": 11,
+   "maxima_min": 230,
+   "reproduces_the_row": false,
+   "series": 3,
+   "subject": "OAS1_0108"
+  },
+  {
+   "count_at_255_max": 22,
+   "count_at_255_min": 10,
+   "maxima_min": 236,
+   "reproduces_the_row": false,
+   "series": 3,
+   "subject": "OAS1_0115"
+  },
+  {
+   "count_at_255_max": 19,
+   "count_at_255_min": 16,
+   "maxima_min": 236,
+   "reproduces_the_row": false,
+   "series": 3,
+   "subject": "OAS1_0123"
+  },
+  {
+   "count_at_255_max": 17,
+   "count_at_255_min": 11,
+   "maxima_min": 235,
+   "reproduces_the_row": false,
+   "series": 3,
+   "subject": "OAS1_0131"
+  },
+  {
+   "count_at_255_max": 14,
+   "count_at_255_min": 8,
+   "maxima_min": 224,
+   "reproduces_the_row": false,
+   "series": 3,
+   "subject": "OAS1_0138"
+  },
+  {
+   "count_at_255_max": 24,
+   "count_at_255_min": 12,
+   "maxima_min": 230,
+   "reproduces_the_row": false,
+   "series": 3,
+   "subject": "OAS1_0145"
+  },
+  {
+   "count_at_255_max": 28,
+   "count_at_255_min": 25,
+   "maxima_min": 233,
+   "reproduces_the_row": false,
+   "series": 3,
+   "subject": "OAS1_0153"
+  },
+  {
+   "count_at_255_max": 17,
+   "count_at_255_min": 7,
+   "maxima_min": 230,
+   "reproduces_the_row": false,
+   "series": 3,
+   "subject": "OAS1_0161"
+  },
+  {
+   "count_at_255_max": 23,
+   "count_at_255_min": 14,
+   "maxima_min": 239,
+   "reproduces_the_row": false,
+   "series": 3,
+   "subject": "OAS1_0168"
+  },
+  {
+   "count_at_255_max": 21,
+   "count_at_255_min": 19,
+   "maxima_min": 235,
+   "reproduces_the_row": false,
+   "series": 3,
+   "subject": "OAS1_0178"
+  },
+  {
+   "count_at_255_max": 31,
+   "count_at_255_min": 29,
+   "maxima_min": 237,
+   "reproduces_the_row": false,
+   "series": 3,
+   "subject": "OAS1_0185"
+  },
+  {
+   "count_at_255_max": 11,
+   "count_at_255_min": 5,
+   "maxima_min": 234,
+   "reproduces_the_row": false,
+   "series": 3,
+   "subject": "OAS1_0193"
+  },
+  {
+   "count_at_255_max": 13,
+   "count_at_255_min": 8,
+   "maxima_min": 233,
+   "reproduces_the_row": false,
+   "series": 3,
+   "subject": "OAS1_0202"
+  },
+  {
+   "count_at_255_max": 25,
+   "count_at_255_min": 15,
+   "maxima_min": 236,
+   "reproduces_the_row": false,
+   "series": 3,
+   "subject": "OAS1_0209"
+  },
+  {
+   "count_at_255_max": 17,
+   "count_at_255_min": 14,
+   "maxima_min": 235,
+   "reproduces_the_row": false,
+   "series": 3,
+   "subject": "OAS1_0217"
+  },
+  {
+   "count_at_255_max": 39,
+   "count_at_255_min": 35,
+   "maxima_min": 231,
+   "reproduces_the_row": false,
+   "series": 3,
+   "subject": "OAS1_0226"
+  },
+  {
+   "count_at_255_max": 34,
+   "count_at_255_min": 25,
+   "maxima_min": 236,
+   "reproduces_the_row": false,
+   "series": 3,
+   "subject": "OAS1_0233"
+  },
+  {
+   "count_at_255_max": 23,
+   "count_at_255_min": 14,
+   "maxima_min": 233,
+   "reproduces_the_row": false,
+   "series": 3,
+   "subject": "OAS1_0240"
+  },
+  {
+   "count_at_255_max": 19,
+   "count_at_255_min": 11,
+   "maxima_min": 224,
+   "reproduces_the_row": false,
+   "series": 3,
+   "subject": "OAS1_0250"
+  },
+  {
+   "count_at_255_max": 30,
+   "count_at_255_min": 22,
+   "maxima_min": 235,
+   "reproduces_the_row": false,
+   "series": 3,
+   "subject": "OAS1_0260"
+  },
+  {
+   "count_at_255_max": 32,
+   "count_at_255_min": 27,
+   "maxima_min": 240,
+   "reproduces_the_row": false,
+   "series": 3,
+   "subject": "OAS1_0267"
+  },
+  {
+   "count_at_255_max": 16,
+   "count_at_255_min": 9,
+   "maxima_min": 233,
+   "reproduces_the_row": false,
+   "series": 3,
+   "subject": "OAS1_0274"
+  },
+  {
+   "count_at_255_max": 14,
+   "count_at_255_min": 5,
+   "maxima_min": 234,
+   "reproduces_the_row": false,
+   "series": 3,
+   "subject": "OAS1_0282"
+  },
+  {
+   "count_at_255_max": 14,
+   "count_at_255_min": 12,
+   "maxima_min": 231,
+   "reproduces_the_row": false,
+   "series": 3,
+   "subject": "OAS1_0289"
+  },
+  {
+   "count_at_255_max": 28,
+   "count_at_255_min": 23,
+   "maxima_min": 238,
+   "reproduces_the_row": false,
+   "series": 3,
+   "subject": "OAS1_0296"
+  },
+  {
+   "count_at_255_max": 18,
+   "count_at_255_min": 9,
+   "maxima_min": 237,
+   "reproduces_the_row": false,
+   "series": 3,
+   "subject": "OAS1_0304"
+  }
+ ],
+ "sample_rule": "subjects with at least three series, sorted by id, every 7th, the first 40, excluding the subject itself; each read over its first three series",
+ "why": "D22 does not name its subject. This asks whether the row's numbers are generic to the export, by computing the same readout on other subjects."
+}
