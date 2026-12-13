@@ -88,8 +88,13 @@ The first axis is the one the provenance column records: a path in this tree, a 
 
 A row with an assertion and no rerun is a weaker claim than one with both, and the strongest of
 the three is the reconstruction, which catches an implementation mistake rather than a stale
-number. The identity rows carry it: `experiments/14_table2_and_identity/identity_oasis/` rebuilt
-the protocol from the written description rather than from the delivered code. The PDF appendix
+number. The identity rows carry it, with its scope stated: `experiments/06_identity_205_and_audit/audit/`
+rebuilt the identity protocol from the written pipeline description without reading the original
+implementation, and lands on 204 of 205 with the same single error, subject 0330 retrieving 0345.
+That reconstructs the protocol and the 205-panel result, not the 20-person cross-session rows, whose
+design the tree does not describe. `experiments/14_table2_and_identity/identity_oasis/` is not the
+basis for that mark: it holds 25-seed means of different quantities and disagrees with these rows,
+which is why family E stays open. The PDF appendix
 prints all three marks for every row it carries, computed at build time, so a row that loses a
 check loses its mark in the document rather than keeping a word it no longer earns.
 
