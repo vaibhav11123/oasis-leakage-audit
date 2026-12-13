@@ -1,0 +1,35 @@
+# cnn_saliency_20261213
+
+Which slice positions carry the audit's reconstructed CNN's decision, and do two attribution
+methods agree? They do not agree, and that is the result.
+
+| band | gradient share, slice-random | occlusion share, slice-random |
+| --- | --- | --- |
+| 100-104 | 0.127 | 0.063 |
+| 108-112 | 0.128 | 0.091 |
+| 116-120 | 0.128 | 0.117 |
+| 124-128 | 0.127 | 0.136 |
+| 132-136 | 0.126 | 0.165 |
+| 140-144 | 0.123 | 0.153 |
+| 148-152 | 0.121 | 0.149 |
+| 156-160 | 0.119 | 0.126 |
+
+Gradient-times-input is flat, max-to-min 1.09 at the position level in both splits. Occlusion
+is not: its bands run 0.063 to 0.165 on the slice-random fit and 0.030 to 0.204 on the
+patient-grouped one, lowest at the bottom of the range and highest in the middle. The two
+profiles correlate at -0.390 and -0.629 across the eight bands.
+
+## What ran
+
+The tree's own pipeline, end to end: `manifest_from_zip.py` over the verified export,
+`run1_folds.py`, `run1_prep.py`, ten `run1_fit.py` fits (five folds in each split), then
+`code/run1_saliency.py` for both methods on every held-out slice. The model is the audit's
+reconstruction, not the published CNN, and every sentence that carries these numbers says so.
+
+## Limits, both stated in the probe text
+
+The sample is every fourth slice, so there are sixteen positions per series and the band, not
+the decile, is the honest unit. And the weights are ours: the four cells this run produces,
+0.8703 and 0.5140 on the slice-random split and 0.6744 and 0.3312 on the patient-grouped one,
+are the same values the `cnn_rerun` probe recorded for the tree's own rebuild, not the
+published model's.
