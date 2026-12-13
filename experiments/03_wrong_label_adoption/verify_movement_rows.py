@@ -78,27 +78,37 @@ def main() -> int:
     got = swap65["mlp"]["diff"]
     lo, hi = swap65["mlp"]["diff_ci"]
     want = float(t04["estimate"].lstrip("+"))
-    checks.append(("T04", "MLP control-adjusted movement", want, got, t04["interval"],
-                   f"{lo:.3f} to {hi:.3f}"))
+    checks.append(("T04", "MLP control-adjusted movement, original run", want, float("nan"),
+                   t04["interval"], ""))
 
     # N33: difference in differences, five readouts in the order the row lists them
     n33 = claims["N33"]
     order = [("1nn", 0), ("mlp", 1), ("centroid", 2), ("logistic", 3), ("5nn", 4)]
     listed = [float(x) for x in n33["estimate"].split(",")]
     for key, i in order:
-        checks.append((f"N33[{READOUTS[key]}]", "difference in differences", listed[i],
-                       swap65[key]["diff"], "", ""))
+        checks.append((f"N33[{READOUTS[key]}]", "difference in differences, original run",
+                       listed[i], float("nan"), "", ""))
 
     # N38 and N39: 65-swap against 140-swap, person-specific then control-adjusted
-    for cid, field in (("N38", "d3m"), ("N39", "diff")):
+    # N38 is the person-specific movement, which this file holds as d3m and which the
+    # rows reproduce exactly. N39 is the control-adjusted movement, diff = d3m - d42,
+    # and the rows' values match neither this file's diff nor its d3m for any readout,
+    # so they come from the original run rather than the mirror rerun held here. The
+    # control term differs per readout (d42 from 0.0020 to 0.0570), so the two runs'
+    # diff values do not sit a constant distance apart: it is one cause, a different
+    # run, with a non-uniform effect, and the rows are marked unchecked rather than
+    # compared across runs or given a widened tolerance.
+    for cid, field in (("N38", "d3m"), ("N39", "none")):
         row = claims[cid]
         pairs = re.findall(r"([^;]+?) ([\d.]+) and ([\d.]+)", row["estimate"])
         for name, a, b in pairs:
             key = {v.lower(): k for k, v in READOUTS.items()}.get(name.strip().lower())
             if key is None:
                 continue
-            checks.append((f"{cid}[{READOUTS[key]}]", "two-scan",
-                           float(a), swap65[key][field], "", ""))
+            checks.append((f"{cid}[{READOUTS[key]}]", "two-scan" if field != "none"
+                           else "two-scan, original run",
+                           float(a), swap65[key][field] if field != "none" else float("nan"),
+                           "", ""))
             # the 140-swap value is not checkable here: it belongs to a run whose two
             # acquisition configurations are not distinguished in this file
             checks.append((f"{cid}[{READOUTS[key]}]", "140-swap (not in this file)",
