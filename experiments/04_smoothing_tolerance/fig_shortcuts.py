@@ -22,13 +22,13 @@ import os
 import sys
 
 import matplotlib.pyplot as plt
-from matplotlib.patches import Ellipse, FancyBboxPatch
+from matplotlib.patches import FancyBboxPatch
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                 "..", "03_wrong_label_adoption"))
 from figstyle import (  # noqa: E402
     AMBER, AMBER_EDGE, AMBER_INK, FRAME, GROUND, INK, MUTED, NAVY, RULE, SCALE, TILE_EDGE,
-    canvas, footer, rule, save,
+    canvas, footer, rule, save, scan_tile,
 )
 
 COLS = ["original", "intervention", "difference", "score change"]
@@ -50,19 +50,6 @@ def absent_box(ax, x0, y0, w, h, text):
             markeredgewidth=1.6, zorder=6)
     ax.text(x0 + 3.6, y0 + h / 2.0, text, fontsize=SCALE["label"], color=AMBER_INK,
             va="center", zorder=6)
-
-
-def tile(ax, x, y, w, h, rings=0):
-    """A schematic slice: a rounded frame with a plain interior. Never a scan."""
-    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=0.5",
-                                facecolor="#ffffff", edgecolor=TILE_EDGE, linewidth=0.9,
-                                zorder=3))
-    ax.add_patch(Ellipse((x + w / 2, y + h / 2), w * 0.58, h * 0.68, facecolor="none",
-                         edgecolor=TILE_EDGE, linewidth=0.7, alpha=0.55, zorder=4))
-    for i in range(rings):
-        ax.add_patch(Ellipse((x + w / 2, y + h / 2), w * (0.58 + 0.1 * (i + 1)),
-                             h * (0.68 + 0.1 * (i + 1)), facecolor="none",
-                             edgecolor=TILE_EDGE, linewidth=0.6, alpha=0.26, zorder=4))
 
 
 def sheet(root, out):
@@ -97,14 +84,20 @@ def sheet(root, out):
     yc = 25.6
     ax.text(2, yc, ROWS[2], fontsize=SCALE["title"], color=INK, va="center")
 
-    ty = 18.6
-    tile(ax, x0, ty, w, 11.0)
+    ty, ts, cy = 18.6, 7.6, 23.9
+    scan_tile(ax, x0 + w / 2, cy, ts)
     ax.text(x0 + w / 2, ty - 2.0, "one slice, schematic", fontsize=SCALE["label"],
             color=MUTED, ha="center", va="center")
-    tile(ax, x0 + (w + gap), ty, w, 11.0, rings=3)
+    # the blur: the same silhouette, its edge spread over widening passes at falling
+    # opacity. Same size, no scaling, so it reads as a defocused brain and not a bigger one.
+    bx = x0 + (w + gap) + w / 2
+    scan_tile(ax, bx, cy, ts, alpha=0.6)
+    for width, alpha in ((2.4, 0.30), (4.2, 0.18), (6.0, 0.10)):
+        scan_tile(ax, bx, cy, ts, face="none", edge_w=width, alpha=alpha, frame=False)
     ax.text(x0 + (w + gap) + w / 2, ty - 2.0, "blurred, sigma 6", fontsize=SCALE["label"],
             color=MUTED, ha="center", va="center")
-    tile(ax, x0 + 2 * (w + gap), ty, w, 11.0, rings=2)
+    scan_tile(ax, x0 + 2 * (w + gap) + w / 2, cy, ts, edge=AMBER_EDGE, edge_w=1.1,
+              face=AMBER, alpha=0.45)
     ax.text(x0 + 2 * (w + gap) + w / 2, ty - 2.0, "the change it makes", fontsize=SCALE["label"],
             color=MUTED, ha="center", va="center")
 
