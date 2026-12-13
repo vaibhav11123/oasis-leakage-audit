@@ -19,13 +19,13 @@ try:
     # URI pointing at this machine, which resolves for nobody else. So while the
     # destination is a path, the caption carries the anchor's label as plain text and
     # prints no link; the moment the destination is a URL, the same tokens become links.
-    _tpl = _spec["destinations"][_spec["destination"]]["claims"]
-    if _tpl.startswith("http"):
-        raw = _anchors.substitute(raw, _spec)
-    else:
-        import re as _re
-        raw = _re.sub(r"\{\{anchor:([A-Za-z0-9_.-]+)\}\}",
-                      lambda m: _spec["anchors"][m.group(1)].get("label", m.group(1)), raw)
+    # Leg one: inside the document. Every token becomes an internal jump to the evidence
+    # appendix, generated below from the same CSV. That works with no destination, no
+    # network and no permission from anyone.
+    import re as _re
+    raw = _re.sub(r"\{\{anchor:([A-Za-z0-9_.-]+)\}\}",
+                  lambda m: "[%s](#evidence-%s)" % (
+                      _spec["anchors"][m.group(1)].get("label", m.group(1)), m.group(1)), raw)
 except Exception as _exc:
     raise SystemExit("anchor substitution failed: %s" % _exc)
 md=raw.split('\n')
@@ -89,6 +89,65 @@ while i < len(md):
     while i < len(md) and md[i].strip() and not md[i].startswith(('#','|')):
         buf.append(md[i]); i+=1
     html.append(f'<p>{inline(" ".join(buf))}</p>')
+# ---- evidence appendix: generated here, never stored, so it cannot drift from the CSV
+import csv as _csv
+def _rows_for(label):
+    ids = _re.findall(r"[A-Z]+\d+", label)
+    if not ids:
+        return []
+    first = ids[0]
+    out = [first]
+    if len(ids) > 1:
+        pre = _re.match(r"[A-Z]+", first).group(0)
+        a = int(first[len(pre):]); b = int(ids[1][len(pre):])
+        out = ["%s%02d" % (pre, n) for n in range(a, b + 1)]
+    return out
+
+def _kind(row):
+    prov = (row.get("provenance") or "").strip().lower()
+    sk = (row.get("source_kind") or "").strip().lower()
+    if prov.startswith("path"):
+        return "verified: a path in this tree"
+    if prov.startswith("archive"):
+        return "verified: a run package listed in provenance/archives.txt"
+    if prov.startswith("unverified") or sk == "quoted":
+        return "quoted: reported by a run whose outputs are not here"
+    if "declared" in prov or "not run" in prov:
+        return "declared, not run"
+    return "unsupported: no artefact behind it" if not prov else prov
+
+_CSV = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "claims", "claim_table.csv")
+_ROWS = {r["claim_id"].strip(): r for r in _csv.DictReader(open(_CSV, newline="", encoding="utf-8"))}
+html.append('<div style="page-break-before: always;"></div>')
+html.append('<h1 id="evidence-appendix">Evidence appendix</h1>')
+html.append('<p>Every headline claim in this document, with the row it comes from and what kind of '
+            'evidence that row is. Generated at build time from <code>claims/claim_table.csv</code>; '
+            'nothing here is stored, so it cannot drift from the table. Three kinds of row appear: '
+            '<strong>verified</strong>, where a path in this repository holds the artefact; '
+            '<strong>quoted</strong>, where the number comes from a run whose outputs are not here; and '
+            '<strong>declared, not run</strong>, where a method was designed and no result exists.</p>')
+for _key in sorted(_spec["anchors"]):
+    _a = _spec["anchors"][_key]
+    html.append('<a name="evidence-%s"></a><h2>%s</h2>'
+                % (_key, html_lib.escape(_a.get("label", _key))))
+    for _cid in _rows_for(_a.get("label", "")):
+        _r = _ROWS.get(_cid)
+        if _r is None:
+            html.append('<p><strong>%s</strong>: this row is not in claims/claim_table.csv.</p>' % _cid)
+            continue
+        html.append('<p><strong>%s</strong> &middot; %s<br>'
+                    'Cohort: %s. Denominator: %s.<br>'
+                    'Estimate: %s. Interval: %s.<br>'
+                    'Source: %s (%s). Evidence kind: %s.</p>'
+                    % (html_lib.escape(_cid),
+                       html_lib.escape((_r.get("outcome") or "").strip()),
+                       html_lib.escape((_r.get("cohort") or "").strip()),
+                       html_lib.escape((_r.get("denominator") or "").strip()),
+                       html_lib.escape((_r.get("estimate") or "").strip()),
+                       html_lib.escape((_r.get("interval") or "").strip() or "none reported"),
+                       html_lib.escape((_r.get("source_run") or "").strip() or "not named"),
+                       html_lib.escape((_r.get("source_kind") or "").strip() or "not stated"),
+                       html_lib.escape(_kind(_r))))
 html.append('</body></html>')
 open(sys.argv[2] if len(sys.argv) > 2 else src.replace('.md','.html'),'w').write('\n'.join(html))
 print("built")

@@ -99,6 +99,7 @@ docs/build/writeup-rebuilt.pdf: docs/writeup.md docs/build.py docs/style.css doc
 	$(PYTHON) docs/build.py docs/writeup.md docs/build/writeup.html
 	wkhtmltopdf --enable-local-file-access -q -s A4 -T 16 -B 16 -L 20 -R 20 \
 	    docs/build/writeup.html "$@"
+	$(PYTHON) scripts/pdf_links.py "$@"
 
 docs/build/writeup-short-rebuilt.pdf: docs/writeup-short.md docs/build.py docs/style.css docs/evidence-anchors.json
 	@mkdir -p docs/build
@@ -106,6 +107,7 @@ docs/build/writeup-short-rebuilt.pdf: docs/writeup-short.md docs/build.py docs/s
 	$(PYTHON) docs/build.py docs/writeup-short.md docs/build/writeup-short.html
 	wkhtmltopdf --enable-local-file-access -q -s A4 -T 16 -B 16 -L 20 -R 20 \
 	    docs/build/writeup-short.html "$@"
+	$(PYTHON) scripts/pdf_links.py "$@"
 
 manifest:
 	OASIS_ZIP="$(DATA_ROOT)/imagesoasis.zip" $(PYTHON) scripts/manifest_from_zip.py
