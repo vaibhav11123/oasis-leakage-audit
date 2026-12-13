@@ -13,9 +13,11 @@ The Kaggle OASIS-1 2D export: 86,437 slices over 347 subjects, in 1,417 series o
 labelled with four CDR classes. The class support is lopsided in the way the clinical
 population is: 21 subjects are mild and 2 are moderate, and the majority class carries 0.767
 of the cohort at subject level and 0.778 at slice level, which are the two constant baselines
-in `claims/claim_table.csv` (M02), with the priors themselves in N11. No row carries the four
-counts as counts: the 21 and the 2 are the supports the paper's section 1 names, and N07 records
-the two-subject class as "0 of 2".
+in `claims/claim_table.csv` (M02), with the priors themselves in N11. Both are quoted from the
+research map the write-up was built from, not recomputed from anything in this tree, and they
+read as quoted here rather than as measurements. No row carries the four counts as counts: the 21
+and the 2 are the supports the paper's section 1 names, and N07 records the two-subject class as
+"0 of 2".
 
 A subject is an OASIS subject id, not a session and not a series. Where the export carries
 `session`, `series` and `slice_index`, the slice key is those three joined, so a slice can be
