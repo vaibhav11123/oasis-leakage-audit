@@ -1,4 +1,4 @@
-# Leakage in the OASIS-1 slice benchmark: an audit, an unreproduced cancellation, and a wrong label
+# Leakage in the OASIS-1 slice benchmark: what a random-image split hides and what a subject-level split holds
 
 ## What this document answers, in her numbering
 
@@ -526,13 +526,7 @@ assistant working from my direction, and every number here is regenerated from s
 process produced errors a check caught and reading did not: an early version claimed balanced
 accuracy was stable across model class, and four readouts gave a spread that withdrew the claim.
 Which cells regenerate is listed per arm in the claim table, one row per number with the run that
-carries it and a provenance field saying where each artefact lives. The table's own census row puts the split as
-105 path, 72 archive, 5 quoted, 29 no artefact in repo, 1 unsupported ({{anchor:census}}): 105 rows name a path in the repository, 72 a
-run package that ships with it, 5 a published source with the citation and the locator it is
-quoted from, 29 a number that exists and was run where this repository does not hold what a
-reviewer would need to regenerate it, the script with the exact settings or the input it was
-computed from, and one, N24, names nothing at all. The field is machine-checked, and so is that sentence, so a row that points nowhere, or a
-document that states an older census, stops the build. Four of the cases where the tool was wrong,
+carries it and a provenance field saying where each artefact lives. Four of the cases where the tool was wrong,
 and the number each one turned on, are set out in `docs/ai-use.md`: a border blackout that read as
 seven times too small, a permutation that was withdrawn, a share of effect that the pooled
 arithmetic does not give, and a re-run comparison that was mislabelled.
@@ -680,6 +674,45 @@ thresholds it used and exits 0 for clean, 1 for leaking and 2 for unusable input
 export the quantity it measures is the one the audit found: the nearest neighbour of a slice is
 another slice of the same person 95.65 per cent of the time in the historical dump; that figure is not independently verified here. The page's worked example is
 synthetic and says so; it shows the shape of the report, not a result.
+
+## 10. Provenance and reproducibility
+
+Every number in this document resolves to a row of `claims/claim_table.csv`, and every row carries a
+provenance field naming where its artefact lives. This section says what that field holds, and then
+what happened when the rows with nothing behind them were rerun.
+
+The table's own census row puts the split as
+105 path, 72 archive, 5 quoted, 29 no artefact in repo, 1 unsupported ({{anchor:census}}): 105 rows name a path in the repository, 72 a
+run package that ships with it, 5 a published source with the citation and the locator it is
+quoted from, 29 a number that exists and was run where this repository does not hold what a
+reviewer would need to regenerate it, the script with the exact settings or the input it was
+computed from, and one, N24, names nothing at all. The field is machine-checked, and so is that sentence, so a row that points nowhere, or a
+document that states an older census, stops the build. 
+
+Two lists of rows follow, and neither is a census of the table. The first two partition the
+twenty-four rows the rerun campaign touched, every one of which now names a file in the repository:
+fourteen came back at the value the row states, and ten did not. The third list is the thirty rows
+that name nothing a reviewer can open, which is the other side of the census above. Twenty-four plus
+thirty is fifty-four, and the remaining 158 rows are the ones the campaign did not touch, because
+they already named a file, a shipped run package or a published source before it began.
+
+**Came back and reproduced, 14 rows.** The donor arm, N26, N37, N38 and N39; the smoothing arms,
+V01, V02, V03, V04, N25 and N41; the per-slice maxima, D22; and the identity readouts, I01, I02 and
+I05. Each of those rows now points at the probe that reproduced it.
+
+**Came back different, 10 rows.** The identity rows I03, I04, N35 and N36, where the published
+nearest-centroid and logistic values sit below what a fit on the twenty test-retest people produces,
+and the CNN rows C01, C02, C05, C06, C07 and N10, none of which reproduce on a box measured
+deterministic before the numbers were read. Ten is every row the campaign reran whose artefact
+disagrees with the row.
+
+**Not settled, 30 rows.** The twenty-nine rows marked `no artefact in repo` and the one unsupported
+row, N24. Of the twenty-nine, eleven come from an internal document that is not in the repository,
+six need the gated native OASIS-1 volumes, three need the feature dump the gallery and identity reconstructions read, which is not shipped, six are
+records with nothing to recompute from, one is partly reproduced, and two, P22 and P24, had a rerun
+attempted that did not reproduce. Those two are counted here and not in the ten above, because the
+artefact their attempt produced does not carry the row's number, which is the test this column
+applies. Eleven plus six plus three plus six plus one plus two is twenty-nine.
 
 ## References
 
