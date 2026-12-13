@@ -9,7 +9,7 @@
 | task 3, shortcut and confound probing | the record, section 7, and section 4 here | masking and mean intensity here; head position and extent tested in the record |
 | the write-up | this document | |
 | the repository, with reproduction instructions | the record, section 6, and the repository README | what ships, what does not, how to rebuild each table |
-| the AI-use note | the note on how this was produced, in the record | names the case where the tool was wrong: balanced accuracy claimed stable across model class, withdrawn on four readouts |
+| the AI-use note | `docs/ai-use.md`, and the note on how this was produced in the record | four cases where the tool was wrong, each with the claim row behind its numbers |
 
 ## 1. The assigned audit
 
