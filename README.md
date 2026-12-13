@@ -96,6 +96,12 @@ JPEGs it was measured on are not in the tree.
 How it was measured: [what was masked, cropped and rescaled](docs/pages/task3-shortcuts.md) ·
 Trace the result: [claim rows M07-M08 and D22-D23](claims/claim_table.csv)
 
+One provenance note on this section. The position curve and its intervals are claim rows P01
+to P17, and each resolves to a file in this tree. The attribution mass, the head-geometry and
+masking numbers, and the intensity maxima come from the research map the write-up was built
+from (M04 to M08, D22), which is not in this tree, so they are quoted here rather than
+recomputed here.
+
 ## 4 · What reproduced, and where the trail stops
 
 One number, all the way back: from the plotted point to the claim row, the metric output, the
