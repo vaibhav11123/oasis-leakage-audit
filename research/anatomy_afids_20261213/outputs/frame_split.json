@@ -1,0 +1,16 @@
+{
+ "rule": "case-insensitive labels; excluded under 8 matched labels; Kabsch proper rotation; out of frame = >5mm or >2deg with residual under 3mm",
+ "comparable_pairs": 96,
+ "excluded_files": 12,
+ "out_of_frame": 14,
+ "out_of_frame_translation_max_mm": 34.7,
+ "out_of_frame_rotation_max_deg": 6.3,
+ "out_of_frame_residual_mm": [
+  1.11,
+  2.3
+ ],
+ "in_frame_pairs": 82,
+ "p22_median_mm": 0.758,
+ "p22_p90_mm": 2.075,
+ "console": "comparable pairs 96 excluded (fewer than 8 labels) 12 [('sub-0343_space-T1w_desc-rater07_afids.fcsv', 0, 32), ('sub-0188_space-T1w_desc-rater07_afids.fcsv', 0, 32), ('sub-0256_space-T1w_desc-rater07_afids.fcsv', 0, 32), ('sub-0365_space-T1w_desc-rater07_afids.fcsv', 0, 32)]\nout of frame 14 of 96 comparable (14 of 138 files)\nin frame 82, residual median 1.18 max 11.25\nout of frame: translation median 16.0 max 34.7 mm, rotation median 4.7 max 6.3 deg, residual 1.11-2.30 mm\nraw coordinate RMS: in frame median 1.23, out of frame median 5.5\nP22 in-frame pairs 82, pooled landmarks 2457, median 0.758, p90 2.075\n"
+}
