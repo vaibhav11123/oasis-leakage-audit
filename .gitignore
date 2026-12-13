@@ -7,6 +7,10 @@ results/
 # the way a bare "wrong_label/" once swallowed a run folder's own out/.
 !experiments/16_cnn_reconstruction_sweep/results/
 !experiments/16_cnn_reconstruction_sweep/results/**
+# the CNN rerun probe's cells table is the artefact its six claim-row patches cite, and it
+# carries counts, intervals and hashes only, no per-subject or per-slice scores
+!research/cnn_rerun_20261213/results/
+!research/cnn_rerun_20261213/results/**
 *.pyc
 __pycache__/
 .venv/
