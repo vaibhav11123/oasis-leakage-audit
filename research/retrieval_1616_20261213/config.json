@@ -1,0 +1,24 @@
+{
+  "probe": "retrieval_1616_20261213",
+  "spec_status": "reconstructed-after-run",
+  "spec_written": "2026-12-13",
+  "run_date": "2026-12-13",
+  "spec_note": "The instrument is the requester's own script, run unmodified on the hash-verified export; it supersedes any instrument of this repository on this question.",
+  "inputs": {
+    "export_sha256": "441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1c3ecec5c9b3d0",
+    "script": "FAU_OASIS_Export_Retrieval_Check.py, supplied by the requester",
+    "fingerprints_expected": {
+      "path_sha256": "de596a5f2fb0eabd9d42e731c8388c2b1aba793e66d6e1df90a5667ecc8df99b",
+      "pixel_sha256": "28f3950d317d37be74094736c8c9574dca5a5db8d4d884c47385d80b7539e688"
+    }
+  },
+  "params": {
+    "series_rule": "numeric minimum of (visit, mpr series) per subject, then numeric stored slice index",
+    "pixels": "Pillow convert L, BOX resize to 16x16, 256 raw uint8",
+    "distance": "squared Euclidean in float64",
+    "hit_rule": "best own-person distance strictly below best rival distance; an exact tie is not a hit",
+    "python_note": "run through runpy with a backport of hashlib.file_digest, absent from the 3.10 on this box; the script text is unmodified"
+  },
+  "outputs": ["outputs/his_script_results.json"],
+  "delivered_sha256": {}
+}

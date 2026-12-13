@@ -1,0 +1,26 @@
+{
+ "instrument": "16x16 BOX, uint8 pixels, float64 Euclidean, hit only if own strictly beats rival",
+ "fingerprints": {
+  "path_sha256": "de596a5f2fb0eabd9d42e731c8388c2b1aba793e66d6e1df90a5667ecc8df99b",
+  "pixel_sha256": "28f3950d317d37be74094736c8c9574dca5a5db8d4d884c47385d80b7539e688",
+  "n_rows": 21167
+ },
+ "his_fingerprints": {
+  "path_sha256": "de596a5f2fb0eabd9d42e731c8388c2b1aba793e66d6e1df90a5667ecc8df99b",
+  "pixel_sha256": "28f3950d317d37be74094736c8c9574dca5a5db8d4d884c47385d80b7539e688"
+ },
+ "n_gallery": 21167,
+ "row1": {
+  "hits": 21165,
+  "of": 21167
+ },
+ "row2": {
+  "hits": 0,
+  "of": 21167
+ },
+ "row3": {
+  "hits": 63,
+  "of": 21167,
+  "label": "same-visit, different-series retrieval at matched stored index"
+ }
+}

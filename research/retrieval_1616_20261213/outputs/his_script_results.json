@@ -1,0 +1,14 @@
+{
+  "features": "Pillow grayscale BOX resize to 16x16, 256 uint8 pixels, squared Euclidean distance in float64",
+  "ties": "identical best own-person and rival distance does not count as an unambiguous hit",
+  "within_series_queries": 21167,
+  "within_series_people": 347,
+  "self_only_excluded": 21165,
+  "self_only_identity_ties": 0,
+  "self_and_own_immediate_positions_excluded": 21154,
+  "different_series_same_visit_same_stored_index_queries": 21167,
+  "different_series_same_visit_people": 347,
+  "different_series_same_visit_matched_index_hits": 20878,
+  "different_series_same_visit_matched_index_ties": 0
+}
+
