@@ -10,6 +10,11 @@ is as it was. Pushing the repository and making it public are his decision and a
 until then the work sits here, complete and reproducible, with the AI-use note at
 `docs/ai-use.md` naming five cases where the tool was wrong.
 
+`research/research-map-20261213.pdf` is the working research map and method document, kept as
+delivered as the record of how the work was organised. It is superseded by the long copy and the
+submission copy wherever the two disagree, and it carries claims since withdrawn, including the
+historical retrieval figure and the pre-258-feature framing: read those two, not this one.
+
 One step stands between this repository and a push, and it is not the push itself: the clone's
 `origin` is a bundle file on disk, `/downloads/prov-closure-final-d50c0cb9.bundle`, not a GitHub
 remote, and no GitHub remote is configured at all. A real remote has to be added and the branch
