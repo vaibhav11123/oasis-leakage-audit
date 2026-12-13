@@ -49,12 +49,12 @@ level, 347 subjects, four CDR classes. Trace this result: {{anchor:split}}.
 | CNN, patient-grouped | 0.775 [0.732, 0.818] | 0.285 [0.255, 0.323] | p = 1.0 |
 
 Two rows sit under that table and belong beside it. At image level, pooling slices rather than
-averaging within subject, the linear arm reads 0.846 [0.818, 0.874] accuracy and 0.645 [0.571,
-0.714] balanced under the leaky split, and 0.746 [0.708, 0.784] and 0.306 [0.287, 0.422] under
+averaging within subject, the linear arm reads 0.846 [0.818, 0.875] accuracy and 0.645 [0.573,
+0.717] balanced under the leaky split, and 0.746 [0.708, 0.785] and 0.306 [0.287, 0.327] under
 grouping. And the constant baselines are 0.778 at image level and 0.767 at subject level, so the
 CNN's grouped 0.775 is one point above always predicting the majority class, which is the honest
 reading of that cell. The map prints wider upper bounds on the two grouped balanced-accuracy
-cells, 0.380 and 0.402 against 0.303 and 0.323 here; this record keeps its own because its
+cells, 0.380 and 0.402 against 0.303 and 0.327 here; this record keeps its own because its
 bootstrap resamples within class, which is the defensible method for a class-averaged metric,
 and C04's note records the correction.
 

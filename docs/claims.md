@@ -14,7 +14,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Exact out-of-fold value 0.858790 over 172,874 rows. Interval replaced with the seed-20261212 rerun; the earlier interval differed by up to 0.005.
 - **source**: kaggle_four_cell_2026-12-12, regenerated
 - **checkable here**: yes
-- **provenance**: path:runs/provenance/table1_four_cells.json
+- **provenance**: path:runs/delivered/table1_four_cells.csv
 - **paper**: section 1
 
 ### L02
@@ -27,7 +27,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Four-class convention; the 2-subject class enters at recall 0. Interval replaced with the seed-20261212 rerun; the earlier interval differed by up to 0.005. Unchanged by the bootstrap correction: the stratified interval is 0.4406-0.7708, a difference of 0.0006 from the published bounds.
 - **source**: kaggle_four_cell_2026-12-12, regenerated
 - **checkable here**: yes
-- **provenance**: path:runs/provenance/table1_four_cells.json
+- **provenance**: path:runs/delivered/table1_four_cells.csv
 - **paper**: section 1
 
 ### L03
@@ -40,7 +40,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Exact out-of-fold value 0.755043. Interval replaced with the seed-20261212 rerun; the earlier interval differed by up to 0.005.
 - **source**: kaggle_four_cell_2026-12-12, regenerated
 - **checkable here**: yes
-- **provenance**: path:runs/provenance/table1_four_cells.json
+- **provenance**: path:runs/delivered/table1_four_cells.csv
 - **paper**: section 1
 
 ### L04
@@ -53,7 +53,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Recalls 0.951/0.155/0.000/0-of-2. Interval replaced with the seed-20261212 rerun; the earlier interval differed by up to 0.005. Interval corrected on 2026-12-12 from 0.254-0.385. The shipped bootstrap drew subjects unstratified and 280 of 2,000 draws contained no Moderate subject, so balanced accuracy averaged over three classes and dropped a zero-recall class from the mean. The resample is now stratified by class and a guard raises if a draw is ever missing a class. The point estimate never moved.
 - **source**: kaggle_four_cell_2026-12-12, regenerated
 - **checkable here**: yes
-- **provenance**: path:runs/provenance/table1_four_cells.json
+- **provenance**: path:runs/delivered/table1_four_cells.csv
 - **paper**: section 1
 
 ### L05
@@ -66,7 +66,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Exact out-of-fold value 0.845714. Interval replaced with the seed-20261212 rerun; the earlier interval differed by up to 0.005.
 - **source**: kaggle_four_cell_2026-12-12, regenerated
 - **checkable here**: yes
-- **provenance**: path:runs/provenance/table1_four_cells.json
+- **provenance**: path:runs/delivered/table1_four_cells.csv
 - **paper**: section 1
 
 ### L06
@@ -79,7 +79,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Intervals resample subjects, not slices. Interval replaced with the seed-20261212 rerun; the earlier interval differed by up to 0.005. Moved by 0.001 from 0.572-0.716 when the class-averaged resample became stratified. No draw in this cell ever lost a class, so this is the change of estimator and not the defect.
 - **source**: kaggle_four_cell_2026-12-12, regenerated
 - **checkable here**: yes
-- **provenance**: path:runs/provenance/table1_four_cells.json
+- **provenance**: path:runs/delivered/table1_four_cells.csv
 - **paper**: section 1
 
 ### L07
@@ -92,7 +92,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Exact out-of-fold value 0.746127. Interval replaced with the seed-20261212 rerun; the earlier interval differed by up to 0.005.
 - **source**: kaggle_four_cell_2026-12-12, regenerated
 - **checkable here**: yes
-- **provenance**: path:runs/provenance/table1_four_cells.json
+- **provenance**: path:runs/delivered/table1_four_cells.csv
 - **paper**: section 1
 
 ### L08
@@ -105,7 +105,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Interval replaced with the seed-20261212 rerun; the earlier interval differed by up to 0.005. Interval corrected on 2026-12-12 from 0.286-0.421. The shipped bootstrap drew subjects unstratified and 268 of 2,000 draws contained no Moderate subject, so balanced accuracy averaged over three classes and dropped a zero-recall class from the mean. The resample is now stratified by class and a guard raises if a draw is ever missing a class. The point estimate never moved.
 - **source**: kaggle_four_cell_2026-12-12, regenerated
 - **checkable here**: yes
-- **provenance**: path:runs/provenance/table1_four_cells.json
+- **provenance**: path:runs/delivered/table1_four_cells.csv
 - **paper**: section 1
 
 ### L09
@@ -118,7 +118,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: 36 subjects right only under the leaky split, 0 right only under grouping.
 - **source**: kaggle_four_cell_2026-12-12, regenerated
 - **checkable here**: no
-- **provenance**: path:runs/provenance/table1_four_cells.json
+- **provenance**: path:runs/delivered/table1_four_cells.csv
 - **paper**: section 1
 
 ### L10
@@ -131,7 +131,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: L01 - L03.
 - **source**: kaggle_four_cell_2026-12-12, regenerated
 - **checkable here**: no
-- **provenance**: path:runs/provenance/table1_four_cells.json
+- **provenance**: path:runs/delivered/table1_four_cells.csv
 - **paper**: section 1
 
 ### L11
@@ -144,7 +144,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: L02 - L04. Paired interval 16.5-49.1 after the class-averaged resample was stratified, against 16.6-49.6 before: the dropped class hits both arms in the same draw, so the bias cancels inside the pair.
 - **source**: kaggle_four_cell_2026-12-12, regenerated
 - **checkable here**: no
-- **provenance**: path:runs/provenance/table1_four_cells.json
+- **provenance**: path:runs/delivered/table1_four_cells.csv
 - **paper**: section 1
 
 ### T01
@@ -235,7 +235,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Interval replaced with the seed-20261212 rerun; the earlier interval differed by up to 0.005.
 - **source**: cnn_cancellation_2026-12-12, regenerated
 - **checkable here**: yes
-- **provenance**: path:runs/provenance/table1_four_cells.json
+- **provenance**: path:runs/delivered/table1_four_cells.csv
 - **paper**: section 1
 
 ### C04
@@ -248,7 +248,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Chance line 0.25. Interval replaced with the seed-20261212 rerun; the earlier interval differed by up to 0.005. Interval corrected on 2026-12-12 from 0.255-0.406. The shipped bootstrap drew subjects unstratified and 280 of 2,000 draws contained no Moderate subject, so balanced accuracy averaged over three classes and dropped a zero-recall class from the mean. The resample is now stratified by class and a guard raises if a draw is ever missing a class. The point estimate never moved.
 - **source**: cnn_cancellation_2026-12-12, regenerated
 - **checkable here**: yes
-- **provenance**: path:runs/provenance/table1_four_cells.json
+- **provenance**: path:runs/delivered/table1_four_cells.csv
 - **paper**: section 1
 
 ### C05
