@@ -6,9 +6,9 @@ The root README shows eight visuals, and every one is committed here:
 `fig_split_grid`, `fig_model_walk`, `fig_evidence_trace`, `fig_frozen_scan`,
 `fig_acquisition_crossover`, `fig_neighbour_replay`, `fig_task2_position` and
 `fig_shortcut_sheet`. `fig1_split_and_cells`, `fig2_sweep_accuracy`, `fig3_wrong_label` and
-`fig4_trace` are also here, and two of them, `fig2_sweep_accuracy` and `fig3_wrong_label`, are
-shown in no document: they are kept because their scripts and their rows are cited, not because
-a reader meets them. The interactive the wrong-label visual introduces is
+`fig4_trace` are also here, and three of them, `fig1_split_and_cells`, `fig2_sweep_accuracy`
+and `fig3_wrong_label`, are shown in no document: they are kept because their scripts and their
+rows are cited, not because a reader meets them. `fig4_trace` is named in `docs/evidence.md`. The interactive the wrong-label visual introduces is
 `docs/interactive/vote_trace.html` with its data in `vote_trace.json` beside it. `fig_pos_curve` and `fig_pos_drift` are here as `.png` for
 `docs/pages/task2-slice-position.md`; their script, `fig_pos.py`, is the write-up agent's and is
 not in this tree either.
@@ -36,18 +36,23 @@ shortcut canvases read with the same type scale, baseline step and absence devic
 of the repository: dashed amber for a declared-but-unrun intervention, a red cross where a
 reader would otherwise fill a space with an assumption. The delivered `fig_shortcut_baselines`
 numbers are unchanged (0.725 and 0.707, N23 and N24); the drawing is new, and both canvases now
-write PNG and PDF rather than SVG. The rest were placed as delivered and checked against the
-table rather than regenerated, and each canvas states on its face which rows it drew from.
+write PNG and PDF rather than SVG. `fig1_split_and_cells` and `fig2_sweep_accuracy` were also
+redrawn here on 2026-12-13, to bring the two canvases back in line with the tree: the first
+printed L01's interval cell whole, prose note and all, which overruns its panel, and the second
+named a sweep table this repository does not have. Neither redraw moved a number, and the first
+came out byte-identical to the delivered PNG. The rest were placed as delivered and checked
+against the table rather than regenerated, and each canvas states on its face which rows it drew
+from.
 
-One path inside `fig2_sweep_accuracy`'s footer is the write-up agent's and not this tree's: it
-names `experiments/16_cnn_reconstruction_sweep/results/all_combinations.csv`, and in this repository
-the sweep's table is `experiments/16_cnn_reconstruction_sweep/results/all_combinations.csv`. The
-rows and the 51-row count are the same file's contents; only the path differs, and the root
-README says so where the figure appears.
+`fig2_sweep_accuracy`'s footer names the sweep's table where this repository keeps it,
+`experiments/16_cnn_reconstruction_sweep/results/all_combinations.csv`, which is committed. The
+delivered canvas named `experiments/02_accuracy_cancellation/sweep/all_combinations.csv`, which
+is not in the tree.
 
-`fig2_sweep_paired.png`, `fig2_sweep_balanced.png` and `vote_trace_k1.png`, which the write-up
-agent's README block links to, were not delivered. The README says nothing about them until they
-arrive, rather than linking to files that do not exist.
+`fig2_sweep_paired.png` and `fig2_sweep_balanced.png` are not in this tree: `fig2_sweep.py`
+draws them beside `fig2_sweep_accuracy` when it is run, and no document links them, so the
+canvas's footer no longer points at them. The two interactive stills the root README links,
+`docs/interactive/vote_trace_k1.png` and `vote_trace_k5.png`, are committed.
 
 ## The paper's own figures, not committed
 
