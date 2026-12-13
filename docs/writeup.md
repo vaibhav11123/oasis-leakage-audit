@@ -73,7 +73,7 @@ against 0.775 patient-grouped, and its McNemar has no direction at all, 49 again
 at p = 1.0. Its balanced-accuracy inflation is **28.2 points** ({{anchor:cnn-cells}}), essentially the linear
 model's 32.9. So on that run the leak is undiminished and only the
 accuracy reading has gone blind, and the two models give opposite McNemar directions on the same
-contamination. That reading is exploratory: the 51-construction sweep in section 6 did not reproduce it, and what
+contamination. That reading is exploratory: the 51-construction sweep in section 6 did not reproduce it ({{anchor:sweep}}), and what
 stands from it is the sensitivity of the measured inflation to implementation choices.
 
 The mechanism is arithmetic: a leaky split inflates precisely the
@@ -482,7 +482,7 @@ process produced errors a check caught and reading did not: an early version cla
 accuracy was stable across model class, and four readouts gave a spread that withdrew the claim.
 Which cells regenerate is listed per arm in the claim table, one row per number with the run that
 carries it and a provenance field saying where each artefact lives. The table's own census row puts the split as
-56 path, 69 archive, 55 unverified, 1 unsupported: 56 rows name a path in the repository, 69 a
+56 path, 69 archive, 55 unverified, 1 unsupported ({{anchor:census}}): 56 rows name a path in the repository, 69 a
 run package that ships with it, 55 a run nobody has re-run here, and one, N24, names nothing at
 all. The field is machine-checked, and so is that sentence, so a row that points nowhere, or a
 document that states an older census, stops the build.
@@ -506,7 +506,7 @@ lowest at the last position and highest at 121. Under grouping it runs 0.714 to 
 early-middle, the grouped curve late.
 
 **The leak is not localised.** With mean-of-softmax aggregation, the paired subject-level
-difference runs from +0.055 at the last position to +0.147 at 120, and
+difference runs from +0.055 at the last position to +0.147 at 120 ({{anchor:position}}), and
 all 61 intervals exclude zero. There is no band of the volume where grouping costs nothing, so
 this is not a leak carried by one anatomical region that a reader could excise.
 
