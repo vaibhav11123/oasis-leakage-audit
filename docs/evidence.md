@@ -71,6 +71,28 @@ as declared and not run. The transfer fall it measures is robust; its AUROC cost
 0.011 whose interval admits a loss of 0.055, so preservation is open, and the interior number
 stays provisional until the mask's own provenance is traced.
 
+## Two axes, not one
+
+What backs a number and what was done to check it are different questions, and collapsing them
+hides which check was actually run.
+
+The first axis is the one the provenance column records: a path in this tree, a run package in
+`provenance/archives.txt`, a run whose outputs are not here and is therefore quoted, or
+`unsupported`. The second axis is three distinct checks:
+
+| check | the question it answers | how it is established |
+| --- | --- | --- |
+| figure assertion | does the drawing match the claim row | the figure script asserts the value it draws, so a changed table fails the build rather than redrawing quietly |
+| clean rerun | does the command regenerate the number | the row's `source_kind` is `regenerated`, from a run in this tree |
+| independent reconstruction | does a rebuild from the written description reach the same answer | a second implementation, not the delivered code, declared row by row in `docs/evidence-checks.json` |
+
+A row with an assertion and no rerun is a weaker claim than one with both, and the strongest of
+the three is the reconstruction, which catches an implementation mistake rather than a stale
+number. The identity rows carry it: `experiments/14_table2_and_identity/identity_oasis/` rebuilt
+the protocol from the written description rather than from the delivered code. The PDF appendix
+prints all three marks for every row it carries, computed at build time, so a row that loses a
+check loses its mark in the document rather than keeping a word it no longer earns.
+
 ## Evidence
 
 | what | where |
