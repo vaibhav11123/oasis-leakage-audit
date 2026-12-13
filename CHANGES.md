@@ -2140,3 +2140,11 @@ explains and three inconclusive, which is what section 4 of the write-up says an
 clauses with both intervals inside the band, and the model is ahead on AUROC in the other
 three. The delivered file keeps its reading; the correction lives in
 `experiments/15_routeA_smoothing/README.md` and in the write-up.
+
+`docs/results.md` is folded into `docs/evaluation.md` and deleted. Its content is the Outputs
+section of that page, unchanged in substance: the four files `make` regenerates, the note that
+they are not committed because a checked-in result drifts from its code, and the reason
+slice-level rows resample subjects. The rename table in section 4 above records what
+`results/README.md` became when it was renamed; this paragraph records that the page it became
+no longer exists, so the table is history rather than a live path. Nothing else in this tree
+pointed at it.
