@@ -31,6 +31,16 @@ The occlusion peak also moves between splits: 132 to 136 under the slice-random 
 under the patient-grouped one. A position effect that depends on the split is a weaker claim
 than one that does not, and both bands are stated.
 
+## The same statistic for the linear arm
+
+The linear arm was refitted on the same 22,672 slices and folds (16 by 16 by 4x4 block average,
+multinomial logistic, L2 1e-3, L-BFGS), because the tree holds no linear per-slice export. It
+does not reproduce the published cells, 0.7781 against 0.859 on the slice-random split and
+0.7695 against 0.755 on the patient-grouped one, so the caveat travels with the number. Its
+confidence profile matches the CNN's in the middle and not in the tail: mean maximum class
+probability 0.7827 and 0.7845, medians 0.8112 and 0.8119, but 0.46 and 0.51 per cent of slices
+above 0.99 against the CNN's 18.94 and 9.51 per cent.
+
 ## What ran
 
 The tree's own pipeline, end to end: `manifest_from_zip.py` over the verified export,

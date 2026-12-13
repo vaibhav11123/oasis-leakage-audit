@@ -1,0 +1,24 @@
+{
+ "note": "refit of the linear arm on the CNN arm's 22,672-slice sample; the tree holds no linear per-slice export, so this is not the published run",
+ "slices": 22672,
+ "splits": {
+  "slice_random": {
+   "accuracy": 0.7780979827089337,
+   "balanced_accuracy": 0.2672413793103448,
+   "mean_max_prob": 0.7827282547950745,
+   "median_max_prob": 0.8112408518791199,
+   "p5_max_prob": 0.49974945187568665,
+   "p95_max_prob": 0.9661180377006531,
+   "frac_above_0_99": 0.0045871559633027525
+  },
+  "patient_grouped": {
+   "accuracy": 0.7694524495677233,
+   "balanced_accuracy": 0.25768084003111225,
+   "mean_max_prob": 0.7845296263694763,
+   "median_max_prob": 0.8119276165962219,
+   "p5_max_prob": 0.5065205693244934,
+   "p95_max_prob": 0.9670943021774292,
+   "frac_above_0_99": 0.0051164431898376855
+  }
+ }
+}

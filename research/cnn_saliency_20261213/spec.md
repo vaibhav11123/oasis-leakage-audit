@@ -76,6 +76,24 @@ under the slice-random fit and at 140 to 144 under the patient-grouped one. A po
 that moves with the split is a weaker claim than one that does not, and the two bands are stated
 rather than one peak being quoted as if it were shared.
 
+## 5a. The same statistic for the linear arm
+
+The tree holds no linear per-slice export and no linear fitting code, so the linear arm was
+refitted here on the same 22,672 slices and the same folds, at the recipe the tree names for
+its linear readout: 16 by 16 grayscale by averaging each 4x4 block, a multinomial logistic with
+L2 1e-3 fitted by L-BFGS. It does not reproduce the published cells, and that caveat travels
+with the number: 0.7781 accuracy on the slice-random split against the published 0.859, and
+0.7695 against 0.755 on the patient-grouped one, which is what a refit on a quarter-sample of
+a differently built 16 by 16 export should do. The comparison is about the shape of the output
+distribution, not about re-deriving the accuracy.
+
+Its confidence profile is close to the CNN's in the middle and far from it in the tail: mean
+maximum class probability 0.7827 and 0.7845, medians 0.8112 and 0.8119, but only 0.46 and 0.51
+per cent of slices above 0.99 against the CNN's 18.94 and 9.51 per cent. So neither arm sits at
+a corner on average, and the CNN reaches one about twenty times more often than the linear arm.
+That is a difference between the arms rather than an explanation of the attribution
+disagreement, and it is recorded as one.
+
 ## 6. What this does not show
 
 It does not reproduce the published CNN's attribution: the weights are the audit's rebuild, and
@@ -104,4 +122,10 @@ using these numbers may say it does.
 | `saturation.median_max_prob` | 0.8515 | `outputs/saliency_random.json` |
 | `saturation.frac_above_0_99` | 0.1894 | `outputs/saliency_random.json` |
 | `occlusion_peak_band` | 132-136 | `outputs/saliency_random.json` |
+| `splits.slice_random.mean_max_prob` | 0.7827 | `outputs/linear_saturation.json` |
+| `splits.slice_random.median_max_prob` | 0.8112 | `outputs/linear_saturation.json` |
+| `splits.slice_random.frac_above_0_99` | 0.0046 | `outputs/linear_saturation.json` |
+| `splits.slice_random.accuracy` | 0.7781 | `outputs/linear_saturation.json` |
+| `splits.patient_grouped.mean_max_prob` | 0.7845 | `outputs/linear_saturation.json` |
+| `splits.patient_grouped.frac_above_0_99` | 0.0051 | `outputs/linear_saturation.json` |
 | `subjects` | 347 | `outputs/saliency_random.json` |

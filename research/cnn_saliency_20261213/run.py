@@ -44,6 +44,7 @@ def main() -> int:
     run(CODE / "run1_collect.py")
     for arm in ("random", "grouped"):
         run(CODE / "run1_saliency.py", "--arm", arm, "--out", WORK / ("saliency_%s.json" % arm))
+    run(HERE / "linear_saturation.py", "--out", OUT / "linear_saturation.json")
     OUT.mkdir(parents=True, exist_ok=True)
     for arm in ("random", "grouped"):
         shutil.copyfile(WORK / ("saliency_%s.json" % arm), OUT / ("saliency_%s.json" % arm))
