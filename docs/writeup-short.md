@@ -308,7 +308,7 @@ provenance field naming where its artefact lives.
 
 The table's own census row puts the split as 139 path, 72 archive, 5 quoted, 36 no artefact in repo, 1 unsupported: the path rows
 name a file in the repository, 72 a run package that ships with the record, 5 a published source
-with its citation and locator, 33 a number that exists and was run where this repository does not
+with its citation and locator, 36 a number that exists and was run where this repository does not
 hold what a reviewer would need to regenerate it, the script with the exact settings or the input
 it was computed from, and one, N24, names nothing at all. 
 
