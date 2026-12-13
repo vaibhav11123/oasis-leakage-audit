@@ -47,4 +47,13 @@ for cid in rows:
     check("%s original matches the claim table" % cid, rows[cid]["original"]["value"],
           table[cid]["estimate"] if cid != "N10" else table[cid]["estimate"])
 
+
+cfg = json.loads((HERE / "config.json").read_text())
+det = cfg.get("determinism", {})
+check("determinism: three runs compared", det.get("runs_compared"), 3)
+check("determinism: max abs difference 0.0", det.get("max_abs_difference"), 0.0)
+check("determinism: verdict recorded", det.get("verdict"), "deterministic run to run on this box")
+check("every patch row states the measured determinism",
+      all("max absolute difference 0.0" in r["provenance"] for r in patch["rows"]), True)
+
 sys.exit(1 if bad else 0)

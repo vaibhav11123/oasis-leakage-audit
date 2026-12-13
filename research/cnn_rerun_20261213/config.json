@@ -53,5 +53,15 @@
   "C06",
   "C07",
   "N10"
- ]
+ ],
+ "determinism": {
+  "fit_repeated": "patient-grouped, fold 2, 4,400 eval slices, 3 epochs, identical seeds and batch order",
+  "runs_compared": 3,
+  "probs_sha256": "8da84b0186ee1d5a7d5a70b83cb3187754d10ea399f451ede7a63fd70610d9b7",
+  "max_abs_difference": 0.0,
+  "predicted_counts_identical": true,
+  "fold_accuracy_each_run": 0.231884058,
+  "verdict": "deterministic run to run on this box",
+  "note": "the two repeats were fresh fits from an empty state, not resumes; the third is the fit this probe shipped"
+ }
 }
