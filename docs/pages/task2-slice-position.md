@@ -89,6 +89,14 @@ read for which levels carry the decision, because it is the method that moves wh
 removed; the gradient profile is shown because it was the pre-specified method, and a reader
 who saw only it would be told that position does not matter.
 
+The same statistic on the linear arm, refitted here on the same slices and folds because the
+tree holds no linear per-slice export, sits in the same place in the middle of the distribution
+and nowhere near the CNN in the tail: mean maximum class probability 0.7827 and 0.7845, medians
+0.8112 and 0.8119, and only 0.46 and 0.51 per cent of slices above 0.99 against the CNN's 18.94
+and 9.51 per cent. The refit does not reproduce the published linear cells, 0.7781 against 0.859
+on the slice-random split and 0.7695 against 0.755 on the patient-grouped one, and that caveat
+travels with the number; the comparison is about the shape of the output distribution.
+
 The middle-band peak is not shared between splits: occlusion peaks at 132 to 136 under the
 slice-random fit and at 140 to 144 under the patient-grouped one, so the position effect moves
 with the split.
