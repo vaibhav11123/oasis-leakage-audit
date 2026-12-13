@@ -5,18 +5,20 @@ licence, its size, how to obtain it, whether it needs an account, and the sha256
 bytes the runs actually read where one was recorded.
 
 Everything lands under one root, `OASIS_AUDIT_DATA_ROOT` (default `~/oasis-audit-data`).
-The layout is in `README.md`.
+The layout is in `README.md`. The citation for each dataset, and the terms it carries, are in
+[CREDITS.md](../CREDITS.md); this page adds the access route, the size and the hashes.
 
 ## Summary
 
 | dataset | licence | size | how to obtain | account needed | sha256 of the bytes used |
 | --- | --- | --- | --- | --- | --- |
-| OASIS-1 cross-sectional release, twelve discs | OASIS-1 data use agreement: non-commercial, no redistribution, request-based | about 16.5 GB compressed, about 27 GB of raw acquisitions, about 50 GB fully extracted | `download.nrg.wustl.edu/data/oasis_cross-sectional_disc1..12.tar.gz`, after the request at sites.wustl.edu/oasisbrains | **yes: an OASIS account** | all twelve recorded, below |
+| OASIS-1 cross-sectional release, twelve discs | OASIS-1 data use agreement: non-commercial academic use, access by request, acknowledgement and citation required, redistribution only under the same terms | about 16.5 GB compressed, about 27 GB of raw acquisitions, about 50 GB fully extracted | `download.nrg.wustl.edu/data/oasis_cross-sectional_disc1..12.tar.gz`, after the request at sites.wustl.edu/oasisbrains | **yes: an OASIS account** | all twelve recorded, below |
 | OASIS-1 clinical workbook | same agreement | 436 rows, 416 subjects | the OASIS-1 page | **yes: an OASIS account** | `e603a8fd45e10acd83371291784bcc2d7d4f183e58fc5fae724b3f62753c54d9` |
 | OASIS-1 reliability workbook (the 20 MR2 subjects) | same agreement | 20 subjects, two sessions | the OASIS-1 page | **yes: an OASIS account** | `a6c8d71025046dbc03f4c3463a5268475c35538ed86d4dbc94f91b1ab6f78a3d` |
 | OASIS-1 facts sheet (PDF) | same agreement | not recorded | the OASIS-1 page | **yes: an OASIS account** | `6c792f2db944e7610557fb5bb5689dc2430d0d5c9550ba597adaf9e7a01a4d2d` |
-| Kaggle OASIS-1 2D slice export | Kaggle page says Apache-2.0; the underlying images remain under the OASIS-1 agreement, which the Kaggle label does not override | 1,322,017,985 bytes as a zip; 86,437 JPEG slices, 1,417 acquisitions of 61 slices, 347 subjects | `kaggle.com/datasets/ninadaithal/imagesoasis` | a Kaggle account (free), no OASIS request | `441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1c3ecec5c9b3d0` for the archive |
-| Hugging Face processed volumes (`ProbioticFarmer/oasis-1-lab-processed`) | the dataset card's tag is `license: other`, which names no terms; the content is OASIS-1, so the OASIS-1 agreement still governs it | 876 raw volumes, 4.4 GB; the derived features are 31 MB of `.npy` at 16x32x32 float16 | `huggingface.co/datasets/ProbioticFarmer/oasis-1-lab-processed`; volumes at `sessions/<SID>/raw/<SID>_mpr-K_anon.nii.gz`, session metadata at `metadata/sessions.parquet` | **no: public and ungated, verified** | `968d85744a634a2f3e77fa7d37a83469800a65a3980e33c71000179866d944ff` (the session manifest); per-volume hashes not recorded |
+| Kaggle OASIS-1 2D slice export (`ninadaithal/imagesoasis`, uploaded by Ninad Aithal) | the Kaggle page states Apache 2.0, which covers the uploader's packaging; the images inside it are OASIS-1 and stay under the OASIS-1 agreement, which the label does not override | 1,322,017,985 bytes as a zip; 86,437 JPEG slices, 1,417 acquisitions of 61 slices, 347 subjects | `kaggle.com/datasets/ninadaithal/imagesoasis` | a Kaggle account (free), no OASIS request | `441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1c3ecec5c9b3d0` for the archive |
+| Hugging Face processed volumes (`ProbioticFarmer/oasis-1-lab-processed`) | the card's licence field is `other` with `license_name: oasis-dua`, linking the OASIS data use agreement: non-commercial academic use, acknowledgement, no re-identification, redistribution only under the same terms. The content is OASIS-1, so that agreement governs it | 876 raw volumes, 4.4 GB; the derived features are 31 MB of `.npy` at 16x32x32 float16 | `huggingface.co/datasets/ProbioticFarmer/oasis-1-lab-processed` at commit `9cffa6673dc982ccd2d741379de40e28952da5ed`; volumes at `sessions/<SID>/raw/<SID>_mpr-K_anon.nii.gz`, session metadata at `metadata/sessions.parquet`, FAST segmentations at `sessions/<SID>/fsl_seg/` | **no: public and ungated, verified** | `968d85744a634a2f3e77fa7d37a83469800a65a3980e33c71000179866d944ff` (the session manifest); per-volume hashes not recorded |
+| AFIDs-OASIS annotation release, version 1.0.1 | Zenodo "Other (Open)" with the OASIS data use terms and the release's own imaging and derivatives agreements; the annotations are derivatives of OASIS-1 | 138 `.fcsv` annotation files, shipped here under `research/anatomy_afids_20261213/afids_release/` with a `SHA256SUMS` manifest | `doi:10.5281/zenodo.7641090`, or `github.com/afids/AFIDs-OASIS` at `85b1aab` | no | the 138 files are committed, so `make check` re-verifies them |
 | OpenNeuro ds004856 (Dallas Lifespan Brain Study) | CC0 | 242.6 GB in the bucket, 967 T1w volumes; the run used 412 T1w (2.9 GB) and 248 T2w (2.34 GB) | `https://s3.amazonaws.com/openneuro.org/ds004856/`, DOI `10.18112/openneuro.ds004856.v1.3.0` | **no** | per volume in the run's two manifests, which are not shipped; see below |
 | OpenNeuro ds004712 (ON-Harmony) | CC0 | 165 T1w volumes, 1.5 GB | `https://s3.amazonaws.com/openneuro.org/ds004712/`, DOI `10.18112/openneuro.ds004712.v2.0.1` | **no** | all 165 in `experiments/08_onharmony/inputs_sha256.txt`, shipped |
 | OASIS-1 clinical CSV, public mirror | the mirror repository's own licence; the content is the OASIS-1 clinical table, so the OASIS-1 agreement still applies to it | 436 rows, 416 subjects | `https://github.com/jddunn/dementia-progression-analysis/blob/master/oasis_cross-sectional.csv` | no | `2091ee6b8edc0fe2b6d507794cc0e90f0a0b318da497f58a1d357f54a8a9720d` for the mirror (MD5 `ecd859abdf68c60cf1ab704966bdda6c`) |
@@ -80,21 +82,41 @@ took:
 | reliability workbook | `https://sites.wustl.edu/oasisbrains/files/2024/04/oasis_cross-sectional-reliability-063c8642b909ee76.xlsx` | `a6c8d71025046dbc03f4c3463a5268475c35538ed86d4dbc94f91b1ab6f78a3d` |
 | facts sheet | `https://sites.wustl.edu/oasisbrains/files/2024/03/oasis_cross-sectional_facts-bcc7a002dfb104f4.pdf` | `6c792f2db944e7610557fb5bb5689dc2430d0d5c9550ba597adaf9e7a01a4d2d` |
 
-Citation, as the release requires: Marcus et al. 2007, *Journal of Cognitive
-Neuroscience* 19(9):1498-1508, doi 10.1162/jocn.2007.19.9.1498.
+Citation, as the release requires: Marcus DS, Wang TH, Parker J, Csernansky JG, Morris JC,
+Buckner RL. Open Access Series of Imaging Studies (OASIS): cross-sectional MRI data in young,
+middle aged, nondemented, and demented older adults. *Journal of Cognitive Neuroscience*
+2007;19(9):1498-1507, doi 10.1162/jocn.2007.19.9.1498. The page range is the one the release's
+own OASIS-1 page and the publisher's record give; earlier versions of this page and of
+`README.md` wrote 1498-1508, which is wrong.
+
+The agreement also requires an acknowledgement with the project's grant numbers, which this
+repository now carries in `README.md` and in the write-up:
+
+> Data were provided [in part] by OASIS. Principal Investigators: D. Marcus, R. Buckner,
+> J. Csernansky, J. Morris. Grant numbers: P50 AG05681, P01 AG03991, P01 AG026276,
+> R01 AG021910, P20 MH071616, U24 RR021382.
 
 ## The Kaggle 2D slice export
 
-Public, no OASIS request: a Kaggle account is enough to download it. It is a
-redistribution of OASIS-1 slices, so the OASIS-1 agreement still governs what you may do
-with the images, and `docs/input-schema.md` says the same. The archive is 1,322,017,985
+Public, no OASIS request: a Kaggle account is enough to download it. The upload is
+`ninadaithal/imagesoasis`, "OASIS Alzheimer's Detection", uploaded by Ninad Aithal
+(https://www.kaggle.com/datasets/ninadaithal/imagesoasis, page read 13 December 2026). It is a
+2D derivative of OASIS-1: the release's Analyze volumes were converted to NIfTI with FSL and
+sliced, and the slices are redistributed as JPEGs, so the OASIS-1 agreement still governs what
+you may do with the images, and `docs/input-schema.md` says the same. The upload's own
+description gives about 80,000 images and 461 patients; the archive holds what the audit
+counts, 86,437 slices over 347 subjects, and the counts in this repository are the counted
+ones. The archive is 1,322,017,985
 bytes as a zip, as recorded in `experiments/09_exposure_control/FROZEN.md`. Layout
 `Data/<class folder>/OAS1_dddd_MRn_mpr-k_ddd.jpg`, 61 slices per acquisition, class from
 the folder name: 266 / 58 / 21 / 2 subjects at slice level 67,222 / 13,725 / 5,002 / 488.
 
-No sha256 of the archive was recorded by any run. What was recorded is the hash of the
-two derived exports the pipeline reads, so a reader who obtains the export can check that
-their processing produced the same bytes:
+Its sha256 is `441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1c3ecec5c9b3d0`, recorded with
+the delivery in `RESULTS_TO_CODE.md` and `CHANGES.md`; an earlier version of this page said no
+run had hashed the archive, which contradicted the summary table above and was wrong. What no
+run recorded is a hash of the export as *processed here*: the pipeline reads two derived
+exports, and their hashes are below, so a reader who obtains the export can check that their
+processing produced the same bytes:
 
 | derived file | sha256 | where recorded |
 | --- | --- | --- |
@@ -119,8 +141,12 @@ Per-volume sha256 and QC metrics are in the run's `inputs/manifest.csv` and
 `experiments/07_dallas/checksums.sha256` names 55 files from the run folder, including
 those two, so it records what was there without shipping it.
 
-Citation: Park et al., *Scientific Data* 12, 846 (2025), doi 10.1038/s41597-025-04847-7;
-dataset DOI 10.18112/openneuro.ds004856.v1.3.0.
+Citation: Park DC, Hennessee JP, Smith ET, Chan MY, Chen X, Dakanali M, Farrell ME, Liu P,
+  Lu H, Rofsky N, Sun X, Tamminga C, Moore W, Kennedy KM, Rodrigue K, Wig GS. The Dallas
+Lifespan Brain Study: a comprehensive adult lifespan data set of brain and cognitive aging.
+*Scientific Data* 2025;12:846, doi 10.1038/s41597-025-04847-7. Dataset DOI
+10.18112/openneuro.ds004856.v1.3.0, the version this run downloaded; the paper's own data
+statement names v1.2.0.
 
 ## OpenNeuro ds004712, ON-Harmony
 
@@ -129,23 +155,34 @@ volume's sha256 is shipped in `experiments/08_onharmony/inputs_sha256.txt`, 330 
 covering the images and their sidecars, so the exact bytes this run read are checkable
 here without the data.
 
-Citation: Warrington et al., *Scientific Data* 2025; dataset DOI
-10.18112/openneuro.ds004712.v2.0.1.
+Citation: Warrington S, Torchi A, Mougin O, Campbell J, Ntata A, Craig M, Assimopoulos S,
+  Alfaro-Almagro F, Miller KL, Jenkinson M, Morgan PS, Sotiropoulos SN. A multi-site, multi-modal
+travelling-heads resource for brain MRI harmonisation. *Scientific Data* 2025;12:609,
+doi 10.1038/s41597-025-04822-2. Dataset DOI 10.18112/openneuro.ds004712.v2.0.1.
 
 ## The clinical CSV mirror
 
 The pair test reads the OASIS-1 clinical table. The copy used was the public mirror
-`https://github.com/jddunn/dementia-progression-analysis/blob/master/oasis_cross-sectional.csv`,
+`https://github.com/jddunn/dementia-progression-analysis/blob/master/oasis_cross-sectional.csv`
+(repository `jddunn/dementia-progression-analysis` on GitHub, read 13 December 2026),
 because it needs no account; its 436 rows and its 416-subject / 100-impaired counts were
-checked against the release description before use. No sha256 was recorded. If you want
+checked against the release description before use. The content is the OASIS-1 clinical table,
+so the OASIS-1 agreement governs it and Marcus et al. 2007 is the citation; the mirror
+repository's own licence covers its packaging only. The copy used has sha256
+`2091ee6b8edc0fe2b6d507794cc0e90f0a0b318da497f58a1d357f54a8a9720d`, as the summary table
+records. If you want
 the authoritative bytes, take the workbook from the OASIS-1 page instead, whose hash is
 above, and export the CSV yourself.
 
 ## The Hugging Face processed volumes
 
-Repository `ProbioticFarmer/oasis-1-lab-processed`. Layout: one directory per session,
+Repository `ProbioticFarmer/oasis-1-lab-processed`, "OASIS-1 Cross-Sectional Brain MRI (Full
+WashU Lab-Processed + Raw + FSL FAST + DARTEL VBM)", commit
+`9cffa6673dc982ccd2d741379de40e28952da5ed`, last modified 3 November 2026, read
+13 December 2026. Layout: one directory per session,
 `sessions/<SID>/raw/<SID>_mpr-K_anon.nii.gz`, with session metadata at
-`metadata/sessions.parquet`. 876 raw volumes, 4.4 GB. The derived feature files the
+`metadata/sessions.parquet` and the FAST tissue segmentations at `sessions/<SID>/fsl_seg/`.
+876 raw volumes, 4.4 GB. The derived feature files the
 pipeline works from are 31 MB of `.npy` at 16x32x32 float16, and they are regenerable
 with `experiments/03_wrong_label_adoption/feat.py`.
 
@@ -162,8 +199,15 @@ Access, licence and hashes, checked rather than claimed:
 
 - **Access.** Public and ungated. The API returns `private: false`, `gated: false`,
   `disabled: false`, so no account and no token are needed.
-- **Licence.** The card's tag is `license: other`, which names no terms. The content is
-  OASIS-1, so the OASIS-1 agreement governs it whatever the mirror says.
+- **Licence.** The card's licence field is `other` with `license_name: oasis-dua` and a link to
+  the release's `data_usage_agreement.txt`, which is the OASIS data use agreement: non-commercial
+  academic use, acknowledgement and citation, no re-identification, and redistribution only
+  under the same terms. An earlier version of this page said the tag named no terms; it does,
+  and the terms are the OASIS-1 agreement the rest of this page is bound by.
+- **Citation.** There is no publication behind this mirror: the uploader is a Hugging Face
+  account, not a named lab, and the card names no paper. Cite the repository id with the commit
+  above and the access date, and cite Marcus et al. 2007 for the data itself, which is OASIS-1.
+  `CREDITS.md` carries both forms.
 - **The session manifest.** `metadata/sessions.parquet` downloads to
   `968d85744a634a2f3e77fa7d37a83469800a65a3980e33c71000179866d944ff`, and the datasets
   server reports that config as 436 rows and 29 columns, including `cdr`, `age`, `sex`,
@@ -177,16 +221,39 @@ Access, licence and hashes, checked rather than claimed:
 Per-volume hashes were not recorded by the run that used them. If you need to pin the
 bytes, hash what you download and compare against a re-run of `feat.py`.
 
+## The AFIDs-OASIS annotation release
+
+The anatomical landmarks on `docs/pages/task2-anatomical.md` are from the AFIDs-OASIS release:
+Lau JC, Parrent AG, Demarco J, Gupta G, Kai J, Stanley OW, Kuehn T, Park PJ, Ferko K, Khan AR.
+Open Access Series of Imaging Studies (AFIDs-OASIS), version 1.0.1 [computer software]. Zenodo;
+14 February 2023, doi 10.5281/zenodo.7641090. The protocol the landmarks come from is Lau et al.,
+*A framework for evaluating correspondence between brain images using anatomical fiducials*,
+*Human Brain Mapping* 2019;40(14):4163-4179, doi 10.1002/hbm.24693, and the release's data
+descriptor is Taha et al., bioRxiv 2022.11.21.516173, doi 10.1101/2022.11.21.516173.
+
+138 annotation files, fetched from `github.com/afids/AFIDs-OASIS` at commit `85b1aab`, are
+committed under `research/anatomy_afids_20261213/afids_release/` with a `SHA256SUMS` manifest
+that `make check` re-verifies. They are here because the anatomy page's numbers are checked
+against them.
+
+Terms: the Zenodo record is "Other (Open)" and states that downloading the imaging data means
+agreeing to the OASIS data use terms; the archive carries `IMAGING_DATA_USAGE_AGREEMENT.md` and
+`DERIVATIVES_DATA_USE_AGREEMENT.txt`, and the annotations are derivatives of OASIS-1, so the
+OASIS-1 agreement above is the term that governs them. Whether committing the 138 files is
+permitted by the release's derivatives agreement is an open question recorded in `CREDITS.md`
+and not decided here: the files stay until the author decides, and the numbers they carry are
+not changed either way.
+
 ## What is not recorded, and why
 
-- **The Kaggle archive's sha256.** No run hashed the archive; the runs hashed the
-  exports they made from it, which are listed above. A reader can hash their own copy
-  and compare against the exports rather than against the archive.
-- **The Hugging Face processed volumes' licence terms and per-volume hashes.** The access
-  status, the session manifest's sha256 and the fact that the volumes match the release are
-  now verified and recorded above. The licence is the one thing that stays open: the card
-  says `license: other` and names no terms, so the OASIS-1 agreement is the only licence
-  this page can point at. Per-volume hashes were never written down.
+- **The Kaggle archive's sha256 in the run records.** The hash is known and is quoted in the
+  summary table above from `RESULTS_TO_CODE.md` and `CHANGES.md`, but no run hashed the archive
+  on this machine; the runs hashed the exports they made from it, which are listed above. A
+  reader can hash their own copy and compare against the exports rather than against the archive.
+- **The Hugging Face processed volumes' per-volume hashes.** The access status, the licence
+  (`oasis-dua`, linking the OASIS agreement), the session manifest's sha256 and the fact that the
+  volumes match the release are all verified and recorded above. Per-volume hashes were never
+  written down.
 - **The mirror CSV's sha256**, as above.
 - **File sizes for the workbooks and the facts sheet.** Only their row and subject
   counts were recorded.
@@ -196,9 +263,7 @@ bytes, hash what you download and compare against a re-run of `feat.py`.
 1. **The OASIS-1 release**: the twelve discs and the two workbooks need a data-use
    request to OASIS. Without them, experiments 06 and the audit cannot run, and 10 cannot
    run either.
-2. **The Hugging Face processed volumes**, `ProbioticFarmer/oasis-1-lab-processed`: the
-   source of the NIfTI volumes the wrong-label pipeline reads, which are not in the
-   discs. The brief says an account is needed; the terms are unrecorded here.
 
-Everything else on this page is public: the Kaggle export needs only a free Kaggle
+Everything else on this page is public: the Hugging Face processed volumes are ungated and need
+no account (verified through the API, above), the Kaggle export needs only a free Kaggle
 account, ds004856 and ds004712 are CC0, and the mirror CSV is a public file.

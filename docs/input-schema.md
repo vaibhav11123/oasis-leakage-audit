@@ -6,10 +6,11 @@ not ship images, subject identifiers, per-subject predictions or the clinical ta
 Two reasons, and the second one is the binding one:
 
 1. **Subject-level data is not ours to publish.** OASIS-1 is released under a data
-   use agreement: non-commercial, no redistribution, request-based access, with
-   acknowledgement and citation of Marcus et al. 2007, *Journal of Cognitive
-   Neuroscience* 19(9):1498-1508. The Kaggle redistribution's Apache-2.0 label does
-   not override that. A per-subject predictions file is a row per person with their
+   use agreement: non-commercial academic use, access by request, acknowledgement and
+   citation of Marcus et al. 2007, *Journal of Cognitive
+   Neuroscience* 19(9):1498-1507, and redistribution only under the same terms. The
+   Kaggle upload's Apache-2.0 label does not override that, because the images in it are
+   OASIS-1 data; `CREDITS.md` has the terms in full. A per-subject predictions file is a row per person with their
    diagnosis on it, which is the thing the agreement is about.
 2. **The numbers in `claims/claim_table.csv` are ours, and they should be checkable
    without the rows.** So every claim carries its cohort, denominator, interval and

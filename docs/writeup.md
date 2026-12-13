@@ -7,11 +7,18 @@
 | task 1, leakage and evaluation audit | sections 1 and 2 | the count that needs no model, Table 1, the cancellation, and the 51-configuration sweep |
 | task 2, slice position | section 7 | Accuracy by slice position for both splits. The linear arm reports logit-contribution mass of 0.089 to 0.108 across slice deciles and leave-one-position-out sensitivity capped at 0.0015. No CNN saliency map: the weights are not held. |
 | task 3, shortcut and confound probing | section 7 item by item, and section 4 | Masking and mean intensity are covered. Head position and extent were tested: 0.35 to 0.42 balanced accuracy against 0.25 chance, with the splits differing by 0.004. |
-| the write-up | this document | the three-page version in the repository is the submission copy |
+| the write-up | this document | the shorter version in the repository is the submission copy |
 | the repository, with reproduction instructions | section 6, and the repository README | what is shipped, what is deliberately not, and how to rebuild each table |
 | the AI-use note | `docs/ai-use.md`, and the note on how this was produced in section 6 | four cases where the tool was wrong, each with the number that was wrong and the claim row that corrects it: the border blackout, a withdrawn permutation, a share of effect, and a mislabelled re-run comparison |
 
 ## 1. The assigned audit
+
+The data are OASIS-1, the cross-sectional MRI release (Marcus et al., *Journal of Cognitive
+Neuroscience* 19(9):1498-1507, 2007, doi:10.1162/jocn.2007.19.9.1498), read through the 2D JPEG export uploaded to Kaggle as
+OASIS Alzheimer's Detection (Aithal, kaggle.com/datasets/ninadaithal/imagesoasis), which is
+what every OASIS number here is computed on. The citations, the identifiers and the terms each
+source carries are in the repository's `CREDITS.md`; the references are repeated at the end of
+this document.
 
 The starter notebook ships the fault. Its split is a plain train_test_split over images at
 70/15/15, and she has labelled that cell herself: "NAIVE DEFAULT: random split over
@@ -345,7 +352,8 @@ and the caveat belongs beside the number every time it appears. The delivered id
 panel, so the existence proof is reproducible here and not only measured.
 
 **A second cohort puts a rate on that existence proof.** The Dallas Lifespan Brain Study
-(OpenNeuro ds004856) gives 162 cognitively normal people aged 60 to 89 at wave 1, MMSE 26
+(Park et al., *Scientific Data* 12:846, 2025, doi:10.1038/s41597-025-04847-7; OpenNeuro
+ds004856, CC0) gives 162 cognitively normal people aged 60 to 89 at wave 1, MMSE 26
 to 30, one 3T scanner, mean rescan interval 3.86 years (2.51 to 5.07), 58 male and 104
 female, on a spec hashed before any number existed. Rank-1 recovery from wave 1 to wave 2
 is 49 of 162, 0.3025 [0.2329, 0.3795], against chance 0.0062, median rank 6, 91 of 162 in
@@ -404,7 +412,8 @@ recomputing the T1 space. The claim this document makes is about identity leakag
 single-modality benchmark.
 
 **A third site changes the scanner, and the feature space is vendor-locked.** ON-Harmony
-(OpenNeuro ds004712) gives 20 participants and 165 T1w volumes across eight scanner instances
+(Warrington et al., *Scientific Data* 12:609, 2025, doi:10.1038/s41597-025-04822-2; OpenNeuro
+ds004712, CC0) gives 20 participants and 165 T1w volumes across eight scanner instances
 at five sites and three vendors, regenerated from the public data through the repository's own
 scripts and reproducing the published table to the digit. Cross-scanner 1-NN recovers the
 person at 0.5292 against chance 0.05: closed-set rank-1 over the twelve ordered pairs of the
@@ -566,7 +575,12 @@ splits, the first eight positions the least, and the gap between the splits is w
 middle of the volume. Mapping a
 position to an anatomical level is a separate step that has not been done here: the filenames
 give session, series and slice index, which is position within a series and not a verified
-anatomical level, and turning one into the other needs registration to a template. The claim
+anatomical level, and turning one into the other needs registration to a template. The landmark
+work behind the repository's anatomical page is the AFIDs protocol (Lau et al., *Human Brain
+Mapping* 40(14):4163-4179, 2019, doi:10.1002/hbm.24693) applied to its OASIS annotation release (Lau et al., Zenodo,
+doi:10.5281/zenodo.7641090), and the tissue labels that page measures the shell with come from
+the lab-processed release named in the references, FSL FAST (Zhang, Brady and Smith, *IEEE Transactions on Medical Imaging* 20(1):45-57, 2001)
+with the FSL version unrecorded. The claim
 this document can make is about positions in this export, not about ventricles.
 
 The position figure in the repository, `docs/figures/fig_pos_curve.png`, shows the CNN
@@ -642,3 +656,69 @@ thresholds it used and exits 0 for clean, 1 for leaking and 2 for unusable input
 export the quantity it measures is the one the audit found: the nearest neighbour of a slice is
 another slice of the same person 95.65 per cent of the time in the historical dump; that figure is not independently verified here. The page's worked example is
 synthetic and says so; it shows the shape of the report, not a result.
+
+## References
+
+Cited in the text above and in the repository's pages, with the identifier a reader needs.
+`CREDITS.md` at the repository root adds the access route and the terms for each.
+
+- Marcus DS, Wang TH, Parker J, Csernansky JG, Morris JC, Buckner RL. Open Access Series of
+  Imaging Studies (OASIS): cross-sectional MRI data in young, middle aged, nondemented, and
+  demented older adults. *Journal of Cognitive Neuroscience* 2007;19(9):1498-1507.
+  doi:10.1162/jocn.2007.19.9.1498
+- Aithal N. OASIS Alzheimer's Detection [dataset]. Kaggle; page read 13 December 2026.
+  https://www.kaggle.com/datasets/ninadaithal/imagesoasis. A 2D JPEG derivative of the release
+  above; the images remain OASIS-1 data under the OASIS-1 agreement.
+- Yagis E, Atnafu SW, Garcia Seco de Herrera A, Marzi C, Scheda R, Giannelli M, Tessa C, Citi L,
+  Diciotti S. Effect of data leakage in brain MRI classification using 2D convolutional neural
+  networks. *Scientific Reports* 2021;11:22544. doi:10.1038/s41598-021-01681-w
+- Santhoshkumar, Lanitha. Patient-level and duplicate-image data leakage inflate reported
+  accuracy in OASIS and KAAD MRI benchmarks. *Scientific Reports* 2026.
+  doi:10.1038/s41598-026-77108-1
+- Young VM, Gates S, Garcia LY, Salardini A. Data leakage in deep learning for Alzheimer's
+  disease diagnosis: a scoping review of methodological rigor and performance inflation.
+  *Diagnostics* 2025;15(18):2348. doi:10.3390/diagnostics15182348
+- Knolle MA, Menten MJ, Lux L, Roschewitz M, Stanley EAM, Kaissis G, Rueckert D, Glocker B.
+  Memorisation bias in medical AI. arXiv:2609.17223, 2026.
+- Matos J, et al. Collapsibility of performance metrics in clinical predictive AI.
+  arXiv:2608.30568, 2026.
+- Park DC, Hennessee JP, Smith ET, Chan MY, Chen X, Dakanali M, Farrell ME, Liu P, Lu H,
+  Rofsky N, Sun X, Tamminga C, Moore W, Kennedy KM, Rodrigue K, Wig GS. The Dallas Lifespan
+  Brain Study: a comprehensive adult lifespan data set of brain and cognitive aging.
+  *Scientific Data* 2025;12:846. doi:10.1038/s41597-025-04847-7. Data: OpenNeuro ds004856,
+  doi:10.18112/openneuro.ds004856.v1.3.0, CC0.
+- Warrington S, Torchi A, Mougin O, Campbell J, Ntata A, Craig M, Assimopoulos S,
+  Alfaro-Almagro F, Miller KL, Jenkinson M, Morgan PS, Sotiropoulos SN. A multi-site, multi-modal
+  travelling-heads resource for brain MRI harmonisation. *Scientific Data* 2025;12:609.
+  doi:10.1038/s41597-025-04822-2. Data: OpenNeuro ds004712,
+  doi:10.18112/openneuro.ds004712.v2.0.1, CC0.
+- Lau JC, Parrent AG, Demarco J, Gupta G, Kai J, Stanley OW, Kuehn T, Park PJ, Ferko K, Khan AR,
+  Peters TM. A framework for evaluating correspondence between brain images using anatomical
+  fiducials. *Human Brain Mapping* 2019;40(14):4163-4179. doi:10.1002/hbm.24693
+- Lau JC, Parrent AG, Demarco J, Gupta G, Kai J, Stanley OW, Kuehn T, Park PJ, Ferko K, Khan AR.
+  Open Access Series of Imaging Studies (AFIDs-OASIS), version 1.0.1 [computer software].
+  Zenodo; 14 February 2023. doi:10.5281/zenodo.7641090
+- Taha A, et al. Magnetic resonance imaging datasets with anatomical fiducials for quality
+  control and registration. *bioRxiv* 2022.11.21.516173. doi:10.1101/2022.11.21.516173
+- Jenkinson M, Beckmann CF, Behrens TEJ, Woolrich MW, Smith SM. FSL. *NeuroImage*
+  2012;62(2):782-790. doi:10.1016/j.neuroimage.2011.09.015
+- Zhang Y, Brady M, Smith S. Segmentation of brain MR images through a hidden Markov random field
+  model and the expectation-maximization algorithm. *IEEE Transactions on Medical Imaging*
+  2001;20(1):45-57. doi:10.1109/42.906424
+- The lab-processed volumes and the FSL FAST segmentations: `ProbioticFarmer/oasis-1-lab-processed`
+  on Hugging Face, commit `9cffa667`, read 13 December 2026. No publication exists behind this
+  mirror; its licence field names the OASIS data use agreement, and the data are OASIS-1.
+
+One citation is missing and is recorded rather than guessed. The audit of published numbers
+behind claim row N29 reconciles fifteen published results against their released manifests,
+seven reproduced, six did not, two could not be verified; neither this document nor the
+repository names the publication, and the paper is not identifiable from the tree.
+
+## Acknowledgements
+
+"Data were provided [in part] by OASIS. Principal Investigators: D. Marcus, R. Buckner,
+J. Csernansky, J. Morris. Grant numbers: P50 AG05681, P01 AG03991, P01 AG026276,
+R01 AG021910, P20 MH071616, U24 RR021382."
+
+The anatomical landmarks are from the AFIDs-OASIS release (Lau et al.), and the two public
+cohorts are OpenNeuro ds004856 (Park et al.) and ds004712 (Warrington et al.), both CC0.
