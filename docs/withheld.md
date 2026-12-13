@@ -173,11 +173,20 @@ paper's construction record gives them.
 - **Identity and OASIS.** Two different things, and they are no longer in the same
   position. The delivered 06 protocol regenerates cell for cell: `14_table2_and_identity`
   runs `experiment.py` unmodified on the panel array and lands on the documented values,
-  204/205 for four readouts and 32/205 for 5-NN. I01-I05 are a reconstruction, not a
-  regeneration: their code was never delivered and the record does not describe the
-  design, so a declared reading of it was run and the four undocumented choices were
-  swept. No cell of that 40-cell sweep reaches the published pattern, so the rows are
-  uncheckable from the record rather than contradicted, and they stay `quoted`.
+  204/205 for four readouts and 32/205 for 5-NN. The twenty-person cross-session rows were a
+  reconstruction, and are now partly checked: the rerun in
+  `research/cross_session_identity_20261213` runs the protocol the rows describe, a shuffled
+  binary label over the twenty test-retest subjects with gallery MR1 against probe MR2, and
+  reproduces 1-NN and the MLP at 1.000 and chance at 0.500, while the nearest centroid and the
+  logistic come back at 1.000 where the rows say 0.700 and 0.758. Those two published values
+  sit below what a fit on these twenty produces, which points at the readouts having been fitted
+  on the wider 205-panel array and applied to the twenty, and that variant is not in this tree.
+  So the four rows that did not reproduce are not evidence against the published numbers; they
+  are evidence that the fitting population is unexplained. The withheld-person control lands
+  below its published range, 0.388 to 0.452 against 0.460 to 0.482, and the deranged control at
+  0.492 against 0.494 to 0.512. The older 40-cell sweep measured a two-alternative
+  own-versus-competitor task rather than this one, so its ceiling is not evidence against these
+  rows either.
 - **Dallas.** Regenerated. The re-run in `13_dallas_rerun` reproduces all eighteen rows that
   were quoted (D02-D12, D14-D18, D20, D21) from the CC0 release, and re-verifies from an
   empty data root: all 660 volumes hash for hash and all 31 outputs bit for bit. D01 stays

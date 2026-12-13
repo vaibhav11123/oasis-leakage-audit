@@ -56,7 +56,9 @@ disagreed.
 For the identity rows the quantities differ rather than the values: the tree's summary holds
 25-seed means (1-NN 0.732 observed and 0.516 withheld, nearest centroid 0.852 and 0.128, a
 deranged arm near 0.512, a one-sided 95 percent lower bound of 0.861), while the rows carry the
-single-panel values, 1.000, 1.000, 0.700, 0.758 and chance at 0.500.
+single-panel values, 1.000, 1.000, 0.700, 0.758 and chance at 0.500. The rerun in
+`research/cross_session_identity_20261213` holds the rows' own quantities rather than those means,
+and the claim table records its per-row verdict.
 
 Neither set is reconciled and neither is discarded. The rows keep the delivered run's numbers
 and stay quoted, because that run's outputs are not here; the re-runs' numbers stay visible as
@@ -93,7 +95,8 @@ number. The identity rows carry it, with its scope stated: `experiments/06_ident
 rebuilt the identity protocol from the written pipeline description without reading the original
 implementation, and lands on 204 of 205 with the same single error, subject 0330 retrieving 0345.
 That reconstructs the protocol and the 205-panel result, not the 20-person cross-session rows, whose
-design the tree does not describe. `experiments/14_table2_and_identity/identity_oasis/` is not the
+design is declared in `research/cross_session_identity_20261213/spec.md` and was run there on
+2026-12-13. `experiments/14_table2_and_identity/identity_oasis/` is not the
 basis for that mark: it holds 25-seed means of different quantities and disagrees with these rows,
 which is why family E stays open. The PDF appendix
 prints all three marks for every row it carries, computed at build time, so a row that loses a
