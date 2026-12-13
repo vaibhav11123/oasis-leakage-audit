@@ -76,7 +76,10 @@ reproduce on her own configuration either, and the gap is of the same kind and o
 rebuild of the documented recipe at plus 22.8. The balanced-accuracy half cannot be tested on this
 split at all: the grouped test set holds 53 subjects and no subject of one of the four classes, so
 that class's recall is undefined and balanced accuracy with it, the raw recalls being 0.0,
-undefined, 0.9512 and 0.5556. A 53-subject test split without a whole class is a split artefact,
+undefined, 0.9512 and 0.5556. The nan is structural: a class's grouped recall is the mean over the
+test subjects carrying it, so with none it is the mean of an empty series, and balanced accuracy is
+the mean over four recalls, so one absent class makes it nan by construction. A 53-subject test
+split without a whole class is a split artefact,
 and a model that scores 0.830 while never getting one class right is not 83 per cent of anything
 clinically meaningful.
 
