@@ -57,7 +57,7 @@ reclassified from `unverified:` to a shipped archive or to a path in this tree. 
 the authority for a count that its own checker computes, so where this page and that line
 disagree, the line is right and this page is stale.
 
-At the commit this page ships with, the line reads: 181 rows, 55 `path:`, 69 `archive:`, 56
+At the commit this page ships with, the line reads: 212 rows, 55 `path:`, 69 `archive:`, 56
 `unverified:`, 1 `unsupported`, counting the census row N42 with the rest. The paper's production
 note quotes the same four numbers, and it quotes them from this table rather than from arithmetic
 done anywhere else.
