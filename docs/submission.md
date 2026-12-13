@@ -65,7 +65,8 @@ supported.
 `claims/claim_table.csv`, and each row names the file behind it. Twenty-one probes in `research/`
 carry a written spec, a declared value per figure and a verifier that fails on drift;
 `make check` runs them all, and `make test` runs the pipeline's own assertions. The repository
-ships no data of any kind, and no per-subject predictions.
+ships no images, no volumes and no per-subject predictions; the label and metadata tables it does
+ship are derived from public sources, and the probe that reads each one names it.
 
 **What each probe found.**
 
