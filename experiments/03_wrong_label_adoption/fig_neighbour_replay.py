@@ -98,11 +98,21 @@ def main() -> int:
     ax.text(3.2, 45.4,
             "The 39 majorities already there do not move.",
             fontsize=8.4, color=MUTED, va="center")
+    import json as _json
+    _vf = _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                       "vote_fractions.json"), encoding="utf-8"))
+    for _arm, _v in _vf["arms"].items():
+        assert round(_v["votes"] / _v["of"], 3) == _v["fraction"], (_arm, _v)
+    _f65 = _vf["arms"]["65-swap"]["fraction"]; _f140 = _vf["arms"]["140-swap"]["fraction"]
     ax.text(3.2, 43.4,
             "This is a vote count, not adoption: adoption is the per-subject label decision, "
             "1.000 at 1-NN on the 65 targeted subjects.",
             fontsize=8.4, color=MUTED, va="center")
-    ax.plot([3.2, 88.8], [41.4, 41.4], color=RULE, linewidth=1.0)
+    ax.text(3.2, 41.4,
+            "Mean changed-class vote fraction: %.3f in the 65-swap arm, %.3f in the 140-swap arm "
+            "(vote_fractions.json)." % (_f65, _f140),
+            fontsize=8.4, color=INK, va="center")
+    ax.plot([3.2, 88.8], [39.4, 39.4], color=RULE, linewidth=1.0)
 
     groups = [
         (37.0, v["at_four_wrong"], True,

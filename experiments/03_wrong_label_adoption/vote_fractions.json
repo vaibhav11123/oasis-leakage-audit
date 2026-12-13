@@ -1,0 +1,14 @@
+{
+  "quantity": "mean changed-class vote fraction over the 65 targeted subjects, ranks 1 to 5, denominator 325",
+  "not_this": "adoption, which is the per-subject label decision and is 1.000 at 1-NN on the 65 targeted subjects",
+  "source": {
+    "archive": "oasis_wronglabel_20261213.tar.gz",
+    "sha256": "ef636aed9739a74e5eb170b6fb001aaf6a006e8f2ec311d74b7df4ec560522c1",
+    "file": "path3_out/README.md, the per-rank vote table",
+    "kind": "delivered archive, not committed to this tree"
+  },
+  "arms": {
+    "65-swap": {"votes": 224, "of": 325, "fraction": 0.689},
+    "140-swap": {"votes": 228, "of": 325, "fraction": 0.702}
+  }
+}
