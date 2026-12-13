@@ -56,13 +56,19 @@ def main() -> int:
     print(f"source: {path}")
     print(f"arms in the file: {sorted(data)}\n")
 
-    # the 65-swap arm is the file's positive_control; the 140-swap arm is main
-    swap65 = data["positive_control"]
-    swap140 = data["main"]
+    # The two keys are two acquisition configurations, not two arms. exp2.py writes
+    # main = run('two','last') (train mpr1+mpr2, evaluate the last) and
+    # positive_control = run('one','second') (train mpr1, evaluate mpr2), and both are
+    # full five-arm runs. The delivered movement rows describe the two-scan run, so main
+    # is the column they are checked against. The one-scan run is a different experiment:
+    # nothing here can verify the 140-swap values, and they are not compared.
+    swap65 = data["main"]
+    onescan = data["positive_control"]
 
-    print(f"{'readout':17} {'65-swap diff':>13} {'140-swap diff':>14} {'65 d3m':>9} {'140 d3m':>9}")
+    print(f"{'readout':17} {'two-scan diff':>14} {'one-scan diff':>14} "
+          f"{'two-scan d3m':>13} {'one-scan d3m':>13}")
     for key, label in READOUTS.items():
-        a, b = swap65[key], swap140[key]
+        a, b = swap65[key], onescan[key]
         print(f"{label:17} {a['diff']:13.6f} {b['diff']:14.6f} {a['d3m']:9.6f} {b['d3m']:9.6f}")
 
     checks = []
@@ -91,14 +97,19 @@ def main() -> int:
             key = {v.lower(): k for k, v in READOUTS.items()}.get(name.strip().lower())
             if key is None:
                 continue
-            checks.append((f"{cid}[{READOUTS[key]}]", "65-swap / 140-swap",
+            checks.append((f"{cid}[{READOUTS[key]}]", "two-scan",
                            float(a), swap65[key][field], "", ""))
-            checks.append((f"{cid}[{READOUTS[key]}]", "140-swap",
-                           float(b), swap140[key][field], "", ""))
+            # the 140-swap value is not checkable here: it belongs to a run whose two
+            # acquisition configurations are not distinguished in this file
+            checks.append((f"{cid}[{READOUTS[key]}]", "140-swap (not in this file)",
+                           float(b), float("nan"), "", ""))
 
     bad = 0
     print(f"\n{'row':16} {'what':34} {'row says':>9} {'file says':>10}  match")
     for cid, what, want, got, want_ci, got_ci in checks:
+        if got != got:  # nan: the value has no counterpart in this file
+            print(f"{cid:16} {what:34} {want:9.4f} {'not held':>10}  unchecked")
+            continue
         ok = abs(want - got) <= TOL
         bad += 0 if ok else 1
         print(f"{cid:16} {what:34} {want:9.4f} {got:10.4f}  {'yes' if ok else 'NO'}"
