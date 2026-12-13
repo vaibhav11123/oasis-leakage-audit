@@ -70,13 +70,14 @@ cancellation remains unverified, and the contribution is the measured sensitivit
 inflation to choices the original run never recorded, not the cancellation itself.
 
 On her notebook's own configuration, unmodified. Run as it ships, with only the dataset path
-corrected, it gives an accuracy inflation of between 13.21 and 16.98 points, and which reading holds
-is not settled: both agree on the image-level arm, 1.000 with recall 1.0 on all four classes, and
-part only in the grouped arm, 0.8302 against 0.8679, the first transcribed from the run's truncated
-console and the second read from its own committed version's log, with a second committed run in
-flight. The published minus 0.3 does not
-reproduce on her own configuration either, and the gap is of the same kind and order as our
-rebuild of the documented recipe at plus 22.8. The balanced-accuracy half cannot be tested on this
+corrected, it gives an accuracy inflation of between 13.21 and 16.98 points across three readings,
+and which one holds is settled as neither: two committed runs of the same kernel, with the same
+code, settings, inputs and accelerator, print 0.8679 with 13.21 points and 0.8491 with 15.09
+points, and the console reconstruction prints 0.8302 with 16.98. All three agree on the image-level
+arm, 1.000 with recall 1.0 on all four classes, and on every split size, and part only in the
+grouped arm, so that arm is not reproducible run to run at about four points. The published minus
+0.3 does not reproduce on her own configuration either, and the gap is of the same kind and order as
+our rebuild of the documented recipe at plus 22.8. The balanced-accuracy half cannot be tested on this
 split at all: the grouped test set holds 53 subjects and no subject of one of the four classes, so
 that class's recall is undefined and balanced accuracy with it, the raw recalls being 0.0,
 undefined, 0.9512 and 0.5556. The nan is structural: a class's grouped recall is the mean over the
@@ -296,7 +297,7 @@ signature. The deadline is 20 December, with no time of day and no timezone.
 Every number in this paper resolves to a row of `claims/claim_table.csv`, and every row carries a
 provenance field naming where its artefact lives.
 
-The table's own census row puts the split as 132 path, 72 archive, 5 quoted, 33 no artefact in repo, 1 unsupported: the path rows
+The table's own census row puts the split as 133 path, 72 archive, 5 quoted, 33 no artefact in repo, 1 unsupported: the path rows
 name a file in the repository, 72 a run package that ships with the record, 5 a published source
 with its citation and locator, 32 a number that exists and was run where this repository does not
 hold what a reviewer would need to regenerate it, the script with the exact settings or the input

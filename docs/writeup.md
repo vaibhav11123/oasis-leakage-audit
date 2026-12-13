@@ -95,15 +95,22 @@ does settle is that the cancellation does not survive a change of machine.
 
 **On her notebook's own configuration, unmodified.** Run as it ships, with only the dataset path
 corrected for Kaggle's current mount layout, the starter notebook gives an accuracy inflation of
-between 13.21 and 16.98 points, and which reading holds is not settled. Both readings agree on the
-whole image-level arm, 1.000 with recall 1.0 on all four classes, and on every split size; they part
-in the grouped arm, at 0.8302 with recalls 0.0, undefined, 0.9512 and 0.5556 in the first and 0.8679
-with recalls 0.3333, undefined, 0.9756 and 0.5556 in the second. The first was transcribed from the
-run's console, which truncates its output, before the run had a saved version; the second is the log
-of that run's own committed version. A second committed run of the same notebook is in flight to say
-whether the grouped arm is not reproducible run to run or the transcription was wrong. Either way the
-published minus 0.3 does not reproduce on her own configuration, and the gap is of the same kind and
-order as our rebuild of the documented recipe at plus 22.8. The balanced-accuracy half of the
+between 13.21 and 16.98 points across three readings of it. Two of the three are committed runs of
+the same kernel with the same code, settings, inputs and accelerator: Version 1's own log prints a
+grouped accuracy of 0.8679 with recalls 0.3333, undefined, 0.9756 and 0.5556, an inflation of 13.21
+points, and Version 2's prints 0.8491 with recalls 0.3333, undefined, 0.9756 and 0.4444, an
+inflation of 15.09 points. The third is the console reconstruction, 0.8302 with recalls 0.0,
+undefined, 0.9512 and 0.5556, an inflation of 16.98 points, transcribed before the notebook had a
+saved version. All three agree on the whole image-level arm, 1.000 with recall 1.0 on all four
+classes, and on every split size; they part only in the grouped arm. Because the two committed runs
+differ while nothing about their execution differs, the grouped arm is not reproducible run to run
+at about four points, and that is a property of the arm rather than of how it was executed: this
+repository's box was measured deterministic first, the same fold run three times from an empty state
+giving byte-identical per-slice probabilities. What does not move is the sign. Inflation is positive
+in every reading, between 13.21 and 16.98 points, and none of them comes near the published minus
+0.3, so the cancellation does not reproduce on her own configuration either, and the gap is of the
+same kind and order as our rebuild of the documented recipe at plus 22.8. No single number from this
+arm is quoted as the number; the range is quoted with its three members. The balanced-accuracy half of the
 published claim cannot be tested on this split at all: the grouped test set holds 53 subjects and no
 subject of one of the four classes, so that class's recall is undefined and balanced accuracy with
 it.
@@ -432,7 +439,9 @@ analysis of the delivered files can move it. The only run that can be made hones
 starter notebook's own configuration, run as a comparability arm and never described as the original,
 because it is not the run that produced the cancellation; if that configuration cancels, the central
 negative result falls. It is the only unknown in this section that can invert a result rather than
-bound one.
+bound one, and three readings of it now give 16.98, 15.09 and 13.21 points with the image-level arm
+identical in all of them, so the arm carries about four points of run-to-run spread in the grouped
+accuracy and no single number from it is quoted as the number.
 
 **Two results I held back are resolved, and neither was what it looked like.** The donor
 arm was a reporting problem rather than a failed control. Its balanced accuracy is 0.500
@@ -816,7 +825,7 @@ provenance field naming where its artefact lives. This section says what that fi
 what happened when the rows with nothing behind them were rerun.
 
 The table's own census row puts the split as
-132 path, 72 archive, 5 quoted, 33 no artefact in repo, 1 unsupported ({{anchor:census}}): the path rows name a file in the repository, 72 a
+133 path, 72 archive, 5 quoted, 33 no artefact in repo, 1 unsupported ({{anchor:census}}): the path rows name a file in the repository, 72 a
 run package that ships with it, 5 a published source with the citation and the locator it is
 quoted from, 32 a number that exists and was run where this repository does not hold what a
 reviewer would need to regenerate it, the script with the exact settings or the input it was
