@@ -89,6 +89,11 @@ while i < len(md):
     while i < len(md) and md[i].strip() and not md[i].startswith(('#','|')):
         buf.append(md[i]); i+=1
     html.append(f'<p>{inline(" ".join(buf))}</p>')
+# The appendix is on by default. Pass a fourth argument "no-appendix" for a copy that
+# stands alone at a fixed length, such as the three-page submission copy.
+APPENDIX = not (len(sys.argv) > 3 and sys.argv[3] == "no-appendix")
+_ap = html.append if APPENDIX else (lambda *a, **k: None)
+
 # ---- evidence appendix: generated here, never stored, so it cannot drift from the CSV
 import csv as _csv
 def _rows_for(label):
@@ -140,9 +145,9 @@ def _check_marks(row):
 
 _CSV = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "claims", "claim_table.csv")
 _ROWS = {r["claim_id"].strip(): r for r in _csv.DictReader(open(_CSV, newline="", encoding="utf-8"))}
-html.append('<div style="page-break-before: always;"></div>')
-html.append('<h1 id="evidence-appendix">Evidence appendix</h1>')
-html.append('<p>Every headline claim in this document, with the row it comes from and what kind of '
+_ap('<div style="page-break-before: always;"></div>')
+_ap('<h1 id="evidence-appendix">Evidence appendix</h1>')
+_ap('<p>Every headline claim in this document, with the row it comes from and what kind of '
             'evidence that row is. Generated at build time from <code>claims/claim_table.csv</code>; '
             'nothing here is stored, so it cannot drift from the table. Three kinds of row appear: '
             '<strong>verified</strong>, where a path in this repository holds the artefact; '
@@ -156,14 +161,14 @@ html.append('<p>Every headline claim in this document, with the row it comes fro
             'with both, and the marks print separately so the difference is visible.</p>')
 for _key in sorted(_spec["anchors"]):
     _a = _spec["anchors"][_key]
-    html.append('<a name="evidence-%s"></a><h2>%s</h2>'
+    _ap('<a name="evidence-%s"></a><h2>%s</h2>'
                 % (_key, html_lib.escape(_a.get("label", _key))))
     for _cid in _rows_for(_a.get("label", "")):
         _r = _ROWS.get(_cid)
         if _r is None:
-            html.append('<p><strong>%s</strong>: this row is not in claims/claim_table.csv.</p>' % _cid)
+            _ap('<p><strong>%s</strong>: this row is not in claims/claim_table.csv.</p>' % _cid)
             continue
-        html.append('<p><strong>%s</strong> &middot; %s<br>'
+        _ap('<p><strong>%s</strong> &middot; %s<br>'
                     'Cohort: %s. Denominator: %s.<br>'
                     'Estimate: %s. Interval: %s.<br>'
                     'Source: %s (%s). Backing: %s.<br>Checks: %s.</p>'
@@ -177,6 +182,6 @@ for _key in sorted(_spec["anchors"]):
                        html_lib.escape((_r.get("source_kind") or "").strip() or "not stated"),
                        html_lib.escape(_kind(_r)),
                        html_lib.escape(_check_marks(_r))))
-html.append('</body></html>')
+_ap('</body></html>')
 open(sys.argv[2] if len(sys.argv) > 2 else src.replace('.md','.html'),'w').write('\n'.join(html))
 print("built")

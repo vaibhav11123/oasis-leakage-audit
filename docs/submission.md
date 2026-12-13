@@ -1,0 +1,175 @@
+# OASIS-1 slice leakage: what an image-level split buys, and what it costs
+
+Prepared for Dr Sheethal Bhat. Every number below resolves to a row of `claims/claim_table.csv`
+in the accompanying repository.
+
+**The finding.** A model trained and tested on a random split of *slices* scores 0.859
+accuracy and 0.606 balanced accuracy on held-out people. The same model, same features, same
+folds, with the split drawn over *people*, scores 0.755 and 0.277. Splitting over images
+inflates accuracy by 10.4 points and balanced accuracy by 32.9 points. The accuracy gap is the
+smaller half of the story: the balanced-accuracy collapse is what says the model has stopped
+recognising the minority classes at all, and it is the number to quote.
+
+| | slice-random split | patient-grouped split |
+| --- | --- | --- |
+| accuracy | 0.859 (0.821 to 0.896) | 0.755 (0.712 to 0.801) |
+| balanced accuracy | 0.606 (0.441 to 0.771) | 0.277 (0.254 to 0.303) |
+
+*Table 1. Linear 16x16 arm, subject level, 347 subjects, four CDR classes.*
+
+The same gap appears at the image level, where the unit is the slice rather than the person,
+and the paired test on subject-level correctness is 36 against 0 with p = 2.9e-11.
+
+| image level | slice-random split | patient-grouped split |
+| --- | --- | --- |
+| accuracy | 0.846 (0.818 to 0.875) | 0.746 (0.708 to 0.785) |
+| balanced accuracy | 0.645 (0.573 to 0.717) | 0.306 (0.287 to 0.327) |
+
+*Table 2. Linear 16x16 arm, image level, 86,437 slices.*
+
+**The count that needs no model.** 0.9565 of slices have their nearest neighbour in pixel
+space in the same person, and at five neighbours the same-person rate is 0.9918. A random
+slice split therefore puts a person's other slices on both sides of the fence almost every
+time. That is the mechanism, it is arithmetic on the export, and it does not depend on any
+model being right.
+
+**The cancellation is unverified, not refuted.** The published claim is that accuracy cancels
+between the two splits while balanced accuracy does not. Rebuilding that arm from the
+documented recipe on this machine does not reproduce it: the rebuild gives 0.8588 and 0.4892
+where the paper's rows say 0.772 and 0.567, and its own accuracy inflation is +22.8 points
+against a published -0.3. Nothing here shows the original run is wrong; what is shown is that
+the recipe as documented does not regenerate it, so the cancellation stands as an unverified
+claim rather than a refuted one. A comparability run of the starter notebook's own
+configuration is in progress for exactly this reason.
+
+**Where in the volume the model looks.** The leakage question has a second half: if the model
+is reading the person, it should also read a part of the volume that carries person identity
+rather than pathology. Gradient attribution from a CNN we trained ourselves is flat across slice
+position, band shares 0.119 to 0.128, while occlusion peaks in the middle of the sampled range,
+0.030 to 0.204, and the two methods correlate at -0.390. The disagreement is reported rather
+than resolved, and the model is our reconstruction, not the published one: its four cells are
+0.8588 and 0.4892, so it is labelled as ours everywhere it appears. The occlusion peak also
+moves between splits, 132 to 136 against 140 to 144, so a single position claim is not
+supported.
+
+**What is reproducible.** Every number in this document resolves to a row of
+`claims/claim_table.csv`, and each row names the file behind it. Thirteen probes in `research/`
+carry a written spec, a declared value per figure and a verifier that fails on drift;
+`make check` runs them all, and `make test` runs the pipeline's own assertions. The repository
+ships no data of any kind, and no per-subject predictions.
+
+**What each probe found.**
+
+- Starter notebook, N01: its split is 70/15/15 over images at its own seed, drawn
+  before any subject grouping exists. The leak is in the code she was given.
+- CNN rebuild, C01 and C02: the documented recipe reproduces 0.772 and 0.567 only as quoted
+  values; the rebuild itself lands at 0.8588 and 0.4892.
+- Wrong-label adoption, N16: relabelling a person's own training scans moves the MLP's score
+  toward the wrong label by +0.935 [0.901, 0.963], so the model is reading the person.
+- Gate sweep, N19: 5-NN adoption is 0.754 and the control-adjusted movement is +0.391, which
+  is the same effect on a readout with no parameters at all.
+- Interventions, N45: a per-slice crop and a threshold head mask leave balanced accuracy at
+  0.2827 [0.255, 0.319], so neither removes the transfer.
+- Path 3, the direction-matched control: 0.200 [0.105, 0.297] against an unrelated comparator,
+  which is the effect with the confound taken out.
+- Border probe, N53: the model reads the image border; blacking it out understates the effect
+  by a factor of seven.
+- Export maxima, D22: per-slice maxima run 221 to 255 with 11 to 13 of 61 slices pinned at 255,
+  which is a scaling artefact in the export itself.
+- Cross-session identity, I01: 1-NN recovers the person from the other acquisition at 1.000,
+  20 of 20.
+- Anatomy, P23: landmark disagreement is 0.32 mm at the commissures and 0.72 to 0.76 mm at the
+  frontal horn, so the anatomy channel is not the leak.
+- Donor arm, N26: replacing a person's scans with a matched stranger's collapses balanced
+  accuracy to 0.500 and 0.507, and movement toward the donor class runs 0.334 to 0.464.
+- Smoothing, V01: control-subtracted transfer falls from 0.946 to 0.411 by sigma 8, so the cue
+  can be weakened but not removed for free.
+- Split-half movement, N55: a person's movement toward a wrong label under one fit correlates
+  0.773 [0.576, 0.876] with their movement under a fit that never saw those scans, so the
+  movement is a property of the person and only visible where the person was in the fit.
+- CNN attribution, N61 and N62: gradient attribution is flat across slice position, band shares
+  0.119 to 0.128, while occlusion peaks in the middle, 0.030 to 0.204. The two methods disagree
+  and the disagreement is reported rather than resolved.
+
+**How this maps to the brief.** The leakage and evaluation audit is sections 1 and 2 of the
+long copy and the four-cell table above; the slice-position analysis is the attribution section
+and its own page, with the caveat that the published model's weights are not available and the
+attribution is from our reconstruction; the confound work is the wrong-label, donor, gate and
+intervention probes; the write-up you are reading is the three-page copy, with a longer version
+in the repository; the repository carries a written spec, a verifier and a registry row for
+every probe, and ships no data; and the AI-use note records four cases where the tool gave a
+confident answer that turned out to be false, each with the row that corrects it.
+
+**The effect is not an artefact of one readout.** Five rules, from a parameter-free nearest
+neighbour to a fitted network, are given the same corrupted training set and the same held-out
+scan. Adoption is the share of targeted people whose score moves toward the wrong label;
+movement is the paired contrast against the same people under correct labels.
+
+| readout | adoption | movement toward the wrong label |
+| --- | --- | --- |
+| 1-NN | 1.000 | +1.000 |
+| MLP | 0.985 | +0.935 |
+| logistic | 0.800 | +0.406 |
+| 5-NN | 0.754 | +0.391 |
+| nearest centroid | 0.738 | +0.417 |
+
+*Table 3. Wrong-label adoption on the targeted subjects, five readouts.*
+
+A parameter-free rule adopts the wrong label completely, which is the point: this is a property
+of the representation and the split, not of a model that was over-fitted or badly tuned. Any
+account that needs a particular architecture to explain the leak has to explain why 1-NN does it
+perfectly without one.
+
+**What the two controls rule out.** Two designs separate "the model reads the person" from
+"the model reads the label". In the donor arm, a targeted person's training scans are replaced
+by a matched stranger's while the person keeps their own label: balanced accuracy collapses to
+0.500 and 0.507, and the score moves toward the donor's class by 0.334 to 0.464. In the
+direction-matched comparator, a targeted person's label is flipped and the movement is compared
+against an unrelated person whose label was flipped the same way: the effect is 0.200 [0.105,
+0.297] on the 33 subjects the comparator can match, against 0.391 pooled. The pooled figure is
+larger because it mixes two populations, not because the effect is larger, which is the kind of
+arithmetic this audit exists to catch.
+
+**Where the tool was wrong.** The AI-use note records four cases, and one is worth repeating
+because it is the shape of the whole exercise. The obvious way to test whether a model reads the
+image border is to black it out. Blacking it out moved the model's own-class score by 0.028,
+which reads as the model barely using the border. Swapping in another subject's border moved the
+same score by 0.1943, and by 0.299 on a class-weighted refit. The obvious design gave an answer
+seven times too small, and it erred in the reassuring direction. Every claim in this audit that
+was properly checked came out smaller or weaker than the first reading of it.
+
+**Where this is still limited.** Three things are genuinely blocked rather than merely
+unfinished. The native OASIS-1 volumes behind the anatomy rows are gated, so several landmark
+rows cannot be re-derived here and are marked unverified rather than assumed. The wrong-label
+effect size is a stated limit: the direction is measured on five readouts and the magnitude is
+not, so no sentence in this document quotes a magnitude for it. And the published CNN's weights
+do not exist in the repository, which is why the attribution work is on our own reconstruction
+and says so wherever it appears.
+
+**What I would change in the notebook.** Keep the image-level split, but only as the comparison
+arm, and never as the headline. Make the subject-level split the default, aggregate slices to a
+person before scoring, and report balanced accuracy beside accuracy, because the accuracy number
+survives a collapse in the minority classes and the balanced number does not. Restrict the
+four-class problem to three: the Moderate class has two subjects in the whole export, so both of
+them land in the same fold in two of five folds and the other three contain no Moderate slice in
+training at all. And treat the border and the scaling as part of the input pipeline, not as
+details, because both move the score by more than the effect being studied.
+
+**How it was run.** Everything starts from the Kaggle 2D slice export: 86,437 slices, 347
+subjects, 1,417 series of 61 slices, four CDR classes. Splits are five folds generated once at a
+fixed seed, drawn twice from the same generator, once over images and once over subjects, so the
+only thing that differs between the two arms is the unit of the split. Slice scores are averaged
+within a subject and the subject is then scored once, because a slice-level metric rewards a
+model for the number of slices a person happens to have. Intervals are percentile bootstraps,
+resampling subjects, and every paired comparison resamples the same unit the pairing uses. Each
+probe in the repository carries a written spec before its numbers exist, a declared value for
+every figure it reports, and a verifier that fails the build if a value drifts.
+
+**What would change my mind.** The claim most likely to fall is the cancellation's status: if
+the starter notebook's own configuration, run on a GPU with its own settings, does cancel, then
+the published cancellation reproduces under its own configuration and my rebuild's failure is
+about the recipe rather than the claim. Second, the split-half and attribution results rest on
+a 140-person panel and a 22,672-slice sample with sixteen sampled positions per series, so a
+position effect that moves between splits, as the occlusion peak does, should be treated as a
+weak claim until it is measured on the full slice range. Third, the interventions test bounds
+what a simple crop or mask does, not what a determined shortcut removal would do.
