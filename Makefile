@@ -18,7 +18,7 @@ PRED_SUBJECT ?= $(DATA_ROOT)/predictions/subject_predictions.csv
 PRED_SLICES  ?= $(DATA_ROOT)/predictions/subject_from_slices.csv
 SLICES       ?= $(DATA_ROOT)/predictions/slice_predictions.csv
 
-.PHONY: manifest splits position slices all check test data-status clinical-mirror metadata-check reproduce table figure paper checksums clean probe-new probe-verify
+.PHONY: manifest splits position slices all check test data-status clinical-mirror metadata-check reproduce table figure paper checksums clean probe-new probe-verify claims-page
 
 # Run the guide's public-only checks, and report what still needs local inputs.
 all: check test paper metadata-check
@@ -57,8 +57,10 @@ check:
 	$(PYTHON) scripts/anchors.py --check
 	$(PYTHON) research/check_probes.py
 
-# The claim table as one anchored page, so every row has a stable link.
-claims:
+# The claim table as one anchored page, so every row has a stable link. The target is
+# `claims-page`, not `claims`: a target named `claims` collides with the claims/ directory
+# and make reports "up to date" without running anything.
+claims-page:
 	$(PYTHON) scripts/render_claims.py
 
 # No data needed: arithmetic on hand-computed rows.

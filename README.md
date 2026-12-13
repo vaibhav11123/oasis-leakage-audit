@@ -103,6 +103,7 @@ comparison behind them to put them on anatomy.
 ![Paired gap by slice position, linear arm](docs/figures/fig_task2_position.png)
 
 How it was measured: [stored index, and what it is not](docs/pages/task2-slice-position.md) ·
+[why no anatomical claim is available, not even in controls](docs/pages/task2-anatomical.md) ·
 Trace the result: [claim rows P01-P17](docs/claims.md#p01)
 
 **Task 3 · which part of the input carries the shortcut.** One of the three interventions was
@@ -231,7 +232,7 @@ The layout under it, one directory per experiment that needs working files:
 ## The tree
 
     README.md  LICENSE  CITATION.cff  requirements.txt  Makefile  CHANGES.md
-    claims/claim_table.csv       181 rows: every number, its cohort, denominator, interval, source
+    claims/claim_table.csv       212 rows: every number, its cohort, denominator, interval, source
     docs/                        writeup.md, the long document's markdown, the source of truth
                                  writeup.pdf, the built long document, nine pages
                                  writeup-short.md and writeup-short.pdf, the short version, three pages
