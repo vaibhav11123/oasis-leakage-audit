@@ -74,10 +74,10 @@ def main():
     path = os.path.join(a.root, "docs", "claims.md")
     if a.check:
         if not os.path.exists(path):
-            print("docs/claims.md is missing; run make claims")
+            print("docs/claims.md is missing; run make claims-page")
             return 1
         if open(path, encoding="utf-8").read() != text:
-            print("docs/claims.md is out of date with claims/claim_table.csv; run make claims")
+            print("docs/claims.md is out of date with claims/claim_table.csv; run make claims-page")
             return 1
         print("claims render: current")
         return 0

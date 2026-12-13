@@ -45,7 +45,9 @@ in `experiments/11_official_mlp_rebuild/` and the pre-registered magnitude test 
 `experiments/12_routeA_predictive/`. Both packages carry the recipe and the hashes of the
 files that cannot ship under the data use agreement, and each directory's README says what
 a reader has to restore to re-run it.
-`scripts/check_coverage.py` fails if a number in the write-up appears in no row.
+`scripts/check_coverage.py` fails if a number in the write-up appears in no row, and
+`scripts/check_figure_coverage.py` holds every committed canvas to the same rule through its
+text layer.
 
 ## The construction record
 
@@ -154,6 +156,7 @@ scripts/make_main_figure.py    Figure 1: paired inflation by metric, per model
 scripts/record_provenance.py   command, seed, input hashes, script version per result
 scripts/reproduce.py           all of the above in order, with a claim check
 scripts/check_coverage.py      every number in the write-up has a row in the claim table
+scripts/check_figure_coverage.py  every number printed on a committed canvas has one too
 ```
 
 Conventions that change numbers, all enforced in `scripts/metrics.py`:

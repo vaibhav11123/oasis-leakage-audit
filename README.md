@@ -267,8 +267,8 @@ The layout under it, one directory per experiment that needs working files:
                                  wherever the two disagree, and it carries claims since withdrawn,
                                  including the historical retrieval figure and the pre-258-feature
                                  framing; read those two documents, not this one.
-    scripts/                     check_coverage.py, check_provenance.py, verify_checksums.py,
-                                 data_status.py
+    scripts/                     check_coverage.py, check_figure_coverage.py, check_provenance.py,
+                                 verify_checksums.py, data_status.py
     provenance/                  archives.txt: the run packages this repository ships
 
 ## What `make` does

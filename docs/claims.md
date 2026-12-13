@@ -1,6 +1,6 @@
 # Claim table, one row per anchor
 
-Generated from `claims/claim_table.csv` by `scripts/render_claims.py`; 240 rows.
+Generated from `claims/claim_table.csv` by `scripts/render_claims.py`; 243 rows.
 Every row is a heading, so `#l01` and `#v05` are stable links to that row. Do not edit
 this page: edit the CSV and run `make claims`.
 
@@ -810,6 +810,18 @@ this page: edit the CSV and run `make claims`.
 - **provenance**: path:research/anatomy_afids_20261213/delivered/afids_overlap.csv
 - **paper**: section 7
 
+### P39
+
+- **outcome**: mean paired difference in subject accuracy over the 61 positions
+- **cohort**: the delivered per-slice export, 86,437 slices per split in 1,417 series of 61
+- **denominator**: 347 subjects
+- **estimate**: +0.101
+- **note**: The mean of the 61 per-position paired differences in results/slice_position.csv, the same column P04 gives the range of (+0.055 at 160 to +0.147 at 120) and P05 counts the intervals of. No cell of the file holds the mean, so this row summarises that column rather than quoting a stored value. The task 2 position canvas prints it.
+- **source**: slice_position_2026-12-13, derived
+- **checkable here**: yes
+- **provenance**: path:results/slice_position.csv
+- **paper**: section 7
+
 ### M01
 
 - **outcome**: image-level cells, linear arm
@@ -1520,9 +1532,9 @@ this page: edit the CSV and run `make claims`.
 
 - **outcome**: provenance split of the table's rows
 - **cohort**: the claim table itself, all of it
-- **denominator**: 212 rows
-- **estimate**: 129 path, 72 archive, 5 quoted, 33 no artefact in repo, 1 unsupported
-- **note**: The census the paper's production note quotes, counted with this row included, so a reader who counts the table finds these numbers and not one fewer. The field is machine-checked by scripts/check_provenance.py, and the counts by scripts/check_census.py, so a row that points nowhere stops the build and a census that drifts from its own table stops it too. History, each move dated: 183 rows on 2026-12-13 when N19 was re-provenanced to the delivered archive and N43 and N44 were added from it; 193 rows when the border and shell rows N45 to N54 were added from a reported run with no folder in the tree; 212 rows when the task 2 anatomy rows were merged in. The closure of 2026-12-13 then moved 27 rows off unverified and left every number in the table untouched. The AFIDs anatomy delivery was migrated into research/anatomy_afids_20261213 and seven of its eighteen rows now name the file that carries each number. The border, mask and widened-panel delivery was migrated into research/border_auroc_20261213 and nine more rows name it, six border readouts, the ring composition, and V05 and V06, which reproduce to every digit. N16, N17 and N18 now name the gate sweep's results, which carry their adoption and pull values exactly. Five rows that quote a publication are counted as quoted, each with its citation and locator. N51 and N52 were reconciled from the run's own arm means, which give the rows' numbers and show the delivery's summary d-values to be the transcription, and P37's sentence was corrected against the placement file that contradicted it. The 55 rows still unverified each carry a sentence saying what is missing and whether an artefact could exist at all. P27 then closed from the public AFIDs-OASIS release, committed with a sha256 manifest, which reproduces its 26.4 and 1.4 exactly over all 30 subjects and shows its old denominator of 27 to have been the export subset. N01 then closed from the starter notebook itself, pulled from the email that delivered it and quoted at its one split function, which returns 70.00 / 15.00 / 15.00 at its own seed. So of the 212 rows, 81 name a path in the repository, 72 a run package listed in provenance/archives.txt, 5 a published source, 53 a run no one has re-run here and 1 nothing at all; that last one is N24.
+- **denominator**: 243 rows
+- **estimate**: 132 path, 72 archive, 5 quoted, 33 no artefact in repo, 1 unsupported
+- **note**: The census the paper's production note quotes, counted with this row included, so a reader who counts the table finds these numbers and not one fewer. The field is machine-checked by scripts/check_provenance.py, and the counts by scripts/check_census.py, so a row that points nowhere stops the build and a census that drifts from its own table stops it too. History, each move dated: 183 rows on 2026-12-13 when N19 was re-provenanced to the delivered archive and N43 and N44 were added from it; 193 rows when the border and shell rows N45 to N54 were added from a reported run with no folder in the tree; 212 rows when the task 2 anatomy rows were merged in. The closure of 2026-12-13 then moved 27 rows off unverified and left every number in the table untouched. The AFIDs anatomy delivery was migrated into research/anatomy_afids_20261213 and seven of its eighteen rows now name the file that carries each number. The border, mask and widened-panel delivery was migrated into research/border_auroc_20261213 and nine more rows name it, six border readouts, the ring composition, and V05 and V06, which reproduce to every digit. N16, N17 and N18 now name the gate sweep's results, which carry their adoption and pull values exactly. Five rows that quote a publication are counted as quoted, each with its citation and locator. N51 and N52 were reconciled from the run's own arm means, which give the rows' numbers and show the delivery's summary d-values to be the transcription, and P37's sentence was corrected against the placement file that contradicted it. The 55 rows still unverified each carry a sentence saying what is missing and whether an artefact could exist at all. P27 then closed from the public AFIDs-OASIS release, committed with a sha256 manifest, which reproduces its 26.4 and 1.4 exactly over all 30 subjects and shows its old denominator of 27 to have been the export subset. N01 then closed from the starter notebook itself, pulled from the email that delivered it and quoted at its one split function, which returns 70.00 / 15.00 / 15.00 at its own seed. So of the 212 rows at that point, 81 named a path in the repository, 72 a run package listed in provenance/archives.txt, 5 a published source, 53 a run no one has re-run here and 1 nothing at all; that last one is N24. Later closures moved rows onto files in the tree and left every number untouched. 243 rows on 2026-12-13 when three were added for numbers a committed canvas printed with no row behind them: N84, the 140-swap vote fraction, N85, the k = 4 adoption share, and P39, the mean position difference, all three path-provenanced. Of the 243 rows, 132 name a path in the repository, 72 a run package listed in provenance/archives.txt, 5 a published source, 33 a number that exists and was run where this repository does not hold what a reviewer would need to regenerate it, and 1 nothing at all, N24.
 - **source**: count over this table, summary
 - **checkable here**: no
 - **provenance**: path:claims/claim_table.csv
@@ -2024,6 +2036,30 @@ this page: edit the CSV and run `make claims`.
 - **checkable here**: yes
 - **provenance**: path:research/mask_control_sealed_20261213/results/sealed_out.json
 - **paper**: section 7
+
+### N84
+
+- **outcome**: mean changed-class vote fraction over ranks 1 to 5
+- **cohort**: 65 targeted subjects, the 140-swap arm
+- **denominator**: 325 votes, 65 subjects at 5 ranks
+- **estimate**: 0.702
+- **note**: 228 of the 325 votes in the 140-swap arm; the 65-swap arm gives 0.689. From the delivered per-rank vote table, recorded in the committed vote_fractions.json, which is the file the neighbour-replay canvas names. Not adoption: adoption is the per-subject decision, 1.000 at 1-NN on the targeted subjects (N15).
+- **source**: path3 wrong-label vote table, delivered archive, derived
+- **checkable here**: no
+- **provenance**: path:experiments/03_wrong_label_adoption/vote_fractions.json
+- **paper**: section 3
+
+### N85
+
+- **outcome**: wrong-label adoption at k = 4
+- **cohort**: 65 targeted subjects
+- **denominator**: 65 subjects
+- **estimate**: 0.600
+- **note**: 39 subjects adopt and 26 tie of the 65 at k = 4; k = 1 to 3 are 1.000 (N15) and k = 5 is 0.7538 (N19). From docs/interactive/vote_trace.json, the file the interactive and the neighbour-replay canvas both read, which prints this number in its k = 4 column.
+- **source**: interactive vote trace, derived
+- **checkable here**: no
+- **provenance**: path:docs/interactive/vote_trace.json
+- **paper**: section 3
 
 ### I01
 
