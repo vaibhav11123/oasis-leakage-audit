@@ -128,9 +128,14 @@ The obvious explanation is that the movement is just magnitude: labels sit at di
 distances, so a wrong label pulls harder. It fails on every representation that can be tested.
 Held-out R squared runs from minus 41 to minus 240,000 across the six brain-interior cells,
 because at 80 training people the logistic saturates and the slope explodes. The movement is
-fit-dependent rather than a person-level quantity: on the full-frame arms the mean movement among
-the people a model was fitted on is 0.40 to 0.45, and among people that same model never saw it
-is 0.05 to 0.25.
+a property of the person, and it is only visible where the person was in the fit: on the
+full-frame arms the mean movement among the people a model was fitted on is 0.40 to 0.45, and
+among people that same model never saw it is 0.05 to 0.25. The person-level half is a
+pre-specified test, and it fails the fit-level reading it was written against: refitting on two
+disjoint training halves of the same people and scoring the same held-out volume under both, a
+person's movement under one fit correlates with their movement under the other at 0.749
+[0.658, 0.823] for 5-NN, 0.834 [0.745, 0.899] for nearest centroid, 0.834 [0.762, 0.887] for
+logistic and 0.773 [0.576, 0.876] for the MLP, over 140 people and 70 pairs.
 
 What survives is narrower and more useful. Heavy smoothing removes most of the cue: on the
 full-frame representation the logistic readout starts at 0.946 control-subtracted transfer and at
@@ -221,7 +226,7 @@ signature. The deadline is 20 December, with no time of day and no timezone.
 Every number in this paper resolves to a row of `claims/claim_table.csv`, and every row carries a
 provenance field naming where its artefact lives.
 
-The table's own census row puts the split as 105 path, 72 archive, 5 quoted, 29 no artefact in repo, 1 unsupported: 105 rows
+The table's own census row puts the split as 111 path, 72 archive, 5 quoted, 29 no artefact in repo, 1 unsupported: 111 rows
 name a file in the repository, 72 a run package that ships with the record, 5 a published source
 with its citation and locator, 29 a number that exists and was run where this repository does not
 hold what a reviewer would need to regenerate it, the script with the exact settings or the input
@@ -239,8 +244,8 @@ internal document not in the repository, six need the gated native OASIS-1 volum
 feature dump the gallery and identity reconstructions read, which is not shipped, six are records
 with nothing to recompute from, one is partly reproduced, and two, P22 and P24, had a rerun attempted that did not reproduce, counted here and not
 in the ten because their attempt's artefact does not carry the row's number; plus the one
-unsupported row, N24. Twenty-four plus thirty is fifty-four, and the remaining 158 rows are the ones
-the campaign did not touch.
+unsupported row, N24. Twenty-four plus thirty is fifty-four, and every row not named in those two lists
+is one the campaign did not touch.
 
 ## Sources
 

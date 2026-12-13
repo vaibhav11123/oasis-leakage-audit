@@ -1,6 +1,6 @@
 # Claim table, one row per anchor
 
-Generated from `claims/claim_table.csv` by `scripts/render_claims.py`; 212 rows.
+Generated from `claims/claim_table.csv` by `scripts/render_claims.py`; 218 rows.
 Every row is a heading, so `#l01` and `#v05` are stable links to that row. Do not edit
 this page: edit the CSV and run `make claims`.
 
@@ -1521,7 +1521,7 @@ this page: edit the CSV and run `make claims`.
 - **outcome**: provenance split of the table's rows
 - **cohort**: the claim table itself, all of it
 - **denominator**: 212 rows
-- **estimate**: 105 path, 72 archive, 5 quoted, 29 no artefact in repo, 1 unsupported
+- **estimate**: 111 path, 72 archive, 5 quoted, 29 no artefact in repo, 1 unsupported
 - **note**: The census the paper's production note quotes, counted with this row included, so a reader who counts the table finds these numbers and not one fewer. The field is machine-checked by scripts/check_provenance.py, and the counts by scripts/check_census.py, so a row that points nowhere stops the build and a census that drifts from its own table stops it too. History, each move dated: 183 rows on 2026-12-13 when N19 was re-provenanced to the delivered archive and N43 and N44 were added from it; 193 rows when the border and shell rows N45 to N54 were added from a reported run with no folder in the tree; 212 rows when the task 2 anatomy rows were merged in. The closure of 2026-12-13 then moved 27 rows off unverified and left every number in the table untouched. The AFIDs anatomy delivery was migrated into research/anatomy_afids_20261213 and seven of its eighteen rows now name the file that carries each number. The border, mask and widened-panel delivery was migrated into research/border_auroc_20261213 and nine more rows name it, six border readouts, the ring composition, and V05 and V06, which reproduce to every digit. N16, N17 and N18 now name the gate sweep's results, which carry their adoption and pull values exactly. Five rows that quote a publication are counted as quoted, each with its citation and locator. N51 and N52 were reconciled from the run's own arm means, which give the rows' numbers and show the delivery's summary d-values to be the transcription, and P37's sentence was corrected against the placement file that contradicted it. The 55 rows still unverified each carry a sentence saying what is missing and whether an artefact could exist at all. P27 then closed from the public AFIDs-OASIS release, committed with a sha256 manifest, which reproduces its 26.4 and 1.4 exactly over all 30 subjects and shows its old denominator of 27 to have been the export subset. N01 then closed from the starter notebook itself, pulled from the email that delivered it and quoted at its one split function, which returns 70.00 / 15.00 / 15.00 at its own seed. So of the 212 rows, 81 name a path in the repository, 72 a run package listed in provenance/archives.txt, 5 a published source, 53 a run no one has re-run here and 1 nothing at all; that last one is N24.
 - **source**: count over this table, summary
 - **checkable here**: no
@@ -1681,6 +1681,82 @@ this page: edit the CSV and run `make claims`.
 - **checkable here**: no
 - **provenance**: no artefact in repo:border and shell probe run; the run reported these numbers without delivering an artefact, and no folder in the tree holds its outputs [no artefact can exist: the run's own outputs were never kept]
 - **paper**: section 7
+
+### N55
+
+- **outcome**: correlation of a person's wrong-label movement across two disjoint training halves, MLP
+- **cohort**: 140 evaluation subjects, 70 matched pairs, two disjoint training halves of the same people
+- **denominator**: 140 people
+- **estimate**: MLP 0.773
+- **interval**: 0.576-0.876
+- **note**: Pre-specified test of section 4's fit-level account, and it fails it. Movement is sign_i * (swapped score - correct score) on the held-out third acquisition; fit A trains on every person's mpr-1, fit B on their mpr-2. Interval from 2,000 bootstrap draws resampling matched pairs, seed 20261213. Spearman 0.801.
+- **source**: splithalf_movement_20261213, regenerated
+- **checkable here**: yes
+- **provenance**: path:research/splithalf_movement_20261213/outputs/splithalf_movement.json
+- **paper**: section 4
+
+### N56
+
+- **outcome**: correlation of a person's wrong-label movement across two disjoint training halves, logistic
+- **cohort**: 140 evaluation subjects, 70 matched pairs, two disjoint training halves of the same people
+- **denominator**: 140 people
+- **estimate**: logistic 0.834
+- **interval**: 0.762-0.887
+- **note**: Same design as N55. Spearman 0.816.
+- **source**: splithalf_movement_20261213, regenerated
+- **checkable here**: yes
+- **provenance**: path:research/splithalf_movement_20261213/outputs/splithalf_movement.json
+- **paper**: section 4
+
+### N57
+
+- **outcome**: correlation of a person's wrong-label movement across two disjoint training halves, nearest centroid
+- **cohort**: 140 evaluation subjects, 70 matched pairs, two disjoint training halves of the same people
+- **denominator**: 140 people
+- **estimate**: nearest centroid 0.834
+- **interval**: 0.745-0.899
+- **note**: Same design as N55. Spearman 0.839.
+- **source**: splithalf_movement_20261213, regenerated
+- **checkable here**: yes
+- **provenance**: path:research/splithalf_movement_20261213/outputs/splithalf_movement.json
+- **paper**: section 4
+
+### N58
+
+- **outcome**: correlation of a person's wrong-label movement across two disjoint training halves, 5-NN
+- **cohort**: 140 evaluation subjects, 70 matched pairs, two disjoint training halves of the same people
+- **denominator**: 140 people
+- **estimate**: 5-NN 0.749
+- **interval**: 0.658-0.823
+- **note**: Same design as N55. Spearman 0.727.
+- **source**: splithalf_movement_20261213, regenerated
+- **checkable here**: yes
+- **provenance**: path:research/splithalf_movement_20261213/outputs/splithalf_movement.json
+- **paper**: section 4
+
+### N59
+
+- **outcome**: the two controls that go with the split-half correlations
+- **cohort**: 140 evaluation subjects, 70 matched pairs, two disjoint training halves of the same people
+- **denominator**: 140 people
+- **estimate**: correct arms agree at 0.844, 0.927, 0.918 and 0.979; a pair-preserving permutation of movement under fit B gives -0.035 to 0.025
+- **note**: The correct arms share the people and the evaluation scan and see different training halves, so they measure how far the arms agree about people at all; the movement correlations sit just below that. The permutation range is over the four non-degenerate readouts and shows the correlation is not an artefact of the marginals.
+- **source**: splithalf_movement_20261213, regenerated
+- **checkable here**: yes
+- **provenance**: path:research/splithalf_movement_20261213/outputs/splithalf_movement.json
+- **paper**: section 4
+
+### N60
+
+- **outcome**: 1-NN's movement in the split-half design is degenerate
+- **cohort**: 140 evaluation subjects, 70 matched pairs, two disjoint training halves of the same people
+- **denominator**: 140 people
+- **estimate**: movement 1.000 under fit A and 0.993 under fit B
+- **note**: Every person moves by 1.000 under fit A, so there is no variation across people and no correlation can be computed. Recorded as degenerate rather than as a zero correlation.
+- **source**: splithalf_movement_20261213, regenerated
+- **checkable here**: yes
+- **provenance**: path:research/splithalf_movement_20261213/outputs/splithalf_movement.json
+- **paper**: section 4
 
 ### I01
 

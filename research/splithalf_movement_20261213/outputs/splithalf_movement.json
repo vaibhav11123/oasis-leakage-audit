@@ -1,0 +1,88 @@
+{
+ "n_people": 140,
+ "n_pairs": 70,
+ "train_rows_per_fit": 205,
+ "draws": 2000,
+ "bootstrap_seed": 20261213,
+ "readouts": {
+  "1nn": {
+   "movement_mean_fitA": 1.0,
+   "movement_mean_fitB": 0.9928571428571429,
+   "movement_sd_fitA": 0.0,
+   "movement_sd_fitB": 0.08421304373251141,
+   "r_correct_arms": 1.0,
+   "r_swapped_arms": 0.9858148842026545,
+   "r": null,
+   "r_ci": [
+    null,
+    null
+   ],
+   "rho": null,
+   "degenerate": true
+  },
+  "5nn": {
+   "movement_mean_fitA": 0.2457142857142857,
+   "movement_mean_fitB": 0.2571428571428571,
+   "movement_sd_fitA": 0.32279392554282516,
+   "movement_sd_fitB": 0.3035840333517599,
+   "r_correct_arms": 0.843880327479599,
+   "r_swapped_arms": 0.8294528304127382,
+   "r": 0.7488922271484945,
+   "rho": 0.7267630272681551,
+   "r_ci": [
+    0.657611724730932,
+    0.8229604793843777
+   ],
+   "r_permutation_null": -0.03540369260713126,
+   "degenerate": false
+  },
+  "centroid": {
+   "movement_mean_fitA": 0.4271477514477354,
+   "movement_mean_fitB": 0.43082348465231934,
+   "movement_sd_fitA": 0.48744150255920915,
+   "movement_sd_fitB": 0.48724570386630717,
+   "r_correct_arms": 0.9265335821787223,
+   "r_swapped_arms": 0.8725136555807687,
+   "r": 0.8343911141035063,
+   "rho": 0.8393343683715642,
+   "r_ci": [
+    0.7446521743195753,
+    0.8985307925900387
+   ],
+   "r_permutation_null": -0.08606944670430697,
+   "degenerate": false
+  },
+  "logistic": {
+   "movement_mean_fitA": 0.35545467873236053,
+   "movement_mean_fitB": 0.36235586933374425,
+   "movement_sd_fitA": 0.3809106126948863,
+   "movement_sd_fitB": 0.3889590756480098,
+   "r_correct_arms": 0.9180659094675235,
+   "r_swapped_arms": 0.8594157614105291,
+   "r": 0.8334527608123055,
+   "rho": 0.8160153943714329,
+   "r_ci": [
+    0.7621102592349803,
+    0.8872663892090825
+   ],
+   "r_permutation_null": -0.04253128408299353,
+   "degenerate": false
+  },
+  "mlp": {
+   "movement_mean_fitA": 0.8646134030275119,
+   "movement_mean_fitB": 0.8461508359295777,
+   "movement_sd_fitA": 0.22858634472862444,
+   "movement_sd_fitB": 0.2684876612373353,
+   "r_correct_arms": 0.9787552439760356,
+   "r_swapped_arms": 0.950186381519116,
+   "r": 0.7727179595407583,
+   "rho": 0.8011633246594214,
+   "r_ci": [
+    0.5764584855487069,
+    0.8764086630060187
+   ],
+   "r_permutation_null": 0.02451027769395668,
+   "degenerate": false
+  }
+ }
+}
