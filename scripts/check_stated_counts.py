@@ -6,10 +6,12 @@ the tree held 19 research probes while it held 21. None of those numbers had a r
 is why nothing caught them: the coverage check runs the other way, from a number in the write-up to a
 row. This runs from a stated count to the thing it counts.
 
-Two counts are checked, because they are the two a reader meets and the two that drift whenever
+Three counts are checked, because they are the ones a reader meets and the ones that drift whenever
 someone adds a row or a probe:
 
 - the claim table's row count, on any line that also names the claim table;
+- the number of rows whose artefact does not exist, in the sentence both write-ups and the census
+  note use to break that group down;
 - the research probe count, on any line that states a number of probes.
 
 `CHANGES.md` is exempt: it is a dated record, and its old counts are true statements about the tree
@@ -30,6 +32,7 @@ EXEMPT_FILES = {"CHANGES.md"}
 
 ROWS = re.compile(r"(\d[\d,]*)\s+rows\b")
 TABLE_OF = re.compile(r"table of (\d[\d,]*) rows\b")
+NUM_EXISTS = re.compile(r"(\d[\d,]*)\s+a number that exists\b")
 PROBES = re.compile(r"(\d[\d,]*)\s+(?:registered\s+)?probes\b")
 NAMES_TABLE = ("claim_table", "claim table")
 # A stated count is about the claim table when it sits close to the table's name. Without this the
@@ -66,6 +69,12 @@ def documents() -> list[str]:
 
 def main() -> int:
     rows, probes = claim_rows(), probe_count()
+    with open(os.path.join(ROOT, "claims", "claim_table.csv"), encoding="utf-8") as fh:
+        forms = [(r.get("provenance") or "").strip().split(":", 1)[0] for r in csv.DictReader(fh)]
+    # The write-ups and the census note both say "N a number that exists and was run", naming the
+    # unsupported row (N24) separately after it, so N is the no-artefact count. That sentence went
+    # stale in the same way the census did.
+    number_exists = forms.count("no artefact in repo")
     problems = []
     for path in documents():
         rel = os.path.relpath(path, ROOT)
@@ -86,6 +95,10 @@ def main() -> int:
                     stated = int(m.group(1).replace(",", ""))
                     if stated != rows:
                         problems.append(f"{rel}:{lineno} states a table of {stated} rows; the table holds {rows}")
+                for m in NUM_EXISTS.finditer(line):
+                    stated = int(m.group(1).replace(",", ""))
+                    if stated != number_exists:
+                        problems.append(f"{rel}:{lineno} states {stated} numbers that exist; the table holds {number_exists}")
                 for m in PROBES.finditer(line):
                     stated = int(m.group(1).replace(",", ""))
                     if stated != probes:
