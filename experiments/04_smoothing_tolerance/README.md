@@ -38,7 +38,7 @@ first.
   must stay beside them, and it does.
 - `route_a.py` imports `auc` from `boot.py`, so `boot.py` must sit in the same directory as
   `route_a.py`. It does.
-- `05_magnitude/magnitude.py` is not imported by anything here, and nothing here needs to
+- `experiments/05_magnitude/magnitude.py` is not imported by anything here, and nothing here needs to
   be beside it.
 
 ## Seeds and resampling

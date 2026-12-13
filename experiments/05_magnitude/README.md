@@ -36,10 +36,10 @@ the people with `default_rng(42)`.
 
 ## Inputs and order
 
-`rule.py` reads `wrong_label/out/scores_crossover.csv`, which `04/exp4.py` writes, so
+`rule.py` reads `wrong_label/out/scores_crossover.csv`, which `experiments/04_smoothing_tolerance/exp4.py` writes, so
 04 runs first. `measures.py` and `analyse.py` read `wrong_label/out/rule_per_subject.csv`,
 which `rule.py` writes. `magnitude.py` reads the crossover volumes and the export, so
-it needs `04/extract.py` to have run.
+it needs `experiments/04_smoothing_tolerance/extract.py` to have run.
 
 ## Two models, two different numbers
 

@@ -18,7 +18,7 @@ Two reasons, and the second one is the binding one:
 
 ## The one input the pipeline needs
 
-`data/predictions/subject_predictions.csv`, one row per subject per model per split.
+`predictions/subject_predictions.csv (under the data root, not in this tree)`, one row per subject per model per split.
 Put it here (or pass `--predictions`), then run `make`.
 
 | column | type | meaning |

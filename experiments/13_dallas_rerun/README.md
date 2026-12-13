@@ -59,7 +59,7 @@ checkable manifest, the same treatment as `06/out`, `07`, `11` and `12`.
 
 - `predictions/*.npy`, nine per-subject prediction arrays: one row or one score per person.
 - `outputs/Z.npy`, `outputs/template.npy`, `outputs/template_t2.npy`: derived arrays.
-- `outputs/rank1_w1w2.csv`, `outputs/rank1_w1w3.csv`: per-participant ranks with the
+- `<root>/outputs/rank1_w1w2.csv` (under the data root, not in this tree), `<root>/outputs/rank1_w1w3.csv` (under the data root, not in this tree): per-participant ranks with the
   correctness flag.
 
 The rule is the one this repository applies to every dataset: no per-subject predictions and

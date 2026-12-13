@@ -19,7 +19,7 @@ The layout is in `README.md`.
 | Hugging Face processed volumes (`ProbioticFarmer/oasis-1-lab-processed`) | the dataset card's tag is `license: other`, which names no terms; the content is OASIS-1, so the OASIS-1 agreement still governs it | 876 raw volumes, 4.4 GB; the derived features are 31 MB of `.npy` at 16x32x32 float16 | `huggingface.co/datasets/ProbioticFarmer/oasis-1-lab-processed`; volumes at `sessions/<SID>/raw/<SID>_mpr-K_anon.nii.gz`, session metadata at `metadata/sessions.parquet` | **no: public and ungated, verified** | `968d85744a634a2f3e77fa7d37a83469800a65a3980e33c71000179866d944ff` (the session manifest); per-volume hashes not recorded |
 | OpenNeuro ds004856 (Dallas Lifespan Brain Study) | CC0 | 242.6 GB in the bucket, 967 T1w volumes; the run used 412 T1w (2.9 GB) and 248 T2w (2.34 GB) | `https://s3.amazonaws.com/openneuro.org/ds004856/`, DOI `10.18112/openneuro.ds004856.v1.3.0` | **no** | per volume in the run's two manifests, which are not shipped; see below |
 | OpenNeuro ds004712 (ON-Harmony) | CC0 | 165 T1w volumes, 1.5 GB | `https://s3.amazonaws.com/openneuro.org/ds004712/`, DOI `10.18112/openneuro.ds004712.v2.0.1` | **no** | all 165 in `experiments/08_onharmony/inputs_sha256.txt`, shipped |
-| OASIS-1 clinical CSV, public mirror | the mirror repository's own licence; the content is the OASIS-1 clinical table, so the OASIS-1 agreement still applies to it | 436 rows, 416 subjects | `github.com/jddunn/dementia-progression-analysis/blob/master/oasis_cross-sectional.csv` | no | `2091ee6b8edc0fe2b6d507794cc0e90f0a0b318da497f58a1d357f54a8a9720d` for the mirror (MD5 `ecd859abdf68c60cf1ab704966bdda6c`) |
+| OASIS-1 clinical CSV, public mirror | the mirror repository's own licence; the content is the OASIS-1 clinical table, so the OASIS-1 agreement still applies to it | 436 rows, 416 subjects | `https://github.com/jddunn/dementia-progression-analysis/blob/master/oasis_cross-sectional.csv` | no | `2091ee6b8edc0fe2b6d507794cc0e90f0a0b318da497f58a1d357f54a8a9720d` for the mirror (MD5 `ecd859abdf68c60cf1ab704966bdda6c`) |
 
 ## Registered and pending, not shipped
 
@@ -135,7 +135,7 @@ Citation: Warrington et al., *Scientific Data* 2025; dataset DOI
 ## The clinical CSV mirror
 
 The pair test reads the OASIS-1 clinical table. The copy used was the public mirror
-`github.com/jddunn/dementia-progression-analysis/blob/master/oasis_cross-sectional.csv`,
+`https://github.com/jddunn/dementia-progression-analysis/blob/master/oasis_cross-sectional.csv`,
 because it needs no account; its 436 rows and its 416-subject / 100-impaired counts were
 checked against the release description before use. No sha256 was recorded. If you want
 the authoritative bytes, take the workbook from the OASIS-1 page instead, whose hash is

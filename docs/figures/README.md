@@ -32,7 +32,7 @@ against the table rather than regenerated, and each canvas states on its face wh
 drew from.
 
 One path inside `fig2_sweep_accuracy`'s footer is the write-up agent's and not this tree's: it
-names `experiments/02_accuracy_cancellation/sweep/all_combinations.csv`, and in this repository
+names `experiments/16_cnn_reconstruction_sweep/results/all_combinations.csv`, and in this repository
 the sweep's table is `experiments/16_cnn_reconstruction_sweep/results/all_combinations.csv`. The
 rows and the 51-row count are the same file's contents; only the path differs, and the root
 README says so where the figure appears.
