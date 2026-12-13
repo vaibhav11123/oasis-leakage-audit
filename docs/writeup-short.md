@@ -228,8 +228,14 @@ at five sites and three vendors, cross-scanner 1-NN 0.5292 against chance 0.05, 
 frozen-feature cosine contrast at +0.560 [0.495, 0.623] and AUC 0.925 [0.892, 0.955]; identity
 travels, but the feature space is vendor-locked, similarity collapsing at the vendor change while
 rank order survives. Three limits belong with that number. The same-scanner advantage is measured
-on nine people with genuine repeats, and only the coarsest measure's interval excludes zero, so
-direction is established and size is not. The GE arms sit at n=10 and are where the match nearly
+on nine people with genuine repeats, and two of the four intervals exclude zero, so direction is
+established and size is not: the rank-1 drop is 0.189 [0.011, 0.352] and the similarity margin
++12.84 [5.64, 19.81], leave-one-person-out +11.10 to +15.41 and never crossing zero. The two are
+the same contrast on two scales rather than two tests, since with one reference per person a
+positive margin is exactly a rank-1 hit; what the margin buys is resolution the rate cannot have,
+because five queries per person move a rate in steps of 0.2. The loss is concentrated rather than
+diffuse: six of the nine people have no same-scanner failure at all, and three of them carry
+twelve of the fourteen misses. The GE arms sit at n=10 and are where the match nearly
 fails, AUC 0.556 to 0.844. And the cross-scanner figure is conditional on a PCA fitted on the
 twenty gallery rows, since fitting it on all 165 volumes takes the contrast to 0.000 and AUC to
 0.505.
@@ -271,7 +277,7 @@ signature. The deadline is 20 December, with no time of day and no timezone.
 Every number in this paper resolves to a row of `claims/claim_table.csv`, and every row carries a
 provenance field naming where its artefact lives.
 
-The table's own census row puts the split as 125 path, 72 archive, 5 quoted, 29 no artefact in repo, 1 unsupported: 111 rows
+The table's own census row puts the split as 125 path, 72 archive, 5 quoted, 30 no artefact in repo, 1 unsupported: 111 rows
 name a file in the repository, 72 a run package that ships with the record, 5 a published source
 with its citation and locator, 29 a number that exists and was run where this repository does not
 hold what a reviewer would need to regenerate it, the script with the exact settings or the input

@@ -552,10 +552,22 @@ the four shared ones and 10 where it is phase-specific, 270 person-queries at a 
 10-image gallery and a chance of 0.10, and two of the five gallery scanners in their cross
 condition are also 10-image; the drop is paired per person so this does not bias it, but the
 reference is not measured against one gallery size across the nine. The same-scanner advantage
-is positive on every measure and only the coarsest one's interval excludes zero: the rank-1
-drop 0.189 [0.011, 0.352], the cosine contrast drop 0.219 [-0.023, 0.458], the AUC drop 0.067
-[-0.079, 0.249]. A rate is a thresholded reading of the same similarities and nine people is a
-thin base for an interval, so the direction holds and the size does not. The GE arms sit at n=10
+is positive on every measure, and two of the four intervals exclude zero. The rank-1 drop is
+0.189 [0.011, 0.352]. The similarity margin, which asks how far the correct reference sits from
+the nearest rival rather than only whether it wins, is +12.84 [5.64, 19.81], leave-one-person-out
++11.10 to +15.41 and never crossing zero: the correct reference beats the best rival by 7.05 on
+the squared-distance scale of this readout in the same condition, and loses to it by 5.79 across
+scanners. The two intervals are not independent evidence and are not offered as two. With one
+reference per person a positive margin is exactly a rank-1 hit, so the margin is the same contrast
+on a continuous scale rather than a second test; what it buys is resolution the rate cannot have,
+because five queries per person move a rank-1 rate in steps of 0.2. The cosine contrast drop 0.219
+[-0.023, 0.458] and the AUC drop 0.067 [-0.079, 0.249] still cover zero. A rate is a thresholded reading of the same similarities and nine people is a
+thin base for an interval, so the direction holds and the size does not. The loss is concentrated
+rather than diffuse, which is what a confusable pair looks like. Six of the nine people have no
+same-scanner failure at all. 14229, 14230 and 16974 carry twelve of the fourteen misses, and for
+14229 and 16974 every miss is against a single fixed other person. Across scanners the modal rival
+accounts for only 0.20 to 0.75 of a person's failures, so the cross condition is diffuse where the
+same condition is not. The GE arms sit at n=10
 and are where the match nearly fails, AUC 0.556 to 0.844 depending on direction. And the
 condition that matters most: the frozen feature step fits PCA on the twenty gallery rows,
 nineteen components, and fitting it on all 165 volumes instead takes the cross-scanner contrast
@@ -776,7 +788,7 @@ provenance field naming where its artefact lives. This section says what that fi
 what happened when the rows with nothing behind them were rerun.
 
 The table's own census row puts the split as
-125 path, 72 archive, 5 quoted, 29 no artefact in repo, 1 unsupported ({{anchor:census}}): 111 rows name a path in the repository, 72 a
+125 path, 72 archive, 5 quoted, 30 no artefact in repo, 1 unsupported ({{anchor:census}}): 111 rows name a path in the repository, 72 a
 run package that ships with it, 5 a published source with the citation and the locator it is
 quoted from, 29 a number that exists and was run where this repository does not hold what a
 reviewer would need to regenerate it, the script with the exact settings or the input it was
