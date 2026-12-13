@@ -834,9 +834,9 @@ document that states an older census, stops the build.
 
 Two lists of rows follow, and neither is a census of the table. The first two partition the
 twenty-four rows the rerun campaign touched, every one of which now names a file in the repository:
-fourteen came back at the value the row states, and ten did not. The third list is the thirty rows
-that name nothing a reviewer can open, which is the other side of the census above. Twenty-four plus
-forty-one is sixty-five, and every row not named in those two lists is one the campaign did not touch,
+fourteen came back at the value the row states, and ten did not. The third list is the thirty-seven
+rows that name nothing a reviewer can open, which is the other side of the census above. Twenty-four
+plus thirty-seven is sixty-one, and every row not named in those two lists is one the campaign did not touch,
 because it already named a file, a shipped run package or a published source before it began.
 
 **Came back and reproduced, 14 rows.** The donor arm, N26, N37, N38 and N39; the smoothing arms,
