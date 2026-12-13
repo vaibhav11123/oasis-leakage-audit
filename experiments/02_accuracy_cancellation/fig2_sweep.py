@@ -150,9 +150,8 @@ def panel_accuracy(rows, claims, out):
              fontsize=6.9, color=S.MUTED, style="italic")
     S.footer(fig,
              "Data: experiments/16_cnn_reconstruction_sweep/results/all_combinations.csv "
-             "(not committed; sha256 in that directory's checksums.sha256); "
-             "claim_table.csv C06, C09, C10, C11. Full paired-score view: fig2_sweep_paired. "
-             "Balanced-accuracy panel: fig2_sweep_balanced.")
+             "(51 rows, committed); "
+             "claim_table.csv C06, C09, C10, C11.")
     S.save(fig, out, "fig2_sweep_accuracy")
     plt.close(fig)
 

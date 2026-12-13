@@ -59,6 +59,13 @@ def grid(ax, pattern, colour_map, title, subtitle, note):
             color=S.MUTED)
 
 
+def interval_text(cell_value):
+    """The range a cell prints, without the prose note some rows carry after a semicolon."""
+    part = cell_value.split(";")[0].strip()
+    m = re.match(r"^(\d+\.\d+)-(\d+\.\d+)$", part)
+    return f"{m.group(1)}, {m.group(2)}" if m else part
+
+
 def cell(ax, x, y, value, interval, colour, w=0.86, h=0.60):
     ax.add_patch(FancyBboxPatch((x - w / 2, y - h / 2), w, h,
                                 boxstyle="round,pad=0.012,rounding_size=0.045",
@@ -125,10 +132,10 @@ def main():
     for y, label in ((1.30, "accuracy"), (0.42, "balanced\naccuracy")):
         ax.text(-0.10, y, label, fontsize=8.2, color=S.INK, ha="right", va="center")
 
-    cell(ax, 0.42, 1.30, num(C["L01"]), C["L01"]["interval"].replace("-", ", "), S.ACC)
-    cell(ax, 1.92, 1.30, num(C["L03"]), C["L03"]["interval"].replace("-", ", "), S.ACC)
-    cell(ax, 0.42, 0.42, num(C["L02"]), C["L02"]["interval"].replace("-", ", "), S.BAL)
-    cell(ax, 1.92, 0.42, num(C["L04"]), C["L04"]["interval"].replace("-", ", "), S.BAL)
+    cell(ax, 0.42, 1.30, num(C["L01"]), interval_text(C["L01"]["interval"]), S.ACC)
+    cell(ax, 1.92, 1.30, num(C["L03"]), interval_text(C["L03"]["interval"]), S.ACC)
+    cell(ax, 0.42, 0.42, num(C["L02"]), interval_text(C["L02"]["interval"]), S.BAL)
+    cell(ax, 1.92, 0.42, num(C["L04"]), interval_text(C["L04"]["interval"]), S.BAL)
 
     for y, gap_id, colour, dy in ((1.30, "L10", S.ACC, 0.0), (0.42, "L11", S.BAL, 0.0)):
         gap = num(C[gap_id])
