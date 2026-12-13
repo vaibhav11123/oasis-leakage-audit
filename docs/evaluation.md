@@ -99,8 +99,9 @@ slice scores, scored two ways on the leaky split, give 0.846 accuracy and 0.645 
 accuracy when every slice counts (claim rows L05 and L06) and 0.859 and 0.606 when every
 person counts once (L01 and L02). Nothing changed but the unit of the denominator.
 
-The arithmetic behind that, with illustrative probabilities rather than a subject from the
-cohort, since no per-subject scores ship:
+The arithmetic behind that, on invented probabilities rather than a subject from the cohort: no
+artefact in this repository stands behind the numbers in this table and none can, because no
+per-subject scores ship (claim row N92).
 
 | slice | p(non-demented) | p(very mild) | p(mild) | p(moderate) | predicted |
 | --- | --- | --- | --- | --- | --- |

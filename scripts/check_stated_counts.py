@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+"""A document that states a count has to state the right one.
+
+Three documents said the claim table held 237 rows and two said 212 while it held 250, and one said
+the tree held 19 research probes while it held 21. None of those numbers had a row behind it, which
+is why nothing caught them: the coverage check runs the other way, from a number in the write-up to a
+row. This runs from a stated count to the thing it counts.
+
+Two counts are checked, because they are the two a reader meets and the two that drift whenever
+someone adds a row or a probe:
+
+- the claim table's row count, on any line that also names the claim table;
+- the research probe count, on any line that states a number of probes.
+
+`CHANGES.md` is exempt: it is a dated record, and its old counts are true statements about the tree
+as it was.
+
+    python3 scripts/check_stated_counts.py            # exit 1 on any stale count
+"""
+from __future__ import annotations
+
+import csv
+import glob
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+EXEMPT_FILES = {"CHANGES.md"}
+
+ROWS = re.compile(r"(\d[\d,]*)\s+rows\b")
+TABLE_OF = re.compile(r"table of (\d[\d,]*) rows\b")
+PROBES = re.compile(r"(\d[\d,]*)\s+(?:registered\s+)?probes\b")
+NAMES_TABLE = ("claim_table", "claim table")
+# A stated count is about the claim table when it sits close to the table's name. Without this the
+# check also fires on the OASIS-1 clinical workbook's 436 rows, which a line can mention in the same
+# breath as the claim table while counting something else entirely.
+NEAR = 60
+
+
+def claim_rows() -> int:
+    with open(os.path.join(ROOT, "claims", "claim_table.csv"), encoding="utf-8") as fh:
+        return sum(1 for _ in csv.DictReader(fh))
+
+
+def probe_count() -> int:
+    n = 0
+    for name in sorted(os.listdir(os.path.join(ROOT, "research"))):
+        if name.startswith((".", "_")):
+            continue
+        path = os.path.join(ROOT, "research", name)
+        if os.path.isdir(path) and os.path.exists(os.path.join(path, "spec.md")):
+            n += 1
+    return n
+
+
+def documents() -> list[str]:
+    out = []
+    for path in glob.glob(os.path.join(ROOT, "**", "*.md"), recursive=True):
+        rel = os.path.relpath(path, ROOT)
+        if rel in EXEMPT_FILES or rel.startswith("docs/build/"):
+            continue
+        out.append(path)
+    return sorted(out)
+
+
+def main() -> int:
+    rows, probes = claim_rows(), probe_count()
+    problems = []
+    for path in documents():
+        rel = os.path.relpath(path, ROOT)
+        with open(path, encoding="utf-8", errors="replace") as fh:
+            for lineno, line in enumerate(fh, 1):
+                low = line.lower()
+                spans = []
+                for name in NAMES_TABLE:
+                    spans += [(m.start(), m.end()) for m in re.finditer(re.escape(name), low)]
+                for m in ROWS.finditer(line):
+                    near = any(start - NEAR <= m.end() and m.start() <= end + NEAR for start, end in spans)
+                    if not near:
+                        continue
+                    stated = int(m.group(1).replace(",", ""))
+                    if stated != rows:
+                        problems.append(f"{rel}:{lineno} states {stated} claim rows; the table holds {rows}")
+                for m in TABLE_OF.finditer(line):
+                    stated = int(m.group(1).replace(",", ""))
+                    if stated != rows:
+                        problems.append(f"{rel}:{lineno} states a table of {stated} rows; the table holds {rows}")
+                for m in PROBES.finditer(line):
+                    stated = int(m.group(1).replace(",", ""))
+                    if stated != probes:
+                        problems.append(f"{rel}:{lineno} states {stated} probes; the tree holds {probes}")
+    print(f"stated counts: {rows} claim rows, {probes} research probes, "
+          f"{len(problems)} statement(s) out of step")
+    for p in problems:
+        print("  STALE " + p)
+    return 1 if problems else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

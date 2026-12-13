@@ -157,6 +157,7 @@ scripts/record_provenance.py   command, seed, input hashes, script version per r
 scripts/reproduce.py           all of the above in order, with a claim check
 scripts/check_coverage.py      every number in the write-up has a row in the claim table
 scripts/check_figure_coverage.py  every number printed on a committed canvas has one too
+scripts/check_stated_counts.py   a stated row or probe count matches the table and the tree
 ```
 
 Conventions that change numbers, all enforced in `scripts/metrics.py`:
@@ -193,7 +194,7 @@ the root README is the one to read.
 ```
 README.md                  this file
 data/README.md             input schema, what is excluded, how the splits are built
-claims/claim_table.csv     212 rows: cohort, outcome, denominator, estimate, interval, source, source kind
+claims/claim_table.csv     253 rows: cohort, outcome, denominator, estimate, interval, source, source kind
 claims/withheld.md         what is contested or withdrawn, and why it is not reported
 provenance/*.json          one record per result: command, seed, input hashes, script version
 scripts/                   pipeline (see above)
