@@ -66,8 +66,9 @@ inherited name for folds dealt per sample row. See the run's message trail.
   `experiments/06_identity_205_and_audit/scripts/experiment.py`.
 - **Splits.** `experiments/01_four_cells/make_splits.py` rules exactly: 5 folds,
   seed 20261212; patient-grouped assigns subjects stratified by class as `i % 5`;
-  slice-random draws a fold per sample. Realised overlap: 127 subjects shared
-  between a fold and its training set under the naive split, 0 under grouping.
+  slice-random draws a fold per sample. Realised overlap on this 205-subject panel: 127 of
+  those 205 subjects shared between a fold and its training set under the naive split, 0 under
+  grouping. On the 347-subject Kaggle export the same script gives 347 of 347.
 - **Metrics.** `experiments/01_four_cells/metrics.py` conventions: balanced
   accuracy is the mean of per-class recall over present classes; McNemar exact on
   paired subject-level correctness; intervals resample subjects, 2000 draws, seed
