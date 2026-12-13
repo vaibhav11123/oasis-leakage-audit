@@ -124,6 +124,7 @@ rather than recomputed.
 ![The interventions actually tested](docs/figures/fig_shortcut_sheet.png)
 
 How it was measured: [what was masked, cropped and rescaled](docs/pages/task3-shortcuts.md) ·
+[the border, the shell, and what the probe cannot separate](docs/pages/border-shell.md) ·
 Trace the result: [claim rows M07-M08 and D22-D23](claims/claim_table.csv)
 
 One provenance note on this section. The position curve and its intervals are claim rows P01
