@@ -11,8 +11,9 @@ Everything below is measured on that export or says plainly that it is not.
 
 ![Who crosses the split, and what it does to the score](docs/figures/fig_split_grid.png)
 
-One person's slices on both sides of a slice-random split, and the score that follows: the
-linear model's accuracy falls 10.4 points when people are grouped, its balanced accuracy 32.9.
+Under a slice-random split the same people appear on both sides of the fold; grouped, none do.
+The score follows: the linear model's accuracy falls 10.4 points when people are grouped, its
+balanced accuracy 32.9.
 How it was measured: [the split and the scoring units](docs/check-split.md) · Trace the result:
 [claim rows L01-L11](claims/claim_table.csv)
 
@@ -26,9 +27,10 @@ one. The realised overlap is printed by `make_splits.py` and recorded in
 
 The score follows. The linear arm's accuracy falls from 0.859 to 0.755 when people are grouped,
 10.4 points, and its balanced accuracy from 0.606 to 0.277, 32.9 points. The scoring unit
-matters far less than the split: scoring every slice instead of every person moves the same
-cells by about a point, which is why the figure puts the unit on the rows and the split on the
-columns.
+matters far less than the split: scoring every slice instead of every person moves accuracy by
+about a point in both splits, 0.846 to 0.859 and 0.746 to 0.755, and moves balanced accuracy by
+3 to 4 points without changing which split looks better. That is why the figure puts the unit on
+the rows and the split on the columns.
 
 The from-scratch CNN's published pair, −0.3 accuracy and +28.2 balanced accuracy, is the
 earlier run's number. Its per-slice predictions were never retained, so those cells are quoted

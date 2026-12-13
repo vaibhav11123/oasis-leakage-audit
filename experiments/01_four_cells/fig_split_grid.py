@@ -177,8 +177,8 @@ def main() -> int:
             f"{v['gap_bal']:.1f} balanced-accuracy points (L10, L11).",
             fontsize=7.6, color=INK, va="center")
     ax.text(3.2, 6.6,
-            "The scoring unit moves the same cells by about a point: what collapses is the "
-            "grouped split's balanced accuracy, not its accuracy.",
+            "The scoring unit moves accuracy by about a point in both splits; the split is "
+            "what collapses balanced accuracy.",
             fontsize=7.6, color=MUTED, va="center")
 
     ax.plot([3.2, 88.8], [4.6, 4.6], color=RULE, linewidth=1.0)
