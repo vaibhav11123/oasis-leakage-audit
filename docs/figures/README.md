@@ -1,11 +1,15 @@
 # Figures
 
-## The four README visuals, committed here
+## The README visuals, committed here
 
-`fig1_split_and_cells`, `fig2_sweep_accuracy`, `fig3_wrong_label` and `fig4_trace` are in this
-directory as `.png` and `.svg`, and the interactive they introduce is
-`docs/interactive/vote_trace.html` with its data in `vote_trace.json` beside it. The root
-README shows them. `fig_pos_curve` and `fig_pos_drift` are here as `.png` for
+The root README shows eight visuals, and every one is committed here:
+`fig_split_grid`, `fig_model_walk`, `fig_evidence_trace`, `fig_frozen_scan`,
+`fig_acquisition_crossover`, `fig_neighbour_replay`, `fig_task2_position` and
+`fig_shortcut_sheet`. `fig1_split_and_cells`, `fig2_sweep_accuracy`, `fig3_wrong_label` and
+`fig4_trace` are also here, and two of them, `fig2_sweep_accuracy` and `fig3_wrong_label`, are
+shown in no document: they are kept because their scripts and their rows are cited, not because
+a reader meets them. The interactive the wrong-label visual introduces is
+`docs/interactive/vote_trace.html` with its data in `vote_trace.json` beside it. `fig_pos_curve` and `fig_pos_drift` are here as `.png` for
 `docs/pages/task2-slice-position.md`; their script, `fig_pos.py`, is the write-up agent's and is
 not in this tree either.
 

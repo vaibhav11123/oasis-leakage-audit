@@ -44,7 +44,7 @@ what 51 reconstructions of its unrecorded choices produced instead.
 How a slice score becomes a person's prediction is the other half of the arithmetic: 86,437
 slice scores average within the subject, class by class, and the argmax becomes one row, while
 the wrong-label experiment's five readouts share one feature chain and differ only in the
-decision rule. The walkthrough draws both chains at the lines that hold them.
+decision rule. The figure below draws the second of those chains.
 
 ![How one person becomes one prediction](docs/figures/fig_model_walk.png)
 
@@ -121,14 +121,14 @@ object from the sheet's mask row, which is masking the input as an intervention.
 and the mask intervention were both declared and never run, and the page draws them as
 declared-not-run, in the dashed mark the other figures use for an absence, rather than
 borrowing a result. Head geometry, which the write-up quotes at 0.35 to 0.42
-balanced accuracy against 0.25 chance, comes from the research map (M07) and is quoted here
-rather than recomputed.
+balanced accuracy against 0.25 chance, comes from claim row M07, which records a research-map number
+that has no artefact in this tree, and is quoted here rather than recomputed.
 
 ![The interventions actually tested](docs/figures/fig_shortcut_sheet.png)
 
 How it was measured: [what was masked, cropped and rescaled](docs/pages/task3-shortcuts.md) ·
 [the border, the shell, and what the probe cannot separate](docs/pages/border-shell.md) ·
-Trace the result: [claim rows M07-M08 and D22-D23](claims/claim_table.csv)
+Trace the result: [claim row V05](docs/claims.md#v05) for the transfer and AUROC numbers, and [M07-M08 and D22-D23](claims/claim_table.csv) for the head geometry and the intensity maxima
 
 One provenance note on this section. The position curve and its intervals are claim rows P01
 to P17, and each resolves to a file in this tree. The attribution mass, the head-geometry and

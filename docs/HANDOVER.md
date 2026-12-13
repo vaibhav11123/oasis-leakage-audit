@@ -2,10 +2,10 @@
 
 The deliverable is three documents in `docs/` and the repository that produces them: the long
 copy at 20 pages, the short copy at 12, and the submission copy at 3, which is the one written to
-her page limit and the one to send. The repository head is `86fa57c`, the bundle is
-`integration-all-86fa57c.bundle` at 19,776,215 bytes with sha256
-`f472fe8939601091bfd0da35552c57349ee0348856e22fc193aadc8dff4e0e69`, a clone of it runs `make
-check` and `make test` clean, and nothing has been pushed: the remote is untouched and visibility
+her page limit and the one to send. The head is the commit that carries this note, and `git log -1` in a clone gives it: a file
+cannot name the commit that contains it, so this note does not try. The bundle shipped with it is
+cut from that commit, `git clone` of it runs `make check` and `make test` clean, and nothing has
+been pushed: the remote is untouched and visibility
 is as it was. Pushing the repository and making it public are his decision and are due on the 16th;
 until then the work sits here, complete and reproducible, with the AI-use note at
 `docs/ai-use.md` naming five cases where the tool was wrong.

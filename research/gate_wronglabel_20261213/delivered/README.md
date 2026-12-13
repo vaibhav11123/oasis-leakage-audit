@@ -16,7 +16,7 @@ Two things are in this folder and they are different results.
 
 Volumes and metadata come from the public, ungated mirror `ProbioticFarmer/oasis-1-lab-processed`
 (revision `9cffa6673dc982ccd2d741379de40e28952da5ed`), which holds the OASIS-1 release. The content is still OASIS-1
-and remains under its data use agreement: non-commercial, no redistribution. 615 raw MPRAGE acquisitions were staged:
+and remains under its data use agreement: non-commercial academic use, acknowledgement and citation required, and redistribution only under the same terms. 615 raw MPRAGE acquisitions were staged:
 the first two repeats of every panel subject, plus the last repeat used as the frozen evaluation scan.
 
 `inputs_volumes.sha256` hashes all 615. `inputs_metadata.sha256` hashes the three metadata files, and the sessions
