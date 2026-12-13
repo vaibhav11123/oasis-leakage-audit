@@ -10,7 +10,8 @@ Every dataset, tool and published paper this repository uses is cited in
 [CREDITS.md](CREDITS.md), with the identifier a reader needs and the terms it carries.
 
 [Read the report](docs/writeup-short.pdf) · [Inspect the experiments](#the-experiments) ·
-[Reproduce a result](REPRODUCE.md#one-command-with-no-gated-data)
+[Reproduce a result](REPRODUCE.md#one-command-with-no-gated-data) ·
+[Working in this repository, if you are an agent](AGENTS.md)
 
 ![Who crosses the split, and what it does to the score](docs/figures/fig_split_grid.png)
 
