@@ -50,6 +50,7 @@ check:
 	$(PYTHON) scripts/check_coverage.py --writeup docs/writeup-short.md
 	$(PYTHON) scripts/check_coverage.py --writeup docs/submission.md
 	$(PYTHON) scripts/check_provenance.py
+	$(PYTHON) scripts/check_provenance_values.py
 	$(PYTHON) scripts/check_census.py
 	$(PYTHON) scripts/check_run_specs.py
 	$(PYTHON) scripts/check_results_to_code.py --allow-pending-map

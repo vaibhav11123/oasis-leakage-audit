@@ -1193,7 +1193,7 @@ this page: edit the CSV and run `make claims`.
 - **estimate**: 135 at CDR 0, 70 at CDR 0.5, 70 disjoint pairs, 65 targeted, 75 untouched
 - **source**: pair construction run (not in the delivered files), cohort
 - **checkable here**: no
-- **provenance**: path:experiments/03_wrong_label_adoption/run_spec.json
+- **provenance**: path:experiments/03_wrong_label_adoption/panel_definition.md
 - **paper**: section 3
 
 ### N15
@@ -1279,7 +1279,7 @@ this page: edit the CSV and run `make claims`.
 - **estimate**: 140 labels in the full swap, 65 in the partial
 - **source**: wrong-label transfer design (not in the delivered files), cohort
 - **checkable here**: no
-- **provenance**: path:experiments/03_wrong_label_adoption/run_spec.json
+- **provenance**: path:experiments/03_wrong_label_adoption/panel_definition.md
 - **paper**: section 3
 
 ### N22

@@ -799,7 +799,7 @@ Two lists of rows follow, and neither is a census of the table. The first two pa
 twenty-four rows the rerun campaign touched, every one of which now names a file in the repository:
 fourteen came back at the value the row states, and ten did not. The third list is the thirty rows
 that name nothing a reviewer can open, which is the other side of the census above. Twenty-four plus
-thirty is fifty-four, and every row not named in those two lists is one the campaign did not touch,
+thirty-seven is sixty-one, and every row not named in those two lists is one the campaign did not touch,
 because it already named a file, a shipped run package or a published source before it began.
 
 **Came back and reproduced, 14 rows.** The donor arm, N26, N37, N38 and N39; the smoothing arms,
@@ -819,6 +819,16 @@ records with nothing to recompute from, one is partly reproduced, and two, P22 a
 attempted that did not reproduce. Those two are counted here and not in the ten above, because the
 artefact their attempt produced does not carry the row's number, which is the test this column
 applies. Eleven plus six plus three plus six plus one plus two is twenty-nine.
+
+Seven more rows name a file that does not carry the number they assert: N07 and N09, whose per-class
+recalls came from the delivered predictions; P02, P03, P06 and P07, whose slice-position extremes
+came from the per-slice predictions; and N23, whose rule statistics came from the magnitude run.
+None of those three artefacts was retained. They are not repointed at the command records they
+currently name, because a record of a command is not an artefact that holds a result; each carries
+its reason in `claims/declared_limits.csv` instead, and `scripts/check_provenance_values.py` fails
+the build on any path row whose named file does not carry the row's headline number unless the row
+is on that list. So not settled is thirty-seven rows: twenty-nine with no artefact, one unsupported,
+and these seven. Fourteen plus ten plus thirty-seven is sixty-one.
 
 ## References
 
