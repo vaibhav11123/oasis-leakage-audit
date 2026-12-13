@@ -1,0 +1,106 @@
+{
+ "generated_by": "research/oasis_export_maxima_20261213",
+ "generated_on": "2026-12-13",
+ "target": "claims/claim_table.csv",
+ "why": "D22 was unverified because the 183 JPEGs and the measurement on them were never kept. The Kaggle export the row names is obtainable anonymously, so the quantity was recomputed from it: the per-slice maxima over the subject's three packed volumes run 221 to 255 with 13, 11 and 12 of 61 slices pinned at 255, which is the row's 11 to 13. Nothing in the row's estimate moves; only its provenance does.",
+ "how_to_apply": "Replace the D22 row in claims/claim_table.csv with the row below, then re-run make claims-page and rebuild docs/claims.md so the generated pages carry the same row, and update the census counts that D22's own note states (a row leaves unverified and joins path), because scripts/check_census.py fails the build when the census and the table disagree.",
+ "census_effect": "unverified 55 -> 54; path 79 -> 80 (on the 2026-12-13 06:24 tip). Recompute rather than trusting these two numbers: the counts move with every other merge in flight.",
+ "rows": [
+  {
+   "claim_id": "D22",
+   "changed": {
+    "source_run": "oasis_export_maxima_20261213",
+    "source_kind": "regenerated",
+    "checkable": "yes",
+    "provenance": "path:research/oasis_export_maxima_20261213/outputs/slice_maxima.json"
+   },
+   "row": {
+    "claim_id": "D22",
+    "where": "4",
+    "cohort": "OASIS-1, subject the audited subject",
+    "outcome": "per-slice intensity maxima, and the scaling rules they exclude",
+    "denominator": "61 slices per volume on the audited subject; 183 JPEGs packed for that subject",
+    "estimate": "per-slice maxima 221 to 255, with 11 to 13 of 61 slices pinned at 255",
+    "interval": "",
+    "source_run": "oasis_export_maxima_20261213",
+    "source_kind": "regenerated",
+    "status": "settled",
+    "checkable": "yes",
+    "model": "",
+    "split": "",
+    "metric": "",
+    "level": "",
+    "note": "Rules out both a single global intensity map and a per-slice max-to-255 rule. The native-RAW rebuild is a separate confirmation from the release side and has not landed; this row does not rest on it.",
+    "provenance": "path:research/oasis_export_maxima_20261213/outputs/slice_maxima.json"
+   },
+   "evidence": {
+    "probe": "research/oasis_export_maxima_20261213",
+    "input": {
+     "archive": "kaggle/imagesoasis.zip",
+     "bytes": 1322017985,
+     "sha256": "441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1c3ecec5c9b3d0"
+    },
+    "subject": {
+     "id": "OAS1_0354",
+     "series": 4,
+     "series_names": [
+      "mpr-1",
+      "mpr-2",
+      "mpr-3",
+      "mpr-4"
+     ],
+     "slices_per_series": 61
+    },
+    "primary": {
+     "count_at_255_by_series": {
+      "mpr-1": 13,
+      "mpr-2": 11,
+      "mpr-3": 12
+     },
+     "count_at_255_max": 13,
+     "count_at_255_min": 11,
+     "maxima_max": 255,
+     "maxima_min": 221,
+     "n_jpegs": 183,
+     "series": [
+      "mpr-1",
+      "mpr-2",
+      "mpr-3"
+     ]
+    },
+    "sensitivity_four_volumes": {
+     "count_at_255_by_series": {
+      "mpr-1": 13,
+      "mpr-2": 11,
+      "mpr-3": 12,
+      "mpr-4": 11
+     },
+     "count_at_255_max": 13,
+     "count_at_255_min": 11,
+     "maxima_max": 255,
+     "maxima_min": 221,
+     "n_jpegs": 244,
+     "series": [
+      "mpr-1",
+      "mpr-2",
+      "mpr-3",
+      "mpr-4"
+     ]
+    },
+    "pinned_at_255_rule": "a slice whose maximum pixel value is exactly 255",
+    "decode": "Pillow Image.open on the stored bytes, no resize, no re-encode",
+    "specificity": {
+     "count_at_255_max_max": 49,
+     "count_at_255_min_min": 5,
+     "eligible_subjects": 345,
+     "maxima_min_max": 248,
+     "maxima_min_min": 223,
+     "n_exact_matches": 0,
+     "n_subjects_scanned": 40,
+     "sample_rule": "subjects with at least three series, sorted by id, every 7th, the first 40, excluding the subject itself; each read over its first three series",
+     "why": "D22 does not name its subject. This asks whether the row's numbers are generic to the export, by computing the same readout on other subjects."
+    }
+   }
+  }
+ ]
+}
