@@ -1,0 +1,73 @@
+{
+ "arm_totals_changed_class_votes": {
+  "own": 228,
+  "own65": 224,
+  "recorded": 102,
+  "unrelated": 97
+ },
+ "arm_totals_gallery": {
+  "own": 98,
+  "own65": 94,
+  "recorded": 102,
+  "unrelated": 97
+ },
+ "arm_totals_self": {
+  "own": 130,
+  "own65": 130,
+  "recorded": 0,
+  "unrelated": 0
+ },
+ "contrast_if_fifth_neighbour_replaced_on_ties": {
+  "own_minus_recorded": 0.38769230769230767,
+  "own_minus_unrelated": 0.40307692307692305
+ },
+ "contrast_own65_minus_recorded": 0.37538461538461537,
+ "contrast_own65_minus_unrelated": 0.39076923076923076,
+ "contrast_own_minus_recorded": 0.38769230769230767,
+ "contrast_own_minus_unrelated": 0.40307692307692305,
+ "difference_in_votes": {
+  "own": 4,
+  "recorded": 0,
+  "unrelated": 0
+ },
+ "feature_hash_example": {
+  "OAS1_0001_MR1_mpr-1_anon": "f48af6dccd95c947",
+  "OAS1_0001_MR1_mpr-2_anon": "b0c63359b27f93be",
+  "OAS1_0002_MR1_mpr-1_anon": "00c64e4bf142d127"
+ },
+ "hypothesis_self_of_own_total": {
+  "gallery": 94,
+  "self": 130,
+  "source": "reading that fits, not stated by the requester"
+ },
+ "manifest": {
+  "USET": 65,
+  "n_rows": 410,
+  "n_subjects": 205,
+  "pset": 140,
+  "rows_sha256": "f060c38e66fca5a0",
+  "targets": 65
+ },
+ "n_targets": 65,
+ "own_arm_gallery_votes_from_pset_rows": 69,
+ "own_arm_gallery_votes_from_uset_rows": 29,
+ "recomputed": true,
+ "retained_arm_identity": "the retained 224 is the 65-target swap, not the 140-swap: the 65-target arm reproduces it exactly at 224 with 130 own-row votes and 94 gallery votes, while the 140-swap arm gives 228",
+ "retained_terms": {
+  "own": 224,
+  "own_minus_recorded": 0.37538,
+  "own_minus_unrelated": 0.39077,
+  "recorded": 102,
+  "unrelated": 97
+ },
+ "self_share_of_own_arm": 130,
+ "standardisation": {
+  "feature_rows": 410,
+  "mean_sha256": "cd0031506fb1ee5a",
+  "sd_sha256": "7a9aaa737fea2dd5"
+ },
+ "tie_at_cutoff_targets": 0,
+ "tie_rule": "sort by similarity descending, ties broken by ascending gallery row index; the sixth neighbour is retained in the trace so a cutoff tie can be inspected",
+ "vote_slots": 325,
+ "why_recomputed": "the retained artefacts carry per-subject scores and cumulative vote counts but no neighbour identities or ranks, so all three arms are recomputed on one held neighbour list with the tree's own code"
+}
