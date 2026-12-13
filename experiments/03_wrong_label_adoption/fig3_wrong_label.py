@@ -150,8 +150,8 @@ def forest(ax, claims):
                 va="center", fontweight="bold")
         ax.text(1.05, y + 0.18, f"{move:+.3f}  [{lo:+.3f}, {hi:+.3f}]", fontsize=6.6,
                 color=S.INK, ha="left", va="center")
-        ax.text(1.05, y - 0.12, f"adoption {q3(adopt_t)} / {q3(adopt_u)}", fontsize=6.2,
-                color=S.MUTED, ha="left", va="center")
+        # adoption is a different quantity on a different axis, so it is not printed here;
+        # the mechanism figure draws it on its own panel.
 
     ax.axvline(0, color=S.INK, linewidth=0.9)
     ax.axvline(0.10, color=S.OK, linewidth=1.0, linestyle=(0, (4, 2)))
@@ -187,7 +187,8 @@ def main():
              fontsize=7.6, color=S.MUTED)
     fig.text(0.545, 0.838, "paired effect by readout", fontsize=9.2, fontweight="bold",
              color=S.INK)
-    fig.text(0.545, 0.806, "value, interval, then adoption on targeted / untouched",
+    fig.text(0.545, 0.806, "value and interval only · adoption is a different quantity and is "
+             "drawn on its own axis in the mechanism figure",
              fontsize=6.3, color=S.MUTED)
     fig.text(0.545, 0.779,
              "solid line at 0 = no movement · dashed at 0.10 = the pre-registered "
