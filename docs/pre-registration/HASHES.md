@@ -81,8 +81,7 @@ document can be checked against the public release rather than trusted:
 - the tolerance table from half-width(N) = 0.06 * sqrt(58 / N), rounded up.
 
 It cannot check the prose of any of these documents, only the counts and the arithmetic.
-It needs `participants.tsv` from ds004856, which is CC0 and public but not redistributed
-here:
+It needs `participants.tsv` from ds004856, which is public:
 
     curl -O https://s3.amazonaws.com/openneuro.org/ds004856/participants.tsv
     python3 check_preregistration_numbers.py participants.tsv

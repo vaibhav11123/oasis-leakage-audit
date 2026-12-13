@@ -50,8 +50,7 @@ comparison the repository is not allowed to ship.
 
 `results/position_curve.csv` is the aggregate table the canvases read, and it is not in this tree (see the last section): 32 rows, one per
 position and split, with slices, subjects, accuracy, balanced accuracy and mean
-confidence. It carries no subject identifier and no per-slice label, which is what makes
-it publishable in a repository that ships no images, no volumes and no per-subject predictions.
+confidence. It carries no subject identifier and no per-slice label.
 
 It is written by `experiments/16_cnn_reconstruction_sweep/code/position_table.py` from
 `predictions/run1_slice_predictions.csv.gz`, the 45,344-row per-slice export that stays in

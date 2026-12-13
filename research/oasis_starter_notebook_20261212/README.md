@@ -7,8 +7,8 @@ The starter notebook that came with the assignment, and the split it makes.
 `OASIS1 starter notebook.ipynb`, 11,009 bytes, sha256
 `bf84556255ed98e7878e717d8cd215d8e21c785bac6745b166f818565ac10e0d`, attached to the email from
 sheethal.bhat@fau.de, subject "FW: Summer internship in FAU Pattern Recognition Lab - Internship
-Task", 11 Dec 2026 20:43 +0100, message id `1a266a21d197e56d`, part 1. The notebook is not
-redistributed here because it is hers; `make_splits_cell.py` is the one function the claim row
+Task", 11 Dec 2026 20:43 +0100, message id `1a266a21d197e56d`, part 1. The notebook is not in this
+tree because it is hers; `make_splits_cell.py` is the one function the claim row
 depends on, quoted verbatim and pinned.
 
 ## What it does

@@ -15,8 +15,8 @@ check_preregistration_numbers.py
     - The tolerance table in section 7, from half-width(N) = 0.06 * sqrt(58 / N):
       0.06 at 58, 0.0487 at 88 rounded to 0.05, 0.0974 at 22 rounded to 0.10, 0.0193 at
       562 rounded to 0.02.
-  Needs: ds004856 participants.tsv, which is not redistributed. Obtain it from
-  https://s3.amazonaws.com/openneuro.org/ds004856/participants.tsv (CC0, dataset DOI
+  Needs: ds004856 participants.tsv. Obtain it from
+  https://s3.amazonaws.com/openneuro.org/ds004856/participants.tsv (dataset DOI
   10.18112/openneuro.ds004856.v1.3.0). With --check-files it also lists the public
   bucket, so it needs network access to s3.amazonaws.com.
 

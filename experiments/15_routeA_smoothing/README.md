@@ -76,8 +76,7 @@ Shipped: the pre-registration, the run's own README, the four scripts, the two h
 the run log, the run's checksums, and the aggregate redaction of the run's JSON.
 
 **One file ships redacted and four are withheld**, on the same rule as everywhere else in
-this tree: per-person score tables, per-person label tables and data the OASIS agreement
-permits redistribution of only under the same terms, which none of these satisfy.
+this tree: per-person score tables and per-person label tables.
 
 `out/smoothing_aggregate.json` is the delivered `out/smoothing.json` with the per-person
 arrays removed and nothing else touched. Three keys were dropped, each of them 36 times,
@@ -105,7 +104,7 @@ A reader holding the delivered file can reproduce the redaction and check both h
 | `out/folds_smoothing.csv` | one row per subject with the CDR label and the fitting or untouched role |
 | `inputs/manifest_routeA_162.csv` | the 162-person panel with a diagnosis on every row, the same file `12_routeA_predictive` withholds |
 | `inputs/oasis_cdr.csv` | 235 subjects with their CDR label |
-| `inputs/oasis_cross-sectional.xlsx` | the OASIS clinical workbook, which the OASIS-1 agreement does not allow to be redistributed |
+| `inputs/oasis_cross-sectional.xlsx` | the OASIS clinical workbook |
 
 `out/checksums.sha256` ships unmodified and names all fourteen delivered files. Running
 `sha256sum -c` in this directory therefore reports three kinds of line, and every one of

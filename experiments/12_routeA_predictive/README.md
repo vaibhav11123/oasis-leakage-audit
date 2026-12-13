@@ -79,9 +79,8 @@ Three files of the package are withheld, and the consequence has to be stated ra
 left for a reader to discover:
 
 - `inputs/manifest_routeA_162.csv` is the 162-person panel with a diagnosis class on every
-  row. It is a per-subject table from OASIS-1, which is under a data use agreement under which
-  redistribution is permitted only under the same terms, which a public repository cannot satisfy, so
-  this repository ships no such table for any dataset.
+  row. It is a per-subject table from OASIS-1, and this repository ships no such table for any
+  dataset.
 - `inputs/features_12cubed_routeA.npz` is the frozen 12-cubed feature array, 5.3 MB of
   derived features, which this repository does not ship either.
 - `out/predictions_oos.csv` is the per-person held-out predictions, one row per person with

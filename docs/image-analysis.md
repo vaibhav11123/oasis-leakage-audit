@@ -7,8 +7,7 @@ appendix that says what each one can and cannot settle, and it links sideways to
 than repeating their figures.
 
 Line numbers are as of the reviewed snapshot `d7a3772`; paths are relative to the repository
-root. No scan, slice or per-subject row appears on this page or in either canvas: the export
-is under a data use agreement and `docs/data-availability.md` says what that costs.
+root. No scan, slice or per-subject row appears on this page or in either canvas.
 
 <a id="slice-position"></a>
 

@@ -166,8 +166,7 @@ paper's construction record gives them.
   remains quoted is the earlier arm's own four cells and its McNemar.
 - **MLP-3D, official release.** Every rebuilt cell regenerates from the run archive in
   `experiments/11_official_mlp_rebuild/` (O06-O13); the published cells stay quoted
-  (O01-O05). The archive is held outside this repository because its per-subject predictions
-  cannot be redistributed, and that directory's README says what a reader has to restore.
+  (O01-O05). That directory's README says what a reader has to restore.
 - **Wrong-label transfer, Route A.** Not in the delivered files. The per-readout estimates
   and their intervals are quoted from the run, which is why the donor arm has no row here.
 - **Identity and OASIS.** Two different things, and they are no longer in the same

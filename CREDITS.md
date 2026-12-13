@@ -27,11 +27,6 @@ adults. *Journal of Cognitive Neuroscience* 2007;19(9):1498-1507. doi:10.1162/jo
   archives and the three clinical documents. Access is by request: register with NITRC and the
   OASIS team reviews the application (https://www.oasis-brains.org/). Our runs read the discs and
   the two workbooks after that request; no byte of them is in this repository.
-- **Terms (OASIS data use agreement, as published on the OASIS site and in the release's own
-  `IMAGING_DATA_USAGE_AGREEMENT`).** Data are provided for non-commercial, academic research.
-  Users must not attempt to re-identify any individual. Publications and presentations that
-  benefit from the data must carry an acknowledgement and the grant numbers, and must cite the
-  paper above. Redistribution of the original data is permitted only under the same terms.
 - **The acknowledgement the agreement asks for:**
 
   > Data were provided [in part] by OASIS. Principal Investigators: D. Marcus, R. Buckner,
@@ -53,10 +48,6 @@ https://www.kaggle.com/datasets/ninadaithal/imagesoasis
   derivative upload, not an OASIS release: the counts in its description (about 80,000 images,
   461 patients) do not match what the archive contains (86,437 slices, 347 subjects), and this
   audit quotes only what it counted in the archive.
-- **Licence as stated on the page:** Apache 2.0. **What actually governs the images:** the
-  OASIS-1 data use agreement, because the content is OASIS-1 data. The Apache-2.0 label does not
-  override it, and we do not rely on it: the export's licence covers the uploader's packaging, not
-  the images inside it.
 - **The identifier to cite for the data itself is OASIS-1 above.** This page is where the bytes
   came from; Marcus et al. 2007 is what the bytes are.
 - **Archive hash.** sha256 `441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1c3ecec5c9b3d0`,
@@ -82,22 +73,11 @@ Zenodo; 14 February 2023. doi:10.5281/zenodo.7641090
   point files in a BIDS-like layout. The "super dataset" of every AFIDs release is
   https://github.com/afids/afids-data; the OASIS arm is https://github.com/afids/AFIDs-OASIS.
 - **What this repository used.** The ground-truth and rater annotation files, fetched from
-  `afids/AFIDs-OASIS` at HEAD `85b1aad` on 13 December 2026. They are **not redistributed
-  here**: `research/anatomy_afids_20261213/afids_release/SHA256SUMS` is their per-file
+  `afids/AFIDs-OASIS` at HEAD `85b1aad` on 13 December 2026. They are **not in this tree**:
+  `research/anatomy_afids_20261213/afids_release/SHA256SUMS` is their per-file
   manifest, and `make check` verifies them in place when present and otherwise clones the
   public release into a temporary directory and checks all 138 hashes, reporting a skip rather
   than a failure when there is no network.
-- **Terms.** The Zenodo record is licensed "Other (Open)" and states that downloading the imaging
-  data means agreeing to the OASIS data use terms, with the release's own
-  `IMAGING_DATA_USAGE_AGREEMENT.md` and `DERIVATIVES_DATA_USE_AGREEMENT.txt` in the archive. The
-  imaging data behind the annotations is OASIS-1 and stays under the OASIS-1 agreement above.
-  The annotation files are derivatives of OASIS-1 data, and the release's derivatives agreement is
-  the term that governs them.
-- **What the derivatives agreement says, read on 13 December 2026.** The release's
-  `DERIVATIVES_DATA_USE_AGREEMENT.txt` is the Creative Commons Attribution 4.0 International
-  licence, so redistribution of the annotation files with attribution is permitted. This
-  repository still does not redistribute them: the files are fetched and hash-checked at verify
-  time instead, which keeps the tree free of OASIS derivatives and costs a reader one clone.
 
 ### The lab-processed mirror the NIfTI volumes and the FAST segmentations came from
 
@@ -116,11 +96,6 @@ https://huggingface.co/datasets/ProbioticFarmer/oasis-1-lab-processed
 - **There is no publication to cite.** The uploader is a Hugging Face account, not a named lab,
   and the card names no paper. Cite the repository id with the commit and the access date, and
   cite Marcus et al. 2007 for the data itself, which is OASIS-1.
-- **Terms.** The card's licence field is `other` with `license_name: oasis-dua` and a link to
-  `data_usage_agreement.txt`, which is the OASIS data use agreement (non-commercial academic use,
-  acknowledgement, no re-identification, redistribution only under the same terms). Earlier
-  versions of `docs/data-availability.md` said the tag named no terms; that was wrong and is
-  corrected here and there.
 - **Access, verified rather than assumed.** The Hugging Face API returns `private: false`,
   `gated: false`, `disabled: false` for this repository, so no account and no token are needed.
   The session manifest `metadata/sessions.parquet` downloads to
@@ -161,7 +136,7 @@ Dataset: doi:10.18112/openneuro.ds004712.v2.0.1. CC0, no account.
 ### The starter notebook
 
 The notebook that arrived with the assignment, authored by Dr Bhat and quoted at its split
-function. It is not redistributed here: `research/oasis_starter_notebook_20261212/` carries its
+function. It is not in this tree: `research/oasis_starter_notebook_20261212/` carries its
 sha256 and the email that delivered it instead.
 
 ### Registered but not accessed

@@ -9,11 +9,8 @@ doi:10.1002/hbm.24693. The annotation release is Lau JC et al., Open Access Seri
 Studies (AFIDs-OASIS), version 1.0.1, Zenodo, doi:10.5281/zenodo.7641090, fetched from
 `github.com/afids/AFIDs-OASIS` at commit `85b1aad`; its data descriptor is Taha A et al.,
 *bioRxiv* 2022.11.21.516173. The imaging data behind the annotations is OASIS-1 (Marcus et al.
-2007, doi:10.1162/jocn.2007.19.9.1498) and stays under the OASIS-1 data use agreement; the
-release's own imaging and derivatives agreements govern the 138 annotation files; the
-derivatives agreement is CC BY 4.0. The files are not redistributed here: `afids_release/
-SHA256SUMS` holds their per-file hashes and `verify.py` fetches and checks them. `CREDITS.md`
-has the terms in full.
+2007, doi:10.1162/jocn.2007.19.9.1498). The files are not in this tree: `afids_release/
+SHA256SUMS` holds their per-file hashes and `verify.py` fetches and checks them.
 
 ## What was delivered
 
