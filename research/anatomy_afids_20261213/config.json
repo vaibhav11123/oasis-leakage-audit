@@ -12,7 +12,8 @@
       "afids_landmark_spread.csv": "3ddbf91c308622f2f8af2c1644a84dd2a0a6f296ce9e926a6bf661053fe5fb0b",
       "head_placement_shift.csv": "94d718dce579f375715bd3077463987cdd5e7b29cf4381c640f2d6fe724f5ef3",
       "fig_mapping_spread.png": "4c4e5feb0fac889e8e51615a928b2fa0c7c01cb82f9e4396faf9345d5f8f124b"
-    }
+    },
+    "afids_release": "afids_release/ (138 fcsv, afids/AFIDs-OASIS @ 85b1aab, manifest afids_release/SHA256SUMS)"
   },
   "params": {
     "seed": null,
@@ -30,12 +31,14 @@
     "quoted_spread_note": "The 30 to 35 index spread P19 quotes; P36 asks how many standard deviations that is."
   },
   "outputs": [
-    "outputs/anatomy_summary.json"
+    "outputs/anatomy_summary.json",
+    "outputs/acpc.json"
   ],
   "delivered_sha256": {
     "delivered/afids_overlap.csv": "609bce8ec5d2d9ce812d34c41ff87607a1bffba3d9a73bb1c71e106b265d160d",
     "delivered/afids_landmark_spread.csv": "3ddbf91c308622f2f8af2c1644a84dd2a0a6f296ce9e926a6bf661053fe5fb0b",
     "delivered/head_placement_shift.csv": "94d718dce579f375715bd3077463987cdd5e7b29cf4381c640f2d6fe724f5ef3",
-    "delivered/fig_mapping_spread.png": "4c4e5feb0fac889e8e51615a928b2fa0c7c01cb82f9e4396faf9345d5f8f124b"
+    "delivered/fig_mapping_spread.png": "4c4e5feb0fac889e8e51615a928b2fa0c7c01cb82f9e4396faf9345d5f8f124b",
+    "afids_release/SHA256SUMS": "06b7f05ee60741f202ee1df2e77811ebdec1aae7c65fdeb28035ade2f253f509"
   }
 }

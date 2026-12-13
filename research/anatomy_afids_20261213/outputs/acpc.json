@@ -1,0 +1,23 @@
+{
+ "all_30_3d": {
+  "mean_mm": 26.396,
+  "n": 30,
+  "sd_mm": 1.408
+ },
+ "all_30_axial": {
+  "mean_mm": 25.685,
+  "n": 30,
+  "sd_mm": 1.456
+ },
+ "in_export_27_3d": {
+  "mean_mm": 26.238,
+  "n": 27,
+  "sd_mm": 1.339
+ },
+ "in_export_27_axial": {
+  "mean_mm": 25.586,
+  "n": 27,
+  "sd_mm": 1.503
+ },
+ "source": "afids/AFIDs-OASIS @ 85b1aab, derivatives/afids_groundtruth"
+}

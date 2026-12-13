@@ -98,6 +98,12 @@ failed.
 | `overlap.mmse_30_all` | 30 | `outputs/anatomy_summary.json` |
 | `series.incomplete_series` | 20 | `outputs/anatomy_summary.json` |
 | `series.annotated_incomplete` | 5 | `outputs/anatomy_summary.json` |
+| `all_30_3d.mean_mm` | 26.396 | `outputs/acpc.json` |
+| `all_30_3d.sd_mm` | 1.408 | `outputs/acpc.json` |
+| `all_30_3d.n` | 30 | `outputs/acpc.json` |
+| `in_export_27_3d.mean_mm` | 26.238 | `outputs/acpc.json` |
+| `in_export_27_3d.sd_mm` | 1.339 | `outputs/acpc.json` |
+| `in_export_27_axial.mean_mm` | 25.586 | `outputs/acpc.json` |
 
 ## Notes
 
