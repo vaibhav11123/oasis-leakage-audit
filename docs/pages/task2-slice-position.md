@@ -48,7 +48,7 @@ comparison the repository is not allowed to ship.
 
 ## Where the numbers come from
 
-`results/position_curve.csv` is the aggregate table the canvases read: 32 rows, one per
+`results/position_curve.csv` is the aggregate table the canvases read, and it is not in this tree (see the last section): 32 rows, one per
 position and split, with slices, subjects, accuracy, balanced accuracy and mean
 confidence. It carries no subject identifier and no per-slice label, which is what makes
 it publishable in a repository that ships no data of any kind.
