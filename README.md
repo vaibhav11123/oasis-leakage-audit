@@ -241,12 +241,12 @@ The layout under it, one directory per experiment that needs working files:
 ## The tree
 
     README.md  LICENSE  CITATION.cff  CREDITS.md  requirements.txt  Makefile  CHANGES.md
-    claims/claim_table.csv       233 rows: every number, its cohort, denominator, interval, source
+    claims/claim_table.csv       237 rows: every number, its cohort, denominator, interval, source
     docs/                        writeup.md, the long document's markdown, the source of truth
-                                 writeup.pdf, the built long document, 11 pages of text and an
-                                 8-page evidence appendix
+                                 writeup.pdf, the built long document, 14 pages of text and a
+                                 7-page evidence appendix
                                  writeup-short.md and writeup-short.pdf, the short version: a
-                                 4-page body and the same evidence appendix
+                                 5-page body and a 7-page evidence appendix
                                  build.py, markdown to HTML for the PDF, one file at a time
                                  style.css, the PDF's stylesheet and page margins
                                  claim-table.md, withheld.md, claim-check.md, input-schema.md,

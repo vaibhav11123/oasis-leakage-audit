@@ -580,6 +580,21 @@ to 0.000 and AUC to 0.505. The person signal in this feature space lives entirel
 low-rank subspace the gallery defines. That is the recipe OASIS and Dallas used, so the
 comparison is like for like, and it is stated here as a condition on the number.
 
+**A second release, and a second provenance trap.** OpenNeuro ds008792 (Warrington et al., CC0)
+yields 126 paired participants, of whom 77 are usable: 49 are dropped because their Olomouc
+sessions run a different sequence, transverse with a 1.17 s inversion time and 0.9 mm slices
+against sagittal at 0.90 s and 1.0 mm, and the sequence of each session is read from the 252
+DICOM sidecars rather than inferred from the file names. Within the 77, the same-model
+different-unit margin is +0.115 with a 95 per cent interval of +0.040 to +0.187, and rank-1 in
+both directions 56.1 per cent on 41 people; Prisma against Cima.X is -0.020 with an interval of
+-0.096 to +0.056 on 36, which straddles zero; pooled across the 77 the margin is +0.052. K = 50
+is the primary analysis by pre-registration, and 20 and 100 are sensitivity only. The margin here
+is a squared distance on this release's own scale and is not comparable with the ON-Harmony
+margin above, which is bounded: the two are reported as two measurements, each on its own scale,
+and no figure combines them. The Olomouc exclusion is the point of the paragraph. A public
+four-scanner test-retest release carries one scanner on a different sequence, so a reader who took
+its 126 pairs at face value would be comparing acquisitions that are not the same acquisition.
+
 **The restricted-cohort rerun is done**, on the 22,672-slice quarter sample, and its table is the
 version to quote; I do not restate its numbers, since they are not in the delivered exports.
 
@@ -793,9 +808,9 @@ provenance field naming where its artefact lives. This section says what that fi
 what happened when the rows with nothing behind them were rerun.
 
 The table's own census row puts the split as
-126 path, 72 archive, 5 quoted, 30 no artefact in repo, 1 unsupported ({{anchor:census}}): the path rows name a file in the repository, 72 a
+126 path, 72 archive, 5 quoted, 33 no artefact in repo, 1 unsupported ({{anchor:census}}): the path rows name a file in the repository, 72 a
 run package that ships with it, 5 a published source with the citation and the locator it is
-quoted from, 29 a number that exists and was run where this repository does not hold what a
+quoted from, 32 a number that exists and was run where this repository does not hold what a
 reviewer would need to regenerate it, the script with the exact settings or the input it was
 computed from, and one, N24, names nothing at all. The field is machine-checked, and so is that sentence, so a row that points nowhere, or a
 document that states an older census, stops the build. 
@@ -804,7 +819,7 @@ Two lists of rows follow, and neither is a census of the table. The first two pa
 twenty-four rows the rerun campaign touched, every one of which now names a file in the repository:
 fourteen came back at the value the row states, and ten did not. The third list is the thirty rows
 that name nothing a reviewer can open, which is the other side of the census above. Twenty-four plus
-thirty-seven is sixty-one, and every row not named in those two lists is one the campaign did not touch,
+forty-one is sixty-five, and every row not named in those two lists is one the campaign did not touch,
 because it already named a file, a shipped run package or a published source before it began.
 
 **Came back and reproduced, 14 rows.** The donor arm, N26, N37, N38 and N39; the smoothing arms,
@@ -817,13 +832,14 @@ and the CNN rows C01, C02, C05, C06, C07 and N10, none of which reproduce on a b
 deterministic before the numbers were read. Ten is every row the campaign reran whose artefact
 disagrees with the row.
 
-**Not settled, 30 rows.** The twenty-nine rows marked `no artefact in repo` and the one unsupported
+**Not settled, 33 rows.** The thirty-two rows marked `no artefact in repo` and the one unsupported
 row, N24. Of the twenty-nine, eleven come from an internal document that is not in the repository,
 six need the gated native OASIS-1 volumes, three need the feature dump the gallery and identity reconstructions read, which is not shipped, six are
 records with nothing to recompute from, one is partly reproduced, and two, P22 and P24, had a rerun
 attempted that did not reproduce. Those two are counted here and not in the ten above, because the
 artefact their attempt produced does not carry the row's number, which is the test this column
-applies. Eleven plus six plus three plus six plus one plus two is twenty-nine.
+applies. Eleven plus six plus three plus six plus one plus two plus three is thirty-two, the last three being
+the ds008792 paired-participant rows, whose run's outputs were not delivered.
 
 Seven more rows name a file that does not carry the number they assert: N07 and N09, whose per-class
 recalls came from the delivered predictions; P02, P03, P06 and P07, whose slice-position extremes
@@ -832,8 +848,8 @@ None of those three artefacts was retained. They are not repointed at the comman
 currently name, because a record of a command is not an artefact that holds a result; each carries
 its reason in `claims/declared_limits.csv` instead, and `scripts/check_provenance_values.py` fails
 the build on any path row whose named file does not carry the row's headline number unless the row
-is on that list. So not settled is thirty-seven rows: twenty-nine with no artefact, one unsupported,
-and these seven. Fourteen plus ten plus thirty-seven is sixty-one.
+is on that list. So not settled is forty-one rows: thirty-two with no artefact, one unsupported,
+and these seven. Fourteen plus ten plus forty-one is sixty-five.
 
 ## References
 
