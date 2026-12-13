@@ -1,6 +1,6 @@
 # Claim table, one row per anchor
 
-Generated from `claims/claim_table.csv` by `scripts/render_claims.py`; 181 rows.
+Generated from `claims/claim_table.csv` by `scripts/render_claims.py`; 183 rows.
 Every row is a heading, so `#l01` and `#v05` are stable links to that row. Do not edit
 this page: edit the CSV and run `make claims`.
 
@@ -1033,11 +1033,11 @@ this page: edit the CSV and run `make claims`.
 - **cohort**: 65 targeted / 75 untouched
 - **denominator**: 140 subjects
 - **estimate**: 0.7538 / 0.2267 / +0.391, quoted at three decimals as 0.754 / 0.227
-- **interval**: [+0.323, +0.464]
-- **note**: Both terms are measured on the same 65 targeted subjects: the control is the equal-count unrelated swap on the targeted set, not over the whole resampled set. The paired movement contrast does not reproduce exactly: +0.378 [+0.315, +0.440] against +0.391 [+0.323, +0.464], each point estimate inside the other interval. Rerun against the public mirror (archive:table2_oasis_2026-12-12) settles the adoption half: 0.7538 and 0.2267 reproduce to three decimals. The movement, +0.391, has no counterpart: the package's only column at 0.391 is main/logistic/diff, a different readout, so it is not a match. Neither confirmed nor contradicted.
+- **interval**: [+0.323, +0.464] as quoted; it reproduces from neither delivered folder: gate gives [+0.315, +0.440] and path3 gives [+0.318, +0.468]
+- **note**: Both terms are measured on the same 65 targeted subjects: the control is the equal-count unrelated swap on the targeted set, not over the whole resampled set. The paired movement contrast does not reproduce exactly: +0.378 [+0.315, +0.440] against +0.391 [+0.323, +0.464], each point estimate inside the other interval. Rerun against the public mirror (archive:table2_oasis_2026-12-12) settles the adoption half: 0.7538 and 0.2267 reproduce to three decimals. The movement, +0.391, has no counterpart: the package's only column at 0.391 is main/logistic/diff, a different readout, so it is not a match. Neither confirmed nor contradicted. The quoted interval reproduces from neither probe folder; the point estimate 0.391 is identical in both, so only the interval is unresolved. Archive: oasis_wronglabel_20261213 sha256 ef636aed9739a74e5eb170b6fb001aaf6a006e8f2ec311d74b7df4ec560522c1.
 - **source**: wrong-label transfer run (not in the delivered files), quoted
 - **checkable here**: no
-- **provenance**: unverified:wrong-label transfer run
+- **provenance**: archive:oasis_wronglabel_20261213
 - **paper**: section 3
 
 ### N20
@@ -1299,12 +1299,38 @@ this page: edit the CSV and run `make claims`.
 - **outcome**: provenance split of the table's rows
 - **cohort**: the claim table itself, all of it
 - **denominator**: 181 rows
-- **estimate**: 56 path, 69 archive, 55 unverified, 1 unsupported
-- **note**: The census the paper's production note quotes, counted with this row included, so a reader who counts the table finds these numbers and not one fewer. 54 rows name a path in this repository, 69 a run package listed in provenance/archives.txt, 55 a run no one has re-run here and 1 nothing at all; that last one is N24. The field is machine-checked by scripts/check_provenance.py, so a row that points nowhere stops the build.
+- **estimate**: 56 path, 72 archive, 54 unverified, 1 unsupported
+- **note**: The census the paper's production note quotes, counted with this row included, so a reader who counts the table finds these numbers and not one fewer. 54 rows name a path in this repository, 69 a run package listed in provenance/archives.txt, 55 a run no one has re-run here and 1 nothing at all; that last one is N24. The field is machine-checked by scripts/check_provenance.py, so a row that points nowhere stops the build. Moved on 2026-12-13 when N19 was re-provenanced to the delivered archive and N43 and N44 were added from it: 183 rows. 56 rows name a path in the repository, 72 a run package listed in provenance/archives.txt, 54 are quoted from a run whose outputs are not here, and 1 has nothing behind it.
 - **source**: count over this table, summary
 - **checkable here**: no
 - **provenance**: path:claims/claim_table.csv
 - **paper**: section note
+
+### N43
+
+- **outcome**: signed effect on the 33 direction-matched CDR 0 targets, own-person minus unrelated corruption
+- **cohort**: 205 subjects at CDR 0 or 0.5, 65 targeted, 65 unpaired controls
+- **denominator**: 33 subjects
+- **estimate**: 0.200
+- **interval**: [+0.105, +0.297]
+- **note**: Restriction specified after fitting. Direction-matched means the unrelated comparator changed labels the same way the own-person arm did.
+- **source**: oasis_wronglabel_20261213, derived
+- **checkable here**: no
+- **provenance**: archive:oasis_wronglabel_20261213
+- **paper**: section 3
+
+### N44
+
+- **outcome**: signed effect on the 32 targets with no direction match available, own-person minus unrelated corruption
+- **cohort**: 205 subjects at CDR 0 or 0.5, 65 targeted, 65 unpaired controls
+- **denominator**: 32 subjects
+- **estimate**: 0.587
+- **interval**: [+0.506, +0.670]
+- **note**: The unrelated pool is all CDR 0, so no available subject can match a 1 to 0 corruption. Restricting the analysis also changes the target population, so 0.391 minus 0.200 does not isolate the effect of the mismatch.
+- **source**: oasis_wronglabel_20261213, derived
+- **checkable here**: no
+- **provenance**: archive:oasis_wronglabel_20261213
+- **paper**: section 3
 
 ### I01
 
