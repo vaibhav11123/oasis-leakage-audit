@@ -61,12 +61,20 @@ in the middle, 132 to 144. Correlating the two eight-band profiles gives -0.390 
 slice-random fit and -0.629 for the patient-grouped fit, so they are not merely noisy versions
 of one another; they point in opposite directions.
 
-What that means is stated rather than resolved. A flat gradient profile with a peaked occlusion
-profile is the pattern a saturated softmax produces: once the decision is near a corner, the
-local gradient stops carrying information about which slice drove it, while removing the slice
-still moves the probability. The occlusion profile is therefore the one to read for "which
-levels carry the decision", and the gradient profile is reported because it was the
-pre-specified method and because a reader who only saw it would be told the wrong thing.
+The saturated-softmax account was tested rather than offered, and it is wrong. If the model's
+outputs sat at the corner, a flat gradient beside a peaked occlusion profile would follow. They
+do not sit at the corner: the mean maximum class probability is 0.7925 on the slice-random split
+and 0.7967 on the patient-grouped one, the median is 0.8515 and 0.8275, and the share of held-out
+slices above 0.99 is 18.94 per cent and 9.51 per cent. Most predictions are well short of a
+corner, so saturation does not explain the disagreement, and the disagreement stands unexplained.
+That is the honest outcome and it is reported as one. The occlusion profile is still the one to
+read for which levels carry the decision, because it is the method that moves when the input is
+removed, but no mechanism is claimed for why the gradient profile is flat.
+
+The middle-band peak is not at the same bands in the two splits: occlusion peaks at 132 to 136
+under the slice-random fit and at 140 to 144 under the patient-grouped one. A position effect
+that moves with the split is a weaker claim than one that does not, and the two bands are stated
+rather than one peak being quoted as if it were shared.
 
 ## 6. What this does not show
 
@@ -92,4 +100,8 @@ using these numbers may say it does.
 | `occlusion.mean_occluded_true_prob` | 0.5343 | `outputs/saliency_random.json` |
 | `occlusion.mean_true_prob` | 0.6385 | `outputs/saliency_random.json` |
 | `slices` | 22672 | `outputs/saliency_random.json` |
+| `saturation.mean_max_prob` | 0.7925 | `outputs/saliency_random.json` |
+| `saturation.median_max_prob` | 0.8515 | `outputs/saliency_random.json` |
+| `saturation.frac_above_0_99` | 0.1894 | `outputs/saliency_random.json` |
+| `occlusion_peak_band` | 132-136 | `outputs/saliency_random.json` |
 | `subjects` | 347 | `outputs/saliency_random.json` |

@@ -148,6 +148,12 @@ def main():
                          "mean_true_prob": float(prob[np.arange(n), y].mean()),
                          "mean_occluded_true_prob": float(prob_occ[np.arange(n), y].mean())},
            "band_share_correlation": r,
+           "saturation": {"mean_max_prob": float(prob.max(1).mean()),
+                          "median_max_prob": float(np.median(prob.max(1))),
+                          "p5_max_prob": float(np.percentile(prob.max(1), 5)),
+                          "p95_max_prob": float(np.percentile(prob.max(1), 95)),
+                          "frac_above_0_99": float((prob.max(1) > 0.99).mean())},
+           "occlusion_peak_band": max(bands_o, key=lambda b: b["share"])["band"],
            "note": "our model, the audit's rebuild; not the published CNN. 16 sampled positions, so eight bands rather than deciles."}
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_text(json.dumps(out, indent=1))

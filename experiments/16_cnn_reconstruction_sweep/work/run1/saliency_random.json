@@ -307,5 +307,13 @@
   "mean_occluded_true_prob": 0.5342581272125244
  },
  "band_share_correlation": -0.38980428789871024,
+ "saturation": {
+  "mean_max_prob": 0.7925468683242798,
+  "median_max_prob": 0.8514951467514038,
+  "p5_max_prob": 0.44792523980140686,
+  "p95_max_prob": 0.9990091323852539,
+  "frac_above_0_99": 0.18935250529287226
+ },
+ "occlusion_peak_band": "132-136",
  "note": "our model, the audit's rebuild; not the published CNN. 16 sampled positions, so eight bands rather than deciles."
 }

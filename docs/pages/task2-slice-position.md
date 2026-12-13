@@ -79,12 +79,19 @@ slice-random split and 0.030 to 0.204 on the patient-grouped one, lowest at the 
 sampled range and highest in the middle. The two profiles correlate at -0.390 and -0.629
 across the eight bands, so they are not noisy versions of one another.
 
-The disagreement is reported rather than resolved, and the occlusion profile is the one to
-read for which levels carry the decision. A flat gradient beside a peaked occlusion profile
-is the pattern a saturated softmax produces: once the decision sits near a corner, the local
-gradient stops carrying which slice drove it while removing the slice still moves the
-probability. The gradient profile is shown because it was the pre-specified method, and a
-reader who saw only it would be told that position does not matter.
+The disagreement is reported rather than resolved, and no averaging appears anywhere. The
+saturated-softmax account of it was tested and fails: the model's outputs are not at a corner.
+The mean maximum class probability is 0.7925 on the slice-random split and 0.7967 on the
+patient-grouped one, the medians are 0.8515 and 0.8275, and the share of held-out slices above
+0.99 is 18.94 per cent and 9.51 per cent. So the flat gradient profile is not explained by
+saturation, and the disagreement stands unexplained. The occlusion profile is still the one to
+read for which levels carry the decision, because it is the method that moves when the input is
+removed; the gradient profile is shown because it was the pre-specified method, and a reader
+who saw only it would be told that position does not matter.
+
+The middle-band peak is not shared between splits: occlusion peaks at 132 to 136 under the
+slice-random fit and at 140 to 144 under the patient-grouped one, so the position effect moves
+with the split.
 
 The sample is every fourth slice, so there are sixteen positions per series and the band, not
 the decile, is the honest unit. Leave-one-position-out on the subject-level decision margin,

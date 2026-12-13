@@ -19,6 +19,18 @@ is not: its bands run 0.063 to 0.165 on the slice-random fit and 0.030 to 0.204 
 patient-grouped one, lowest at the bottom of the range and highest in the middle. The two
 profiles correlate at -0.390 and -0.629 across the eight bands.
 
+## The mechanism was tested, and it failed
+
+A flat gradient beside a peaked occlusion profile is what a saturated softmax would produce, so
+that was measured rather than asserted. It is not saturated: mean maximum class probability
+0.7925 on the slice-random split and 0.7967 on the patient-grouped one, medians 0.8515 and
+0.8275, and 18.94 and 9.51 per cent of held-out slices above 0.99. The disagreement therefore
+stands unexplained, and it is reported as unexplained.
+
+The occlusion peak also moves between splits: 132 to 136 under the slice-random fit, 140 to 144
+under the patient-grouped one. A position effect that depends on the split is a weaker claim
+than one that does not, and both bands are stated.
+
 ## What ran
 
 The tree's own pipeline, end to end: `manifest_from_zip.py` over the verified export,
