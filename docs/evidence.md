@@ -1,0 +1,82 @@
+# Evidence: what this repository can and cannot verify
+
+The claim index. Each headline claim has a row in `claims/claim_table.csv` with its cohort,
+scoring unit, source and the precise scope of what stands behind it. This page adds the one
+thing a table of 181 rows cannot say at a glance: which of those numbers a reader can check
+here, and which they can only read.
+
+Line numbers are as of the reviewed snapshot `d7a3772`; paths are relative to the repository
+root. The claim table's `provenance` column carries the machine-readable version of the same
+distinction, and `scripts/check_provenance.py` fails the build when a named path stops resolving.
+
+## The three kinds of evidence
+
+| kind | what it means | how to check it | where it is |
+| --- | --- | --- | --- |
+| verified end to end | a file in this tree carries the number, and a script regenerates or reads it | open the row's path, run the named script | L01 to L11, P01 to P18, C03, C04, M-rows that resolve, the Dallas rows, the vote trace |
+| quoted from a run that is not here | the number is the delivered run's, and its outputs were never shipped | read the row, then stop: no route exists in this tree | the wrong-label movement rows, the identity rows, the CNN's slice-random cells, the research-map rows |
+| declared and never run | the design names an intervention that no run and no script performed | look for the absent row and the absent script | the border edit, the brain mask |
+
+Read the first row as the part of the submission a reviewer can audit, and the second as the
+part they can only read. That is the honest shape of the material, and it matches the shape of
+the assignment: the split audit is hers, and it is the part that verifies.
+
+<a id="cnn-reconstruction"></a>
+
+## The reconstruction, and where its trail stops
+
+The from-scratch CNN's slice-random cells (C01, C02, C05) are permanently quoted. Its per-slice
+predictions were not retained, so the accuracy cancellation of minus 0.3 points and the 28.2
+points of balanced-accuracy inflation cannot be regenerated here, and the rows say so rather
+than leaving the question open.
+
+What can be checked is what 51 reconstructions of the arm's unrecorded choices produced. The
+source file is `experiments/16_cnn_reconstruction_sweep/results/all_combinations.csv`: 51 rows
+over 27 distinct settings on fold population, seed, epochs, capacity and aggregation, 21 run
+once and 6 at five seeds. Accuracy inflation is positive in all 51 rows, from +3.2 to +48.7
+points, and two settings reach or exceed the published balanced-accuracy inflation (C08, C09,
+C11). The earlier run's minus 0.3 is drawn beside the sweep as a reference, not as a result.
+
+What the sweep cannot do is settle the arm: it rebuilds the choices, not the run. The missing
+artefacts are the arm's own code, its torch seed, and the manifest that says which naive folds
+it used (C13). A reconstruction is not a reproduction, and the sweep's own README says so before
+it says anything else.
+
+## Two runs disagree, and both stay visible
+
+The tree holds outputs from experiment 14's re-runs, and they are not the delivered runs' numbers.
+For the wrong-label movement rows the disagreement is five places deep: control-adjusted movement
+at nearest centroid 0.342 here against 0.417 in the claim table, logistic 0.289 against 0.406,
+5-NN 0.203 against 0.391, the difference in differences at four of five readouts, and the 140-swap
+person-specific movement at the MLP 0.956 against 0.952.
+`experiments/03_wrong_label_adoption/verify_movement_rows.py` prints the comparison and exits
+non-zero.
+
+For the identity rows the quantities differ rather than the values: the tree's summary holds
+25-seed means (1-NN 0.732 observed and 0.516 withheld, nearest centroid 0.852 and 0.128, a
+deranged arm near 0.512, a one-sided 95 percent lower bound of 0.861), while the rows carry the
+single-panel values, 1.000, 1.000, 0.700, 0.758 and chance at 0.500.
+
+Neither set is reconciled and neither is discarded. The rows keep the delivered run's numbers
+and stay quoted, because that run's outputs are not here; the re-runs' numbers stay visible as
+what they produced. A page or figure that reads either must say which run it is showing.
+
+## What carries the weight
+
+The split audit verifies: the four cells, the McNemar counts, the inflations, the position
+curve and its intervals. The wrong-label experiment's robust claim is adoption, 1.000 against
+0.000 at 1-NN, which is definitional in the design and which both runs agree on; its magnitudes
+are quoted. The task 3 sheet has one measured intervention, the intensity control, and two rows
+that are honestly empty.
+
+## Evidence
+
+| what | where |
+| --- | --- |
+| the claim table, 181 rows | `claims/claim_table.csv` |
+| the provenance check and its forms | `scripts/check_provenance.py`, `docs/spec-provenance.md` |
+| the sweep's own table | `experiments/16_cnn_reconstruction_sweep/results/all_combinations.csv` |
+| the sweep's limits | `experiments/16_cnn_reconstruction_sweep/README.md`, C13 |
+| the wrong-label disagreement, reproducible | `experiments/03_wrong_label_adoption/verify_movement_rows.py` |
+| the identity re-run's summary | `experiments/14_table2_and_identity/identity_oasis/out/identity_2afc_summary.json` |
+| the one result traced to a command | `experiments/01_four_cells/fig4_trace.py`, `docs/figures/fig4_trace.png` |
