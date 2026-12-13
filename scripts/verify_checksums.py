@@ -7,6 +7,9 @@ experiments/07_dallas/checksums.sha256) name derived arrays and per-subject file
 are deliberately not shipped; they are provenance, not a checkable manifest, and are
 not read here.
 
+Derived arrays (`.npy`, `.npz`) are not shipped and are not hashed: they are rebuilt by the code
+that produced them, and a manifest that names them fails in any clone that has not run that code.
+
 docs/writeup.pdf and docs/writeup-short.pdf are the built copies that ship, but they are
 left out of the manifest for the same reason as any build product: they are regenerated from
 their markdown by docs/build.py, not edited, and a hash on a regenerated file would fail for
@@ -46,7 +49,7 @@ def shipped():
     for base, dirs, files in os.walk(ROOT):
         dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS)
         for name in sorted(files):
-            if name in SKIP_FILES or name.endswith(".pyc"):
+            if name in SKIP_FILES or name.endswith((".pyc", ".npy", ".npz")):
                 continue
             rel = os.path.relpath(os.path.join(base, name), ROOT)
             if rel.startswith(SKIP_PREFIXES):
