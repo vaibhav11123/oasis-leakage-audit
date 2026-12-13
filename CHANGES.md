@@ -2148,3 +2148,17 @@ slice-level rows resample subjects. The rename table in section 4 above records 
 `results/README.md` became when it was renamed; this paragraph records that the page it became
 no longer exists, so the table is history rather than a live path. Nothing else in this tree
 pointed at it.
+
+`claims/claim_table.csv` rows C08, C09 and C11 said "51 constructions" in their denominator and
+estimate. The source file, `experiments/16_cnn_reconstruction_sweep/results/all_combinations.csv`,
+holds 51 rows: 27 distinct settings on factor, population, epochs, capacity and aggregation, 21 run
+once and 6 at five seeds. The three rows now say that. The sweep's own result is unchanged:
+positive in all 51 rows, +3.2 to +48.7 points, and two settings at or above the published
+balanced-accuracy inflation.
+
+`docs/pages/mechanism.md` pointed its evidence table at
+`experiments/04_smoothing_tolerance/results/crossover_unpinned.jsonl`, which does not exist; the
+file is `experiments/20_crossover_mechanism/crossover_unpinned_kaggle.jsonl`. The page also read as
+though no pinned crossover run had landed. One has: `crossover_pinned_v2.jsonl` in that directory,
+identical to the unpinned file except the three MLP rows, and the page now names it as the file to
+quote while saying the canvas still draws the unpinned rows.

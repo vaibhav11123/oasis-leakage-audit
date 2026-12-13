@@ -76,8 +76,11 @@ the scripts are byte-identical to the GitHub blobs. And the bytes these rows wer
 from are a rebuild from the notebook's own cat of the session file, not the bytes as written
 to disk.
 
-If a pinned rerun lands, it is a second file and the canvas gains a comparison. The
-unpinned run does not get redrawn.
+A pinned rerun has since landed, in `experiments/20_crossover_mechanism/`:
+`crossover_pinned_v2.jsonl` is the file to quote. It agrees with the unpinned file on every
+field except the three MLP rows, whose largest difference is 0.0172, and `RUN_pinned_v2.md`
+records that comparison row by row. The canvas still draws the unpinned rows, so the
+environment caveat above stays on its face.
 
 ## Evidence
 
@@ -88,7 +91,8 @@ unpinned run does not get redrawn.
 | the difference in differences | `claim_table.csv` N33 |
 | the vote trace, k = 1 to 5 | `docs/interactive/vote_trace.json` |
 | the crossover script | `experiments/04_smoothing_tolerance/crossover.py` |
-| the crossover run's rows | `experiments/04_smoothing_tolerance/results/crossover_unpinned.jsonl` |
+| the crossover run's rows | `experiments/20_crossover_mechanism/crossover_unpinned_kaggle.jsonl` |
+| the pinned run, the file to quote | `experiments/20_crossover_mechanism/crossover_pinned_v2.jsonl` |
 | the script that draws both canvases | `experiments/03_wrong_label_adoption/fig_mech.py` |
 
 ## Regenerating the canvases
