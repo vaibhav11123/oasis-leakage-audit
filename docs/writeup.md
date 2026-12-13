@@ -623,14 +623,14 @@ first pass resampled slices rather than subjects; that pass is kept only as a su
 and its narrower intervals are never quoted. This is a result about a linear model over a coarse
 grid and is not evidence about her architecture.
 
-**What would settle what is left.** The identity result now has an older cohort, so what
-it still lacks is an impaired one: ds004856 is cognitively normal throughout, and this
-release's impaired people have no rescan. The magnitude of movement
-is a property of the fit rather than of the person, so what the individual-variation question
-needs is a measure of susceptibility that does not depend on a fitted model; I would look at what differs between the person's two acquisitions rather than at the model's
-confidence. Accuracy blindness needs a
-pretrained network on the same export before it can be called a property of convolutional
-models. And the CNN's two cells under the image-level split need that arm retrained and re-exported, which is the one item here that no further analysis can settle.
+**What would settle what is left.** Two cohorts settle the two open questions, and we hold
+neither. MIRIAD, 69 people with repeat scans and a diagnosis, settles inflation measured outside
+OASIS: it is labelled, external and repeated, so a grouped split and a leaky split can be compared
+on it directly. It cannot settle the scanner question, because all 708 of its scans come from one
+1.5 T system. ADNI's dual-field pairs, 562 subjects with two back-to-back 1.5 T acquisitions at
+baseline and year one and 111 of those with two 3 T acquisitions at both visits, are the only route
+to a scanner change. The application is not filed, so these are the cohort that would settle it
+and not data in hand. Nothing we hold settles either question.
 
 **What the audit does not attempt**, said plainly because it is the difference between
 an audit and a survey. It is fifteen published results on this benchmark, reconciled one at a time
@@ -825,7 +825,7 @@ provenance field naming where its artefact lives. This section says what that fi
 what happened when the rows with nothing behind them were rerun.
 
 The table's own census row puts the split as
-133 path, 72 archive, 5 quoted, 33 no artefact in repo, 1 unsupported ({{anchor:census}}): the path rows name a file in the repository, 72 a
+134 path, 72 archive, 5 quoted, 34 no artefact in repo, 1 unsupported ({{anchor:census}}): the path rows name a file in the repository, 72 a
 run package that ships with it, 5 a published source with the citation and the locator it is
 quoted from, 32 a number that exists and was run where this repository does not hold what a
 reviewer would need to regenerate it, the script with the exact settings or the input it was
@@ -849,14 +849,19 @@ and the CNN rows C01, C02, C05, C06, C07 and N10, none of which reproduce on a b
 deterministic before the numbers were read. Ten is every row the campaign reran whose artefact
 disagrees with the row.
 
-**Not settled, 33 rows.** The thirty-two rows marked `no artefact in repo` and the one unsupported
-row, N24. Of the twenty-nine, eleven come from an internal document that is not in the repository,
-six need the gated native OASIS-1 volumes, three need the feature dump the gallery and identity reconstructions read, which is not shipped, six are
-records with nothing to recompute from, one is partly reproduced, and two, P22 and P24, had a rerun
-attempted that did not reproduce. Those two are counted here and not in the ten above, because the
-artefact their attempt produced does not carry the row's number, which is the test this column
-applies. Eleven plus six plus three plus six plus one plus two plus three is thirty-two, the last three being
-the ds008792 paired-participant rows, whose run's outputs were not delivered.
+**Not settled, 35 rows.** The thirty-four rows marked `no artefact in repo` and the one unsupported
+row, N24. Of the thirty-four, eleven come from the working research map, which is in the repository
+at research/research-map-20261213.pdf and is superseded by this document wherever the two disagree,
+and which is not counted as an artefact because it is the document the claims were drafted in; six
+need the gated native OASIS-1 volumes; three need the feature dump the gallery and identity
+reconstructions read, which is not shipped; six are records with nothing to recompute from; three
+are the ds008792 paired-participant rows, whose run's outputs were not delivered; two, P22 and P24,
+had a rerun attempted that did not reproduce, and they are counted here and not in the ten above
+because the artefact their attempt produced does not carry the row's number, which is the test this
+column applies; one, P32, is partly reproduced; one, N76, names a per-query table another agent
+holds outside this repository; and one, N87, is a published cohort whose numbers are its release's
+own. Eleven plus six plus three plus six plus three plus two plus one plus one plus one is
+thirty-four, and N24 is the thirty-fifth.
 
 Seven more rows name a file that does not carry the number they assert: N07 and N09, whose per-class
 recalls came from the delivered predictions; P02, P03, P06 and P07, whose slice-position extremes

@@ -1,6 +1,6 @@
 # Claim table, one row per anchor
 
-Generated from `claims/claim_table.csv` by `scripts/render_claims.py`; 244 rows.
+Generated from `claims/claim_table.csv` by `scripts/render_claims.py`; 246 rows.
 Every row is a heading, so `#l01` and `#v05` are stable links to that row. Do not edit
 this page: edit the CSV and run `make claims`.
 
@@ -586,7 +586,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Separate from the anatomy run; reported in the living research map.
 - **source**: research map, page 44, quoted
 - **checkable here**: no
-- **provenance**: no artefact in repo:research map export-to-native alignment, page 44; the research map document is not in the repository, so the page number locates a document a reader cannot open here [no artefact can exist: the run's own outputs were never kept]
+- **provenance**: no artefact in repo:research map export-to-native alignment, page 44; the research map is in the repository at research/research-map-20261213.pdf, superseded by the write-up wherever the two disagree, and is not counted as an artefact because it is the document the claims were drafted in; the page number locates it there [no artefact can exist: the run's own outputs were never kept]
 - **paper**: section 7
 
 ### P20
@@ -830,7 +830,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: From the research map; the record prints these beside its four subject-level cells.
 - **source**: research map, generation 32, quoted
 - **checkable here**: no
-- **provenance**: no artefact in repo:research map generation 32; the research map document (revision 01M9KPEBCM1GNTYPBK1VCBXJ6B) is not in the repository, so this number exists only in that document [no artefact can exist: the run's own outputs were never kept]
+- **provenance**: no artefact in repo:research map generation 32; the research map is in the repository as the working record at research/research-map-20261213.pdf, revision 01M9KPEBCM1GNTYPBK1VCBXJ6B, superseded by the write-up wherever the two disagree, and it is not counted as an artefact because it is the document the claims were drafted in rather than a record of the run that produced them [no artefact can exist: the run's own outputs were never kept]
 - **paper**: section 1
 
 ### M02
@@ -841,7 +841,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: The number that makes the CNN grouped cell honest; absent from earlier versions of the record.
 - **source**: research map, generation 32, quoted
 - **checkable here**: no
-- **provenance**: no artefact in repo:research map generation 32; the research map document (revision 01M9KPEBCM1GNTYPBK1VCBXJ6B) is not in the repository, so this number exists only in that document [no artefact can exist: the run's own outputs were never kept]
+- **provenance**: no artefact in repo:research map generation 32; the research map is in the repository as the working record at research/research-map-20261213.pdf, revision 01M9KPEBCM1GNTYPBK1VCBXJ6B, superseded by the write-up wherever the two disagree, and it is not counted as an artefact because it is the document the claims were drafted in rather than a record of the run that produced them [no artefact can exist: the run's own outputs were never kept]
 - **paper**: section 1
 
 ### M03
@@ -852,7 +852,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: The map does not resample within class; this record does, after the correction in 7c92906, and C04 records it. The map should adopt the narrower bounds rather than the record widening.
 - **source**: research map, generation 32, quoted
 - **checkable here**: no
-- **provenance**: no artefact in repo:research map generation 32; the research map document (revision 01M9KPEBCM1GNTYPBK1VCBXJ6B) is not in the repository, so this number exists only in that document [no artefact can exist: the run's own outputs were never kept]
+- **provenance**: no artefact in repo:research map generation 32; the research map is in the repository as the working record at research/research-map-20261213.pdf, revision 01M9KPEBCM1GNTYPBK1VCBXJ6B, superseded by the write-up wherever the two disagree, and it is not counted as an artefact because it is the document the claims were drafted in rather than a record of the run that produced them [no artefact can exist: the run's own outputs were never kept]
 - **paper**: section 1
 
 ### M04
@@ -863,7 +863,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Research map E5. This record recomputes the same quantity from the delivered export at 0.872 [0.834, 0.895] for the same decile, and reports all 61 positions as well.
 - **source**: research map, generation 32, quoted
 - **checkable here**: no
-- **provenance**: no artefact in repo:research map generation 32; the research map document (revision 01M9KPEBCM1GNTYPBK1VCBXJ6B) is not in the repository, so this number exists only in that document [no artefact can exist: the run's own outputs were never kept]
+- **provenance**: no artefact in repo:research map generation 32; the research map is in the repository as the working record at research/research-map-20261213.pdf, revision 01M9KPEBCM1GNTYPBK1VCBXJ6B, superseded by the write-up wherever the two disagree, and it is not counted as an artefact because it is the document the claims were drafted in rather than a record of the run that produced them [no artefact can exist: the run's own outputs were never kept]
 - **paper**: section 7
 
 ### M05
@@ -874,7 +874,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Research map E5. Recomputed here at 0.811 and 0.818 with a gap of 0.066 to 0.131.
 - **source**: research map, generation 32, quoted
 - **checkable here**: no
-- **provenance**: no artefact in repo:research map generation 32; the research map document (revision 01M9KPEBCM1GNTYPBK1VCBXJ6B) is not in the repository, so this number exists only in that document [no artefact can exist: the run's own outputs were never kept]
+- **provenance**: no artefact in repo:research map generation 32; the research map is in the repository as the working record at research/research-map-20261213.pdf, revision 01M9KPEBCM1GNTYPBK1VCBXJ6B, superseded by the write-up wherever the two disagree, and it is not counted as an artefact because it is the document the claims were drafted in rather than a record of the run that produced them [no artefact can exist: the run's own outputs were never kept]
 - **paper**: section 7
 
 ### M06
@@ -885,7 +885,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Research map E5, by logit contribution, exact for a linear model. Flat mass is the result.
 - **source**: research map, generation 32, quoted
 - **checkable here**: no
-- **provenance**: no artefact in repo:research map generation 32; the research map document (revision 01M9KPEBCM1GNTYPBK1VCBXJ6B) is not in the repository, so this number exists only in that document [no artefact can exist: the run's own outputs were never kept]
+- **provenance**: no artefact in repo:research map generation 32; the research map is in the repository as the working record at research/research-map-20261213.pdf, revision 01M9KPEBCM1GNTYPBK1VCBXJ6B, superseded by the write-up wherever the two disagree, and it is not counted as an artefact because it is the document the claims were drafted in rather than a record of the run that produced them [no artefact can exist: the run's own outputs were never kept]
 - **paper**: section 7
 
 ### M07
@@ -896,7 +896,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Research map task 3. The earlier record wrongly said head position was untested; this row is the correction.
 - **source**: research map, generation 32, quoted
 - **checkable here**: no
-- **provenance**: no artefact in repo:research map generation 32; the research map document (revision 01M9KPEBCM1GNTYPBK1VCBXJ6B) is not in the repository, so this number exists only in that document [no artefact can exist: the run's own outputs were never kept]
+- **provenance**: no artefact in repo:research map generation 32; the research map is in the repository as the working record at research/research-map-20261213.pdf, revision 01M9KPEBCM1GNTYPBK1VCBXJ6B, superseded by the write-up wherever the two disagree, and it is not counted as an artefact because it is the document the claims were drafted in rather than a record of the run that produced them [no artefact can exist: the run's own outputs were never kept]
 - **paper**: section 7
 
 ### M08
@@ -907,7 +907,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Research map task 3, image probe. A different experiment from this record's brain-interior equivalence arm, which is reported beside it.
 - **source**: research map, generation 32, quoted
 - **checkable here**: no
-- **provenance**: no artefact in repo:research map generation 32; the research map document (revision 01M9KPEBCM1GNTYPBK1VCBXJ6B) is not in the repository, so this number exists only in that document [no artefact can exist: the run's own outputs were never kept]
+- **provenance**: no artefact in repo:research map generation 32; the research map is in the repository as the working record at research/research-map-20261213.pdf, revision 01M9KPEBCM1GNTYPBK1VCBXJ6B, superseded by the write-up wherever the two disagree, and it is not counted as an artefact because it is the document the claims were drafted in rather than a record of the run that produced them [no artefact can exist: the run's own outputs were never kept]
 - **paper**: section 7
 
 ### M09
@@ -918,7 +918,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Research map task 3. Read as identity exploitation rather than a class shortcut; the earlier record wrongly said borders had no dedicated probe.
 - **source**: research map, generation 32, quoted
 - **checkable here**: no
-- **provenance**: no artefact in repo:research map generation 32; the research map document (revision 01M9KPEBCM1GNTYPBK1VCBXJ6B) is not in the repository, so this number exists only in that document [no artefact can exist: the run's own outputs were never kept]
+- **provenance**: no artefact in repo:research map generation 32; the research map is in the repository as the working record at research/research-map-20261213.pdf, revision 01M9KPEBCM1GNTYPBK1VCBXJ6B, superseded by the write-up wherever the two disagree, and it is not counted as an artefact because it is the document the claims were drafted in rather than a record of the run that produced them [no artefact can exist: the run's own outputs were never kept]
 - **paper**: section 7
 
 ### M10
@@ -929,7 +929,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Research map task 3. The filenames carry no class shortcut.
 - **source**: research map, generation 32, quoted
 - **checkable here**: no
-- **provenance**: no artefact in repo:research map generation 32; the research map document (revision 01M9KPEBCM1GNTYPBK1VCBXJ6B) is not in the repository, so this number exists only in that document [no artefact can exist: the run's own outputs were never kept]
+- **provenance**: no artefact in repo:research map generation 32; the research map is in the repository as the working record at research/research-map-20261213.pdf, revision 01M9KPEBCM1GNTYPBK1VCBXJ6B, superseded by the write-up wherever the two disagree, and it is not counted as an artefact because it is the document the claims were drafted in rather than a record of the run that produced them [no artefact can exist: the run's own outputs were never kept]
 - **paper**: section 7
 
 ### V01
@@ -1532,9 +1532,9 @@ this page: edit the CSV and run `make claims`.
 
 - **outcome**: provenance split of the table's rows
 - **cohort**: the claim table itself, all of it
-- **denominator**: 244 rows
-- **estimate**: 133 path, 72 archive, 5 quoted, 33 no artefact in repo, 1 unsupported
-- **note**: The census the paper's production note quotes, counted with this row included, so a reader who counts the table finds these numbers and not one fewer. The field is machine-checked by scripts/check_provenance.py, and the counts by scripts/check_census.py, so a row that points nowhere stops the build and a census that drifts from its own table stops it too. History, each move dated: 183 rows on 2026-12-13 when N19 was re-provenanced to the delivered archive and N43 and N44 were added from it; 193 rows when the border and shell rows N45 to N54 were added from a reported run with no folder in the tree; 212 rows when the task 2 anatomy rows were merged in. The closure of 2026-12-13 then moved 27 rows off unverified and left every number in the table untouched. The AFIDs anatomy delivery was migrated into research/anatomy_afids_20261213 and seven of its eighteen rows now name the file that carries each number. The border, mask and widened-panel delivery was migrated into research/border_auroc_20261213 and nine more rows name it, six border readouts, the ring composition, and V05 and V06, which reproduce to every digit. N16, N17 and N18 now name the gate sweep's results, which carry their adoption and pull values exactly. Five rows that quote a publication are counted as quoted, each with its citation and locator. N51 and N52 were reconciled from the run's own arm means, which give the rows' numbers and show the delivery's summary d-values to be the transcription, and P37's sentence was corrected against the placement file that contradicted it. The 55 rows still unverified each carry a sentence saying what is missing and whether an artefact could exist at all. P27 then closed from the public AFIDs-OASIS release, committed with a sha256 manifest, which reproduces its 26.4 and 1.4 exactly over all 30 subjects and shows its old denominator of 27 to have been the export subset. N01 then closed from the starter notebook itself, pulled from the email that delivered it and quoted at its one split function, which returns 70.00 / 15.00 / 15.00 at its own seed. So of the 212 rows at that point, 81 named a path in the repository, 72 a run package listed in provenance/archives.txt, 5 a published source, 53 a run no one has re-run here and 1 nothing at all; that last one is N24. Later closures moved rows onto files in the tree and left every number untouched. 243 rows on 2026-12-13 when three were added for numbers a committed canvas printed with no row behind them: N84, the 140-swap vote fraction, N85, the k = 4 adoption share, and P39, the mean position difference, all three path-provenanced. 244 rows on 2026-12-13 when N86 was added for the second committed Kaggle run, path-provenanced like the three before it. Of the 244 rows, 133 name a path in the repository, 72 a run package listed in provenance/archives.txt, 5 a published source, 33 a number that exists and was run where this repository does not hold what a reviewer would need to regenerate it, and 1 nothing at all, N24.
+- **denominator**: 246 rows
+- **estimate**: 134 path, 72 archive, 5 quoted, 34 no artefact in repo, 1 unsupported
+- **note**: The census the paper's production note quotes, counted with this row included, so a reader who counts the table finds these numbers and not one fewer. The field is machine-checked by scripts/check_provenance.py, and the counts by scripts/check_census.py, so a row that points nowhere stops the build and a census that drifts from its own table stops it too. History, each move dated: 183 rows on 2026-12-13 when N19 was re-provenanced to the delivered archive and N43 and N44 were added from it; 193 rows when the border and shell rows N45 to N54 were added from a reported run with no folder in the tree; 212 rows when the task 2 anatomy rows were merged in. The closure of 2026-12-13 then moved 27 rows off unverified and left every number in the table untouched. The AFIDs anatomy delivery was migrated into research/anatomy_afids_20261213 and seven of its eighteen rows now name the file that carries each number. The border, mask and widened-panel delivery was migrated into research/border_auroc_20261213 and nine more rows name it, six border readouts, the ring composition, and V05 and V06, which reproduce to every digit. N16, N17 and N18 now name the gate sweep's results, which carry their adoption and pull values exactly. Five rows that quote a publication are counted as quoted, each with its citation and locator. N51 and N52 were reconciled from the run's own arm means, which give the rows' numbers and show the delivery's summary d-values to be the transcription, and P37's sentence was corrected against the placement file that contradicted it. The 55 rows still unverified each carry a sentence saying what is missing and whether an artefact could exist at all. P27 then closed from the public AFIDs-OASIS release, committed with a sha256 manifest, which reproduces its 26.4 and 1.4 exactly over all 30 subjects and shows its old denominator of 27 to have been the export subset. N01 then closed from the starter notebook itself, pulled from the email that delivered it and quoted at its one split function, which returns 70.00 / 15.00 / 15.00 at its own seed. So of the 212 rows at that point, 81 named a path in the repository, 72 a run package listed in provenance/archives.txt, 5 a published source, 53 a run no one has re-run here and 1 nothing at all; that last one is N24. Later closures moved rows onto files in the tree and left every number untouched. 243 rows on 2026-12-13 when three were added for numbers a committed canvas printed with no row behind them: N84, the 140-swap vote fraction, N85, the k = 4 adoption share, and P39, the mean position difference, all three path-provenanced. 244 rows on 2026-12-13 when N86 was added for the second committed Kaggle run, path-provenanced like the three before it; 246 rows when N87 and N88 were added for the two cohorts that would settle what section 5 leaves open, one quoted from a public release and one path-provenanced to the pre-registration that cites it. Of the 246 rows, 134 name a path in the repository, 72 a run package listed in provenance/archives.txt, 5 a published source, 34 a number that exists and was run where this repository does not hold what a reviewer would need to regenerate it, and 1 nothing at all, N24.
 - **source**: count over this table, summary
 - **checkable here**: no
 - **provenance**: path:claims/claim_table.csv
@@ -2072,6 +2072,30 @@ this page: edit the CSV and run `make claims`.
 - **checkable here**: yes
 - **provenance**: path:research/pooled_oof_20261213/outputs/kaggle_version2_results.json
 - **paper**: section 2
+
+### N87
+
+- **outcome**: the cohort's size and its single scanner, which decide what it can and cannot settle
+- **cohort**: MIRIAD, the third-party cohort the replication page names
+- **denominator**: 69 people
+- **estimate**: 69 people, 46 with Alzheimer's disease and 23 controls, 708 scans, all on one 1.5 T scanner
+- **note**: Quoted from the release and its site pages: Malone et al. 2013, NeuroImage 70:33-36, 'all scans were conducted on the same 1.5 T Signa MRI scanner and acquired by the same radiographer'; the UCL and NITRC pages give '46 Alzheimer's sufferers and 23 healthy elderly people' and '708 scans'. Nothing in this repository holds the cohort, and the account is registered and not yet enabled (docs/data-availability.md). One scanner is why it cannot settle the scanner question.
+- **source**: MIRIAD public release, quoted
+- **checkable here**: no
+- **provenance**: no artefact in repo: the cohort is third-party and gated; the counts are the release's own, Malone et al. 2013, NeuroImage 70:33-36, and the UCL and NITRC dataset pages
+- **paper**: section 5
+
+### N88
+
+- **outcome**: the cohort size, which decides whether a scanner change can be measured at all
+- **cohort**: ADNI1, the dual-field pairs
+- **denominator**: 562 subjects
+- **estimate**: 562 subjects with two back-to-back 1.5 T acquisitions at baseline and year one, 111 of those with two 3 T acquisitions at both visits
+- **note**: Cover et al. 2016, section 2.1, cited in the pre-registration's source list. ADNI is not held: the application and data use agreement are not filed, so this describes the cohort that would settle the scanner question, not one in hand.
+- **source**: pre-registration: ADNI1 scanner penalty, quoted
+- **checkable here**: no
+- **provenance**: path:docs/pre-registration/pre-registration-adni1-scanner-2026-12-12.md
+- **paper**: section 5
 
 ### I01
 
