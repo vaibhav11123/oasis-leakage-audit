@@ -274,9 +274,22 @@ shares the model's whole architecture.
 
 With the tolerance fixed at 0.045 before it ran, on 81 pairs and 162 evaluation subjects, positive
 class CDR 0.5 or worse,
-brain-interior transfer falls from 0.950 to 0.495 and full frame from 0.957 to 0.423, both upper
-bounds at or below the tolerance, so equivalence holds at a tolerance this panel can certify. Brain-interior is the primary reading: the full-frame
-bound clears the tolerance by three thousandths and should not carry the claim alone. The full-frame
+brain-interior transfer falls from 0.950 to 0.495 and full frame from 0.957 to 0.423, with paired
+intervals of minus 0.534 to minus 0.386 and minus 0.607 to minus 0.467, so the transfer bar is met
+on both representations. The AUROC tolerance is not met on either. The AUROC change is minus 0.0111
+on the interior with an interval of minus 0.0550 to plus 0.0315, and minus 0.0095 on the full frame
+with minus 0.0636 to plus 0.0420, so the data are compatible with a loss of 0.055 and 0.064 against
+a 0.045 tolerance. A preservation claim needs the lower bound to exclude a loss larger than the
+tolerance; here the lower bound is on the wrong side of it, and an earlier version of this
+paragraph read the upper bound as the one that matters, which certified the tolerance in the
+direction that flattered the result. Brain-interior remains the primary reading, on the intensity
+signature below rather than on a tighter bound.
+
+The blur grid says the same thing from the other side. At sigma 4 the AUROC cost on this panel is a
+real loss on both representations, on the interior and on the full frame, with both paired
+intervals excluding zero and both larger than at sigma 6. So what holds across the grid is the
+transfer fall and not the AUROC cost: the reading that the cost is almost nothing is specific to
+the mildest point on it, sigma 6, and does not survive one step down. The full-frame
 representation also carries an acquisition-level brightness and contrast factor that per-feature
 standardisation does not cancel, since it standardises each feature across subjects: per-slice
 maxima on the audited subject run 221 to 255 with only 11 to 13 of 61 slices pinned at 255, ruling out both a
@@ -289,9 +302,9 @@ the scaling, so the two stay comparable. Not quantified, because its size has no
 sigma-0 AUROC here, 0.758, is not to be differenced against 0.777 on the narrower panel,
 because the panel and the clinical contrast both changed, and the unrelated-swap control
 cannot be built at this contrast at all, since every dementia subject sits in the panel, so
-the control values above do not carry across. The 0.02 failure stands in the record as a
-failure of the narrower design; this is a pass at a tolerance the wider panel can certify,
-and both are reported.
+the control values above do not carry across. The 0.02 failure stands in the record as a failure of the narrower design; on the wider panel the
+transfer passes at its tolerance and the AUROC tolerance is still not certified, and both are
+reported.
 
 ## 5. What I am unsure about
 
@@ -482,9 +495,9 @@ process produced errors a check caught and reading did not: an early version cla
 accuracy was stable across model class, and four readouts gave a spread that withdrew the claim.
 Which cells regenerate is listed per arm in the claim table, one row per number with the run that
 carries it and a provenance field saying where each artefact lives. The table's own census row puts the split as
-67 path, 72 archive, 5 quoted, 67 unverified, 1 unsupported ({{anchor:census}}): 67 rows name a path in the repository, 72 a
+76 path, 72 archive, 5 quoted, 58 unverified, 1 unsupported ({{anchor:census}}): 76 rows name a path in the repository, 72 a
 run package that ships with it, 5 a published source with the citation and the locator it is
-quoted from, 67 a run nobody has re-run here and each carrying a sentence saying what is
+quoted from, 58 a run nobody has re-run here and each carrying a sentence saying what is
 missing, and one, N24, names nothing at all. The field is machine-checked, and so is that sentence, so a row that points nowhere, or a
 document that states an older census, stops the build. Four of the cases where the tool was wrong,
 and the number each one turned on, are set out in `docs/ai-use.md`: a border blackout that read as
@@ -598,8 +611,8 @@ holds, kept apart where they are different experiments.
   artefact. On the image probe, masking does not remove the inflation: 0.138 unmasked against
   0.133 masked, with grouped 0.582 plain and 0.370 balanced unmasked against 0.597 and 0.364
   masked, and slice-random 0.720 and 0.830 against 0.729 and 0.709. On the official-release
-  features, section 4's brain-interior arm is the primary reading throughout and the full-frame
-  bound clears the equivalence tolerance by three thousandths. Cropping does not fix the leak;
+  features, section 4's brain-interior arm is the primary reading throughout, the transfer fall
+  clears its bar on both representations and the AUROC tolerance is certified on neither. Cropping does not fix the leak;
   only the grouped split does.
 - **Clean negatives.** Two of her hints come back empty, which is a result. JPEG file size sits
   at its null, p 0.49 and 0.60, and slice index, acquisition index and session together sit at

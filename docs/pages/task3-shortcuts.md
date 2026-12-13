@@ -31,7 +31,11 @@ compatible with a loss of up to 0.055 and 0.064. Preservation needs a tolerance 
 wide, and the two in the tree are narrower: plus or minus 0.02 AUROC in the pre-registration
 (V09), on another panel, and the 0.045 the widened-panel note refers to (V05), which is still
 inside the interior interval. So the page reports the change and the interval, and whether the
-AUROC is preserved stays open.
+AUROC is preserved stays open. One step down the blur grid makes that less comfortable rather
+than more: at sigma 4 the AUROC cost on the same panel is a real loss on both representations,
+both paired intervals excluding zero and both larger than at sigma 6. What holds across the grid
+is the transfer fall; the AUROC cost is not robust, and the "almost nothing" reading belongs to
+the mildest point on it alone.
 
 A second limit sits under the interior number. The OASIS-1 brain mask is an average of repeat
 acquisitions from a single session, so the held-out repeat may have contributed to the mask
@@ -72,9 +76,10 @@ reader would fill with an assumption.
 ## What this page does and does not claim
 
 It claims that the intensity control was run, that heavy smoothing removes most of the
-wrong-label transfer, and that the AUROC cost is small as a point estimate and unresolved as a
-question: the interval admits a loss several times the observed change, and no tolerance in the
-tree is wide enough to call it preserved. It does not claim that border edits or masks were
+wrong-label transfer at every point on the blur grid, and that the AUROC cost is small only at the
+mildest point on that grid and unresolved as a question: at sigma 4 it is a real loss, the
+interval admits a loss several times the observed change at sigma 6, and no tolerance in the tree
+is wide enough to call the AUROC preserved. It does not claim that border edits or masks were
 tested, it does not treat the interior result as free of the mask's own provenance until the
 mask input is traced, and it does not present a covariate baseline as evidence of anything,
 because the two covariate numbers have no script behind them.

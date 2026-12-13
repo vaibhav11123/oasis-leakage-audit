@@ -1,0 +1,31 @@
+{
+  "probe": "border_auroc_20261213",
+  "spec_status": "reconstructed-after-run",
+  "spec_written": "2026-12-13",
+  "run_date": "2026-12-13",
+  "spec_note": "The delivery arrived on 2026-12-13 as 28 rows of border, mask and widened-panel values with their intervals, models, slice budgets, subject counts and resampling, and with no spec and no code. Sections 1 to 5 describe what the rows show the run did. What is pinned is the delivery and the arithmetic over it; the run itself was not delivered.",
+  "inputs": {
+    "delivered": "delivered/",
+    "note": "No data root. numbers.json and numbers.csv are the same 28 rows in two forms, and run.py refuses to continue if they disagree.",
+    "hashes": {
+      "numbers.json": "b46a05b293c0b702e4f9681cb4f08b0507a62adba99356242eaa239bf1373f37",
+      "numbers.csv": "f89fec57fb8230ace3e0ceb1e230ee78e0078067f313f7455dc697e5231ebbe9"
+    }
+  },
+  "params": {
+    "seed": 20261212,
+    "seed_note": "The delivery's own seed, for its class-stratified subject bootstrap over 2000 draws.",
+    "equivalence_tolerance_auroc": 0.045,
+    "equivalence_tolerance_note": "Fixed before the widened run, per row N40. It is the bar a preservation claim about AUROC has to clear.",
+    "sigma_grid": [4, 6],
+    "sigma_grid_note": "The two blur levels the delivery carries on the 81-pair panel. Sigma 8 belongs to the 58-pair panel and is not in this delivery.",
+    "panel": "81 pairs, 162 evaluation subjects, positive class CDR 0.5 or worse"
+  },
+  "outputs": [
+    "outputs/auroc_border_summary.json"
+  ],
+  "delivered_sha256": {
+    "delivered/numbers.json": "b46a05b293c0b702e4f9681cb4f08b0507a62adba99356242eaa239bf1373f37",
+    "delivered/numbers.csv": "f89fec57fb8230ace3e0ceb1e230ee78e0078067f313f7455dc697e5231ebbe9"
+  }
+}

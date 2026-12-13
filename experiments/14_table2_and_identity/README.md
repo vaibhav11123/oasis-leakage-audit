@@ -126,16 +126,16 @@ panel directories in `n32_check.py`, `identity_2afc.py`, `identity_sweep.py` and
 `identity_oasis/regenerate.sh`. No expression, seed, threshold, hyperparameter or number
 was touched.
 
-## These numbers are not the delivered run's
+## These numbers are this re-run's, not the delivered run's
 
-This directory's Table 2 re-run does not reproduce the delivered wrong-label run's movement
-rows. `experiments/03_wrong_label_adoption/verify_movement_rows.py` checks 26 values against
-`table2_oasis/wrong_label/out/results_final.json` and 21 disagree beyond 5e-4: control-adjusted
-movement at nearest centroid is 0.342 here against 0.417 in the claim table, logistic 0.289
-against 0.406, 5-NN 0.203 against 0.391, and the difference in differences disagrees at four of
-five readouts. Two agree, the MLP's control-adjusted movement at +0.935 and the 1-NN 140-swap
-value at 1.000.
+This directory's Table 2 re-run holds one column of one movement row and nothing else of the
+delivered wrong-label run's. `experiments/03_wrong_label_adoption/verify_movement_rows.py`
+prints 26 comparisons against `table2_oasis/wrong_label/out/results_final.json`; the 5 the file
+holds all agree beyond 5e-4, the two-scan column of N38 at 1-NN 1.000, 5-NN 0.375, nearest
+centroid 0.441, logistic 0.448 and MLP 0.956, and the other 21 print as unchecked because the
+140-swap column, T04, N33 and N39 come from the delivered run, whose outputs are not in this
+tree.
 
-Neither set is discarded. The claim rows keep the delivered run's numbers and stay quoted,
-because that run's outputs are not in this tree; the numbers here stay visible as what this
-re-run produced. A figure or a page that reads this directory must say which run it is showing.
+The claim rows keep the delivered run's numbers and stay unverified; the numbers here stay
+visible as what this re-run produced. A figure or a page that reads this directory must say
+which run it is showing.

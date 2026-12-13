@@ -108,15 +108,16 @@ stays near zero: 0.000 to 0.227 in adoption, and between -0.085 and +0.027 in mo
 T03, N15 to N19, N32, N33). The effect is not a property of one model class, and it weakens as the
 readout stops being a lookup.
 
-**Two runs disagree, and the tree holds only one of them.** Every movement number in the
-table above comes from the delivered wrong-label run, whose outputs are not in this tree. The
-only wrong-label outputs that are here belong to the Table 2 re-run in
-`experiments/14_table2_and_identity/`, and it does not reproduce them:
-`experiments/03_wrong_label_adoption/verify_movement_rows.py` checks 26 values against that
-file and 21 disagree, among them control-adjusted movement at nearest centroid (0.417 here,
-0.342 there), logistic (0.406 against 0.289) and 5-NN (0.391 against 0.203), and the difference
-in differences at four of five readouts. Two agree: the MLP's control-adjusted movement,
-+0.935 in both, and the 1-NN 140-swap value at 1.000.
+**The re-run comparison, corrected.** Every movement number in the table above comes from the
+delivered wrong-label run, whose outputs are not in this tree. The wrong-label outputs that are
+here belong to the Table 2 re-run in `experiments/14_table2_and_identity/`, and they carry one
+column of one row: `experiments/03_wrong_label_adoption/verify_movement_rows.py` prints 26
+comparisons against that file, and the 5 it can read all agree to 0.0005, the two-scan column of
+N38 at 1-NN 1.000, 5-NN 0.375, nearest centroid 0.441, logistic 0.448 and MLP 0.956. The other
+21 it cannot read, because the 140-swap column, T04, N33 and N39 come from the delivered run.
+An earlier version of that script bound the file's two keys to the wrong arms and reported 21
+disagreements; the disagreements were the binding, not the numbers. The fourth case in
+`docs/ai-use.md` records it.
 
 So the sharp claim this page can make on evidence a reader can reach is adoption, not
 magnitude. Adoption at 1-NN is 1.000 against 0.000, which is definitional in the design and
