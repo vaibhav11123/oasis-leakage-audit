@@ -29,7 +29,7 @@ The same shape recurs in every arm, with the unit renamed:
 | four cells, CNN | slices within a subject | mean slice probability, argmax (recorded; the arm's code is not here) | construction record, section 6 |
 | official-release MLP | acquisitions within a subject | mean acquisition probability, argmax at 0.5 | `experiments/11_official_mlp_rebuild/` |
 | wrong-label transfer | acquisitions within a subject | the readout's P(impaired) per acquisition, then one score per subject | `experiments/03_wrong_label_adoption/exp2.py` |
-| identity | acquisitions within a subject | rank-1 recovery and median rank over the subject's acquisitions | quoted, see below |
+| identity | acquisitions within a subject | accuracy over a shuffled binary label, gallery MR1 against probe MR2, with a person-withheld arm and a deranged-label arm both at chance | `research/cross_session_identity_20261213`; see below |
 
 Why it matters for a leakage claim: averaging is what turns a memorised slice into a person-level
 answer. A person whose own training slices are in the fold gets a mean that includes those
@@ -82,9 +82,13 @@ The CNN's entry is therefore the place the limits live, and they are worth readi
   the run, and their own README says so before anything else.
 
 The identity readouts are the fifth entry a reader may look for: 1-NN, nearest centroid, logistic
-and an MLP-256, scored by rank-1 recovery and median rank. Those numbers are quoted from a run
-whose outputs are not here, and the re-run in this tree holds different quantities; `docs/evidence.md`
-sets the two side by side.
+and an MLP-256, each scored as accuracy on a shuffled binary label over the twenty test-retest
+subjects, gallery MR1 against probe MR2, with a person-withheld arm and a deranged-label arm that
+both sit at chance. Rank-1 recovery and median rank belong to the Dallas cohort, not to this arm:
+chance is 0.500 here, and a twenty-class rank-1 gallery cannot produce that with both controls at
+chance. The published numbers are quoted from a run whose outputs are not here; the rerun in
+`research/cross_session_identity_20261213` runs the protocol above and is recorded row by row in
+the claim table, and `docs/evidence.md` sets the two side by side.
 
 ## What on this page is checkable
 

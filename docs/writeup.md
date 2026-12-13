@@ -83,6 +83,16 @@ accuracy reading has gone blind, and the two models give opposite McNemar direct
 contamination. That reading is exploratory: the 51-construction sweep in section 6 did not reproduce it ({{anchor:sweep}}), and what
 stands from it is the sensitivity of the measured inflation to implementation choices.
 
+A rerun of that arm on the documented recipe does not reproduce any of the six rows that quote
+it. The box was measured before that was read: the same fold, run three times from an empty state,
+gives byte-identical per-slice probabilities each time, so the gap is not run-to-run noise here, it
+is a disagreement between machines. The same rerun also fails to reproduce this repository's own
+rebuild of the arm at the same recipe, seeds, folds, decode and library versions, which says the
+earlier environment is not reproduced by this one either. Each of the six claim rows carries all
+three readings, the published value, the rebuild's and this run's, because two of the three would
+support the wrong conclusion; the record does not settle which a reader should prefer. What it
+does settle is that the cancellation does not survive a change of machine.
+
 The mechanism is arithmetic: a leaky split inflates precisely the
 classes the honest model cannot separate: mild from 0.095 to 0.857, very mild from
 0.052 to 0.603. It bills the class that carries the prior, non-demented from 0.992 down
@@ -499,7 +509,7 @@ Every choice a stranger needs to rerun an arm; unrecorded where the original run
 | from-scratch CNN, same export | same export | same folds, seed 20261212 | torch seed, widths, epoch count, budget and naive-fold manifest never recorded, nor whether its cells came from the same fits as its McNemar | same | slice and subject | same | grouped cells regenerate; slice-random predictions not retained; the 51-construction sweep ships with the reconstruction package in this repository |
 | MLP-3D, official release | 205-subject workbook, 12 release discs by sha256, feature array 95b2ac16 | 5 folds, seed 20261212 | MLP(256), alpha 1e-3, max_iter 800, random_state 1000; PCA 120, random_state 0 | mean acquisition probability within subject, argmax at 0.5 | acquisition and subject | accuracy, balanced accuracy, recall, exact McNemar; 2,000 resamples, seed 20261212 | official_mlp_20261212 archive, out/metrics.json |
 | wrong-label transfer, Route A | 162 people, 70 matched pairs, 12-cubed features | pair-level, seeds 0 and 100 to 119 | 1-NN, 5-NN, centroid, logistic, MLP-256; init seeds and budget unrecorded | acquisition to subject | subject | adoption share, movement, control-adjusted movement; bootstrap seed 20261212 | Table 2 re-run, no movement contrast |
-| identity, OASIS and Dallas | 20-person reliability subset; ds004856, 162 people | held-out people, 25 seeds; waves 1 to 2 and 1 to 3 | 1-NN, nearest centroid, logistic, MLP | within subject | subject | rank-1 recovery, median rank, top-ten count; chance from gallery size | not in the delivered files |
+| identity, OASIS and Dallas | 20-person reliability subset; ds004856, 162 people | held-out people, 25 seeds; waves 1 to 2 and 1 to 3 | 1-NN, nearest centroid, logistic, MLP | within subject | subject | accuracy on a shuffled binary label with a person-withheld arm and a deranged-label arm for OASIS; rank-1 recovery, median rank and top-ten count for Dallas; chance from gallery size | the identity rerun recorded in the claim table, for OASIS; not in the delivered files for Dallas |
 | magnitude test | export 12-cubed features and the RAW rebuild; 162 people | pair-level, seeds 0 and 100 to 119 | least squares on m = a + b s | person-level | person | out-of-sample R squared and MAE; 2,000 resamples, seed 20261212 | routeA-predictive package, out/predictive.json |
 
 An earlier exploratory CNN run showed a near-zero subject-level accuracy gap (-0.3 percentage
@@ -517,9 +527,9 @@ process produced errors a check caught and reading did not: an early version cla
 accuracy was stable across model class, and four readouts gave a spread that withdrew the claim.
 Which cells regenerate is listed per arm in the claim table, one row per number with the run that
 carries it and a provenance field saying where each artefact lives. The table's own census row puts the split as
-99 path, 72 archive, 5 quoted, 35 unverified, 1 unsupported ({{anchor:census}}): 99 rows name a path in the repository, 72 a
+105 path, 72 archive, 5 quoted, 29 unverified, 1 unsupported ({{anchor:census}}): 105 rows name a path in the repository, 72 a
 run package that ships with it, 5 a published source with the citation and the locator it is
-quoted from, 35 a run nobody has re-run here and each carrying a sentence saying what is
+quoted from, 29 a run nobody has re-run here and each carrying a sentence saying what is
 missing, and one, N24, names nothing at all. The field is machine-checked, and so is that sentence, so a row that points nowhere, or a
 document that states an older census, stops the build. Four of the cases where the tool was wrong,
 and the number each one turned on, are set out in `docs/ai-use.md`: a border blackout that read as

@@ -1,0 +1,67 @@
+{
+ "probe": "cnn_rerun_20261213",
+ "spec_status": "reconstructed-after-run",
+ "spec_written": "2026-12-13",
+ "run_date": "2026-12-13",
+ "spec_note": "The spec file was written after the fits completed. The recipe it states was fixed before the run by experiments/16_cnn_reconstruction_sweep/RUNBOOK.md and SWEEP.md, not by this file, and the decision rule (original, rerun, difference; reproduced only on an exact landing) was fixed before the numbers were read. Section 6 was filled from results/rerun_cells.json.",
+ "inputs": {
+  "dataset": "ninadaithal/imagesoasis version 1, public Kaggle download endpoint, no account",
+  "bytes": 1322017985,
+  "sha256": "441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1c3ecec5c9b3d0",
+  "sample": "every fourth slice of each 61-slice series: 22,672 slices, 347 subjects, 1,417 series"
+ },
+ "params": {
+  "input": "64x64 grayscale uint8, /255 float32",
+  "architecture": "Conv(1-16,3x3,pad1)+BN+ReLU+MaxPool2, Conv(16-32), Conv(32-64), global average pool, Linear(64-4)",
+  "optimiser": "Adam 1e-3, batch 64, unweighted cross-entropy, no pretraining",
+  "epochs": 3,
+  "torch_seed": 1234,
+  "batch_order_seed": "1000+fold",
+  "folds": "experiments/01_four_cells/make_splits.py, 5 folds, seed 20261212, drawn on the full 86,437-row manifest",
+  "arms": [
+   "slice_random",
+   "patient_grouped"
+  ],
+  "aggregation": "mean softmax within subject, then argmax",
+  "level": "subject",
+  "bootstrap_draws": 2000,
+  "bootstrap_seed": 20261212,
+  "mcnemar": "exact, paired subject correctness",
+  "code": "experiments/16_cnn_reconstruction_sweep/code/run1_fit.py and run1_collect.py, unmodified",
+  "environment": "1 vCPU AMD EPYC 9655, 1,993 MB RAM, Python 3.10.12, torch 2.14.1+cpu, numpy 2.2.6, Pillow 12.3.0"
+ },
+ "outputs": [
+  "results/rerun_cells.json",
+  "results/held_in_run_archive.sha256"
+ ],
+ "held": {
+  "probs_grouped_0.npz": "168a7efdc8ecf2961948bbd25d157526d264823ff7e64b4b5737d8a1eb8ad13b",
+  "probs_grouped_1.npz": "8cce5fc8cefae9c2ea2709bc2eba1a1cdb00a9fa3ba412913713402606fc5dd7",
+  "probs_grouped_2.npz": "0da9952347554dc8688b042a97806676826a9149d948d1ebd539afb25565083e",
+  "probs_grouped_3.npz": "1b2e30e5447f9f79fd328e3f7c3b00a82cd8e10358bee6d8864b4210783d114e",
+  "probs_grouped_4.npz": "ad9e262f7386da8b4874392e7b16a302961c25dee05616a9d125aec0014d3c69",
+  "probs_random_0.npz": "a6243b321eecee8deae55b413988d58aa2eab6ca776ac8e309e3aa4efe93a24f",
+  "probs_random_1.npz": "a8acd6dad9e60f018966069dca2cc41e7a66e006d0abefe3fc34ac4f6ddddc4f",
+  "probs_random_2.npz": "45196d67a133e5dd8051879093a2d33a9ceaf2d319b0898f66a6fb9015df1dd8",
+  "probs_random_3.npz": "5035dba3f2839f8b8294feb59226bdbfd804f7db6460c4746952e1228c2cc0d4",
+  "probs_random_4.npz": "69f2a004278d597a8ef7a9319967d3124626eda17671e477ed8fdb0b9df56d19"
+ },
+ "claim_rows": [
+  "C01",
+  "C02",
+  "C05",
+  "C06",
+  "C07",
+  "N10"
+ ],
+ "determinism": {
+  "fit_repeated": "patient-grouped, fold 2, 4,400 eval slices, 3 epochs, identical seeds and batch order",
+  "runs_compared": 3,
+  "probs_sha256": "8da84b0186ee1d5a7d5a70b83cb3187754d10ea399f451ede7a63fd70610d9b7",
+  "max_abs_difference": 0.0,
+  "predicted_counts_identical": true,
+  "fold_accuracy_each_run": 0.231884058,
+  "verdict": "deterministic run to run on this box",
+  "note": "the two repeats were fresh fits from an empty state, not resumes; the third is the fit this probe shipped"
+ }
+}
