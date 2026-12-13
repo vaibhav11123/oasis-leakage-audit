@@ -15,7 +15,7 @@ The layout is in `README.md`.
 | OASIS-1 clinical workbook | same agreement | 436 rows, 416 subjects | the OASIS-1 page | **yes: an OASIS account** | `e603a8fd45e10acd83371291784bcc2d7d4f183e58fc5fae724b3f62753c54d9` |
 | OASIS-1 reliability workbook (the 20 MR2 subjects) | same agreement | 20 subjects, two sessions | the OASIS-1 page | **yes: an OASIS account** | `a6c8d71025046dbc03f4c3463a5268475c35538ed86d4dbc94f91b1ab6f78a3d` |
 | OASIS-1 facts sheet (PDF) | same agreement | not recorded | the OASIS-1 page | **yes: an OASIS account** | `6c792f2db944e7610557fb5bb5689dc2430d0d5c9550ba597adaf9e7a01a4d2d` |
-| Kaggle OASIS-1 2D slice export | Kaggle page says Apache-2.0; the underlying images remain under the OASIS-1 agreement, which the Kaggle label does not override | 1,322,017,985 bytes as a zip; 86,437 JPEG slices, 1,417 acquisitions of 61 slices, 347 subjects | `kaggle.com/datasets/ninadaithal/imagesoasis` | a Kaggle account (free), no OASIS request | `441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1c3ecec5c9b3d0` for the archive |
+| Kaggle OASIS-1 2D slice export | Kaggle page says Apache-2.0; the underlying images remain under the OASIS-1 agreement, which the Kaggle label does not override | 1,322,017,985 bytes as a zip; 86,437 JPEG slices, 1,417 acquisitions of 61 slices, 347 subjects | `kaggle.com/datasets/ninadaithal/imagesoasis` | **no: the download endpoint serves the archive with no credential at all** (checked 2026-12-13, see below) | `441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1c3ecec5c9b3d0` for the archive |
 | Hugging Face processed volumes (`ProbioticFarmer/oasis-1-lab-processed`) | the dataset card's tag is `license: other`, which names no terms; the content is OASIS-1, so the OASIS-1 agreement still governs it | 876 raw volumes, 4.4 GB; the derived features are 31 MB of `.npy` at 16x32x32 float16 | `huggingface.co/datasets/ProbioticFarmer/oasis-1-lab-processed`; volumes at `sessions/<SID>/raw/<SID>_mpr-K_anon.nii.gz`, session metadata at `metadata/sessions.parquet` | **no: public and ungated, verified** | `968d85744a634a2f3e77fa7d37a83469800a65a3980e33c71000179866d944ff` (the session manifest); per-volume hashes not recorded |
 | OpenNeuro ds004856 (Dallas Lifespan Brain Study) | CC0 | 242.6 GB in the bucket, 967 T1w volumes; the run used 412 T1w (2.9 GB) and 248 T2w (2.34 GB) | `https://s3.amazonaws.com/openneuro.org/ds004856/`, DOI `10.18112/openneuro.ds004856.v1.3.0` | **no** | per volume in the run's two manifests, which are not shipped; see below |
 | OpenNeuro ds004712 (ON-Harmony) | CC0 | 165 T1w volumes, 1.5 GB | `https://s3.amazonaws.com/openneuro.org/ds004712/`, DOI `10.18112/openneuro.ds004712.v2.0.1` | **no** | all 165 in `experiments/08_onharmony/inputs_sha256.txt`, shipped |
@@ -47,7 +47,17 @@ sha256 of the bytes actually used.
 workbooks require a data-use request to OASIS. The Hugging Face processed volumes do not,
 which was checked rather than assumed: `GET huggingface.co/api/datasets/ProbioticFarmer/oasis-1-lab-processed`
 returns `private: false`, `gated: false`, `disabled: false`, so the files download over
-plain HTTPS with no token. An earlier version of this page said otherwise on the strength
+plain HTTPS with no token.
+
+The Kaggle export does not need an account either, and this page said it did until
+2026-12-13. `GET https://www.kaggle.com/api/v1/datasets/download/ninadaithal/imagesoasis`
+with no cookie, no token and no browser user-agent returned 200 and a signed storage
+redirect, and the bytes are 1,322,017,985 with sha256
+`441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1c3ecec5c9b3d0`, which is the hash this
+repository already pinned for the archive. The dataset page itself sits behind a bot
+check; the download endpoint does not, which is the route a reader needs. The licence
+position above is unchanged by that: the Apache-2.0 label is still the Kaggle page's and
+the OASIS-1 agreement still governs the images. An earlier version of this page said otherwise on the strength
 of the brief it was written from; that was wrong and is corrected here.
 
 ## OASIS-1: the twelve discs
