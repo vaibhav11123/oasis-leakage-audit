@@ -2005,6 +2005,20 @@ The delivered write-up PDFs are not edited. Both corrections live in the pages a
 file, so on these two sentences the shipped document claims more than the repository now does, and
 the repository is the one to follow.
 
+## 64. The donor arm and the 140-swap column, recomputed rather than quoted
+
+Four rows (N26, N37, N38, N39) were carried as quoted because the wrong-label run's
+outputs were never kept. `research/donor_140swap_20261213` runs the tree's own `exp2.py`
+against the public mirror, whose 796 volumes and 796 feature arrays match the hashes the
+Table 2 re-run pinned, and computes the four rows from its per-subject scores. All four
+reproduce at three decimals, and the re-run's `results_final.json` is bit-identical to the
+copy the tree holds. The probe also found that `exp2.py`'s stored `diff` field subtracts a
+control averaged over all 140 evaluation subjects while `definitions.md` puts the control on
+the same 65 as the arm, so the tree's `diff` is not the published N39 column; with the
+control on the 65 the published column reproduces exactly. Both variants are kept in the
+probe's `outputs/results.json`. The claim table is unchanged; the proposed row updates are in
+`patches/claim_rows.json`.
+
 ## Results-to-code check
 
 `scripts/check_results_to_code.py` checks the six-column `RESULTS_TO_CODE.md`
