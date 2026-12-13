@@ -295,7 +295,9 @@ internal document not in the repository, six need the gated native OASIS-1 volum
 feature dump the gallery and identity reconstructions read, which is not shipped, six are records
 with nothing to recompute from, one is partly reproduced, and two, P22 and P24, had a rerun attempted that did not reproduce, counted here and not
 in the ten because their attempt's artefact does not carry the row's number; plus the one
-unsupported row, N24. Twenty-four plus thirty is fifty-four, and every row not named in those two lists
+unsupported row, N24, plus the seven rows whose named file does not carry their number, which are
+listed with their reason in `claims/declared_limits.csv`. Twenty-four plus thirty-seven is sixty-one,
+and every row not named in those two lists
 is one the campaign did not touch.
 
 ## Sources
