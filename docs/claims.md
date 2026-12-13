@@ -621,7 +621,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Matched frames only: the 23 files in a different frame are excluded from the disagreement and counted in P24.
 - **source**: anatomy_afids_20261213, quoted
 - **checkable here**: no
-- **provenance**: unverified:AFIDs anatomy run 2026-12-13; the release was fetched and all 138 annotation files parse cleanly, but the frame check does not reconstruct the 85 in-frame pairs the row names (my classifier flags 76 of the 108 rater files as out of frame against the row's 23), so the pairing is not defensible and the row stays unverified [artefact reached, pairing not reconstructable]
+- **provenance**: unverified:AFIDs anatomy run 2026-12-13; with the same rule, the in-frame pairs number 82 rather than 85 and the pooled rater-against-expert disagreement is median 0.758 mm with a 90th percentile of 2.075 over 2,457 landmark distances, against the row's 0.73 and 1.87. That is close enough to be the same measurement and not close enough to promote, so the row stays unverified and the attempt is recorded in outputs/frame_split.json [artefact reached, does not reproduce]
 - **paper**: section 7
 
 ### P23
@@ -644,7 +644,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: The rigid transforms reach 6 degrees of rotation and 34 mm of translation. Taken at face value the misplaced files put every landmark out by centimetres.
 - **source**: anatomy_afids_20261213, quoted
 - **checkable here**: no
-- **provenance**: unverified:AFIDs anatomy run 2026-12-13; the 138 files were fetched and parse cleanly, but deciding which are out of their subject's frame needs a rigid transform per file, the one-to-two-hour job that was not done [artefact reached in part, transform not estimated]
+- **provenance**: unverified:AFIDs anatomy run 2026-12-13; the 138 files were fetched and the frame split was attempted on 2026-12-13 with a stated comparability rule (case-insensitive labels, files under 8 matched labels excluded, proper-rotation Kabsch per file, out of frame meaning over 5 mm or 2 degrees with a residual under 3 mm). The transforms it finds match the row's description exactly in character, up to 6.3 degrees and 34.7 mm with 1.11 to 2.30 mm of residual, but the count is 14 of 96 comparable files rather than 23 of 138, so the split does not reproduce and the row stays unverified. The script and its output are in research/anatomy_afids_20261213/frame_split.py and outputs/frame_split.json [artefact reached, frame split does not reproduce]
 - **paper**: section 7
 
 ### P25
