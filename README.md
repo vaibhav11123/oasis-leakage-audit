@@ -87,7 +87,9 @@ Trace the result: [claim rows P01-P17 and M04-M06](claims/claim_table.csv)
 **Task 3 · which part of the input carries the shortcut.** Head geometry carries 0.35 to 0.42
 balanced accuracy against 0.25 chance, and masking does not remove the inflation: 0.138
 unmasked against 0.133 masked. The mask arm reproduces published work rather than discovering
-it, and per-slice intensity maxima of 221 to 255 rule out a global brightness map.
+it, and per-slice intensity maxima of 221 to 255 rule out a global brightness map. That last
+number comes from the delivered run rather than from anything this checkout can recompute: the
+JPEGs it was measured on are not in the tree.
 
 ![The interventions actually tested](docs/figures/fig_shortcut_sheet.png)
 

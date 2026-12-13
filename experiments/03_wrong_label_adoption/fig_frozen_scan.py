@@ -28,22 +28,10 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Ellipse
 
-INK = "#16181d"
-MUTED = "#6b7280"
-RULE = "#e6e3db"
-GROUND = "#fbfaf7"
-TILE = "#eceae4"
-TILE_EDGE = "#b9b5aa"
-NAVY = "#1f3a5f"
-AMBER_FACE = "#fbe6c4"
-AMBER_EDGE = "#a8620c"
-
-plt.rcParams.update({
-    "font.family": "DejaVu Sans",
-    "text.color": INK,
-    "figure.dpi": 110,
-    "savefig.dpi": 220,
-})
+from figstyle import (  # noqa: E402
+    AMBER, AMBER_EDGE, AMBER_INK, GROUND, INK, MUTED, NAVY, RULE, SCALE, STEP, TILE_EDGE,
+    canvas, label_tag, rule, save, scan_tile, snap,
+)
 
 
 def claims(root):
@@ -76,45 +64,6 @@ def numbers(rows):
                 lo=lo, hi=hi, clo=clo, chi=chi)
 
 
-def scan_tile(ax, cx, cy, size, edge, edge_w):
-    """A small grayscale schematic of one acquisition. No anatomy is implied."""
-    x0, y0 = cx - size / 2, cy - size / 2
-    body = FancyBboxPatch((x0, y0), size, size,
-                          boxstyle="round,pad=0,rounding_size=%.2f" % (size * 0.10),
-                          facecolor=TILE, edgecolor=edge, linewidth=edge_w, zorder=2)
-    ax.add_patch(body)
-    for i, frac in enumerate((0.66, 0.46, 0.27)):
-        e = Ellipse((cx, cy - size * 0.03), size * frac, size * frac * 0.84,
-                    facecolor="none", edgecolor="#cbc7bd" if i else "#c2beb3",
-                    linewidth=0.9, zorder=3)
-        e.set_clip_path(body)
-        ax.add_patch(e)
-    ax.plot([cx], [cy - size * 0.03], marker="o", markersize=1.1,
-            color="#bcb8ae", zorder=3)
-
-
-def label_tag(ax, cx, cy, text, changed, width, height=2.3, size=6.6):
-    """The training label, outside the tile. Striped amber means deliberately changed."""
-    x0, y0 = cx - width / 2, cy - height / 2
-    box = "round,pad=0,rounding_size=0.35"
-    if changed:
-        ax.add_patch(FancyBboxPatch((x0, y0), width, height, boxstyle=box,
-                                    facecolor=AMBER_FACE, edgecolor="#e6c294",
-                                    linewidth=0.0, hatch="///", zorder=4))
-        ax.add_patch(FancyBboxPatch((x0, y0), width, height, boxstyle=box,
-                                    facecolor="none", edgecolor=AMBER_EDGE,
-                                    linewidth=1.1, zorder=5))
-        colour = "#6f4007"
-    else:
-        ax.add_patch(FancyBboxPatch((x0, y0), width, height, boxstyle=box,
-                                    facecolor="#ffffff", edgecolor="#9c988e",
-                                    linewidth=1.0, zorder=4))
-        colour = INK
-    pill = dict(boxstyle="round,pad=0.22", facecolor="#fffdf7", edgecolor="none")
-    ax.text(cx, cy, text, ha="center", va="center", fontsize=size,
-            color=colour, zorder=6, bbox=pill if changed else None)
-
-
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=".")
@@ -136,12 +85,12 @@ def main() -> int:
     # ---- level 1: the sentence ------------------------------------------------
     ax.text(3.2, 62.6,
             "The scan never changes. Only the label on the person's training images does.",
-            fontsize=13.2, fontweight="bold", color=INK, va="center")
+            fontsize=SCALE["display"], fontweight="bold", color=INK, va="center")
     ax.text(3.2, 59.2,
             "One held-out acquisition of one person, scored three times by the same readout. "
             "The evaluation image is identical in every row.",
-            fontsize=8.6, color=MUTED, va="center")
-    ax.text(88.8, 59.2, "", fontsize=7.2, color=MUTED, va="center", ha="right")
+            fontsize=SCALE["body"], color=MUTED, va="center")
+    ax.text(88.8, 59.2, "", fontsize=SCALE["label"], color=MUTED, va="center", ha="right")
     rows = [
         dict(yc=47.0, name="recorded labels",
              sub=["the person's own label,", "unchanged"],
@@ -164,23 +113,23 @@ def main() -> int:
     ]
 
     guide_x, tile_y_off = 40.0, 1.4
-    ax.text(27.0, 53.6, "training acquisitions", fontsize=7.0, color=MUTED,
+    ax.text(27.0, 53.6, "training acquisitions", fontsize=SCALE["label"], color=MUTED,
             ha="center", va="center")
     ax.plot([guide_x, guide_x], [12.6, 53.4], color=RULE, linewidth=1.1, zorder=0)
 
     for r in rows:
         yc = r["yc"]
-        ax.text(3.2, yc + 4.3, r["name"], fontsize=10.4, fontweight="bold",
+        ax.text(3.2, yc + 4.3, r["name"], fontsize=SCALE["title"], fontweight="bold",
                 color=INK, va="center")
-        ax.text(3.2, yc + 2.4, r["sub"][0], fontsize=7.4, color=MUTED, va="center")
-        ax.text(3.2, yc + 0.7, r["sub"][1], fontsize=7.4, color=MUTED, va="center")
+        ax.text(3.2, yc + 2.4, r["sub"][0], fontsize=SCALE["label"], color=MUTED, va="center")
+        ax.text(3.2, yc + 0.7, r["sub"][1], fontsize=SCALE["label"], color=MUTED, va="center")
 
-        for tx in (23.0, 31.0):
+        for tx in (21.8, 31.0):
             scan_tile(ax, tx, yc + tile_y_off, 4.8, edge=TILE_EDGE, edge_w=0.9)
-            label_tag(ax, tx, yc - 2.7, r["tag"], r["changed"], width=7.4)
+            label_tag(ax, tx, yc - 2.7, r["tag"], r["changed"], width=8.0)
 
         scan_tile(ax, guide_x, yc + tile_y_off, 7.6, edge=NAVY, edge_w=1.7)
-        ax.text(guide_x, yc + 5.5, "FIXED TEST SCAN", fontsize=7.2, color=NAVY,
+        ax.text(guide_x, yc + 5.5, "FIXED TEST SCAN", fontsize=SCALE["label"], color=NAVY,
                 ha="center", va="center", fontweight="bold")
 
         ax.add_patch(FancyArrowPatch((guide_x + 4.6, yc + tile_y_off),
@@ -188,8 +137,8 @@ def main() -> int:
                                      arrowstyle="-|>", mutation_scale=9,
                                      color=MUTED, linewidth=1.0, zorder=3))
 
-        ax.text(47.0, yc + 3.3, r["pred"], fontsize=8.6, color=INK, va="center")
-        ax.text(47.0, yc + 1.5, r["predsub"], fontsize=7.2, color=MUTED, va="center")
+        ax.text(47.0, yc + 3.3, r["pred"], fontsize=SCALE["body"], color=INK, va="center")
+        ax.text(47.0, yc + 1.5, r["predsub"], fontsize=SCALE["label"], color=MUTED, va="center")
 
         # one shared 0-1 scale, drawn per row so the three values line up
         y = yc - 2.7
@@ -202,9 +151,10 @@ def main() -> int:
                     markeredgecolor=NAVY, markeredgewidth=1.3, zorder=6)
         left = r["value"] < 0.5
         ax.text(xv + (1.0 if left else -1.0), y + 1.35, f"{r['value']:.3f}",
-                ha="left" if left else "right", va="center", fontsize=7.8, color=INK)
+                ha="left" if left else "right", va="center", fontsize=SCALE["body"], color=INK,
+                fontweight="bold")
         ax.text(xv + (1.0 if left else -1.0), y - 1.45, r["note"],
-                ha="left" if left else "right", va="center", fontsize=6.9, color=MUTED)
+                ha="left" if left else "right", va="center", fontsize=SCALE["footer"], color=MUTED)
 
     # ---- the shared scale, labelled once --------------------------------------
     y_axis = 11.2
@@ -213,10 +163,10 @@ def main() -> int:
         x = 47.0 + 36.0 * t
         ax.plot([x, x], [y_axis, y_axis - 0.6], color="#b8b4a9", linewidth=1.0)
         ax.text(x, y_axis - 1.6, f"{t:.1f}", ha="center", va="center",
-                fontsize=7.2, color=MUTED)
+                fontsize=SCALE["label"], color=MUTED)
     ax.text(47.0, y_axis - 3.3,
-            "share of the same 65 targeted people whose decision lands on the partner's label",
-            fontsize=7.2, color=MUTED, ha="left", va="center")
+            "share of the 65 targeted people whose decision lands on the label the arm attached",
+            fontsize=SCALE["label"], color=MUTED, ha="left", va="center")
 
     # ---- footer: cohort, scoring unit, evidence -------------------------------
     ax.plot([3.2, 88.8], [6.9, 6.9], color=RULE, linewidth=1.0)
@@ -224,16 +174,16 @@ def main() -> int:
             f"{v['cdr0'] + v['cdr05']} subjects at CDR 0 or 0.5, {v['pairs']} matched pairs, "
             f"{v['targeted']} targeted and {v['untouched']} untouched  ·  one decision per person, "
             "1-NN on 16×32×32 features, nothing fitted",
-            fontsize=6.9, color=MUTED, va="center")
+            fontsize=SCALE["footer"], color=MUTED, va="center")
     ax.text(3.2, 3.3,
             f"the person shown is CDR 0 and the partner CDR 0.5  ·  learned readouts adopt at "
             f"{v['lo']:.3f} to {v['hi']:.3f} under the targeted change and {v['clo']:.3f} to "
             f"{v['chi']:.3f} under the unrelated change",
-            fontsize=6.9, color=MUTED, va="center")
-    ax.text(3.2, 1.5, "How it was measured  ·  Trace the result", fontsize=6.9,
+            fontsize=SCALE["footer"], color=MUTED, va="center")
+    ax.text(3.2, 1.5, "How it was measured  ·  Trace the result", fontsize=SCALE["footer"],
             color=NAVY, va="center")
-    ax.text(88.8, 1.5, "plain tag = the recorded label   ·   amber striped = deliberately changed",
-            fontsize=6.9, color=MUTED, va="center", ha="right")
+    ax.text(88.8, 1.5, "plain tag = the recorded label   ·   amber with a notch = deliberately changed",
+            fontsize=SCALE["footer"], color=MUTED, va="center", ha="right")
 
     for ext in ("png", "pdf"):
         path = os.path.join(out, f"fig_frozen_scan.{ext}")
