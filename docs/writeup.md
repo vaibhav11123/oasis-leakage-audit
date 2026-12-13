@@ -181,14 +181,21 @@ corrupted rows, and the gallery contributes nothing, slightly negative. Over all
 subjects the movement is 0.4343, own rows 1.9857 and gallery 0.1857, an own share of 91.4 per
 cent, and every one of the 140 holds at least one own row among its five neighbours.
 
-That recomputation does not reproduce the recorded contrast exactly, and the discrepancy is
-stated here rather than left to a reader who checks. It gives 0.3877 against the recorded
-own-recorded term of 0.375, the unadjusted person-specific movement above, and the recorded
-own-unrelated term of 0.391, the control-adjusted one. It sits between the two and nearer the
-second, and the two recorded terms are themselves 0.016 apart, so the recomputation cannot
-settle which recorded term is which contrast. The decomposition does not turn on that question:
-whichever of the two is the person-specific reading, the votes that change are the person's own,
-which is why the mechanism is stated as votes rather than as a contrast label.
+Both components are in votes, not in probability units, which is why 2.0000 and -0.0615 sum to
+five times 0.3877: the own rows add 0.400 to the movement and the gallery subtracts 0.0123 from
+it. Read as probabilities the two components would not sum to the movement at all.
+
+The recorded contrast labels are recoverable from the retained arm totals rather than a matter of
+judgement, on the same 65 targets and five neighbours: the own-corruption arm casts 224 changed-class
+votes, the recorded-label arm 102 and the unrelated-corruption arm 97, over 325 votes, so own minus
+recorded is (224-102)/325 = 0.37538 and own minus unrelated is (224-97)/325 = 0.39077. The
+recomputation agrees with both to within a few gallery votes. Its own contribution is the same
+0.400; its gallery residual is -0.0123, which sits between the retained -0.02462 for own minus
+recorded and -0.00923 for own minus unrelated. The whole difference between 0.3877 and the
+retained 0.37538 is four net votes out of 325, spread across gallery neighbours rather than
+concentrated in any one target, which is the size of difference a rank tie at the fifth
+neighbour can produce. The labels therefore attach as the arm totals say, and the recomputation
+is a check on the mechanism rather than a rival estimate of it.
 
 **What a fresh run reproduces, and what it does not.** A rerun of the same protocol against the
 mirror's own volumes reproduces the adoption cells to three decimals on all four learned
