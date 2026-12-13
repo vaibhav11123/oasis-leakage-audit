@@ -87,9 +87,10 @@ ships no data of any kind, and no per-subject predictions.
 - Split-half movement, N55: a person's movement toward a wrong label under one fit correlates
   0.773 [0.576, 0.876] with their movement under a fit that never saw those scans, so the
   movement is a property of the person and only visible where the person was in the fit.
-- CNN attribution, N61 and N62: gradient attribution is flat across slice position, band shares
-  0.119 to 0.128, while occlusion peaks in the middle, 0.030 to 0.204. The two methods disagree
-  and the disagreement is reported rather than resolved.
+- ON-Harmony identity, N76: the paired similarity margin across nine people with genuine repeats
+  is +12.84 [5.64, 19.81], leave-one-person-out +11.10 to +15.41, so the direction is resolved and
+  the magnitude is not at nine people, and it is not a second test, because with one reference per
+  person a positive margin is exactly a rank-1 hit.
 
 **How this maps to the brief.** The leakage and evaluation audit is sections 1 and 2 of the
 long copy and the four-cell table above; the slice-position analysis is the attribution section
