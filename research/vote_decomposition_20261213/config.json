@@ -1,0 +1,28 @@
+{
+  "probe": "vote_decomposition_20261213",
+  "spec_status": "reconstructed-after-run",
+  "spec_written": "2026-12-13",
+  "run_date": "2026-12-13",
+  "spec_note": "Reconstructed after the run, and recomputed rather than retained: the 12 December wronglabel tarballs carry per-subject scores and cumulative vote counts but no neighbour identities or ranks, so this decomposition recomputes the 140-swap arm's 5-NN neighbour lists with the tree's own code on the public mirror, as research/donor_140swap_20261213 does.",
+  "inputs": {
+    "data_root": "OASIS_AUDIT_DATA_ROOT",
+    "dataset": "Hugging Face mirror ProbioticFarmer/oasis-1-lab-processed, public and ungated",
+    "features": "16x32x32 float16 arrays from experiments/03_wrong_label_adoption/feat.py",
+    "hashes": {
+      "sessions_parquet_sha256": "968d85744a634a2f3e77fa7d37a83469800a65a3980e33c71000179866d944ff",
+      "features_sha256_of_sorted_list": "5ce7e6f34d9539514eba8cd99da0c7b268d1111404204bd06a0455557ae02bd3",
+      "feature_arrays": 796
+    }
+  },
+  "params": {
+    "panel": "205 subjects at CDR 0 or 0.5 with at least three raw MPRAGE repeats, 70 disjoint pairs, 140 evaluation subjects",
+    "train_acquisitions": "mpr-1 and mpr-2 of every subject",
+    "evaluation_acquisition": "the last raw repeat, never trained on",
+    "neighbours": 5,
+    "similarity": "cosine on standardised, L2-normalised features",
+    "targeted_seed": 7,
+    "targeted_draw": "numpy.random.default_rng(7).choice(pset, 65, replace=False)"
+  },
+  "outputs": ["outputs/vote_decomposition.json"],
+  "delivered_sha256": {}
+}
