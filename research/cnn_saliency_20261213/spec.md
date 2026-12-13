@@ -94,6 +94,40 @@ a corner on average, and the CNN reaches one about twenty times more often than 
 That is a difference between the arms rather than an explanation of the attribution
 disagreement, and it is recorded as one.
 
+## 5b. Slice removal, and where the gradient's linearisation breaks
+
+A removal test decides whether the occlusion peak is load-bearing, without a third attribution
+method. It runs from saved predictions, no new fit: the selected slices' scores are dropped, the
+subject's mean is recomputed over the rest, and the same argmax rule applies. Windows were frozen
+in the script before it scored them: MIDDLE5 the five central sampled positions, LOW5 the five
+lowest, HIGH5 the five highest, and RANDOM5 two hundred draws of five without replacement at seed
+20261213. Count matched at five everywhere. Five of sixteen sampled positions is a third of the
+sampled axis and about an eighth of a series, and both statements travel with the numbers.
+
+This is exploratory and says so: the panel is the one that revealed the occlusion peak, so the
+windows were frozen before scoring but not before the peak was seen.
+
+On the grouped arm, 347 subjects: full model accuracy 0.6311, balanced accuracy 0.3272,
+true-class score 0.5848; MIDDLE5 0.6254 / 0.3219 / 0.5811; LOW5 0.6311 / 0.3272 / 0.5996; HIGH5
+0.6196 / 0.3268 / 0.5757; RANDOM5 0.6273 / 0.3249 / 0.5855. Paired over subjects: MIDDLE5 minus
+LOW5 is -0.0185 [-0.0253, -0.0111] on the true-class score, so the middle costs more and the
+interval clears zero, and -0.0058 [-0.0288, +0.0173] on balanced accuracy, so correctness does
+not move detectably. Removing the low-end slices raises the score above the full model, which
+says the bottom of the sampled range was mildly working against the model's own class.
+
+The gradient diagnostic is what reconciles a flat gradient with a peaked occlusion profile.
+Along the straight path from the original slice to the blank one, on 400 held-out slices, the
+gradient's signed prediction of the edit against the actual signed drop runs 0.510 against 0.699
+at a quarter of the way, 1.019 against 1.807 at half, 1.529 against 1.780 at three quarters, and
+2.039 against -0.310 at the full edit, with rank correlation falling from 0.953 to 0.576. The
+linear prediction keeps growing while the actual change turns negative. Occlusion measures a
+large edit; the gradient is valid only near the original input. Neither method is wrong, and the
+disagreement is a statement about the size of the edit rather than about position.
+
+Two limits are stated with it: a removal study can change which features appear important, so an
+anatomical reading would need alignment evidence this test does not supply; and the sampled axis
+is sixteen positions, not sixty-one.
+
 ## 6. What this does not show
 
 It does not reproduce the published CNN's attribution: the weights are the audit's rebuild, and
@@ -128,4 +162,10 @@ using these numbers may say it does.
 | `splits.slice_random.accuracy` | 0.7781 | `outputs/linear_saturation.json` |
 | `splits.patient_grouped.mean_max_prob` | 0.7845 | `outputs/linear_saturation.json` |
 | `splits.patient_grouped.frac_above_0_99` | 0.0051 | `outputs/linear_saturation.json` |
+| `conditions.none.true_class_score` | 0.5848 | `outputs/slice_removal.json` |
+| `conditions.MIDDLE5.true_class_score` | 0.5811 | `outputs/slice_removal.json` |
+| `conditions.LOW5.true_class_score` | 0.5996 | `outputs/slice_removal.json` |
+| `paired.MIDDLE5_minus_LOW5_true_class_score.mean` | -0.0185 | `outputs/slice_removal.json` |
+| `paired.MIDDLE5_minus_LOW5_balanced_accuracy.mean` | -0.0058 | `outputs/slice_removal.json` |
+| `exploratory` | True | `outputs/slice_removal.json` |
 | `subjects` | 347 | `outputs/saliency_random.json` |

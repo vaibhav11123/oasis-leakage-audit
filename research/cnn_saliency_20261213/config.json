@@ -24,13 +24,15 @@
   "bands": 8,
   "positions_per_series": 16,
   "lopo": "subject-level decision margin with that position's slices replaced by their occluded probabilities, minus the full margin",
-  "linear_refit": "16 by 16 grayscale by averaging each 4x4 block of the 64x64 slice, multinomial logistic with L2 1e-3 fitted by L-BFGS, same folds and same 22,672 slices; a refit, because the tree holds no linear per-slice export"
+  "linear_refit": "16 by 16 grayscale by averaging each 4x4 block of the 64x64 slice, multinomial logistic with L2 1e-3 fitted by L-BFGS, same folds and same 22,672 slices; a refit, because the tree holds no linear per-slice export",
+  "slice_removal": "frozen windows MIDDLE5 = the five central sampled positions, LOW5 = the five lowest, HIGH5 = the five highest, RANDOM5 = 200 draws of five without replacement at seed 20261213; removal drops the selected slices and recomputes the subject mean; exploratory because the panel revealed the occlusion peak"
  },
  "outputs": [
   "outputs/cells.json",
   "outputs/saliency_random.json",
   "outputs/saliency_grouped.json",
-  "outputs/linear_saturation.json"
+  "outputs/linear_saturation.json",
+  "outputs/slice_removal.json"
  ],
  "delivered_sha256": {}
 }

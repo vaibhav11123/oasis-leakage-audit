@@ -1,0 +1,129 @@
+{
+ "arm": "grouped",
+ "exploratory": true,
+ "why_exploratory": "the panel is the one that revealed the occlusion peak; the windows were frozen before this script scored them but not before the peak was seen",
+ "frozen_windows": {
+  "MIDDLE5": [
+   120,
+   124,
+   128,
+   132,
+   136
+  ],
+  "LOW5": [
+   100,
+   104,
+   108,
+   112,
+   116
+  ],
+  "HIGH5": [
+   144,
+   148,
+   152,
+   156,
+   160
+  ],
+  "RANDOM5": "200 draws of five positions without replacement, seed 20261213"
+ },
+ "positions": [
+  100,
+  104,
+  108,
+  112,
+  116,
+  120,
+  124,
+  128,
+  132,
+  136,
+  140,
+  144,
+  148,
+  152,
+  156,
+  160
+ ],
+ "reconciliation": "16 sampled positions from the every-fourth-slice sample, not 61: five positions is a third of the sampled axis and about an eighth of a series",
+ "limits": [
+  "a removal study can change which features appear important, so an anatomical reading would need alignment evidence this test does not supply",
+  "the sampled axis is 16 positions, not 61"
+ ],
+ "conditions": {
+  "none": {
+   "accuracy": 0.6311239193083573,
+   "balanced_accuracy": 0.327164894996111,
+   "true_class_score": 0.5848449885621076
+  },
+  "MIDDLE5": {
+   "accuracy": 0.6253602305475504,
+   "balanced_accuracy": 0.3219147005444646,
+   "true_class_score": 0.5811456246439083
+  },
+  "LOW5": {
+   "accuracy": 0.6311239193083573,
+   "balanced_accuracy": 0.327164894996111,
+   "true_class_score": 0.5995957750165486
+  },
+  "HIGH5": {
+   "accuracy": 0.6195965417867435,
+   "balanced_accuracy": 0.32677599170339644,
+   "true_class_score": 0.5757056595838121
+  },
+  "RANDOM5": {
+   "accuracy": 0.6272622478386167,
+   "balanced_accuracy": 0.32494490536686543,
+   "true_class_score": 0.585519009545992,
+   "draws": 200
+  }
+ },
+ "paired": {
+  "MIDDLE5_minus_LOW5_balanced_accuracy": {
+   "mean": -0.005763688760806916,
+   "ci": [
+    -0.02881844380403458,
+    0.01729106628242075
+   ]
+  },
+  "MIDDLE5_minus_LOW5_true_class_score": {
+   "mean": -0.018450150372640306,
+   "ci": [
+    -0.02533847972066598,
+    -0.011075543915206749
+   ]
+  },
+  "MIDDLE5_minus_LOW5_accuracy": {
+   "mean": -0.005763688760806916,
+   "ci": [
+    -0.02881844380403458,
+    0.01729106628242075
+   ]
+  }
+ },
+ "gradient_vs_blanking": [
+  {
+   "t": 0.25,
+   "mean_predicted": 0.5096810460090637,
+   "mean_actual": 0.6993331909179688,
+   "corr": 0.9531197945210077
+  },
+  {
+   "t": 0.5,
+   "mean_predicted": 1.0193618535995483,
+   "mean_actual": 1.8069065809249878,
+   "corr": 0.8911658224793046
+  },
+  {
+   "t": 0.75,
+   "mean_predicted": 1.5290427207946777,
+   "mean_actual": 1.7795525789260864,
+   "corr": 0.8536792093088478
+  },
+  {
+   "t": 1.0,
+   "mean_predicted": 2.0387237071990967,
+   "mean_actual": -0.3100129961967468,
+   "corr": 0.5763696198688922
+  }
+ ]
+}

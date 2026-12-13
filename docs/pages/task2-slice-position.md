@@ -101,6 +101,23 @@ The middle-band peak is not shared between splits: occlusion peaks at 132 to 136
 slice-random fit and at 140 to 144 under the patient-grouped one, so the position effect moves
 with the split.
 
+A removal test settles whether the occlusion peak is load-bearing, and it is, for the score if
+not for correctness. Dropping the five central sampled positions leaves a true-class score of
+0.5811 against 0.5848 with nothing removed and 0.5996 with the five lowest removed: the paired
+difference is -0.0185 [-0.0253, -0.0111], so the middle costs more, and balanced accuracy does
+not move detectably, -0.0058 [-0.0288, +0.0173]. The result is exploratory, because the panel is
+the one that revealed the peak, and the windows were frozen before it scored them but not before
+the peak was seen. Removing the lowest five raises the score above the full model, which says the
+bottom of the sampled range was mildly working against the model's own class.
+
+That also reconciles the two attribution profiles. Along the straight path from a slice to a
+blank one, the gradient's signed prediction of the edit tracks the actual signed drop at a
+quarter, a half and three quarters of the way, with rank correlation 0.953, 0.891 and 0.854, and
+then reverses: at the full edit it predicts 2.039 while the actual change is -0.310, correlation
+0.576. The linear prediction keeps growing as the actual one turns negative. Occlusion measures a
+large edit and the gradient is valid only near the original input, so a flat gradient beside a
+peaked occlusion profile is a statement about the size of the edit rather than about position.
+
 The sample is every fourth slice, so there are sixteen positions per series and the band, not
 the decile, is the honest unit. Leave-one-position-out on the subject-level decision margin,
 recomputed with each position's slices replaced by their occluded probabilities, never moves
