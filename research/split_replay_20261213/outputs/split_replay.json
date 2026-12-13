@@ -1,0 +1,46 @@
+{
+ "seed": 20261212,
+ "folds": 5,
+ "subjects": 347,
+ "slices": 86437,
+ "series": 1417,
+ "slice_random_fold_sizes": {
+  "0": 17309,
+  "1": 17490,
+  "2": 17128,
+  "3": 17191,
+  "4": 17319
+ },
+ "patient_grouped_fold_sizes": {
+  "0": 18056,
+  "1": 17873,
+  "2": 16775,
+  "3": 16043,
+  "4": 17690
+ },
+ "patient_grouped_subjects_per_fold": {
+  "0": 72,
+  "1": 70,
+  "2": 69,
+  "3": 68,
+  "4": 68
+ },
+ "slice_random_max_subjects_shared_with_training": 347,
+ "patient_grouped_max_subjects_shared_with_training": 0,
+ "input_zip_sha256": "441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1c3ecec5c9b3d0",
+ "images_csv_sha256": "8f24c18029321ca94fd94510ae9884a27433b9795f02a7424bf6c8a48164f1ea",
+ "folds_slice_random_sha256": "248f6dedcc3ac82863cb45d4163089eca169faffbf2142af6f656ddead024669",
+ "folds_patient_grouped_sha256": "e86779024a68be6ba593d78f62fb7ddb8ca5c2d8b9987bc56dd5c27aed60c480",
+ "class_subjects": {
+  "non_demented": 266,
+  "very_mild": 58,
+  "mild": 21,
+  "moderate": 2
+ },
+ "class_slices": {
+  "non_demented": 67222,
+  "very_mild": 13725,
+  "mild": 5002,
+  "moderate": 488
+ }
+}
