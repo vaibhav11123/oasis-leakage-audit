@@ -13,7 +13,7 @@
       "head_placement_shift.csv": "94d718dce579f375715bd3077463987cdd5e7b29cf4381c640f2d6fe724f5ef3",
       "fig_mapping_spread.png": "4c4e5feb0fac889e8e51615a928b2fa0c7c01cb82f9e4396faf9345d5f8f124b"
     },
-    "afids_release": "afids_release/ (138 fcsv, afids/AFIDs-OASIS @ 85b1aab, manifest afids_release/SHA256SUMS)"
+    "afids_release": "external: github.com/afids/AFIDs-OASIS, HEAD 85b1aad when fetched on 2026-12-13. The 138 annotation files are not redistributed here; afids_release/SHA256SUMS is their per-file manifest and verify.py fetches and checks them."
   },
   "params": {
     "seed": null,
@@ -40,5 +40,17 @@
     "delivered/head_placement_shift.csv": "94d718dce579f375715bd3077463987cdd5e7b29cf4381c640f2d6fe724f5ef3",
     "delivered/fig_mapping_spread.png": "4c4e5feb0fac889e8e51615a928b2fa0c7c01cb82f9e4396faf9345d5f8f124b",
     "afids_release/SHA256SUMS": "06b7f05ee60741f202ee1df2e77811ebdec1aae7c65fdeb28035ade2f253f509"
+  },
+  "external_release": {
+    "what": "AFIDs-OASIS annotation release (the 138 .fcsv ground-truth and rater files)",
+    "citation": "Lau JC, Parrent AG, Demarco J, Gupta G, Kai J, Stanley OW, Kuehn T, Park PJ, Ferko K, Khan AR. Open Access Series of Imaging Studies (AFIDs-OASIS), version 1.0.1. Zenodo, 14 February 2023.",
+    "doi": "10.5281/zenodo.7641090",
+    "repo": "https://github.com/afids/AFIDs-OASIS",
+    "commit": "85b1aad",
+    "commit_note": "HEAD when fetched on 2026-12-13. Earlier versions of this probe recorded 85b1aab, which is not an object in that repository; the files match HEAD, so that id was a transcription error and is corrected here.",
+    "manifest": "afids_release/SHA256SUMS",
+    "file_count": 138,
+    "licence": "The release's DERIVATIVES_DATA_USE_AGREEMENT.txt is the Creative Commons Attribution 4.0 International licence; the imaging data behind the annotations is OASIS-1 and stays under the OASIS-1 data use agreement.",
+    "not_redistributed": "The files are fetched at verify time and are not committed, so this repository does not redistribute OASIS derivatives. If the fetch is unavailable the check reports a skip; the per-file hashes above are what it checks against."
   }
 }

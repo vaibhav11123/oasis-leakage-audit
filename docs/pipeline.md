@@ -65,8 +65,8 @@ so the gap cannot reappear quietly.
 ## What is not here, and why
 
 - **No images, no subject identifiers, no per-subject predictions.** OASIS-1 is
-  under a data use agreement (non-commercial, no redistribution, request-based
-  access). The Kaggle redistribution's Apache-2.0 label does not override it. See
+  under a data use agreement (non-commercial academic use, access by request, redistribution
+  only under the same terms). The Kaggle upload's Apache-2.0 label does not override it. See
   `data/README.md`.
 - **No retraining of the CNN.** This repository starts from exported predictions. It does
   not train a CNN and cannot: that needs the images and the GPU budget. The one training
@@ -188,9 +188,11 @@ subjects: about 20 seconds, almost all of it the 2,000-draw bootstrap.
 
 ## Data statement and licence
 
-Code: MIT (`LICENSE`). Data: not included, not redistributable. If you use the
-dataset, cite Marcus et al. 2007, *Journal of Cognitive Neuroscience*
-19(9):1498-1508, doi 10.1162/jocn.2007.19.9.1498.
+Code: MIT (`LICENSE`). Data: not included here, and not ours to licence; the OASIS-1
+agreement allows redistribution only under its own terms. If you use the dataset, cite
+Marcus et al. 2007, *Journal of Cognitive Neuroscience* 19(9):1498-1507,
+doi 10.1162/jocn.2007.19.9.1498, and carry the OASIS acknowledgement with its grant numbers.
+`CREDITS.md` gives the citation and the terms for every external input.
 ## Delivered paths that this file still names
 
 Some paths in the delivered text were written before this tree's layout existed. They are kept as

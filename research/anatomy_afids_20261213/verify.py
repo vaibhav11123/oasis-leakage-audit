@@ -72,29 +72,67 @@ def p37_contradiction(probe_dir, config):
 
 
 def afids_release_intact(probe_dir, config):
-    """The 138 public annotation files still hash to the manifest, and there are 138 of them."""
+    """The 138 annotation files match the manifest: in place if present, else fetched.
+
+    The files are not redistributed with this repository. When they are absent the check
+    clones the public release into a temporary directory and verifies all 138 hashes there.
+    No network is a skip with the reason, not a failure: the per-file hashes stay pinned in
+    config.json either way.
+    """
     import hashlib
+    import shutil
+    import subprocess
+    import tempfile
+
     base = os.path.join(probe_dir, "afids_release")
     manifest = os.path.join(base, "SHA256SUMS")
     if not os.path.exists(manifest):
         raise ValueError("no afids_release/SHA256SUMS")
-    n = 0
+    entries = []
     for line in open(manifest, encoding="utf-8"):
         want, _, rel = line.strip().partition("  ")
-        path = os.path.join(base, rel)
-        if not os.path.exists(path):
-            raise ValueError("missing annotation file %s" % rel)
-        h = hashlib.sha256(open(path, "rb").read()).hexdigest()
-        if h != want:
-            raise ValueError("annotation file changed: %s" % rel)
-        n += 1
-    if n != 138:
-        raise ValueError("manifest lists %d files, expected 138" % n)
-    return "138 files match the manifest"
+        entries.append((want, rel.lstrip("./")))
+    if len(entries) != 138:
+        raise ValueError("manifest lists %d files, expected 138" % len(entries))
+
+    tmp = None
+    if os.path.isdir(os.path.join(base, "derivatives")):
+        root, where = base, "in place"
+    else:
+        release = config.get("external_release") or {}
+        repo, commit = release.get("repo"), release.get("commit")
+        if not repo or not commit:
+            return ("skipped: not in the tree, and config.json records no repository to fetch "
+                    "(%d per-file hashes pinned)" % len(entries))
+        tmp = tempfile.mkdtemp(prefix="afids-oasis-")
+        clone = os.path.join(tmp, "repo")
+        env = dict(os.environ, GIT_TERMINAL_PROMPT="0")
+        try:
+            subprocess.run(["git", "clone", "--quiet", repo, clone],
+                           check=True, timeout=90, env=env, capture_output=True)
+            subprocess.run(["git", "-C", clone, "checkout", "--quiet", commit],
+                           check=True, timeout=60, env=env, capture_output=True)
+        except Exception as exc:  # noqa: BLE001 - no network or no git is a skip, not a drift
+            shutil.rmtree(tmp, ignore_errors=True)
+            return ("skipped: not in the tree and not fetched (%s); %d per-file hashes stay "
+                    "pinned in config.json" % (type(exc).__name__, len(entries)))
+        root, where = clone, "fetched from %s at %s" % (repo, commit)
+
+    try:
+        for want, rel in entries:
+            path = os.path.join(root, rel)
+            if not os.path.exists(path):
+                raise ValueError("missing annotation file %s" % rel)
+            if hashlib.sha256(open(path, "rb").read()).hexdigest() != want:
+                raise ValueError("annotation file changed: %s" % rel)
+    finally:
+        if tmp:
+            shutil.rmtree(tmp, ignore_errors=True)
+    return "%d files match the manifest (%s)" % (len(entries), where)
 
 
 EXTRA = [
-    ("the public AFIDs release is intact", afids_release_intact),
+    ("the public AFIDs release matches its manifest", afids_release_intact),
     ("the delivered files have the row counts the page names", shape),
     ("P28's 58 and 26 are displacement from zero, not from the mean", p28_definition),
     ("P37's 'none of them annotated' is contradicted: 5 of the 20 are annotated",

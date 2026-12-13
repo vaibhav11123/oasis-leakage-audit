@@ -1368,6 +1368,7 @@ this page: edit the CSV and run `make claims`.
 - **cohort**: the whole audit
 - **denominator**: 15 results
 - **estimate**: 7 reproduced, 6 did not
+- **note**: A manual audit of fifteen published results on this benchmark, each traced to its primary source: seven survive as estimates of subject-level performance, six do not, and two cannot be audited because their papers do not state the split. Five of the papers the audit covers are quoted in this table, X04 to X08. The audit's own table was not delivered into this repository and no script was written for it, so this count summarises a record that is not here.
 - **source**: count over this table, summary
 - **checkable here**: no
 - **provenance**: path:claims/claim_table.csv

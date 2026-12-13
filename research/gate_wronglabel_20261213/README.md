@@ -33,7 +33,7 @@ after it was written; `spec.md` records that, and the pins cover every file eith
 
 The volumes come from `ProbioticFarmer/oasis-1-lab-processed` at revision
 `9cffa6673dc982ccd2d741379de40e28952da5ed`, a public ungated mirror. The content is OASIS-1
-and stays under its data use agreement: non-commercial, no redistribution. The sessions
+and stays under its data use agreement: non-commercial academic use, redistribution only under the same terms. The sessions
 manifest hashes to `968d85744a634a2f3e77fa7d37a83469800a65a3980e33c71000179866d944ff`,
 which is the value `docs/data-availability.md` records for the manifest the delivered runs
 used, so the metadata is byte-identical to the delivered run's.

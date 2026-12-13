@@ -45,8 +45,8 @@ VALUE_FIELDS = ('estimate', 'interval', 'denominator', 'cohort', 'outcome')
 # asserting its digits would be nonsense, not because the digits are inconvenient.
 CITE = re.compile(r'''
       10\.\d{4,}/[^\s,;)]+                          # DOI
-    | \b\d+\s*\(\d+\)\s*:\s*\d+(?:\s*,\s*\d{4})?    # vol(issue):pages[, year]
-    | \b\d{1,3}:\d{3,}(?:\s*,\s*\d{4})?              # vol:pages[, year]
+    | \b\d+\s*\(\d+\)\s*:\s*\d+(?:\s*[-\u2013]\s*\d+)?(?:\s*,\s*\d{4})?   # vol(issue):pages[-end][, year]
+    | \b\d{1,3}:\d{3,}(?:\s*[-\u2013]\s*\d+)?(?:\s*,\s*\d{4})?             # vol:pages[-end][, year]
     | \bds\d{6}\b                                  # OpenNeuro accession, ds + six digits
 ''', re.I | re.X)
 
@@ -70,6 +70,18 @@ IDENT = re.compile(r'''
 # Numbers the paper names in order not to claim them. A row would assert these, so
 # they are exempt with a reason instead. Nothing else belongs in this dict: if a
 # number is a claim, it gets a row.
+# A reference list is bibliography, not argument: its digits are volume, page, year, DOI and
+# version numbers, and no claim row should ever carry one. Everything from the References or
+# Sources heading to the end of the document is blanked before tokenising, and the heading has
+# to be the document's last section, so a claim cannot be parked under it.
+REFERENCES = re.compile(r'^##\s+(?:References|Sources)\s*$', re.M)
+
+def blank_references(text):
+    m = REFERENCES.search(text)
+    if not m:
+        return text
+    return text[:m.start()] + ' ' * (len(text) - m.start())
+
 EXEMPT = {
     '0.343': 'the endpoint an earlier draft carried; V01 records that no delivered '
              'file supports it, and the paper names it only to disown it',
@@ -103,6 +115,7 @@ def main():
     have = set(norm(t) for t in tokens(blob))
     # a value like 86,437 is also written 86437 in the table
     have |= set(h.replace(',', '') for h in have)
+    text = blank_references(text)
     text = IDENT.sub(lambda m: ' ' * len(m.group(0)), text)
     missing = []
     for t in tokens(text, drop_citations=True):

@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this code, cite it as below. If you use the data, cite the datasets it names."
+message: "If you use this code, cite it as below. If you use the data, cite the datasets it names, and see CREDITS.md for the terms each one carries."
 title: "OASIS-1 slice leakage: an audit, a cancellation, and a wrong label"
 abstract: >-
   Code and claim table for an audit of the OASIS-1 slice benchmark: how much of a
@@ -33,16 +33,229 @@ references:
     volume: 19
     issue: 9
     start: 1498
-    end: 1508
+    end: 1507
     year: 2007
     doi: "10.1162/jocn.2007.19.9.1498"
+    notes: "The dataset itself. The page range is the one the release's own OASIS-1 page and the publisher's record give."
+  - type: dataset
+    title: "OASIS Alzheimer's Detection"
+    authors:
+      - family-names: "Aithal"
+        given-names: "Ninad"
+    publisher:
+      name: "Kaggle"
+    year: 2023
+    url: "https://www.kaggle.com/datasets/ninadaithal/imagesoasis"
+    notes: "The 2D JPEG export every OASIS number is computed on. A derivative of the release above; the page states Apache 2.0, which covers the upload, not the OASIS-1 images inside it."
+  - type: dataset
+    title: "ProbioticFarmer/oasis-1-lab-processed: OASIS-1 Cross-Sectional Brain MRI (Full WashU Lab-Processed + Raw + FSL FAST + DARTEL VBM)"
+    authors:
+      - name: "ProbioticFarmer (Hugging Face account; no named author and no publication)"
+    publisher:
+      name: "Hugging Face"
+    year: 2026
+    url: "https://huggingface.co/datasets/ProbioticFarmer/oasis-1-lab-processed"
+    notes: "The source of the NIfTI volumes and the FSL FAST segmentations. Commit 9cffa667, read 13 December 2026. Licence field: other, naming the OASIS data use agreement."
   - type: article
-    title: "A generic acquisition protocol for structural and functional MRI of the human brain across the lifespan (Dallas Lifespan Brain Study)"
+    title: "A framework for evaluating correspondence between brain images using anatomical fiducials"
+    authors:
+      - family-names: "Lau"
+        given-names: "Jonathan C."
+      - family-names: "Parrent"
+        given-names: "Andrew G."
+      - family-names: "Demarco"
+        given-names: "John"
+      - family-names: "Gupta"
+        given-names: "Geetika"
+      - family-names: "Kai"
+        given-names: "Jason"
+      - family-names: "Stanley"
+        given-names: "Olivia W."
+      - family-names: "Kuehn"
+        given-names: "Tristan"
+      - family-names: "Park"
+        given-names: "Patrick J."
+      - family-names: "Ferko"
+        given-names: "Kayla"
+      - family-names: "Khan"
+        given-names: "Ali R."
+      - family-names: "Peters"
+        given-names: "Terry M."
+    journal: "Human Brain Mapping"
+    volume: 40
+    issue: 14
+    start: 4163
+    end: 4179
+    year: 2019
+    doi: "10.1002/hbm.24693"
+    notes: "The AFIDs protocol."
+  - type: software
+    title: "Open Access Series of Imaging Studies (AFIDs-OASIS)"
+    authors:
+      - family-names: "Lau"
+        given-names: "Jonathan C."
+      - family-names: "Parrent"
+        given-names: "Andrew G."
+      - family-names: "Demarco"
+        given-names: "John"
+      - family-names: "Gupta"
+        given-names: "Geetika"
+      - family-names: "Kai"
+        given-names: "Jason"
+      - family-names: "Stanley"
+        given-names: "Olivia W."
+      - family-names: "Kuehn"
+        given-names: "Tristan"
+      - family-names: "Park"
+        given-names: "Patrick J."
+      - family-names: "Ferko"
+        given-names: "Kayla"
+      - family-names: "Khan"
+        given-names: "Ali R."
+    publisher:
+      name: "Zenodo"
+    version: "1.0.1"
+    year: 2023
+    doi: "10.5281/zenodo.7641090"
+    notes: "The OASIS annotation release. Terms: Other (Open), with the OASIS data use terms and the release's imaging and derivatives agreements."
+  - type: article
+    title: "FSL"
+    authors:
+      - family-names: "Jenkinson"
+        given-names: "Mark"
+      - family-names: "Beckmann"
+        given-names: "Christian F."
+      - family-names: "Behrens"
+        given-names: "Timothy E. J."
+      - family-names: "Woolrich"
+        given-names: "Mark W."
+      - family-names: "Smith"
+        given-names: "Stephen M."
+    journal: "NeuroImage"
+    volume: 62
+    issue: 2
+    start: 782
+    end: 790
+    year: 2012
+    doi: "10.1016/j.neuroimage.2011.09.015"
+    notes: "Version not recorded: the FAST labels used here were produced by the lab processing that built the mirror above."
+  - type: article
+    title: "Segmentation of brain MR images through a hidden Markov random field model and the expectation-maximization algorithm"
+    authors:
+      - family-names: "Zhang"
+        given-names: "Y."
+      - family-names: "Brady"
+        given-names: "M."
+      - family-names: "Smith"
+        given-names: "S."
+    journal: "IEEE Transactions on Medical Imaging"
+    volume: 20
+    issue: 1
+    start: 45
+    end: 57
+    year: 2001
+    doi: "10.1109/42.906424"
+    notes: "FAST. Version not recorded, for the same reason as FSL above."
+  - type: article
+    title: "Effect of data leakage in brain MRI classification using 2D convolutional neural networks"
+    authors:
+      - family-names: "Yagis"
+        given-names: "Esra"
+      - family-names: "Atnafu"
+        given-names: "Solomon W."
+      - family-names: "Garcia Seco de Herrera"
+        given-names: "Alba"
+      - family-names: "Marzi"
+        given-names: "Chiara"
+      - family-names: "Scheda"
+        given-names: "Riccardo"
+      - family-names: "Giannelli"
+        given-names: "Marco"
+      - family-names: "Tessa"
+        given-names: "Carlo"
+      - family-names: "Citi"
+        given-names: "Luca"
+      - family-names: "Diciotti"
+        given-names: "Stefano"
+    journal: "Scientific Reports"
+    volume: 11
+    start: 22544
+    year: 2021
+    doi: "10.1038/s41598-021-01681-w"
+    notes: "Prior art for slice-level inflation."
+  - type: article
+    title: "Patient-level and duplicate-image data leakage inflate reported accuracy in OASIS and KAAD MRI benchmarks"
+    authors:
+      - family-names: "Santhoshkumar"
+      - family-names: "Lanitha"
+    journal: "Scientific Reports"
+    year: 2026
+    doi: "10.1038/s41598-026-77108-1"
+    notes: "Prior art on this export, including its released split manifests."
+  - type: article
+    title: "Data Leakage in Deep Learning for Alzheimer's Disease Diagnosis: A Scoping Review of Methodological Rigor and Performance Inflation"
+    authors:
+      - family-names: "Young"
+        given-names: "Vanessa M."
+      - family-names: "Gates"
+        given-names: "Samantha"
+      - family-names: "Garcia"
+        given-names: "Layla Y."
+      - family-names: "Salardini"
+        given-names: "Arash"
+    journal: "Diagnostics"
+    volume: 15
+    issue: 18
+    start: 2348
+    year: 2025
+    doi: "10.3390/diagnostics15182348"
+  - type: article
+    title: "Memorisation bias in medical AI"
+    authors:
+      - family-names: "Knolle"
+        given-names: "Moritz A."
+      - family-names: "Menten"
+        given-names: "Martin J."
+      - family-names: "Lux"
+        given-names: "Laurin"
+      - family-names: "Roschewitz"
+        given-names: "Melanie"
+      - family-names: "Stanley"
+        given-names: "Emma A. M."
+      - family-names: "Kaissis"
+        given-names: "Georgios"
+      - family-names: "Rueckert"
+        given-names: "Daniel"
+      - family-names: "Glocker"
+        given-names: "Ben"
+    year: 2026
+    notes: "arXiv:2609.17223"
+  - type: article
+    title: "Collapsibility of performance metrics in clinical predictive AI"
+    authors:
+      - family-names: "Matos"
+        given-names: "Joao"
+    year: 2026
+    notes: "arXiv:2608.30568; first author only, see the preprint for the full list."
+  - type: article
+    title: "The Dallas Lifespan Brain Study: A Comprehensive Adult Lifespan Data Set of Brain and Cognitive Aging"
     authors:
       - family-names: "Park"
+        given-names: "Denise C."
     journal: "Scientific Data"
     volume: 12
     start: 846
     year: 2025
     doi: "10.1038/s41597-025-04847-7"
-    notes: "ds004856, the second cohort. Author list shortened here: see the dataset's own citation."
+    notes: "ds004856, the second cohort, CC0, doi 10.18112/openneuro.ds004856.v1.3.0. Author list shortened here: see the dataset's own citation."
+  - type: article
+    title: "A multi-site, multi-modal travelling-heads resource for brain MRI harmonisation"
+    authors:
+      - family-names: "Warrington"
+        given-names: "Shaun"
+    journal: "Scientific Data"
+    volume: 12
+    start: 609
+    year: 2025
+    doi: "10.1038/s41597-025-04822-2"
+    notes: "ds004712, ON-Harmony, CC0, doi 10.18112/openneuro.ds004712.v2.0.1. Author list shortened here: see the dataset's own citation."
