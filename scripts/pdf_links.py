@@ -53,10 +53,12 @@ def run(path, check=False):
         for ref in list(annots):
             ann = ref.get_object()
             action = ann.get("/A")
-            if not action or "/URI" not in action:
+            if not action:
                 continue
             if action.get("/S") == "/GoTo":
                 already += 1
+                continue
+            if "/URI" not in action:
                 continue
             m = re.search(r"#evidence-([A-Za-z0-9_.-]+)$", str(action["/URI"]))
             if not m:
