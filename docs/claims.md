@@ -621,7 +621,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: Matched frames only: the 23 files in a different frame are excluded from the disagreement and counted in P24.
 - **source**: anatomy_afids_20261213, quoted
 - **checkable here**: no
-- **provenance**: unverified:AFIDs anatomy run 2026-12-13; needs the per-pair rater disagreement over 85 pairs; the delivered landmark file carries only its per-landmark summary, from which the pooled median and 90th percentile cannot be recovered [artefact exists, not reached: the AFIDs release is public and was not fetched]
+- **provenance**: unverified:AFIDs anatomy run 2026-12-13; the release was fetched and all 138 annotation files parse cleanly, but the frame check does not reconstruct the 85 in-frame pairs the row names (my classifier flags 76 of the 108 rater files as out of frame against the row's 23), so the pairing is not defensible and the row stays unverified [artefact reached, pairing not reconstructable]
 - **paper**: section 7
 
 ### P23
@@ -644,7 +644,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: The rigid transforms reach 6 degrees of rotation and 34 mm of translation. Taken at face value the misplaced files put every landmark out by centimetres.
 - **source**: anatomy_afids_20261213, quoted
 - **checkable here**: no
-- **provenance**: unverified:AFIDs anatomy run 2026-12-13; needs the 138 released annotation files, which are not in the tree [artefact exists, not reached: the AFIDs release is public and was not fetched]
+- **provenance**: unverified:AFIDs anatomy run 2026-12-13; the 138 files were fetched and parse cleanly, but deciding which are out of their subject's frame needs a rigid transform per file, the one-to-two-hour job that was not done [artefact reached in part, transform not estimated]
 - **paper**: section 7
 
 ### P25
@@ -655,7 +655,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: The release was made on scanner geometry the distribution does not carry. The OpenNeuro mirror is deleted as a duplicate, the git-annex objects were never published to a remote, and the ANALYZE headers carry no scanner origin.
 - **source**: anatomy_afids_20261213, quoted
 - **checkable here**: no
-- **provenance**: unverified:AFIDs anatomy run 2026-12-13; the claim is the absence of a transform, and the fcsv coordinates and ANALYZE grids it was tested against are not in the tree [artefact exists, not reached: the AFIDs release is public and was not fetched]
+- **provenance**: unverified:AFIDs anatomy run 2026-12-13; the fcsv coordinates were fetched and carry no header, and the ANALYZE headers the claim is about live with the gated volumes [artefact exists, not reached: the volumes are gated]
 - **paper**: section 7
 
 ### P26
@@ -679,7 +679,7 @@ this page: edit the CSV and run `make claims`.
 - **note**: The sanity check that the annotation coordinates are millimetres.
 - **source**: anatomy_afids_20261213, quoted
 - **checkable here**: no
-- **provenance**: unverified:AFIDs anatomy run 2026-12-13; the AC-PC distance is three-dimensional and the delivered landmark file carries only the superior-inferior component, PC at minus 2.6 mm from AC [artefact exists, not reached: the AFIDs release is public and was not fetched]
+- **provenance**: unverified:AFIDs anatomy run 2026-12-13; the public AFIDs-OASIS release was fetched on 2026-12-13 and the AC-PC distance recomputed from the 27 in-export ground-truth files gives 26.2 mm with SD 1.3, which does not reproduce the row's 26.4 and 1.4 at its precision, so the row stays unverified [artefact reached, does not reproduce]
 - **paper**: section 7
 
 ### P28
