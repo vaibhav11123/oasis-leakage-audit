@@ -187,6 +187,7 @@ names its scripts against the paper's own names for the table, figure or sentenc
 | how one person becomes one prediction | `docs/models.md` |
 | the evidence behind each headline number, and the rows with none | `docs/evidence.md` |
 | the wrong-label arms, in the order they were run | `docs/wrong-label.md` |
+| where the AI assistant was wrong, and what caught it | `docs/ai-use.md`, four cases with the claim row behind each number |
 | slice position, and which shortcut controls were actually run | `docs/image-analysis.md` |
 
 ## What you need before you run anything
@@ -330,7 +331,9 @@ All four are enforced in `experiments/01_four_cells/metrics.py` and stated in
 ## AI use
 
 An AI assistant was used throughout: to run experiments, to write and refactor code, and to
-draft prose. Three cases where it was wrong, and how each was caught.
+draft prose. Three cases where it was wrong, and how each was caught. Four more are set out with
+the claim row behind each number in [the AI-use note](docs/ai-use.md); the strongest is the border
+blackout, where the obvious probe gave an answer seven times too small in the reassuring direction.
 
 First, it reported a result as holding that did not. A similarity test gave 0.931 on 58 matched
 pairs, and the assistant reported that similarity explains part of the model's behaviour. A
@@ -368,7 +371,7 @@ and it exits non-zero when the split puts the same person or acquisition on both
 | --- | --- | --- |
 | task 2, slice position | `docs/writeup.md`, section 7 | Accuracy by slice position for both splits. The linear arm reports logit-contribution mass of 0.089 to 0.108 across slice deciles and leave-one-position-out sensitivity capped at 0.0015. No CNN saliency map: the weights are not held. |
 | task 3, shortcut and confound probing | `docs/writeup.md`, sections 4 and 7 | Masking and mean intensity are covered. Head position and extent were tested: 0.35 to 0.42 balanced accuracy against 0.25 chance, with the splits differing by 0.004. |
-| the AI-use note | the AI use section above, and section 6 of the record | names three cases where the tool was wrong and the checks that caught each |
+| the AI-use note | [docs/ai-use.md](docs/ai-use.md), the AI use section above, and section 6 of the record | names four cases where the tool was wrong, each with the number that was wrong and the claim row that corrects it |
 
 ## Licence, citation, and the data statement
 
