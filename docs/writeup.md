@@ -170,6 +170,26 @@ of its own, because the only control in the design is the 65-flip unrelated swap
 are indicative rather than like-for-like. The person-specific quantity needs no control and
 is the primary statement; the adjusted one is the secondary reading.
 
+**Where the movement comes from.** For 5-NN the movement decomposes exactly: a subject's
+movement is the net change in flipped-class votes among its five nearest training rows,
+divided by five, and each changed vote belongs either to the subject's own acquisitions or to
+the rest of the gallery. Recomputed with the tree's own code on the public mirror, because the
+retained artefacts carry per-subject scores and cumulative vote counts but no neighbour
+identities, the 65 targeted subjects move 0.3877: their own rows supply 2.0000 of the five
+votes and the rest of the gallery -0.0615. Two of the five neighbours are the person's own
+corrupted rows, and the gallery contributes nothing, slightly negative. Over all 140 evaluation
+subjects the movement is 0.4343, own rows 1.9857 and gallery 0.1857, an own share of 91.4 per
+cent, and every one of the 140 holds at least one own row among its five neighbours.
+
+That recomputation does not reproduce the recorded contrast exactly, and the discrepancy is
+stated here rather than left to a reader who checks. It gives 0.3877 against the recorded
+own-recorded term of 0.375, the unadjusted person-specific movement above, and the recorded
+own-unrelated term of 0.391, the control-adjusted one. It sits between the two and nearer the
+second, and the two recorded terms are themselves 0.016 apart, so the recomputation cannot
+settle which recorded term is which contrast. The decomposition does not turn on that question:
+whichever of the two is the person-specific reading, the votes that change are the person's own,
+which is why the mechanism is stated as votes rather than as a contrast label.
+
 **What a fresh run reproduces, and what it does not.** A rerun of the same protocol against the
 mirror's own volumes reproduces the adoption cells to three decimals on all four learned
 readouts, 0.9846, 0.7385, 0.8000 and 0.7538, with their untouched cells matching too, and 1-NN
