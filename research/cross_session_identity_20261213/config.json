@@ -1,0 +1,45 @@
+{
+  "probe": "cross_session_identity_20261213",
+  "spec_status": "reconstructed-after-run",
+  "spec_written": "2026-12-13",
+  "run_date": "2026-12-13",
+  "spec_note": "The grid, the readouts and the comparison to the published values were fixed in code and reported to the delegating agent before the first cell ran, but this spec file was written after the run. What that costs: the declaration rests on the code and on that message rather than on a pre-registered file in the tree. What it does not change: every cell of the grid is reported, including the ones that miss, and no cell was dropped after its result was seen.",
+  "inputs": {
+    "data_root": "OASIS_AUDIT_DATA_ROOT",
+    "hashes": {
+      "sessions.parquet": "968d85744a634a2f3e77fa7d37a83469800a65a3980e33c71000179866d944ff"
+    },
+    "note": "relvol/ and t88/ are downloaded from the public mirror huggingface.co/datasets/ProbioticFarmer/oasis-1-lab-processed; OASIS-1 is under a data use agreement, so no volume or per-person row ships here."
+  },
+  "params": {
+    "seeds": 25,
+    "subjects": 20,
+    "folds": 5,
+    "mask_fraction": 0.25,
+    "feature_workers": 8,
+    "readouts": ["1nn", "centroid", "logistic", "mlp"],
+    "masks": ["none", "threshold", "t88"],
+    "probes": ["mpr-1", "mpr-2", "mpr-3", "mpr-4", "mean"],
+    "spaces": ["gallery-only", "all-rows"],
+    "readout_params": {
+      "logistic": "C=1.0, max_iter=2000",
+      "mlp": "hidden 256, alpha 1e-3, max_iter=800, random_state=seed",
+      "pca": "n_components=min(120, rows-1), random_state=0"
+    }
+  },
+  "published": {
+    "I01_1nn": 1.0,
+    "I02_mlp": 1.0,
+    "I03_centroid": 0.7,
+    "I04_logistic": 0.758,
+    "I05_chance": 0.5,
+    "N35_low": 0.46,
+    "N35_high": 0.482,
+    "N36_low": 0.494,
+    "N36_high": 0.512
+  },
+  "outputs": [
+    "outputs/identity_grid.json"
+  ],
+  "delivered_sha256": {}
+}
