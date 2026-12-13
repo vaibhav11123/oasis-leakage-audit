@@ -1,0 +1,57 @@
+{
+  "probe": "path3_out",
+  "spec_status": "reconstructed-after-run",
+  "spec_written": "2026-12-13",
+  "run_date": "2026-12-13",
+  "spec_note": "The delivered folder carries no pre-registration. This spec was written on 13 December 2026 from the delivered README, config.json and code, after the run had produced its numbers. It records what the run did; it does not make the readout list, the arms, the subsets or the temperature grid choices that were fixed in advance. The delivered README already states that the evaluation keys, the score direction, the flip counts and the paired contrast were written after the run, and so was the restriction to the direction-matched subset; that statement is carried into this spec rather than replaced by a pre-registration it never had.",
+  "inputs": {
+    "data_root": "OASIS_AUDIT_DATA_ROOT",
+    "dataset": "the same 796 staged volumes and sessions.parquet as gate_wronglabel_20261213",
+    "features": "16x16x32 arrays built by the repository's experiments/03_wrong_label_adoption/feat.py"
+  },
+  "params": {
+    "readout": "5-NN vote fraction for the changed class, cosine on features standardised on the gallery, deterministic, no seed, no fitting",
+    "gallery": "all 205 subjects' first two acquisitions, 410 rows",
+    "query": "each subject's frozen last repeat",
+    "conditions": [
+      "recorded",
+      "own",
+      "unrelated"
+    ],
+    "targeted_seed": 7,
+    "arms_note": "own = both training scans of the 65 targeted relabelled; unrelated = both training scans of the 65 unpaired controls relabelled; equal 65 subjects and 130 label changes",
+    "bootstrap_draws": 2000,
+    "bootstrap_seed": 11,
+    "signflip_draws": 20000,
+    "signflip_seed": 11,
+    "signflip_enumerated": "all 2^33 sign assignments of the 33 matched paired effects, each a multiple of 0.2",
+    "permutation_reference_seed": 20261213,
+    "permutation_reference_draws": 20000,
+    "direction_matched": "targeted CDR 0 subjects, whose own corruption flips 0 to 1, the direction the CDR 0 unrelated pool can match",
+    "direction_not_matched": "targeted CDR 0.5 subjects, whose own corruption flips 1 to 0, a direction no available subject can match because all 70 impaired subjects sit inside the pairs"
+  },
+  "outputs": [
+    "delivered/results.json",
+    "delivered/recomputed.json",
+    "delivered/signflip_matched.json",
+    "delivered/permutation_reference.json"
+  ],
+  "delivered_sha256": {
+    "delivered/README.md": "f581926dfd42dce090e28a4dc1a69c1c2a5bd5f4fb6864e968ae790c63b75a18",
+    "delivered/checksums.sha256": "6a655c8b987a90759182a33a507bd1ce219aa5f7ff1d688ce89e7dd39d187ff7",
+    "delivered/path3.py": "76071002e13001ae47e6451f70ca97e1b1aab9c164f0d4494f2c6c03da670b6c",
+    "delivered/permutation_reference.json": "18c3b3d66250856518b7cb7d47a2e052553ff7918fab692525440df1f9429d90",
+    "delivered/permutation_reference.py": "e711414b8e294bc8beb14054c9355c85623ff74ad782b0c629ad3c172af6bff7",
+    "delivered/recompute_from_scores.py": "f16bf6f47d1d66ff0a42efeb37d6126459e2b2e4c846a7e66213307233dea9e9",
+    "delivered/recomputed.json": "d99b849285c3d404e50beaf3977564e3b767a64e7e3522171314fea4ddd8a48e",
+    "delivered/recomputed.txt": "f206856e4045094311b598d91fe473e9fb064f8ef04c7540007a164286d7750b",
+    "delivered/results.json": "b7bd4fe25e49368a539c6dbe07da85cbb801ea101625984b1ce5706dbf18fbdd",
+    "delivered/signflip_matched.json": "49279ddb2d4cc52a42b376a9bc780e3987450762dcbb3ee420cf06e9ca81db86"
+  },
+  "withheld": {
+    "delivered/scores_per_subject.csv": {
+      "sha256": "21cf5a8358a5290453c59fd66d9ceb330a83aad914aa2bcd8a098d92bb0c569a",
+      "why": "per-subject vote fractions for 140 OASIS-1 subjects; withheld from the repository, present in the delivered archive, which is what recompute_from_scores.py reads"
+    }
+  }
+}

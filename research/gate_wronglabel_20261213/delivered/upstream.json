@@ -1,0 +1,8 @@
+{
+ "dataset": "ProbioticFarmer/oasis-1-lab-processed",
+ "sha": "9cffa6673dc982ccd2d741379de40e28952da5ed",
+ "lastModified": "2026-11-03T13:33:24.000Z",
+ "gated": false,
+ "private": false,
+ "note": "public and ungated at time of run; content is OASIS-1 and remains under the OASIS-1 data use agreement (non-commercial, no redistribution)"
+}

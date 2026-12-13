@@ -1,0 +1,7 @@
+== MAIN: train mpr1+mpr2, eval last
+  1nn {'d3m': 1.0, 'd3m_ci': [1.0, 1.0], 'd42': 0.0, 'd42_ci': [0.0, 0.0], 'diff': 1.0, 'diff_ci': [1.0, 1.0], 'd23': 1.0, 'd12': 0.5, 'acc_correct': 1.0, 'acc_swapped': 0.0, 'frac_flipped': 1.0}
+  5nn {'d3m': 0.375, 'd3m_ci': [0.313, 0.436], 'd42': -0.003, 'd42_ci': [-0.034, 0.03], 'diff': 0.378, 'diff_ci': [0.315, 0.44], 'd23': 0.434, 'd12': 0.206, 'acc_correct': 0.764, 'acc_swapped': 0.207, 'frac_flipped': 0.793}
+  centroid {'d3m': 0.441, 'd3m_ci': [0.354, 0.522], 'd42': 0.049, 'd42_ci': [0.002, 0.097], 'diff': 0.392, 'diff_ci': [0.292, 0.475], 'd23': 0.423, 'd12': 0.234, 'acc_correct': 0.786, 'acc_swapped': 0.3, 'frac_flipped': 0.7}
+  logistic {'d3m': 0.448, 'd3m_ci': [0.379, 0.516], 'd42': 0.057, 'd42_ci': [0.022, 0.092], 'diff': 0.391, 'diff_ci': [0.314, 0.462], 'd23': 0.352, 'd12': 0.203, 'acc_correct': 0.786, 'acc_swapped': 0.257, 'frac_flipped': 0.743}
+  mlp {'d3m': 0.956, 'd3m_ci': [0.937, 0.97], 'd42': 0.002, 'd42_ci': [-0.018, 0.021], 'diff': 0.954, 'diff_ci': [0.927, 0.979], 'd23': 0.909, 'd12': 0.453, 'acc_correct': 0.971, 'acc_swapped': 0.014, 'frac_flipped': 0.986}
+== POSITIVE CONTROL: train mpr1, eval mpr2

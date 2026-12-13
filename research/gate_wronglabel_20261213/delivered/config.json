@@ -1,0 +1,48 @@
+{
+ "panel": "cdr in {0,0.5} and n_raw_mprage_scans>=3, official OASIS-1 release",
+ "pairs": "70 disjoint same-sex nearest-age, greedy over minority sorted by age",
+ "targeted": "min(70 pairs, 65 unpaired controls)=65 drawn by np.random.default_rng(7).choice(pset,65,replace=False)",
+ "train_acq": "first two raw repeats",
+ "eval_acq": "last raw repeat",
+ "arms": [
+  "correct",
+  "swapped_140",
+  "arm65",
+  "unrelated_65",
+  "donor"
+ ],
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "k": [
+  1,
+  2,
+  3,
+  5
+ ],
+ "knn_tie": "k=2 tie resolved to the nearer neighbour",
+ "weighted3nn": "w=1/(1-cosine+0.01) on the top three",
+ "mlp_widths": [
+  4,
+  8,
+  16,
+  64
+ ],
+ "mlp_steps": 400,
+ "mlp_lr": 0.01,
+ "mlp_l2": 0.001,
+ "pca_components": 64,
+ "temperature_grid": [
+  0.5,
+  1.0,
+  2.0,
+  4.0
+ ],
+ "bootstrap_draws": 2000,
+ "bootstrap_seed": 11,
+ "identity_use": "correct-arm accuracy over the 140 paired subjects at p>0.5",
+ "adoption": "share of the 65 targeted whose 65-swap decision is the wrong label",
+ "pull": "mean over the 65 targeted of sign*(p_arm65-p_correct) minus the same under unrelated-swap, probability points"
+}
