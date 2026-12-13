@@ -1,0 +1,16 @@
+claim_row,level,split,metric,estimate,interval,denominator
+L01,subject,slice_random,accuracy,0.859,0.821-0.896; a re-seeded bootstrap moves an endpoint by up to 0.005,347 subjects
+L02,subject,slice_random,balanced_accuracy,0.606,0.441-0.771,347 subjects
+L03,subject,patient_grouped,accuracy,0.755,0.712-0.801,347 subjects
+L04,subject,patient_grouped,balanced_accuracy,0.277,0.254-0.303,347 subjects
+L05,image,slice_random,accuracy,0.846,0.818-0.875,"86,437 slices"
+L06,image,slice_random,balanced_accuracy,0.645,0.573-0.717,"86,437 slices"
+L07,image,patient_grouped,accuracy,0.746,0.708-0.785,"86,437 slices"
+L08,image,patient_grouped,balanced_accuracy,0.306,0.287-0.327,"86,437 slices"
+L09,subject,both,mcnemar,36 vs 0,p = 2.9e-11,347 paired subjects
+L10,subject,both,inflation,10.4 points,n/a (difference of two estimates),347 subjects
+L11,subject,both,inflation,32.9 points,n/a (difference of two estimates),347 subjects
+C01,subject,slice_random,accuracy,0.772,0.729-0.816,347 subjects
+C02,subject,slice_random,balanced_accuracy,0.567,0.515-0.793,347 subjects
+C03,subject,patient_grouped,accuracy,0.775,0.732-0.818,347 subjects
+C04,subject,patient_grouped,balanced_accuracy,0.285,0.255-0.323,347 subjects
