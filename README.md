@@ -39,11 +39,13 @@ what 51 reconstructions of its unrecorded choices produced instead.
 
 ## 2 · Can a wrong training label follow the person?
 
-205 subjects at CDR 0 or 0.5 give 70 same-sex nearest-age pairs. Training uses each person's
-first two repeats and the third is frozen: never trained on, never used to fit any transform.
-Three arms and a control, all scored on the same frozen scan: the person's own labels, the
-labels swapped with their matched partner's, labels drawn from unrelated people, and a donor
-arm. 65 subjects are targeted and 75 untouched.
+205 subjects at CDR 0 or 0.5, with at least three raw MPRAGE repeats, give 70 disjoint
+same-sex nearest-age pairs. Training uses each person's first two repeats and the third is
+frozen: never trained on, never used to fit any transform. Three arms plus a control, all scored
+on the same frozen scan: the person's own acquisitions with their recorded labels, the same
+images with labels swapped within the matched pairs, a donor arm that replaces the person with
+matched training-only controls, and an equal-count swap of labels drawn from unrelated people.
+65 subjects are targeted and 75 untouched.
 
 ![The same scan under three training labels](docs/figures/fig_frozen_scan.png)
 
