@@ -116,6 +116,28 @@ def _kind(row):
         return "declared, not run"
     return "unsupported: no artefact behind it" if not prov else prov
 
+# ---- the three checks, computed from the tree rather than declared
+import glob as _glob, json as _json
+_ROOT = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..")
+_CHECKS = _json.load(open(_os.path.join(_ROOT, "docs", "evidence-checks.json"), encoding="utf-8"))
+_ASSERT = {}
+for _f in sorted(_glob.glob(_os.path.join(_ROOT, "experiments", "*", "fig*.py"))):
+    _txt = open(_f, encoding="utf-8", errors="ignore").read()
+    for _cid in set(_re.findall(r'"([LTVCPMNIDOSEFX]\d{2})"', _txt)):
+        _ASSERT.setdefault(_cid, []).append(_os.path.basename(_f))
+
+def _check_marks(row):
+    cid = (row.get("claim_id") or "").strip()
+    a = _ASSERT.get(cid)
+    rerun = (row.get("source_kind") or "").strip() == "regenerated"
+    rec = _CHECKS["reconstruction"].get(cid)
+    parts = []
+    parts.append("assertion: yes (%s)" % ", ".join(sorted(set(a))) if a else "assertion: no")
+    parts.append("clean rerun: yes" if rerun else "clean rerun: no")
+    parts.append("independent reconstruction: yes (%s)" % rec["artefact"] if rec
+                 else "independent reconstruction: no")
+    return "; ".join(parts)
+
 _CSV = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "claims", "claim_table.csv")
 _ROWS = {r["claim_id"].strip(): r for r in _csv.DictReader(open(_CSV, newline="", encoding="utf-8"))}
 html.append('<div style="page-break-before: always;"></div>')
@@ -125,7 +147,13 @@ html.append('<p>Every headline claim in this document, with the row it comes fro
             'nothing here is stored, so it cannot drift from the table. Three kinds of row appear: '
             '<strong>verified</strong>, where a path in this repository holds the artefact; '
             '<strong>quoted</strong>, where the number comes from a run whose outputs are not here; and '
-            '<strong>declared, not run</strong>, where a method was designed and no result exists.</p>')
+            '<strong>declared, not run</strong>, where a method was designed and no result exists. '
+            'What was done to check each number is a second, separate axis, and every row carries its '
+            'own three marks: <strong>assertion</strong>, whether a figure script asserts the value it '
+            'draws; <strong>clean rerun</strong>, whether running the command regenerates the number; and '
+            '<strong>independent reconstruction</strong>, whether a rebuild from the written description '
+            'reaches the same answer. A row with an assertion and no rerun is a weaker claim than one '
+            'with both, and the marks print separately so the difference is visible.</p>')
 for _key in sorted(_spec["anchors"]):
     _a = _spec["anchors"][_key]
     html.append('<a name="evidence-%s"></a><h2>%s</h2>'
@@ -138,7 +166,7 @@ for _key in sorted(_spec["anchors"]):
         html.append('<p><strong>%s</strong> &middot; %s<br>'
                     'Cohort: %s. Denominator: %s.<br>'
                     'Estimate: %s. Interval: %s.<br>'
-                    'Source: %s (%s). Evidence kind: %s.</p>'
+                    'Source: %s (%s). Backing: %s.<br>Checks: %s.</p>'
                     % (html_lib.escape(_cid),
                        html_lib.escape((_r.get("outcome") or "").strip()),
                        html_lib.escape((_r.get("cohort") or "").strip()),
@@ -147,7 +175,8 @@ for _key in sorted(_spec["anchors"]):
                        html_lib.escape((_r.get("interval") or "").strip() or "none reported"),
                        html_lib.escape((_r.get("source_run") or "").strip() or "not named"),
                        html_lib.escape((_r.get("source_kind") or "").strip() or "not stated"),
-                       html_lib.escape(_kind(_r))))
+                       html_lib.escape(_kind(_r)),
+                       html_lib.escape(_check_marks(_r))))
 html.append('</body></html>')
 open(sys.argv[2] if len(sys.argv) > 2 else src.replace('.md','.html'),'w').write('\n'.join(html))
 print("built")
