@@ -108,6 +108,23 @@ stays near zero: 0.000 to 0.227 in adoption, and between -0.085 and +0.027 in mo
 T03, N15 to N19, N32, N33). The effect is not a property of one model class, and it weakens as the
 readout stops being a lookup.
 
+**Two runs disagree, and the tree holds only one of them.** Every movement number in the
+table above comes from the delivered wrong-label run, whose outputs are not in this tree. The
+only wrong-label outputs that are here belong to the Table 2 re-run in
+`experiments/14_table2_and_identity/`, and it does not reproduce them:
+`experiments/03_wrong_label_adoption/verify_movement_rows.py` checks 26 values against that
+file and 21 disagree, among them control-adjusted movement at nearest centroid (0.417 here,
+0.342 there), logistic (0.406 against 0.289) and 5-NN (0.391 against 0.203), and the difference
+in differences at four of five readouts. Two agree: the MLP's control-adjusted movement,
++0.935 in both, and the 1-NN 140-swap value at 1.000.
+
+So the sharp claim this page can make on evidence a reader can reach is adoption, not
+magnitude. Adoption at 1-NN is 1.000 against 0.000, which is definitional in the design and
+which both runs agree on, and every learned readout adopts far more on the targeted subjects
+than on the untouched ones. The magnitudes are reported above because the delivered run
+reported them, and they are quoted, not recomputed; a reader who needs to check a magnitude
+has to go to that run, and no route to it exists in this tree.
+
 The threshold was fixed before the run at ten points (N20). The MLP's +0.935 with an interval of
 +0.901 to +0.963 clears it; the three learned readouts at +0.391 to +0.417 clear it too, and are
 the honest size of the effect away from the lookup end.
