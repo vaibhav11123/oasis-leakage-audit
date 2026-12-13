@@ -38,6 +38,22 @@ def main() -> int:
     row = census[0]
     quote = (row["estimate"] or "").strip()
 
+    # The row must also match the table it summarises. Counting here rather than trusting
+    # the row is the whole point: a census that can drift from its own table is the same
+    # failure shape as a stale path, and it is the first thing an auditor recomputes.
+    counts = {"path": 0, "archive": 0, "unverified": 0, "unsupported": 0}
+    for r in rows:
+        form = (r.get("provenance") or "").strip().split(":", 1)[0]
+        if form in counts:
+            counts[form] += 1
+    expected = "%d path, %d archive, %d unverified, %d unsupported" % (
+        counts["path"], counts["archive"], counts["unverified"], counts["unsupported"])
+    if not quote.startswith(expected):
+        print("FAIL: %s says %r but the table holds %r"
+              % (row["claim_id"], quote, expected))
+        return 1
+    print("%s matches the table: %s" % (row["claim_id"], expected))
+
     paths = a.writeup or [str(ROOT / p) for p in DEFAULT_WRITEUPS]
     bad = 0
     for p in paths:
