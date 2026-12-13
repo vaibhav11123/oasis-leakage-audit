@@ -78,9 +78,12 @@ def run(path, check=False):
         with open(path, "wb") as fh:
             writer.write(fh)
     missing = sorted(set(labels) - found)
-    print("%s: %d jump(s) resolved now, %d already internal, %d unresolved, "
-          "sections no caption points at: %s"
-          % (path, fixed, already, len(unresolved), ", ".join(missing) or "none"))
+    if fixed or unresolved:
+        tail = "; sections with no caption pointing at them: " + (", ".join(missing) or "none")
+    else:
+        tail = "; all caption jumps are internal"
+    print("%s: %d resolved now, %d already internal, %d unresolved%s"
+          % (path, fixed, already, len(unresolved), tail))
     return 0 if not unresolved else 1
 
 
