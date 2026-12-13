@@ -226,7 +226,7 @@ signature. The deadline is 20 December, with no time of day and no timezone.
 Every number in this paper resolves to a row of `claims/claim_table.csv`, and every row carries a
 provenance field naming where its artefact lives.
 
-The table's own census row puts the split as 117 path, 72 archive, 5 quoted, 29 no artefact in repo, 1 unsupported: 111 rows
+The table's own census row puts the split as 118 path, 72 archive, 5 quoted, 29 no artefact in repo, 1 unsupported: 111 rows
 name a file in the repository, 72 a run package that ships with the record, 5 a published source
 with its citation and locator, 29 a number that exists and was run where this repository does not
 hold what a reviewer would need to regenerate it, the script with the exact settings or the input

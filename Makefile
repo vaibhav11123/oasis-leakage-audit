@@ -48,6 +48,7 @@ metadata-check: clinical-mirror
 check:
 	$(PYTHON) scripts/check_coverage.py
 	$(PYTHON) scripts/check_coverage.py --writeup docs/writeup-short.md
+	$(PYTHON) scripts/check_coverage.py --writeup docs/submission.md
 	$(PYTHON) scripts/check_provenance.py
 	$(PYTHON) scripts/check_census.py
 	$(PYTHON) scripts/check_run_specs.py
@@ -107,7 +108,7 @@ figure:
 # wkhtmltopdf prints it, which is the route the committed docs/writeup.pdf and
 # docs/writeup-short.pdf were made by. A local re-render goes to docs/build/ so that
 # running make can never change the document a reader compares against.
-paper: docs/build/writeup-rebuilt.pdf docs/build/writeup-short-rebuilt.pdf
+paper: docs/build/writeup-rebuilt.pdf docs/build/writeup-short-rebuilt.pdf docs/build/submission-rebuilt.pdf
 
 docs/build/writeup-rebuilt.pdf: docs/writeup.md docs/build.py docs/style.css docs/evidence-anchors.json
 	@mkdir -p docs/build
@@ -123,6 +124,14 @@ docs/build/writeup-short-rebuilt.pdf: docs/writeup-short.md docs/build.py docs/s
 	$(PYTHON) docs/build.py docs/writeup-short.md docs/build/writeup-short.html
 	wkhtmltopdf --enable-local-file-access -q -s A4 -T 16 -B 16 -L 20 -R 20 \
 	    docs/build/writeup-short.html "$@"
+	$(PYTHON) scripts/pdf_links.py "$@"
+
+docs/build/submission-rebuilt.pdf: docs/submission.md docs/build.py docs/style.css docs/evidence-anchors.json
+	@mkdir -p docs/build
+	cp docs/style.css docs/build/style.css
+	$(PYTHON) docs/build.py docs/submission.md docs/build/submission.html no-appendix
+	wkhtmltopdf --enable-local-file-access -q -s A4 -T 16 -B 16 -L 20 -R 20 \
+	    docs/build/submission.html "$@"
 	$(PYTHON) scripts/pdf_links.py "$@"
 
 manifest:
