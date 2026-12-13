@@ -83,6 +83,10 @@ split without a whole class is a split artefact,
 and a model that scores 0.830 while never getting one class right is not 83 per cent of anything
 clinically meaningful.
 
+The decomposition of that gap into per-class contributions is not attempted: it needs each class's
+support in both test sets, the artefact does not carry them, and rebuilding the split would give a
+reconstruction rather than a reading.
+
 ## 3. A deliberately wrong label, on a scan the model never saw
 
 If the model memorises people, a wrong label attached to a person should follow them to an
