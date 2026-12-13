@@ -10,6 +10,10 @@ is as it was. Pushing the repository and making it public are his decision and a
 until then the work sits here, complete and reproducible, with the AI-use note at
 `docs/ai-use.md` naming five cases where the tool was wrong.
 
+`docs/WORK.md` is the brief for someone arriving cold: the question, the answer, the map of the
+repository, every line of work with its status, the four findings that changed the documents, how
+to reproduce a number, what is not known, and two reading orders.
+
 `research/research-map-20261213.pdf` is the working research map and method document, kept as
 delivered as the record of how the work was organised. Its first page carries a notice saying so,
 and that the body behind it is unaltered. It is superseded by the long copy and the submission
