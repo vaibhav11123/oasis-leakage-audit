@@ -849,8 +849,8 @@ and the CNN rows C01, C02, C05, C06, C07 and N10, none of which reproduce on a b
 deterministic before the numbers were read. Ten is every row the campaign reran whose artefact
 disagrees with the row.
 
-**Not settled, 35 rows.** The thirty-four rows marked `no artefact in repo` and the one unsupported
-row, N24. Of the thirty-four, eleven come from the working research map, which is in the repository
+**Not settled, thirty-seven rows.** The thirty-six rows marked `no artefact in repo` and the one unsupported
+row, N24. Of the thirty-six, eleven come from the working research map, which is in the repository
 at research/research-map-20261213.pdf and is superseded by this document wherever the two disagree,
 and which is not counted as an artefact because it is the document the claims were drafted in; six
 need the gated native OASIS-1 volumes; three need the feature dump the gallery and identity
@@ -859,9 +859,11 @@ are the ds008792 paired-participant rows, whose run's outputs were not delivered
 had a rerun attempted that did not reproduce, and they are counted here and not in the ten above
 because the artefact their attempt produced does not carry the row's number, which is the test this
 column applies; one, P32, is partly reproduced; one, N76, names a per-query table another agent
-holds outside this repository; and one, N87, is a published cohort whose numbers are its release's
-own. Eleven plus six plus three plus six plus three plus two plus one plus one plus one is
-thirty-four, and N24 is the thirty-fifth.
+holds outside this repository; one, N87, is a published cohort whose numbers are its release's own;
+and two, N91 and N92, were produced by no run in this repository at all, N91 a set of attribution
+readouts reported during the project and N92 the invented probabilities of a worked example. Eleven
+plus six plus three plus six plus three plus two plus one plus one plus one plus two is thirty-six,
+and N24 is the thirty-seventh.
 
 Seven more rows name a file that does not carry the number they assert: N07 and N09, whose per-class
 recalls came from the delivered predictions; P02, P03, P06 and P07, whose slice-position extremes
