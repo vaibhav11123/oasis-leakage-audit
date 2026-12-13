@@ -94,6 +94,13 @@ and the difference is the prevalence term, the two arms scoring 347 subjects aga
 reproduces the run's counts exactly and is insensitive to file ordering, so the input-ordering
 question is closed, while exact fold membership remains unverifiable from the artefact.
 
+Because a grouped fold without a moderate subject cannot form a balanced accuracy at all, the
+documented recipe was also run on five outer folds with the two moderate subjects in different test
+folds: pooled out-of-fold patient balanced accuracy 0.2957, pooled accuracy 0.7723 over 347
+patients, pooled recalls 0.9925, 0.0000, 0.1905 and 0.0000 on supports 266, 58, 21 and 2, moderate
+recall 0 over 2. Against the published single fold's 0.775 accuracy and 0.285 balanced accuracy
+that is a move of about a point, with the class that fold had to leave out now countable.
+
 ## 3. A deliberately wrong label, on a scan the model never saw
 
 If the model memorises people, a wrong label attached to a person should follow them to an
