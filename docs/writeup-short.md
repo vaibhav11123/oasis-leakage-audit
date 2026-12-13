@@ -176,7 +176,7 @@ cohort, the intensity signature, the sigma fit, the threshold contamination and 
 construction record are all there, each with its row.
 
 Every number in this paper resolves to a row in that table, and every row carries where its
-value came from. The table's own census row puts the split as 55 path, 69 archive, 56 unverified, 1 unsupported: 55 rows
+value came from. The table's own census row puts the split as 56 path, 69 archive, 55 unverified, 1 unsupported: 56 rows
 name a file in the repository, 69 a run package that ships with the record, 56 a run nobody has
 re-run here and are marked as such, and one, N24, names nothing at all. Two scripts guard the gap
 between text and table: one re-extracts the numeric tokens from the paper and fails if any has no

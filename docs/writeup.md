@@ -480,8 +480,8 @@ process produced errors a check caught and reading did not: an early version cla
 accuracy was stable across model class, and four readouts gave a spread that withdrew the claim.
 Which cells regenerate is listed per arm in the claim table, one row per number with the run that
 carries it and a provenance field saying where each artefact lives. The table's own census row puts the split as
-55 path, 69 archive, 56 unverified, 1 unsupported: 55 rows name a path in the repository, 69 a
-run package that ships with it, 56 a run nobody has re-run here, and one, N24, names nothing at
+56 path, 69 archive, 55 unverified, 1 unsupported: 56 rows name a path in the repository, 69 a
+run package that ships with it, 55 a run nobody has re-run here, and one, N24, names nothing at
 all. The field is machine-checked, and so is that sentence, so a row that points nowhere, or a
 document that states an older census, stops the build.
 
