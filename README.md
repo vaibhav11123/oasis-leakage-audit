@@ -200,7 +200,7 @@ The layout under it, one directory per experiment that needs working files:
                                  build.py, markdown to HTML for the PDF, one file at a time
                                  style.css, the PDF's stylesheet and page margins
                                  claim-table.md, withheld.md, claim-check.md, input-schema.md,
-                                 results.md, pipeline.md, data-availability.md,
+                                 evaluation.md, pipeline.md, data-availability.md,
                                  spec-provenance.md, check-split.md, pages/, figures/,
                                  interactive/, pre-registration/
     src/oasis_audit/             paths.py: the one place the data root is set
