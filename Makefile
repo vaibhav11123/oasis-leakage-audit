@@ -59,6 +59,7 @@ check:
 	$(PYTHON) scripts/check_links.py
 	$(PYTHON) scripts/check_aiuse_count.py
 	$(PYTHON) research/check_probes.py
+	$(PYTHON) scripts/check_runs.py
 
 # The claim table as one anchored page, so every row has a stable link. The target is
 # `claims-page`, not `claims`: a target named `claims` collides with the claims/ directory
