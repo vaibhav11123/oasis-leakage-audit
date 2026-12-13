@@ -104,6 +104,7 @@ def _load_tile():
 
 
 TILE_POINTS, TILE_SOURCE = _load_tile()
+MAX_TILE = 7.6   # above this the silhouette stops reading as a brain
 
 
 def _polygon_path(points, closed=True):
@@ -122,6 +123,11 @@ def scan_tile(ax, cx, cy, size, edge=TILE_EDGE, edge_w=0.9, detail=True, z=2,
     by hand, and no slice data is implied. It is drawn as an underlay: small inside its
     frame and light, so the navy evaluation outline stays the strongest mark.
     """
+    if size > MAX_TILE:
+        raise ValueError(
+            f"the tile is drawn at {size} canvas units; the traced silhouette stops reading as a "
+            f"brain above {MAX_TILE}, so a bigger tile needs a different device, not this path "
+            f"scaled up (see assets/brain_tile.json, field `limit`)")
     x0, y0 = cx - size / 2.0, cy - size / 2.0
     if frame:
         ax.add_patch(FancyBboxPatch((x0, y0), size, size,
