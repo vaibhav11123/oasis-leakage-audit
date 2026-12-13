@@ -82,21 +82,22 @@ Zenodo; 14 February 2023. doi:10.5281/zenodo.7641090
   point files in a BIDS-like layout. The "super dataset" of every AFIDs release is
   https://github.com/afids/afids-data; the OASIS arm is https://github.com/afids/AFIDs-OASIS.
 - **What this repository used.** The ground-truth and rater annotation files, fetched from
-  `afids/AFIDs-OASIS` at commit `85b1aab`; 138 files are committed under
-  `research/anatomy_afids_20261213/afids_release/` with a `SHA256SUMS` manifest, and
-  `make check` re-verifies them.
+  `afids/AFIDs-OASIS` at HEAD `85b1aad` on 13 December 2026. They are **not redistributed
+  here**: `research/anatomy_afids_20261213/afids_release/SHA256SUMS` is their per-file
+  manifest, and `make check` verifies them in place when present and otherwise clones the
+  public release into a temporary directory and checks all 138 hashes, reporting a skip rather
+  than a failure when there is no network.
 - **Terms.** The Zenodo record is licensed "Other (Open)" and states that downloading the imaging
   data means agreeing to the OASIS data use terms, with the release's own
   `IMAGING_DATA_USAGE_AGREEMENT.md` and `DERIVATIVES_DATA_USE_AGREEMENT.txt` in the archive. The
   imaging data behind the annotations is OASIS-1 and stays under the OASIS-1 agreement above.
   The annotation files are derivatives of OASIS-1 data, and the release's derivatives agreement is
   the term that governs them.
-- **Open question for the author, recorded rather than decided:** whether committing those 138
-  annotation files to a public repository is permitted by the release's derivatives agreement.
-  They are in the tree because the numbers on `docs/pages/task2-anatomical.md` are checked against
-  them. If the agreement does not allow redistribution, the fix is to remove the files and keep
-  their hashes, not to drop the numbers: `docs/data-availability.md` says which files they are and
-  where to fetch them.
+- **What the derivatives agreement says, read on 13 December 2026.** The release's
+  `DERIVATIVES_DATA_USE_AGREEMENT.txt` is the Creative Commons Attribution 4.0 International
+  licence, so redistribution of the annotation files with attribution is permitted. This
+  repository still does not redistribute them: the files are fetched and hash-checked at verify
+  time instead, which keeps the tree free of OASIS derivatives and costs a reader one clone.
 
 ### The lab-processed mirror the NIfTI volumes and the FAST segmentations came from
 
@@ -210,12 +211,13 @@ the derivation step by step.
 | Park et al. 2025 | the second cohort, section 5 and the identity paragraph |
 | Warrington et al. 2025 | the cross-scanner cohort, section 5 |
 
-One attribution is still open and is recorded rather than guessed. Both write-ups describe an
-audit of "fifteen published results ... reconciled against their released manifests", seven
-reproduced, six did not, two could not be verified (claim row N29). Neither document names the
-publication, and nothing in this repository records it. The audit itself is real and the count is
-in the claim table; the citation is the gap, and only the author can close it, because the paper
-is not identifiable from the tree.
+One provenance note on the prior-art audit. Claim row N29 counts fifteen published results on
+this benchmark, reconciled one at a time against their primary sources: seven survive as
+estimates of subject-level performance, six do not, and two cannot be audited because their
+papers do not state the split. Five of the papers it covers are the ones cited in the table above
+(Yagis; Santhoshkumar and Lanitha; Young; Knolle; Matos). The audit's own table was not delivered
+into this repository and no script was written for it, so the count summarises a record that is
+not here.
 
 ## 4. What this repository does not ship, and why
 

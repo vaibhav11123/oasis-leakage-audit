@@ -469,7 +469,9 @@ pretrained network on the same export before it can be called a property of conv
 models. And the CNN's two cells under the image-level split need that arm retrained and re-exported, which is the one item here that no further analysis can settle.
 
 **What the audit does not attempt**, said plainly because it is the difference between
-an audit and a survey. It is one paper's numbers reconciled row by row, fifteen results, seven of which reproduced, six of which did not and two of which could not be verified. It does not estimate how common the
+an audit and a survey. It is fifteen published results on this benchmark, reconciled one at a time
+against their primary sources: seven survive as estimates of subject-level performance, six do
+not, and two cannot be audited because their papers do not state the split. It does not estimate how common the
 error is across the literature, it does not re-run anyone's training, and its slice-level McNemar is
 descriptive only: 249 slices per subject put the design effect near 249, and only the
 subject-level test carries the claim.
@@ -709,10 +711,12 @@ Cited in the text above and in the repository's pages, with the identifier a rea
   on Hugging Face, commit `9cffa667`, read 13 December 2026. No publication exists behind this
   mirror; its licence field names the OASIS data use agreement, and the data are OASIS-1.
 
-One citation is missing and is recorded rather than guessed. The audit of published numbers
-behind claim row N29 reconciles fifteen published results against their released manifests,
-seven reproduced, six did not, two could not be verified; neither this document nor the
-repository names the publication, and the paper is not identifiable from the tree.
+One provenance note on the prior-art audit. Claim row N29 counts fifteen published results on
+this benchmark, reconciled one at a time against their primary sources: seven survive as
+estimates of subject-level performance, six do not, and two cannot be audited because their
+papers do not state the split. Five of the papers the audit covers are quoted in the claim table
+as X04 to X08 and are cited above; the audit's own table was not delivered into this repository
+and no script was written for it, so the count summarises a record that is not here.
 
 ## Acknowledgements
 
