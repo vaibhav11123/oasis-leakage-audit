@@ -26,9 +26,10 @@ twelve release discs, build the workbook-derived panel, build the feature array,
 names `fetch`, `clinical`, `features`, `train` restart from a partial run.
 
 **Not shipped, and why:** the twelve OASIS-1 discs, the release workbook, the derived cohort and
-panel, and `feat.dat` (32x32x16 uint8 per acquisition). The data use agreement forbids
-redistribution. `out/inputs.sha256` carries the hash of every one of them, so a rebuild can be
-checked against this one without the bytes changing hands. `fetch.sh` downloads the discs from
+panel, and `feat.dat` (32x32x16 uint8 per acquisition). The data use agreement permits
+redistribution only under the same terms, which a public repository cannot satisfy. `out/inputs.sha256`
+carries the hash of every one of them, so a rebuild can be checked against this one without the bytes
+changing hands. `fetch.sh` downloads the discs from
 the release and `regenerate.sh` rebuilds everything downstream.
 
 **What is shipped:** the model stage, the chain, the run's metrics and manifest, and

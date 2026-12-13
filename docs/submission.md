@@ -108,7 +108,8 @@ and its own page, with the caveat that the published model's weights are not ava
 attribution is from our reconstruction; the confound work is the wrong-label, donor, gate and
 intervention probes; the write-up you are reading is the three-page copy, with a longer version
 in the repository; the repository carries a written spec, a verifier and a registry row for
-every probe, and ships no data; and the AI-use note records five cases where the tool gave a
+every probe, and ships no images, volumes or per-subject predictions; and the AI-use note records
+five cases where the tool gave a
 confident answer that turned out to be false, each with the row that corrects it.
 
 **The effect is not an artefact of one readout.** Five rules, from a parameter-free nearest
