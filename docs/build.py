@@ -134,8 +134,8 @@ def _check_marks(row):
     parts = []
     parts.append("assertion: yes (%s)" % ", ".join(sorted(set(a))) if a else "assertion: no")
     parts.append("clean rerun: yes" if rerun else "clean rerun: no")
-    parts.append("independent reconstruction: yes (%s)" % rec["artefact"] if rec
-                 else "independent reconstruction: no")
+    parts.append("independent reconstruction: yes, of %s (%s)" % (rec["scope"], rec["artefact"])
+                 if rec else "independent reconstruction: no")
     return "; ".join(parts)
 
 _CSV = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "claims", "claim_table.csv")
