@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Recompute the AC-PC distance from the public AFIDs-OASIS annotations.
 
-Reads the 138 fcsv files under afids_release/ (afids/AFIDs-OASIS at 85b1aab, fetched
+Reads the 138 fcsv files under afids_release/ (afids/AFIDs-OASIS at 85b1aad, fetched
 2026-12-13), takes the AC and PC landmarks from each subject's ground-truth file, and writes
 outputs/acpc.json with the three definitions the row's denominator could have meant.
 
@@ -61,7 +61,7 @@ def main():
     d3 = lambda d: math.dist(d["AC"], d["PC"])
     d2 = lambda d: math.dist(d["AC"][:2], d["PC"][:2])
     out = {
-        "source": "afids/AFIDs-OASIS @ 85b1aab, derivatives/afids_groundtruth",
+        "source": "afids/AFIDs-OASIS @ 85b1aad, derivatives/afids_groundtruth",
         "all_30_3d": stats(sorted(gt), d3),
         "in_export_27_3d": stats(in_export, d3),
         "in_export_27_axial": stats(in_export, d2),

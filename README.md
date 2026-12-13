@@ -6,6 +6,9 @@ visible in a single prediction?**
 The Kaggle OASIS-1 2D export: 86,437 slices from 347 people, 1,417 series of 61, four classes.
 Everything below is measured on that export or says plainly that it is not.
 
+Every dataset, tool and published paper this repository uses is cited in
+[CREDITS.md](CREDITS.md), with the identifier a reader needs and the terms it carries.
+
 [Read the report](docs/writeup-short.pdf) · [Inspect the experiments](#the-experiments) ·
 [Reproduce a result](REPRODUCE.md#one-command-with-no-gated-data)
 
@@ -175,6 +178,7 @@ names its scripts against the paper's own names for the table, figure or sentenc
 | if you want | read |
 | --- | --- |
 | the argument | `docs/writeup.md` and `docs/writeup.pdf`, the long document; the short version, and the one the brief asks for, is `docs/writeup-short.md` and `docs/writeup-short.pdf` |
+| what each dataset, tool and paper is, and how to cite it | `CREDITS.md` |
 | to check a number | `claims/claim_table.csv`, then the experiment README the table above names |
 | checking your own split before trusting a score | `docs/check-split.md`, and `scripts/check_split.py`: the remedy the audit recommends, label-free, no model, exit status gates a build |
 | to run something without the data | `make check`, `make test`, `make data-status` |
@@ -233,11 +237,13 @@ The layout under it, one directory per experiment that needs working files:
 
 ## The tree
 
-    README.md  LICENSE  CITATION.cff  requirements.txt  Makefile  CHANGES.md
+    README.md  LICENSE  CITATION.cff  CREDITS.md  requirements.txt  Makefile  CHANGES.md
     claims/claim_table.csv       212 rows: every number, its cohort, denominator, interval, source
     docs/                        writeup.md, the long document's markdown, the source of truth
-                                 writeup.pdf, the built long document, nine pages
-                                 writeup-short.md and writeup-short.pdf, the short version, three pages
+                                 writeup.pdf, the built long document, 11 pages of text and an
+                                 8-page evidence appendix
+                                 writeup-short.md and writeup-short.pdf, the short version: a
+                                 4-page body and the same evidence appendix
                                  build.py, markdown to HTML for the PDF, one file at a time
                                  style.css, the PDF's stylesheet and page margins
                                  claim-table.md, withheld.md, claim-check.md, input-schema.md,
@@ -277,11 +283,13 @@ it.
 
 ## What is not here, and why
 
-- **No data of any kind.** OASIS-1 is under a data use agreement: non-commercial, no
-  redistribution, request-based access. The Kaggle redistribution's Apache-2.0 label
-  does not override it. A per-subject predictions file is a row per person with their
-  diagnosis on it, which is exactly what the agreement covers. `docs/data-availability.md`
-  has the detail, including which datasets a reader cannot get without an account.
+- **No data of any kind.** OASIS-1 is under a data use agreement: non-commercial academic
+  use, access by request, acknowledgement and citation required, and redistribution only under
+  the same terms. The Kaggle upload's Apache-2.0 label does not override it, because the images
+  inside the upload are OASIS-1 data. A per-subject predictions file is a row per person with
+  their diagnosis on it, which is exactly what the agreement covers. `docs/data-availability.md`
+  has the detail, including which datasets a reader cannot get without an account, and
+  [CREDITS.md](CREDITS.md) has the terms in full.
 - **One training run, and it is not the CNN.** The 01 pipeline starts from exported
   predictions. The single run here that trains a model is
   `11_official_mlp_rebuild`, which rebuilds the official-release MLP from the twelve
@@ -380,10 +388,36 @@ Code: MIT (`LICENSE`). Figures: the acquisition tile is traced from a CC0 brain 
 stored as `experiments/03_wrong_label_adoption/assets/brain_tile.json` with its source,
 licence and derivation. It is a lateral brain icon, not a mid-sagittal section: the CC0
 mid-sagittal source would not reduce to a usable single contour, and the icon reads as an
-image of a person at the sizes the figures use. Data: not included, not redistributable. If you use OASIS-1,
-cite Marcus et al. 2007, *Journal of Cognitive Neuroscience* 19(9):1498-1508,
-doi 10.1162/jocn.2007.19.9.1498. If you use ds004856, cite Park et al., *Scientific
-Data* 12, 846 (2025), doi 10.1038/s41597-025-04847-7. `CITATION.cff` has both.
+image of a person at the sizes the figures use. Data: not included here, and not ours to
+licence. [CREDITS.md](CREDITS.md) gives the citation, the identifier and the terms for every
+dataset, tool and paper this repository uses; this paragraph is the short version of it.
+
+If you use OASIS-1, cite Marcus et al. 2007, *Journal of Cognitive Neuroscience*
+19(9):1498-1507, doi 10.1162/jocn.2007.19.9.1498, and carry the OASIS acknowledgement with its
+grant numbers (below). The slices every OASIS number here is computed on come from the Kaggle
+upload `ninadaithal/imagesoasis` (Aithal, Kaggle), a 2D derivative of that release; its page
+label is Apache 2.0, which covers the uploader's packaging and not the images. The NIfTI
+volumes and the FSL FAST segmentations come from the public mirror
+`ProbioticFarmer/oasis-1-lab-processed` on Hugging Face, whose licence field names the OASIS
+data use agreement. If you use ds004856, cite Park et al., *Scientific Data* 12:846 (2025),
+doi 10.1038/s41597-025-04847-7; ds004712, Warrington et al., *Scientific Data* 12:609 (2025),
+doi 10.1038/s41597-025-04822-2; the AFIDs protocol, Lau et al., *Human Brain Mapping*
+40(14):4163-4179 (2019), doi 10.1002/hbm.24693, with its OASIS annotation release,
+doi 10.5281/zenodo.7641090; FSL, Jenkinson et al., *NeuroImage* 62(2):782-790 (2012),
+doi 10.1016/j.neuroimage.2011.09.015, and FAST, Zhang, Brady and Smith, *IEEE Transactions on
+Medical Imaging* 20(1):45-57 (2001), doi 10.1109/42.906424. `CITATION.cff` carries the
+references; [CREDITS.md](CREDITS.md) carries the terms and the access routes.
+
+### Acknowledgements
+
+> Data were provided [in part] by OASIS. Principal Investigators: D. Marcus, R. Buckner,
+> J. Csernansky, J. Morris. Grant numbers: P50 AG05681, P01 AG03991, P01 AG026276,
+> R01 AG021910, P20 MH071616, U24 RR021382.
+
+That wording is the acknowledgement the OASIS data use agreement requires of work that uses the
+data, so it travels with the submission and not only with the repository. The anatomical
+landmarks are from the AFIDs-OASIS release (Lau et al.), and the two public cohorts are
+OpenNeuro ds004856 (Park et al.) and ds004712 (Warrington et al.), both CC0.
 
 ## Release and data handling
 

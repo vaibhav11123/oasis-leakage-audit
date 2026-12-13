@@ -1,241 +1,237 @@
 {
  "target": "claims/claim_table.csv",
  "merged_on": "2026-12-13",
- "note": "Two probe branches each wrote patches/claim_rows.json for the same target with different rows. Both are kept verbatim below; the merge applied their rows to claims/claim_table.csv rather than to this file, so no row is lost and no row is counted twice.",
- "applied": [
+ "note": "Two probe branches each wrote patches/claim_rows.json for the same target. This file is the union: every row either probe proposed appears once in `rows`, in the shape that probe wrote it, and the two documents' own headers are kept verbatim under `sources`.",
+ "how_to_apply": "The rows are already applied to claims/claim_table.csv on this branch; claims/claim_table.csv is the record, and `make claims-page` re-renders docs/claims.md from it. scripts/check_census.py fails the build when the census row N42, the table and both write-ups disagree, so any further row change means recomputing N42 and the census sentence.",
+ "census_effect": "D22, N26, N37, N38 and N39 left unverified for path on this merge, which is 5 rows of the 11 that moved. Recompute the census from the table rather than trusting any count written here.",
+ "sources": [
   {
-   "claim_ids": [
+   "probe": "oasis_export_maxima_20261213",
+   "rows_applied": [
     "D22"
    ],
-   "from": "research/oasis_export_maxima_20261213",
-   "effect": "source_run, source_kind, checkable and provenance replaced; the estimate is unchanged"
+   "as_written": {
+    "generated_by": "research/oasis_export_maxima_20261213",
+    "generated_on": "2026-12-13",
+    "target": "claims/claim_table.csv",
+    "why": "D22 was unverified because the 183 JPEGs and the measurement on them were never kept. The Kaggle export the row names is obtainable anonymously, so the quantity was recomputed from it: the per-slice maxima over the subject's three packed volumes run 221 to 255 with 13, 11 and 12 of 61 slices pinned at 255, which is the row's 11 to 13. Nothing in the row's estimate moves; only its provenance does.",
+    "how_to_apply": "Replace the D22 row in claims/claim_table.csv with the row below, then re-run make claims-page and rebuild docs/claims.md so the generated pages carry the same row, and update the census counts that D22's own note states (a row leaves unverified and joins path), because scripts/check_census.py fails the build when the census and the table disagree.",
+    "census_effect": "unverified 55 -> 54; path 79 -> 80 (on the 2026-12-13 06:24 tip). Recompute rather than trusting these two numbers: the counts move with every other merge in flight."
+   }
   },
   {
-   "claim_ids": [
+   "probe": "donor_140swap_20261213",
+   "rows_applied": [
     "N26",
     "N37",
     "N38",
     "N39"
    ],
-   "from": "research/donor_140swap_20261213",
-   "effect": "source_run, source_kind, checkable and provenance replaced; every estimate is unchanged; the note on N39 carries the control-denominator finding"
+   "note": "Its header says claim_table_untouched; that was true of the branch, and this merge is where its rows are applied, so the claim table is no longer untouched.",
+   "as_written": {
+    "probe": "donor_140swap_20261213",
+    "generated": "2026-12-13",
+    "claim_table_untouched": true
+   }
   }
  ],
- "how_to_apply": "Replace the named rows in claims/claim_table.csv, run make claims-page to re-render docs/claims.md, then recompute the census row N42 from the merged table and quote it in both write-ups. scripts/check_census.py fails the build if the census row, the table and the write-ups disagree.",
- "patches": [
+ "rows": [
   {
-   "generated_by": "research/oasis_export_maxima_20261213",
-   "generated_on": "2026-12-13",
-   "target": "claims/claim_table.csv",
-   "why": "D22 was unverified because the 183 JPEGs and the measurement on them were never kept. The Kaggle export the row names is obtainable anonymously, so the quantity was recomputed from it: the per-slice maxima over the subject's three packed volumes run 221 to 255 with 13, 11 and 12 of 61 slices pinned at 255, which is the row's 11 to 13. Nothing in the row's estimate moves; only its provenance does.",
-   "how_to_apply": "Replace the D22 row in claims/claim_table.csv with the row below, then re-run make claims-page and rebuild docs/claims.md so the generated pages carry the same row, and update the census counts that D22's own note states (a row leaves unverified and joins path), because scripts/check_census.py fails the build when the census and the table disagree.",
-   "census_effect": "unverified 55 -> 54; path 79 -> 80 (on the 2026-12-13 06:24 tip). Recompute rather than trusting these two numbers: the counts move with every other merge in flight.",
-   "rows": [
-    {
-     "claim_id": "D22",
-     "changed": {
-      "source_run": "oasis_export_maxima_20261213",
-      "source_kind": "regenerated",
-      "checkable": "yes",
-      "provenance": "path:research/oasis_export_maxima_20261213/outputs/slice_maxima.json"
+   "claim_id": "D22",
+   "changed": {
+    "source_run": "oasis_export_maxima_20261213",
+    "source_kind": "regenerated",
+    "checkable": "yes",
+    "provenance": "path:research/oasis_export_maxima_20261213/outputs/slice_maxima.json"
+   },
+   "row": {
+    "claim_id": "D22",
+    "where": "4",
+    "cohort": "OASIS-1, subject the audited subject",
+    "outcome": "per-slice intensity maxima, and the scaling rules they exclude",
+    "denominator": "61 slices per volume on the audited subject; 183 JPEGs packed for that subject",
+    "estimate": "per-slice maxima 221 to 255, with 11 to 13 of 61 slices pinned at 255",
+    "interval": "",
+    "source_run": "oasis_export_maxima_20261213",
+    "source_kind": "regenerated",
+    "status": "settled",
+    "checkable": "yes",
+    "model": "",
+    "split": "",
+    "metric": "",
+    "level": "",
+    "note": "Rules out both a single global intensity map and a per-slice max-to-255 rule. The native-RAW rebuild is a separate confirmation from the release side and has not landed; this row does not rest on it.",
+    "provenance": "path:research/oasis_export_maxima_20261213/outputs/slice_maxima.json"
+   },
+   "evidence": {
+    "probe": "research/oasis_export_maxima_20261213",
+    "input": {
+     "archive": "kaggle/imagesoasis.zip",
+     "bytes": 1322017985,
+     "sha256": "441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1c3ecec5c9b3d0"
+    },
+    "subject": {
+     "id": "OAS1_0354",
+     "series": 4,
+     "series_names": [
+      "mpr-1",
+      "mpr-2",
+      "mpr-3",
+      "mpr-4"
+     ],
+     "slices_per_series": 61
+    },
+    "primary": {
+     "count_at_255_by_series": {
+      "mpr-1": 13,
+      "mpr-2": 11,
+      "mpr-3": 12
      },
-     "row": {
-      "claim_id": "D22",
-      "where": "4",
-      "cohort": "OASIS-1, subject the audited subject",
-      "outcome": "per-slice intensity maxima, and the scaling rules they exclude",
-      "denominator": "61 slices per volume on the audited subject; 183 JPEGs packed for that subject",
-      "estimate": "per-slice maxima 221 to 255, with 11 to 13 of 61 slices pinned at 255",
-      "interval": "",
-      "source_run": "oasis_export_maxima_20261213",
-      "source_kind": "regenerated",
-      "status": "settled",
-      "checkable": "yes",
-      "model": "",
-      "split": "",
-      "metric": "",
-      "level": "",
-      "note": "Rules out both a single global intensity map and a per-slice max-to-255 rule. The native-RAW rebuild is a separate confirmation from the release side and has not landed; this row does not rest on it.",
-      "provenance": "path:research/oasis_export_maxima_20261213/outputs/slice_maxima.json"
+     "count_at_255_max": 13,
+     "count_at_255_min": 11,
+     "maxima_max": 255,
+     "maxima_min": 221,
+     "n_jpegs": 183,
+     "series": [
+      "mpr-1",
+      "mpr-2",
+      "mpr-3"
+     ]
+    },
+    "sensitivity_four_volumes": {
+     "count_at_255_by_series": {
+      "mpr-1": 13,
+      "mpr-2": 11,
+      "mpr-3": 12,
+      "mpr-4": 11
      },
-     "evidence": {
-      "probe": "research/oasis_export_maxima_20261213",
-      "input": {
-       "archive": "kaggle/imagesoasis.zip",
-       "bytes": 1322017985,
-       "sha256": "441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1c3ecec5c9b3d0"
-      },
-      "subject": {
-       "id": "OAS1_0354",
-       "series": 4,
-       "series_names": [
-        "mpr-1",
-        "mpr-2",
-        "mpr-3",
-        "mpr-4"
-       ],
-       "slices_per_series": 61
-      },
-      "primary": {
-       "count_at_255_by_series": {
-        "mpr-1": 13,
-        "mpr-2": 11,
-        "mpr-3": 12
-       },
-       "count_at_255_max": 13,
-       "count_at_255_min": 11,
-       "maxima_max": 255,
-       "maxima_min": 221,
-       "n_jpegs": 183,
-       "series": [
-        "mpr-1",
-        "mpr-2",
-        "mpr-3"
-       ]
-      },
-      "sensitivity_four_volumes": {
-       "count_at_255_by_series": {
-        "mpr-1": 13,
-        "mpr-2": 11,
-        "mpr-3": 12,
-        "mpr-4": 11
-       },
-       "count_at_255_max": 13,
-       "count_at_255_min": 11,
-       "maxima_max": 255,
-       "maxima_min": 221,
-       "n_jpegs": 244,
-       "series": [
-        "mpr-1",
-        "mpr-2",
-        "mpr-3",
-        "mpr-4"
-       ]
-      },
-      "pinned_at_255_rule": "a slice whose maximum pixel value is exactly 255",
-      "decode": "Pillow Image.open on the stored bytes, no resize, no re-encode",
-      "specificity": {
-       "count_at_255_max_max": 49,
-       "count_at_255_min_min": 5,
-       "eligible_subjects": 345,
-       "maxima_min_max": 248,
-       "maxima_min_min": 223,
-       "n_exact_matches": 0,
-       "n_subjects_scanned": 40,
-       "sample_rule": "subjects with at least three series, sorted by id, every 7th, the first 40, excluding the subject itself; each read over its first three series",
-       "why": "D22 does not name its subject. This asks whether the row's numbers are generic to the export, by computing the same readout on other subjects."
-      }
-     }
+     "count_at_255_max": 13,
+     "count_at_255_min": 11,
+     "maxima_max": 255,
+     "maxima_min": 221,
+     "n_jpegs": 244,
+     "series": [
+      "mpr-1",
+      "mpr-2",
+      "mpr-3",
+      "mpr-4"
+     ]
+    },
+    "pinned_at_255_rule": "a slice whose maximum pixel value is exactly 255",
+    "decode": "Pillow Image.open on the stored bytes, no resize, no re-encode",
+    "specificity": {
+     "count_at_255_max_max": 49,
+     "count_at_255_min_min": 5,
+     "eligible_subjects": 345,
+     "maxima_min_max": 248,
+     "maxima_min_min": 223,
+     "n_exact_matches": 0,
+     "n_subjects_scanned": 40,
+     "sample_rule": "subjects with at least three series, sorted by id, every 7th, the first 40, excluding the subject itself; each read over its first three series",
+     "why": "D22 does not name its subject. This asks whether the row's numbers are generic to the export, by computing the same readout on other subjects."
     }
-   ]
+   }
   },
   {
-   "probe": "donor_140swap_20261213",
-   "generated": "2026-12-13",
-   "claim_table_untouched": true,
-   "rows": [
-    {
-     "claim_id": "N26",
-     "current_estimate": "balanced accuracy 0.500 for four readouts and 0.507 for 5-NN; score moves toward the donor class by 0.334 to 0.464",
-     "current_status": "settled",
-     "recomputed": {
-      "balanced_accuracy_140": {
-       "1-NN": 0.5,
-       "5-NN": 0.5071,
-       "nearest centroid": 0.5,
-       "logistic": 0.5,
-       "MLP": 0.5
-      },
-      "movement_toward_donor_140": {
-       "1-NN": 0.3571,
-       "5-NN": 0.3343,
-       "nearest centroid": 0.3839,
-       "logistic": 0.3935,
-       "MLP": 0.4636
-      },
-      "range": [
-       0.3343,
-       0.4636
-      ]
-     },
-     "reproduced": true,
-     "at_precision": "3dp, the precision the row writes",
-     "evidence": "research/donor_140swap_20261213/outputs/results.json rows.N26",
-     "note": "Balanced accuracy is over the 140 held-out evaluation scans: 0.500 on 1-NN, nearest centroid, logistic and MLP, 0.507 on 5-NN. Over the 65 targeted instead it would be 0.533 and 0.500, so the row's own numbers fix the denominator at 140. Movement is correct-arm score minus donor-arm score, mean over all 140, which is the definition the row's note gives; it mixes the two classes and is not the wrong-label quantity."
+   "claim_id": "N26",
+   "current_estimate": "balanced accuracy 0.500 for four readouts and 0.507 for 5-NN; score moves toward the donor class by 0.334 to 0.464",
+   "current_status": "settled",
+   "recomputed": {
+    "balanced_accuracy_140": {
+     "1-NN": 0.5,
+     "5-NN": 0.5071,
+     "nearest centroid": 0.5,
+     "logistic": 0.5,
+     "MLP": 0.5
     },
-    {
-     "claim_id": "N37",
-     "current_estimate": "0.169 to 0.462",
-     "current_status": "settled",
-     "recomputed": {
-      "movement_vs_unrelated_control_65": {
-       "1-NN": 0.4615,
-       "5-NN": 0.1754,
-       "nearest centroid": 0.2082,
-       "logistic": 0.169,
-       "MLP": 0.4543
-      },
-      "range": [
-       0.169,
-       0.4615
-      ]
-     },
-     "reproduced": true,
-     "at_precision": "3dp, the precision the row writes",
-     "evidence": "research/donor_140swap_20261213/outputs/results.json rows.N37",
-     "note": "Mean over the 65 targeted subjects of sign*(donor score - unrelated-swap score), which is the donor movement minus the control on the same 65. Over all 140 the same quantity is 0.146 to 0.500, which is not the row; the 65-targeted denominator is what reproduces 0.169 to 0.462."
+    "movement_toward_donor_140": {
+     "1-NN": 0.3571,
+     "5-NN": 0.3343,
+     "nearest centroid": 0.3839,
+     "logistic": 0.3935,
+     "MLP": 0.4636
     },
-    {
-     "claim_id": "N38",
-     "current_estimate": "1-NN 1.000 and 1.000; 5-NN 0.375 and 0.388; nearest centroid 0.441 and 0.455; logistic 0.448 and 0.397; MLP 0.956 and 0.952",
-     "current_status": "settled",
-     "recomputed": {
-      "65-swap": {
-       "1-NN": 1.0,
-       "5-NN": 0.3754,
-       "nearest centroid": 0.4411,
-       "logistic": 0.4478,
-       "MLP": 0.9559
-      },
-      "140-swap": {
-       "1-NN": 1.0,
-       "5-NN": 0.3877,
-       "nearest centroid": 0.4547,
-       "logistic": 0.3968,
-       "MLP": 0.9523
-      }
-     },
-     "reproduced": true,
-     "at_precision": "3dp, the precision the row writes",
-     "evidence": "research/donor_140swap_20261213/outputs/results.json rows.N38",
-     "note": "Both columns are on the 65 targeted subjects. The 65-swap column is exp2.py's d3m and was already in the tree; the 140-swap column is the same estimator with the 140-swap arm substituted, which the tree stored only as an all-140 average (0.434, 0.423, 0.352, 0.909 for 5-NN, centroid, logistic and MLP) and which is not the row's number."
+    "range": [
+     0.3343,
+     0.4636
+    ]
+   },
+   "reproduced": true,
+   "at_precision": "3dp, the precision the row writes",
+   "evidence": "research/donor_140swap_20261213/outputs/results.json rows.N26",
+   "note": "Balanced accuracy is over the 140 held-out evaluation scans: 0.500 on 1-NN, nearest centroid, logistic and MLP, 0.507 on 5-NN. Over the 65 targeted instead it would be 0.533 and 0.500, so the row's own numbers fix the denominator at 140. Movement is correct-arm score minus donor-arm score, mean over all 140, which is the definition the row's note gives; it mixes the two classes and is not the wrong-label quantity."
+  },
+  {
+   "claim_id": "N37",
+   "current_estimate": "0.169 to 0.462",
+   "current_status": "settled",
+   "recomputed": {
+    "movement_vs_unrelated_control_65": {
+     "1-NN": 0.4615,
+     "5-NN": 0.1754,
+     "nearest centroid": 0.2082,
+     "logistic": 0.169,
+     "MLP": 0.4543
     },
-    {
-     "claim_id": "N39",
-     "current_estimate": "1-NN 1.000 and 1.000; 5-NN 0.391 and 0.403; nearest centroid 0.417 and 0.431; logistic 0.406 and 0.355; MLP 0.935 and 0.931",
-     "current_status": "settled",
-     "recomputed": {
-      "65-swap": {
-       "1-NN": 1.0,
-       "5-NN": 0.3908,
-       "nearest centroid": 0.417,
-       "logistic": 0.4063,
-       "MLP": 0.935
-      },
-      "140-swap": {
-       "1-NN": 1.0,
-       "5-NN": 0.4031,
-       "nearest centroid": 0.4306,
-       "logistic": 0.3554,
-       "MLP": 0.9313
-      }
-     },
-     "reproduced": true,
-     "at_precision": "3dp, the precision the row writes",
-     "evidence": "research/donor_140swap_20261213/outputs/results.json rows.N39",
-     "note": "Control-adjusted with the control on the same 65 subjects, as definitions.md states. This corrects the row's own explanation: its published 65-swap column (0.391, 0.417, 0.406, 0.935) differs from exp2.py's stored diff field (0.378, 0.392, 0.391, 0.954) because that field subtracts a control averaged over all 140, not because of run-to-run noise. The published column reproduces exactly under the 65-subject control."
+    "range": [
+     0.169,
+     0.4615
+    ]
+   },
+   "reproduced": true,
+   "at_precision": "3dp, the precision the row writes",
+   "evidence": "research/donor_140swap_20261213/outputs/results.json rows.N37",
+   "note": "Mean over the 65 targeted subjects of sign*(donor score - unrelated-swap score), which is the donor movement minus the control on the same 65. Over all 140 the same quantity is 0.146 to 0.500, which is not the row; the 65-targeted denominator is what reproduces 0.169 to 0.462."
+  },
+  {
+   "claim_id": "N38",
+   "current_estimate": "1-NN 1.000 and 1.000; 5-NN 0.375 and 0.388; nearest centroid 0.441 and 0.455; logistic 0.448 and 0.397; MLP 0.956 and 0.952",
+   "current_status": "settled",
+   "recomputed": {
+    "65-swap": {
+     "1-NN": 1.0,
+     "5-NN": 0.3754,
+     "nearest centroid": 0.4411,
+     "logistic": 0.4478,
+     "MLP": 0.9559
+    },
+    "140-swap": {
+     "1-NN": 1.0,
+     "5-NN": 0.3877,
+     "nearest centroid": 0.4547,
+     "logistic": 0.3968,
+     "MLP": 0.9523
     }
-   ]
+   },
+   "reproduced": true,
+   "at_precision": "3dp, the precision the row writes",
+   "evidence": "research/donor_140swap_20261213/outputs/results.json rows.N38",
+   "note": "Both columns are on the 65 targeted subjects. The 65-swap column is exp2.py's d3m and was already in the tree; the 140-swap column is the same estimator with the 140-swap arm substituted, which the tree stored only as an all-140 average (0.434, 0.423, 0.352, 0.909 for 5-NN, centroid, logistic and MLP) and which is not the row's number."
+  },
+  {
+   "claim_id": "N39",
+   "current_estimate": "1-NN 1.000 and 1.000; 5-NN 0.391 and 0.403; nearest centroid 0.417 and 0.431; logistic 0.406 and 0.355; MLP 0.935 and 0.931",
+   "current_status": "settled",
+   "recomputed": {
+    "65-swap": {
+     "1-NN": 1.0,
+     "5-NN": 0.3908,
+     "nearest centroid": 0.417,
+     "logistic": 0.4063,
+     "MLP": 0.935
+    },
+    "140-swap": {
+     "1-NN": 1.0,
+     "5-NN": 0.4031,
+     "nearest centroid": 0.4306,
+     "logistic": 0.3554,
+     "MLP": 0.9313
+    }
+   },
+   "reproduced": true,
+   "at_precision": "3dp, the precision the row writes",
+   "evidence": "research/donor_140swap_20261213/outputs/results.json rows.N39",
+   "note": "Control-adjusted with the control on the same 65 subjects, as definitions.md states. This corrects the row's own explanation: its published 65-swap column (0.391, 0.417, 0.406, 0.935) differs from exp2.py's stored diff field (0.378, 0.392, 0.391, 0.954) because that field subtracts a control averaged over all 140, not because of run-to-run noise. The published column reproduces exactly under the 65-subject control."
   }
  ]
 }
