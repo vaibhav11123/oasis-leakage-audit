@@ -1,121 +1,142 @@
 # OASIS-1 slice leakage: an audit, a cancellation, and a wrong label
 
-This repository holds the OASIS-1 slice-leakage audit, the code we can share, and a map of which results are reproduced, reconstructed, gated or missing their scripts.
+**What changes when a model has already seen the same person, and can we make that effect
+visible in a single prediction?**
 
-From a fresh checkout, follow [REPRODUCE.md](REPRODUCE.md) to install the dependencies, then run the checks, PDF builds and public-mirror metadata check:
+The Kaggle OASIS-1 2D export: 86,437 slices from 347 people, 1,417 series of 61, four classes.
+Everything below is measured on that export or says plainly that it is not.
 
-```sh
-make all
-```
+[Read the report](docs/writeup-short.pdf) · [Inspect the experiments](#the-experiments) ·
+[Reproduce a result](REPRODUCE.md#one-command-with-no-gated-data)
 
-## AI use
+![Who crosses the split, and what it does to the score](docs/figures/fig_split_grid.png)
 
-An AI assistant was used throughout: to run experiments, to write and refactor code, and to
-draft prose. Three cases where it was wrong, and how each was caught.
+One person's slices on both sides of a slice-random split, and the score that follows: the
+linear model's accuracy falls 10.4 points when people are grouped, its balanced accuracy 32.9.
+How it was measured: [the split and the scoring units](docs/check-split.md) · Trace the result:
+[claim rows L01-L11](claims/claim_table.csv)
 
-First, it reported a result as holding that did not. A similarity test gave 0.931 on 58 matched
-pairs, and the assistant reported that similarity explains part of the model's behaviour. A
-held-out split-half check, run afterwards, put both readouts at chance, 30 of 58 and 26 of 58,
-because the original panel had each subject's own scans inside the training set that scored them.
+## 1 · What changes when you split by person?
 
-Second, it stated that accuracy goes blind while the leak persists. On the arm where that can be
-tested, the linear arm, accuracy moves ten points between the two splits, so the claim is false
-there; the arm it is about, the CNN, has no per-slice predictions anywhere in the census, so it
-cannot be tested at all. The section now says both.
+The split decides what the model can see before any number is computed. Slices dealt to folds
+one at a time put a person's own slices on both sides: 127 of the 347 people have a slice in
+their own fold's training set under the slice-random split, and none does under the grouped
+one. The realised overlap is printed by `make_splits.py` and recorded in
+[the run spec](experiments/01_four_cells/run_spec.json).
 
-Third, it predicted that gradient-based attribution would recover which training scan drives a
-prediction. It did not: TracIn 0.474 and linear influence 0.517 on the near-duplicate panel, 0.500
-and 0.440 on the distinct-donor panel. Only the representer recovered it, at 0.931, and only on
-the distinct-donor panel.
+The score follows. The linear arm's accuracy falls from 0.859 to 0.755 when people are grouped,
+10.4 points, and its balanced accuracy from 0.606 to 0.277, 32.9 points. The scoring unit
+matters far less than the split: scoring every slice instead of every person moves the same
+cells by about a point, which is why the figure puts the unit on the rows and the split on the
+columns.
 
-In each case the correction came from a check specified before the result was seen. Which of those
-checks have code in this repository, and which do not, is stated row by row in
-`RESULTS_TO_CODE.md`. The full record of what was withdrawn, and why, is in the claim table and in
-that results map.
+The from-scratch CNN's published pair, −0.3 accuracy and +28.2 balanced accuracy, is the
+earlier run's number. Its per-slice predictions were never retained, so those cells are quoted
+rather than regenerated, and [section 4](#4--what-reproduced-and-where-the-trail-stops) shows
+what 51 reconstructions of its unrecorded choices produced instead.
 
-Three prediction exports are needed for Table 1, Figure 1 and the original slice analysis. None ships; the input table in [REPRODUCE.md](REPRODUCE.md) records the names, digests and access limits.
+## 2 · Can a wrong training label follow the person?
 
-The 258-feature builders were verified on the mounted Kaggle dataset: 94.63 s for the feature
-matrix, 2.06 s for labels. The compact NPZ matched the original byte-for-byte. The label arrays
-matched, but ZIP member order changed the container hash. [Commands and digests](REPRODUCE.md#build-the-two-derived-feature-inputs).
+205 subjects at CDR 0 or 0.5 give 70 same-sex nearest-age pairs. Training uses each person's
+first two repeats and the third is frozen: never trained on, never used to fit any transform.
+Three arms and a control, all scored on the same frozen scan: the person's own labels, the
+labels swapped with their matched partner's, labels drawn from unrelated people, and a donor
+arm. 65 subjects are targeted and 75 untouched.
 
-If you have your own split and want to know whether it is leaking before you train
-anything, `docs/check-split.md` is the check the audit recommends: label-free, no model,
-and it exits non-zero when the split puts the same person or acquisition on both sides.
+![The same scan under three training labels](docs/figures/fig_frozen_scan.png)
 
-## Where the AI-use requirement is answered
+The decision follows the label attached to the person's own training images, and a label from
+an unrelated person does not move it: adoption of the partner's label is 1.000 by 1-NN and
+0.985 by the MLP on the targeted subjects, against 0.000 and 0.040 on the unrelated swap, with
+logistic 0.800, 5-NN 0.754 and nearest centroid 0.738 in between. How it was measured:
+[the arms and their controls](docs/pages/mechanism.md) · Trace the result:
+[claim rows T01-T04 and N14-N20](claims/claim_table.csv)
 
-| her item | where it is answered | note |
-| --- | --- | --- |
-| task 2, slice position | `docs/writeup.md`, section 7 | Accuracy by slice position for both splits. The linear arm reports logit-contribution mass of 0.089 to 0.108 across slice deciles and leave-one-position-out sensitivity capped at 0.0015. No CNN saliency map: the weights are not held. |
-| task 3, shortcut and confound probing | `docs/writeup.md`, sections 4 and 7 | Masking and mean intensity are covered. Head position and extent were tested: 0.35 to 0.42 balanced accuracy against 0.25 chance, with the splits differing by 0.004. |
-| the AI-use note | the AI use section above, and section 6 of the record | names three cases where the tool was wrong and the checks that caught each |
+![The acquisition crossover](docs/figures/fig_acquisition_crossover.png)
 
-## What the paper found
+With two training scans carrying different labels, the answer follows whichever one is nearer
+the held-out scan. This is the readout's own rule rather than a measurement of this cohort:
+the delivered run holds no per-acquisition distances, so where the crossover falls for these
+people is not measured anywhere here. How it was measured:
+[what the readout does](docs/pages/mechanism.md) · Trace the result:
+[the nearest-neighbour counts](claims/claim_table.csv)
 
-On the Kaggle OASIS-1 slice export, a from-scratch CNN shows **no accuracy inflation at
-all** between a slice-random and a patient-grouped split (-0.3 points, McNemar 49 against
-50, p = 1.0) while showing **28.2 points of balanced-accuracy inflation on the same
-folds**. A linear model on the same export shows 10.4 points of accuracy inflation and
-32.9 of balanced accuracy, McNemar 36 against 0. So whether a leaky benchmark looks
-inflated depends on the metric and on the model, and accuracy is the reading most likely
-to go blind. The other half of the paper asks what travels with the person rather than
-the image: a deliberately wrong label on a held-out acquisition of the same person is
-adopted at 1.000 by 1-NN and 0.985 by the MLP, against 0.000 and 0.040 on untouched
-people, and the movement is toward that person's own wrong label rather than toward
-label noise in general.
+![The fifth neighbour breaks the ties](docs/figures/fig_neighbour_replay.png)
 
-Three things to know before reading further.
+At four neighbours the vote ties for 26 of the 65 targeted people; the fifth breaks every tie,
+10 to the wrong label and 16 to the recorded one, while the 39 majorities already there do not
+move. How it was measured: [the vote, one neighbour at a time](docs/interactive/vote_trace.html) ·
+Trace the result: [claim rows N15-N19](claims/claim_table.csv)
 
-1. **No data is here.** Not a volume, not a derived array, not a per-subject prediction.
-   `docs/data-availability.md` names every dataset with its licence, size, sha256 and
-   how to obtain it, and says which of them need an account.
-2. **The code is as it ran.** The only edit is the data root, and `CHANGES.md` lists
-   every substitution, file by file, with counts.
-3. **`claims/claim_table.csv` is the map.** Every number in the paper has a row there, and the
-   table below says which experiment directory produced each row's quantity.
+## 3 · What else did the images reveal?
 
-## Four things to look at
+**Task 2 · where in the stack the result changes.** The linear arm's paired gap by slice
+position runs from +0.055 at position 160 to +0.147 at 120, and all 61 intervals exclude zero;
+attribution mass is 0.089 to 0.108 across slice deciles. The stored index is not an anatomical
+coordinate, and the figure's schematic is labelled as a schematic rather than as anatomy.
 
-![The two split assignments and the four cells](docs/figures/fig1_split_and_cells.png)
-**1 · The assignment comes before the score.** Slices drawn one at a time put every person
-on both sides of a fold (127 of 347 people do). People assigned first put none. Under both:
-the four cells for the linear readout, 10.4 points of accuracy inflation and 32.9 of
-balanced-accuracy inflation on the same folds. The from-scratch CNN's pair is −0.3 and
-+28.2.
+![Paired gap by slice position, linear arm](docs/figures/fig_linear_slice_position.png)
 
-![51 reconstruction constructions on one scale](docs/figures/fig2_sweep_accuracy.png)
-**2 · What the earlier run's near-zero gap costs to reconstruct.** All 51 constructions of
-the CNN arm's unrecorded choices produce a positive accuracy gap, +3.2 to +48.7 points;
-none reproduces the pair the earlier run reported. The sweep's own table in this repository
-is `experiments/16_cnn_reconstruction_sweep/results/all_combinations.csv`; the figure's
-footer names the write-up agent's path for the same file.
+How it was measured: [stored index, and what it is not](docs/pages/task2-slice-position.md) ·
+Trace the result: [claim rows P01-P17 and M04-M06](claims/claim_table.csv)
 
-![The wrong-label design and its paired effects](docs/figures/fig3_wrong_label.png)
-**3 · A wrong label on a scan the model never saw.** One label moved, one frozen scan,
-five readouts. 1-NN adopts the wrong label on every targeted subject; the learned readouts
-move +0.391 to +0.935; the untouched group does not. This is the part that is not the
-standard split comparison.
+**Task 3 · which part of the input carries the shortcut.** Head geometry carries 0.35 to 0.42
+balanced accuracy against 0.25 chance, and masking does not remove the inflation: 0.138
+unmasked against 0.133 masked. The mask arm reproduces published work rather than discovering
+it, and per-slice intensity maxima of 221 to 255 rule out a global brightness map.
 
-**Interactive · The vote, one neighbour at a time.** Add neighbours and watch the wrong label
-hold at one, two and three, then tie at four (39 of 65 favour it, 26 tie, so no strict
-majority), then take a five-neighbour majority for 49 of the 65 targeted subjects. Open
-`docs/interactive/vote_trace.html`; every count on it is an aggregate over the 65 and
-reproduces the panel's 1-NN and 5-NN adoption exactly.
+![The interventions actually tested](docs/figures/fig_shortcut_sheet.png)
+
+How it was measured: [what was masked, cropped and rescaled](docs/pages/task3-shortcuts.md) ·
+Trace the result: [claim rows M07-M08 and D22-D23](claims/claim_table.csv)
+
+## 4 · What reproduced, and where the trail stops
+
+One number, all the way back: from the plotted point to the claim row, the metric output, the
+predictions and their hash, the configuration, the input manifest, and the command that re-runs
+it. The earlier CNN's pair is drawn beside it, stopping where the delivered material stops.
 
 ![One result traced back to its run](docs/figures/fig4_trace.png)
-**4 · One number, all the way back.** From the plotted point to the claim row, the metric
-output, the predictions and their hash, the configuration, the input manifest, and the
-command that re-runs it. The earlier CNN's pair is drawn beside it, stopping where the
-delivered material stops.
+
+51 reconstructions of the CNN arm's unrecorded choices all produce a positive accuracy gap,
++3.2 to +48.7 points; the earlier run's −0.3 sits beside them as a reference, not as a result,
+and two of the 51 reach the published balanced-accuracy inflation. What that costs to
+reconstruct is the honest limit of section 2 of the report.
+
+How it was measured: [the sweep's own table](experiments/16_cnn_reconstruction_sweep/results/all_combinations.csv) ·
+Trace the result: [the row-by-row map](RESULTS_TO_CODE.md)
+
+## The experiments
+
+| directory | paper | claim rows | runs without restricted data? |
+| --- | --- | --- | --- |
+| `01_four_cells` | Table 1, Figure 1, section 1 and 2 | L01-L11, C01-C07, N06-N09, N34 | no: needs the prediction exports |
+| `02_accuracy_cancellation` | section 2 | C01-C07, N09-N11 | no code: half regenerates from 01, half is quoted |
+| `03_wrong_label_adoption` | section 3, Table 2 | T01-T04, N14-N22, N26, N32, N33, N37-N39 | no: needs the 205-panel features |
+| `04_smoothing_tolerance` | section 4, the pre-registered paired tests | V01-V06, N25, N40, N41 | no: needs the JPEG tree |
+| `05_magnitude` | section 4, the failed explanation | S01, S02, N23, N24, N38, N39 | no: needs the crossover scores |
+| `06_identity_205_and_audit` | section 5, the identity paragraph | I01-I05, N27, N35, N36 | no: needs the OASIS-1 discs (account) |
+| `07_dallas` | section 5, the second cohort | D01-D21 | yes: ds004856 is CC0 and public |
+| `08_onharmony` | not in the paper | none | yes: ds004712 is CC0 and public |
+| `09_exposure_control` | section 2, the matched-exposure control | E01-E04 | code reconstructed from a transcript, not re-run |
+| `10_age_matched_pair_test` | the matched-pair reconciliation in section 5 | none by design | no: needs the per-subject score export |
+| `11_official_mlp_rebuild` | section 2, the official-release arm, rebuilt | O01-O05 | no: needs the twelve discs and the workbook (account) |
+| `12_routeA_predictive` | section 4, the pre-registered magnitude test | F01-F10 | no: needs the twelve discs and two inputs that cannot ship |
+| `13_dallas_rerun` | section 5, the second cohort, re-run | D01-D21 | yes: ds004856 is CC0 and public |
+| `14_table2_and_identity` | section 3 Table 2 and the section 5 identity paragraph, checked | T01-T04, I01-I05 | yes: the Hugging Face mirror is public and ungated |
+| `15_routeA_smoothing` | section 4, the smoothing test | none: a check on the readout chain | no: needs the twelve discs (account) |
+
+One hop from a number to its script: find the row in `claims/claim_table.csv`, read its
+`where` column for the paper section, then open the directory above. Each experiment README
+names its scripts against the paper's own names for the table, figure or sentence.
 
 ## Start here
 
 | if you want | read |
 | --- | --- |
-| the argument | `docs/writeup.md`, and `docs/writeup.pdf`, the built copy of it; the short version is `docs/writeup-short.md` and `docs/writeup-short.pdf` |
-| to check a number | `claims/claim_table.csv`, then the experiment README the table below names |
-| checking your own split before trusting a score | `docs/check-split.md`, and `scripts/check_split.py` | the remedy the audit recommends: label-free, no model, exit status gates a build |
+| the argument | `docs/writeup.md` and `docs/writeup.pdf`, the long document; the short version, and the one the brief asks for, is `docs/writeup-short.md` and `docs/writeup-short.pdf` |
+| to check a number | `claims/claim_table.csv`, then the experiment README the table above names |
+| checking your own split before trusting a score | `docs/check-split.md`, and `scripts/check_split.py`: the remedy the audit recommends, label-free, no model, exit status gates a build |
 | to run something without the data | `make check`, `make test`, `make data-status` |
 | to know what you cannot get | `docs/data-availability.md` |
 | to know which cells regenerate, per arm | `docs/withheld.md`, the last section |
@@ -169,45 +190,21 @@ The layout under it, one directory per experiment that needs working files:
 
     README.md  LICENSE  CITATION.cff  requirements.txt  Makefile  CHANGES.md
     claims/claim_table.csv       181 rows: every number, its cohort, denominator, interval, source
-    docs/                        writeup.md, the paper's markdown, the source of truth
-                                 writeup.pdf, the built paper, seven pages, from that markdown
-                                 writeup-short.md and writeup-short.pdf, the short version
+    docs/                        writeup.md, the long document's markdown, the source of truth
+                                 writeup.pdf, the built long document, nine pages
+                                 writeup-short.md and writeup-short.pdf, the short version, three pages
                                  build.py, markdown to HTML for the PDF, one file at a time
                                  style.css, the PDF's stylesheet and page margins
                                  claim-table.md, withheld.md, claim-check.md, input-schema.md,
                                  results.md, pipeline.md, data-availability.md,
-                                 spec-provenance.md, pages/, figures/, interactive/,
-                                 pre-registration/
+                                 spec-provenance.md, check-split.md, pages/, figures/,
+                                 interactive/, pre-registration/
     src/oasis_audit/             paths.py: the one place the data root is set
-    experiments/                 01 to 17, one directory per experiment, each with its README
+    experiments/                 01 to 21, one directory per experiment, each with its README
     runs/                        provenance records, the path-normalisation log, seeds, checksums
     scripts/                     check_coverage.py, check_provenance.py, verify_checksums.py,
                                  data_status.py
     provenance/                  archives.txt: the run packages this repository ships
-
-## From a number in the paper to the script that made it
-
-One hop: find the number in `claims/claim_table.csv`, read its `where` column for the paper
-section, then open the directory below. Each experiment README names its scripts
-against the paper's own names for the table, figure or sentence.
-
-| directory | paper | claim rows | runs without restricted data? |
-| --- | --- | --- | --- |
-| `01_four_cells` | Table 1, Figure 1, section 1 and 2 | L01-L11, C01-C07, N06-N09, N34 | no: needs the prediction exports |
-| `02_accuracy_cancellation` | section 2 | C01-C07, N09-N11 | no code: half regenerates from 01, half is quoted |
-| `03_wrong_label_adoption` | section 3, Table 2 | T01-T04, N14-N22, N26, N32, N33, N37-N39 | no: needs the 205-panel features |
-| `04_smoothing_tolerance` | section 4, the pre-registered paired tests | V01-V06, N25, N40, N41 | no: needs the JPEG tree |
-| `05_magnitude` | section 4, the failed explanation | S01, S02, N23, N24, N38, N39 | no: needs the crossover scores |
-| `06_identity_205_and_audit` | section 5, the identity paragraph | I01-I05, N27, N35, N36 | no: needs the OASIS-1 discs (account) |
-| `07_dallas` | section 5, the second cohort | D01-D21 | yes: ds004856 is CC0 and public |
-| `08_onharmony` | not in the paper | none | yes: ds004712 is CC0 and public |
-| `09_exposure_control` | section 2, the matched-exposure control | E01-E04 | code reconstructed from a transcript, not re-run |
-| `10_age_matched_pair_test` | the matched-pair reconciliation in section 5 | none by design | no: needs the per-subject score export |
-| `11_official_mlp_rebuild` | section 2, the official-release arm, rebuilt | O01-O05 | no: needs the twelve discs and the workbook (account) |
-| `12_routeA_predictive` | section 4, the pre-registered magnitude test | F01-F10 | no: needs the twelve discs and two inputs that cannot ship |
-| `13_dallas_rerun` | section 5, the second cohort, re-run | D01-D21 | yes: ds004856 is CC0 and public |
-| `14_table2_and_identity` | section 3 Table 2 and the section 5 identity paragraph, checked | T01-T04, I01-I05 | yes: the Hugging Face mirror is public and ungated |
-| `15_routeA_smoothing` | section 4, the smoothing test | none: a check on the readout chain | no: needs the twelve discs (account) |
 
 ## What `make` does
 
@@ -221,10 +218,8 @@ against the paper's own names for the table, figure or sentence.
     make all          checks, tests, rebuilt PDFs and the hash-verified public-mirror
                       metadata check; prints what it skipped and why
     make reproduce    the full 01 pipeline with the claim check against claims/claim_table.csv
-    make paper        rebuild the paper from docs/writeup.md into docs/build/. It is not
-                      what ships: see the note under this list.
-
-`make paper` builds both PDFs from their Markdown under ignored `docs/build/`. It does not overwrite the checked-in PDFs. Follow [REPRODUCE.md](REPRODUCE.md) for system dependencies and inputs.
+    make paper        rebuild both PDFs from their Markdown into docs/build/. It is not
+                      what ships: the checked-in PDFs are untouched.
 
 Every row of `claims/claim_table.csv` also carries a `provenance` column naming where its
 artefact lives: a path in this repository, a run package listed in
@@ -245,11 +240,11 @@ it.
 - **One training run, and it is not the CNN.** The 01 pipeline starts from exported
   predictions. The single run here that trains a model is
   `11_official_mlp_rebuild`, which rebuilds the official-release MLP from the twelve
-  discs on 205 subjects; its README says before anything else that the rebuild is not a
-  reproduction of the published numbers, and how the two differ. The CNN arm that
-  produced C01 and C02 was run earlier, its per-slice predictions were not retained, and
-  no CNN is trained anywhere in this repository: those cells are quoted rather than
-  regenerated, and Figure 1 names the omission on its own canvas.
+  discs on 205 subjects at CDR 0 or 0.5; its README says before anything else that the
+  rebuild is not a reproduction of the published numbers, and how the two differ. The CNN
+  arm that produced C01 and C02 was run earlier, its per-slice predictions were not
+  retained, and no CNN is trained anywhere in this repository: those cells are quoted
+  rather than regenerated.
 - **One experiment's code is a reconstruction.** `09_exposure_control` was rebuilt from
   the deleted agent's archived transcript, not delivered as a working copy. It compiles
   and matches the frozen spec, and it has not been re-run against the reported numbers
@@ -287,6 +282,49 @@ All four are enforced in `experiments/01_four_cells/metrics.py` and stated in
 - `lambda`, the fraction of a metric's headroom a leak captures, is not cohort-invariant.
 - The identity result the paper quotes is 20 people aged 19 to 34, all non-demented: an
   existence proof, not a population estimate.
+
+## AI use
+
+An AI assistant was used throughout: to run experiments, to write and refactor code, and to
+draft prose. Three cases where it was wrong, and how each was caught.
+
+First, it reported a result as holding that did not. A similarity test gave 0.931 on 58 matched
+pairs, and the assistant reported that similarity explains part of the model's behaviour. A
+held-out split-half check, run afterwards, put both readouts at chance, 30 of 58 and 26 of 58,
+because the original panel had each subject's own scans inside the training set that scored them.
+
+Second, it stated that accuracy goes blind while the leak persists. On the arm where that can be
+tested, the linear arm, accuracy moves ten points between the two splits, so the claim is false
+there; the arm it is about, the CNN, has no per-slice predictions anywhere in the census, so it
+cannot be tested at all. The section now says both.
+
+Third, it predicted that gradient-based attribution would recover which training scan drives a
+prediction. It did not: TracIn 0.474 and linear influence 0.517 on the near-duplicate panel, 0.500
+and 0.440 on the distinct-donor panel. Only the representer recovered it, at 0.931, and only on
+the distinct-donor panel.
+
+In each case the correction came from a check specified before the result was seen. Which of those
+checks have code in this repository, and which do not, is stated row by row in
+`RESULTS_TO_CODE.md`. The full record of what was withdrawn, and why, is in the claim table and in
+that results map.
+
+Three prediction exports are needed for Table 1, Figure 1 and the original slice analysis. None ships; the input table in [REPRODUCE.md](REPRODUCE.md) records the names, digests and access limits.
+
+The 258-feature builders were verified on the mounted Kaggle dataset: 94.63 s for the feature
+matrix, 2.06 s for labels. The compact NPZ matched the original byte-for-byte. The label arrays
+matched, but ZIP member order changed the container hash. [Commands and digests](REPRODUCE.md#build-the-two-derived-feature-inputs).
+
+If you have your own split and want to know whether it is leaking before you train
+anything, `docs/check-split.md` is the check the audit recommends: label-free, no model,
+and it exits non-zero when the split puts the same person or acquisition on both sides.
+
+## Where the AI-use requirement is answered
+
+| her item | where it is answered | note |
+| --- | --- | --- |
+| task 2, slice position | `docs/writeup.md`, section 7 | Accuracy by slice position for both splits. The linear arm reports logit-contribution mass of 0.089 to 0.108 across slice deciles and leave-one-position-out sensitivity capped at 0.0015. No CNN saliency map: the weights are not held. |
+| task 3, shortcut and confound probing | `docs/writeup.md`, sections 4 and 7 | Masking and mean intensity are covered. Head position and extent were tested: 0.35 to 0.42 balanced accuracy against 0.25 chance, with the splits differing by 0.004. |
+| the AI-use note | the AI use section above, and section 6 of the record | names three cases where the tool was wrong and the checks that caught each |
 
 ## Licence, citation, and the data statement
 
