@@ -17,7 +17,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.path import Path
-from matplotlib.patches import PathPatch
+from matplotlib.patches import FancyBboxPatch, PathPatch
 
 # ---------------------------------------------------------------- palette
 INK = "#16181d"
@@ -25,7 +25,8 @@ MUTED = "#6b7280"
 RULE = "#e3e0d8"
 GROUND = "#fbfaf7"
 TILE_FACE = "#eeece5"
-TILE_EDGE = "#a9a59b"
+TILE_EDGE = "#b7b3a8"
+FRAME = "#dedad0"
 NAVY = "#1f3a5f"
 AMBER = "#e8a33d"          # the only colour that means "deliberately changed"
 AMBER_EDGE = "#8f5a10"
@@ -88,71 +89,50 @@ def snap(y):
 
 
 # ---------------------------------------------------------------- the acquisition tile
-# One mid-sagittal outline, anterior to the left, drawn once and reused at every size.
-_OUTLINE = [
-    (0.055, 0.430), (0.048, 0.578), (0.100, 0.740), (0.220, 0.862), (0.380, 0.920),
-    (0.550, 0.922), (0.700, 0.882), (0.820, 0.800), (0.900, 0.680), (0.940, 0.540),
-    (0.900, 0.452), (0.868, 0.396),
-    (0.884, 0.318), (0.806, 0.236), (0.726, 0.256), (0.700, 0.336),
-    (0.662, 0.205), (0.620, 0.120), (0.560, 0.100), (0.528, 0.180), (0.500, 0.256),
-    (0.440, 0.205), (0.360, 0.190), (0.280, 0.218), (0.180, 0.262), (0.108, 0.338),
-]
-_SULCI = [
-    [(0.14, 0.62), (0.26, 0.76), (0.42, 0.83), (0.58, 0.83), (0.72, 0.78), (0.82, 0.68)],
-    [(0.30, 0.42), (0.42, 0.48), (0.54, 0.46)],
-]
+# The tile's shape: a real illustration's silhouette, not a drawing of my own.
+# assets/brain_tile.json holds one closed polygon traced from a CC0 brain icon, with its
+# source URL, author and licence in the same file. The same path is drawn at every size.
+_ASSET = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "brain_tile.json")
 
 
-def _fit(points, pad=0.02):
-    """Scale the drawing to fill its box, preserving aspect, so every size is centred."""
-    xs = [p[0] for p in points]
-    ys = [p[1] for p in points]
-    x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
-    span = max(x1 - x0, y1 - y0)
-    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
-    half = span / 2
-    lo, hi = 0.5 - half - pad, 0.5 + half + pad
-    return [((x - cx) / (2 * half) + 0.5, (y - cy) / (2 * half) + 0.5) for x, y in points]
+def _load_tile():
+    import json
+    with open(_ASSET) as fh:
+        data = json.load(fh)
+    pts = [(float(x), float(y)) for x, y in data["points"]]
+    return pts, data
 
 
-_OUTLINE_FIT = _fit(_OUTLINE)
-_SULCI_FIT = [_fit(s) for s in _SULCI]
+TILE_POINTS, TILE_SOURCE = _load_tile()
 
 
-def _smooth(points, closed):
-    """Catmull-Rom through the points, as cubic Beziers."""
-    n = len(points)
-    p = ([points[-1]] + list(points) + [points[0], points[1]]) if closed else \
-        ([points[0]] + list(points) + [points[-1]])
-    verts = [points[0]]
-    codes = [Path.MOVETO]
-    for i in range(n if closed else n - 1):
-        p0, p1, p2, p3 = p[i], p[i + 1], p[i + 2], p[i + 3]
-        c1 = (p1[0] + (p2[0] - p0[0]) / 6.0, p1[1] + (p2[1] - p0[1]) / 6.0)
-        c2 = (p2[0] - (p3[0] - p1[0]) / 6.0, p2[1] - (p3[1] - p1[1]) / 6.0)
-        verts += [c1, c2, p2]
-        codes += [Path.CURVE4] * 3
+def _polygon_path(points, closed=True):
+    codes = [Path.MOVETO] + [Path.LINETO] * (len(points) - 1)
     if closed:
-        verts.append(points[0])
-        codes.append(Path.CLOSEPOLY)
-    return Path(verts, codes)
+        codes = codes + [Path.CLOSEPOLY]
+        points = list(points) + [points[0]]
+    return Path(points, codes)
 
 
-def scan_tile(ax, cx, cy, size, edge=TILE_EDGE, edge_w=0.9, detail=True, z=2):
-    """One acquisition: a faint sagittal schematic in a square of side `size`."""
+def scan_tile(ax, cx, cy, size, edge=TILE_EDGE, edge_w=0.9, detail=True, z=2,
+              face=TILE_FACE, alpha=1.0, frame=True, glyph=0.80):
+    """One acquisition: a faint brain silhouette in a square of side `size`.
+
+    The silhouette is the CC0 illustration named in `TILE_SOURCE`; nothing here is drawn
+    by hand, and no slice data is implied. It is drawn as an underlay: small inside its
+    frame and light, so the navy evaluation outline stays the strongest mark.
+    """
     x0, y0 = cx - size / 2.0, cy - size / 2.0
-
-    def place(points):
-        return [(x0 + x * size, y0 + y * size) for x, y in points]
-
-    ax.add_patch(PathPatch(_smooth(place(_OUTLINE_FIT), True), facecolor=TILE_FACE,
-                           edgecolor=edge, linewidth=edge_w, zorder=z,
+    if frame:
+        ax.add_patch(FancyBboxPatch((x0, y0), size, size,
+                                    boxstyle="round,pad=0,rounding_size=%.2f" % (size * 0.12),
+                                    facecolor="none", edgecolor=FRAME, linewidth=0.7, zorder=z))
+    g = size * glyph
+    gx, gy = cx - g / 2.0, cy - g / 2.0
+    pts = [(gx + x * g, gy + y * g) for x, y in TILE_POINTS]
+    ax.add_patch(PathPatch(_polygon_path(pts), facecolor=face, edgecolor=edge,
+                           linewidth=edge_w, alpha=alpha, zorder=z + 0.1,
                            joinstyle="round", capstyle="round"))
-    if detail:
-        for s in _SULCI_FIT:
-            ax.add_patch(PathPatch(_smooth(place(s), False), facecolor="none",
-                                   edgecolor="#c9c4b7", linewidth=max(0.45, edge_w * 0.6),
-                                   alpha=0.85, zorder=z, capstyle="round"))
 
 
 def label_tag(ax, cx, cy, text, changed, width, height=2.3, size=None):
