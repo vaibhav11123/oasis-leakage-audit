@@ -176,8 +176,8 @@ cohort, the intensity signature, the sigma fit, the threshold contamination and 
 construction record are all there, each with its row.
 
 Every number in this paper resolves to a row in that table, and every row carries where its
-value came from. The table's own census row puts the split as 56 path, 72 archive, 54 unverified, 1 unsupported: 56 rows
-name a file in the repository, 72 a run package that ships with the record, 54 a run nobody has
+value came from. The table's own census row puts the split as 57 path, 72 archive, 72 unverified, 1 unsupported: 57 rows
+name a file in the repository, 72 a run package that ships with the record, 72 a run nobody has
 re-run here and are marked as such, and one, N24, names nothing at all. Two scripts guard the gap
 between text and table: one re-extracts the numeric tokens from the paper and fails if any has no
 row, the other fails if either document stops quoting that census row, so a stale census cannot

@@ -1,6 +1,6 @@
 # Claim table, one row per anchor
 
-Generated from `claims/claim_table.csv` by `scripts/render_claims.py`; 183 rows.
+Generated from `claims/claim_table.csv` by `scripts/render_claims.py`; 202 rows.
 Every row is a heading, so `#l01` and `#v05` are stable links to that row. Do not edit
 this page: edit the CSV and run `make claims`.
 
@@ -587,6 +587,227 @@ this page: edit the CSV and run `make claims`.
 - **source**: research map, page 44, quoted
 - **checkable here**: no
 - **provenance**: unverified:research map export-to-native alignment, page 44
+- **paper**: section 7
+
+### P20
+
+- **outcome**: export slice index against native slice index
+- **cohort**: six subjects with native OASIS-1 volumes: OAS1_0002, 0010, 0011, 0020, 0030, 0041
+- **denominator**: 6 subjects at indices 100, 130 and 145
+- **estimate**: best match at the same index, normalised cross-correlation 0.987 to 0.992, neighbouring indices worse
+- **note**: Independent reconstruction from the Kaggle export and the WUSTL open directory, not a rerun of repository code. The offset on the slice axis is zero.
+- **source**: anatomy_afids_20261213, quoted
+- **checkable here**: no
+- **provenance**: unverified:AFIDs anatomy run 2026-12-13, no artefact in this repository
+- **paper**: section 7
+
+### P21
+
+- **outcome**: export series token against native series
+- **cohort**: the same six subjects
+- **estimate**: mpr-1 through mpr-4 each match the native series of the same name at 0.988 to 0.989
+- **note**: The series tokens in the filenames are not shuffled.
+- **source**: anatomy_afids_20261213, quoted
+- **checkable here**: no
+- **provenance**: unverified:AFIDs anatomy run 2026-12-13, no artefact in this repository
+- **paper**: section 7
+
+### P22
+
+- **outcome**: landmark disagreement, rater against expert
+- **cohort**: 115 annotation sets in matching frames across 30 subjects
+- **denominator**: 85 pairs
+- **estimate**: median 0.73 mm, 90th percentile 1.87 mm
+- **note**: Matched frames only: the 23 files in a different frame are excluded from the disagreement and counted in P24.
+- **source**: anatomy_afids_20261213, quoted
+- **checkable here**: no
+- **provenance**: unverified:AFIDs anatomy run 2026-12-13, no artefact in this repository
+- **paper**: section 7
+
+### P23
+
+- **outcome**: landmark disagreement by structure
+- **cohort**: 115 annotation sets in matching frames across 30 subjects
+- **estimate**: commissures 0.32 mm; frontal horn 0.72 to 0.76; temporal horn 0.7 to 1.2; indusium griseum 1.4 to 1.6
+- **note**: The commissures are the tightest structures and the indusium griseum the worst.
+- **source**: anatomy_afids_20261213, quoted
+- **checkable here**: no
+- **provenance**: unverified:AFIDs anatomy run 2026-12-13, no artefact in this repository
+- **paper**: section 7
+
+### P24
+
+- **outcome**: files not in their subject's ground-truth frame
+- **cohort**: the 138 released annotation files
+- **denominator**: 138 files
+- **estimate**: 23 files, 17 per cent; 1.1 to 1.9 mm once the rigid transform is applied
+- **note**: The rigid transforms reach 6 degrees of rotation and 34 mm of translation. Taken at face value the misplaced files put every landmark out by centimetres.
+- **source**: anatomy_afids_20261213, quoted
+- **checkable here**: no
+- **provenance**: unverified:AFIDs anatomy run 2026-12-13, no artefact in this repository
+- **paper**: section 7
+
+### P25
+
+- **outcome**: annotation-to-volume transform
+- **cohort**: the released fcsv coordinates against the OASIS ANALYZE grid
+- **estimate**: absent: the coordinates fall outside the grid on two axes
+- **note**: The release was made on scanner geometry the distribution does not carry. The OpenNeuro mirror is deleted as a duplicate, the git-annex objects were never published to a remote, and the ANALYZE headers carry no scanner origin.
+- **source**: anatomy_afids_20261213, quoted
+- **checkable here**: no
+- **provenance**: unverified:AFIDs anatomy run 2026-12-13, no artefact in this repository
+- **paper**: section 7
+
+### P26
+
+- **outcome**: ventricular landmark position relative to the anterior commissure
+- **cohort**: 27 annotated subjects in the export
+- **denominator**: 27 subjects
+- **estimate**: frontal horn 25.6 mm, SD 3.2; left side 26.1 mm, SD 2.8; temporal horn SD 2.4 to 3.2
+- **note**: Anatomy is the tight term in the comparison on the anatomical page.
+- **source**: anatomy_afids_20261213, quoted
+- **checkable here**: no
+- **provenance**: unverified:AFIDs anatomy run 2026-12-13, no artefact in this repository
+- **paper**: section 7
+
+### P27
+
+- **outcome**: AC-PC distance
+- **cohort**: 27 annotated subjects in the export
+- **denominator**: 27 subjects
+- **estimate**: 26.4 mm, SD 1.4
+- **note**: The sanity check that the annotation coordinates are millimetres.
+- **source**: anatomy_afids_20261213, quoted
+- **checkable here**: no
+- **provenance**: unverified:AFIDs anatomy run 2026-12-13, no artefact in this repository
+- **paper**: section 7
+
+### P28
+
+- **outcome**: head placement within the stored slice axis
+- **cohort**: 327 subjects with a complete 61-slice mpr-1 series
+- **denominator**: 327 subjects
+- **estimate**: SD 14.4 indices, full range 66; 58 per cent 9 or more indices from the cohort mean, 26 per cent 18 or more
+- **note**: Measured by aligning each subject's head cross-section profile to the cohort mean profile.
+- **source**: anatomy_afids_20261213, quoted
+- **checkable here**: no
+- **provenance**: unverified:AFIDs anatomy run 2026-12-13, no artefact in this repository
+- **paper**: section 7
+
+### P29
+
+- **outcome**: placement shift against the head centre index from the native volume
+- **cohort**: 38 subjects with both the export and a native volume
+- **denominator**: 38 subjects
+- **estimate**: r 0.917
+- **note**: Validates the profile measure against the volumes rather than against itself.
+- **source**: anatomy_afids_20261213, quoted
+- **checkable here**: no
+- **provenance**: unverified:AFIDs anatomy run 2026-12-13, no artefact in this repository
+- **paper**: section 7
+
+### P30
+
+- **outcome**: band width
+- **cohort**: the eight position bands of results/slice_position_bands.csv
+- **denominator**: 8 bands
+- **estimate**: 7 to 8 positions: 8, 7, 8, 7, 8, 8, 7, 8
+- **note**: The tree's own band definition, the one the anatomical page measures the placement spread against.
+- **source**: regenerated
+- **checkable here**: yes
+- **provenance**: path:results/slice_position_bands.csv
+- **paper**: section 7
+
+### P31
+
+- **outcome**: band width in standard deviations of the placement spread
+- **cohort**: the placement spread against the two band widths
+- **estimate**: 18 indices is 1.25 SD; 8 indices is 1.8 SD; 14.7 with the anatomical term added in quadrature
+- **note**: The 18-index band is the reading's own width as relayed on 2026-12-13 and is not defined in this tree; the tree's bands are 7 to 8 positions wide, so the comparison strengthens on P30.
+- **source**: anatomy_afids_20261213, derived
+- **checkable here**: no
+- **provenance**: unverified:AFIDs anatomy run 2026-12-13, no artefact in this repository
+- **paper**: section 7
+
+### P32
+
+- **outcome**: cohort mean placement
+- **cohort**: 327 subjects with a complete 61-slice mpr-1 series
+- **estimate**: standard error 0.8 indices; index 132 sits 3.5 indices above the mean head centre
+- **note**: The mean is well determined and the peak sits where the ventricles are on average. That is a cohort statement, not a per-subject one.
+- **source**: anatomy_afids_20261213, derived
+- **checkable here**: no
+- **provenance**: unverified:AFIDs anatomy run 2026-12-13, no artefact in this repository
+- **paper**: section 7
+
+### P33
+
+- **outcome**: placement spread in the annotated set
+- **cohort**: 22 of the 27 annotated subjects with a complete series, against the other 305
+- **denominator**: 22 of 27 annotated, 305 others
+- **estimate**: SD 14.5 against 14.3; mean placement 5 indices lower
+- **note**: The annotated set is representative on the spread. The lower mean placement does not touch the spread.
+- **source**: anatomy_afids_20261213, quoted
+- **checkable here**: no
+- **provenance**: unverified:AFIDs anatomy run 2026-12-13, no artefact in this repository
+- **paper**: section 7
+
+### P34
+
+- **outcome**: placement shift against head size
+- **cohort**: 38 subjects with both the export and a native volume
+- **denominator**: 38 subjects
+- **estimate**: r 0.03 against the head's superior-inferior extent
+- **note**: The spread is not a scaling artefact.
+- **source**: anatomy_afids_20261213, quoted
+- **checkable here**: no
+- **provenance**: unverified:AFIDs anatomy run 2026-12-13, no artefact in this repository
+- **paper**: section 7
+
+### P35
+
+- **outcome**: index direction along the slice axis
+- **cohort**: native axial slices of one subject
+- **estimate**: index 60 shows the skull base and orbits, index 230 the vertex
+- **note**: The direction is verified rather than assumed: increasing index is superior.
+- **source**: anatomy_afids_20261213, quoted
+- **checkable here**: no
+- **provenance**: unverified:AFIDs anatomy run 2026-12-13, no artefact in this repository
+- **paper**: section 7
+
+### P36
+
+- **outcome**: 30 to 35 indices in standard deviations
+- **cohort**: P19's quoted spread against the placement spread
+- **estimate**: about two standard deviations of a 14.4-index spread
+- **note**: Explains the quoted figure and keeps its quoted provenance instead of making it a third unexplained number.
+- **source**: anatomy_afids_20261213, derived
+- **checkable here**: no
+- **provenance**: unverified:AFIDs anatomy run 2026-12-13, no artefact in this repository
+- **paper**: section 7
+
+### P37
+
+- **outcome**: subjects without a complete 61-slice mpr-1 series
+- **cohort**: 347 subjects
+- **denominator**: 347 subjects
+- **estimate**: 20 subjects, none of them annotated
+- **note**: The export carries four MPRAGE series and participants.tsv names the session, not the series, so the annotation-to-slice chain keeps one unidentified link.
+- **source**: anatomy_afids_20261213, quoted
+- **checkable here**: no
+- **provenance**: unverified:AFIDs anatomy run 2026-12-13, no artefact in this repository
+- **paper**: section 7
+
+### P38
+
+- **outcome**: overlap and export labels
+- **cohort**: the 30 AFIDs-OASIS30 subjects against the export
+- **denominator**: 30 subjects
+- **estimate**: 27 of 30 in the export; one of the 27 labelled Very mild Dementia against MMSE 30 for all 30
+- **note**: Three of the 30 are absent from the export. The single class contrast inside the annotated set is that one subject, which is why the class comparison was never the point.
+- **source**: anatomy_afids_20261213, quoted
+- **checkable here**: no
+- **provenance**: unverified:AFIDs anatomy run 2026-12-13, no artefact in this repository
 - **paper**: section 7
 
 ### M01
@@ -1298,9 +1519,9 @@ this page: edit the CSV and run `make claims`.
 
 - **outcome**: provenance split of the table's rows
 - **cohort**: the claim table itself, all of it
-- **denominator**: 181 rows
-- **estimate**: 56 path, 72 archive, 54 unverified, 1 unsupported
-- **note**: The census the paper's production note quotes, counted with this row included, so a reader who counts the table finds these numbers and not one fewer. 54 rows name a path in this repository, 69 a run package listed in provenance/archives.txt, 55 a run no one has re-run here and 1 nothing at all; that last one is N24. The field is machine-checked by scripts/check_provenance.py, so a row that points nowhere stops the build. Moved on 2026-12-13 when N19 was re-provenanced to the delivered archive and N43 and N44 were added from it: 183 rows. 56 rows name a path in the repository, 72 a run package listed in provenance/archives.txt, 54 are quoted from a run whose outputs are not here, and 1 has nothing behind it.
+- **denominator**: 202 rows
+- **estimate**: 57 path, 72 archive, 72 unverified, 1 unsupported
+- **note**: The census the paper's production note quotes, counted with this row included, so a reader who counts the table finds these numbers and not one fewer. 54 rows name a path in this repository, 69 a run package listed in provenance/archives.txt, 55 a run no one has re-run here and 1 nothing at all; that last one is N24. The field is machine-checked by scripts/check_provenance.py, so a row that points nowhere stops the build. Moved on 2026-12-13 when N19 was re-provenanced to the delivered archive and N43 and N44 were added from it: 183 rows. 56 rows name a path in the repository, 72 a run package listed in provenance/archives.txt, 54 are quoted from a run whose outputs are not here, and 1 has nothing behind it. Moved again on 2026-12-13 when the anatomical page added nineteen rows, eighteen quoted from a run whose artefacts are not in this repository and one a path to results/slice_position_bands.csv: 202 rows. 57 rows name a path in the repository, 72 a run package listed in provenance/archives.txt, 72 are quoted from a run whose outputs are not here, and 1 has nothing behind it.
 - **source**: count over this table, summary
 - **checkable here**: no
 - **provenance**: path:claims/claim_table.csv
