@@ -128,6 +128,20 @@ instead; the difference between the two figures is the prevalence term, because 
 different subject populations, 347 against 53. The 16.98 is the decomposition of the artefact's
 number and the 17.80 is what a reader gets by holding prevalence fixed.
 
+**The metric the published fold cannot form.** Because a grouped fold that carries no moderate
+subject cannot produce a balanced accuracy at all, the documented recipe was run on five outer folds
+over subjects, with the two moderate subjects placed in different test folds and every fit checked
+to keep a moderate in training after the validation fold was carved off. One held-out prediction per
+patient, confusion counts pooled across the folds, each class's recall computed from the pooled
+counts and the four averaged: pooled out-of-fold patient balanced accuracy is 0.2957, pooled
+accuracy 0.7723 over 347 patients, and moderate recall 0 over 2. The pooled recalls are 0.9925,
+0.0000, 0.1905 and 0.0000 on supports 266, 58, 21 and 2. The published grouped row is 0.775
+accuracy and 0.285 balanced accuracy on a single fold, so pooling moves the reading by about a
+point while making the class that fold had to leave out countable, and three of the five folds
+still cannot form a balanced accuracy on their own, which is why the recalls are pooled rather than
+averaged across folds. This is the documented recipe, not her configuration; the same pooled
+reading on her configuration is a separate run.
+
 The replay behind those supports reproduces the run's counts exactly, 60505, 12966 and 12966 at
 image level and 60512, 12627 and 13298 over 242, 52 and 53 subjects when the split is made by
 subject. It is also insensitive to the order the files are read in: replaying from the archive's

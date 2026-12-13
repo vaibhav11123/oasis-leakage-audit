@@ -1909,7 +1909,7 @@ this page: edit the CSV and run `make claims`.
 - **outcome**: balanced accuracy on the patient-grouped split when every class's recall is computable
 - **cohort**: the documented CNN recipe on the every-fourth-slice sample of the hash-verified export, five outer folds over subjects
 - **denominator**: 347 patients, each in exactly one outer test fold; supports 266 non-demented, 58 very mild, 21 mild, 2 moderate
-- **estimate**: pooled out-of-fold patient balanced accuracy 0.2957 and pooled accuracy 0.7723; pooled recalls 0.9924812030075187, 0.0, 0.19047619047619047 and 0.0; moderate recall 0 over 2; per-fold accuracies 0.7500, 0.7681, 0.7857, 0.7794 and 0.7794 on 72, 69, 70, 68 and 68 patients
+- **estimate**: pooled out-of-fold patient balanced accuracy 0.2957 and pooled accuracy 0.7723; pooled recalls 0.9924812030075187, 0.0, 0.19047619047619047 and 0.0; moderate recall 0 over 2; per-fold accuracies 0.7500, 0.7681, 0.7857, 0.7794 and 0.7794 on 72, 69, 70, 68 and 68 patients; rounded as written in the write-up the recalls are 0.9925, 0.0000, 0.1905 and 0.0000
 - **note**: The two moderate subjects are placed in outer folds 0 and 2, so no test fold holds both and every fit keeps a moderate in training after the validation fold is carved off. Recalls are computed from confusion counts pooled across the five folds, not averaged across folds: three of the five folds have no moderate in their test set and cannot form a balanced accuracy at all. This is not the published arm's number; it is a like-for-like replacement for a metric that fold cannot produce.
 - **source**: pooled_oof_20261213, regenerated
 - **checkable here**: yes
