@@ -62,6 +62,14 @@ says about the choices under review. `scripts/check_run_specs.py` runs inside `m
 and fails on a directory with no spec, a field that is missing, or a field that is empty,
 so the gap cannot reappear quietly.
 
+One deviation is on record because it is an environment fact rather than a construction
+choice. The starter notebook that came with the assignment names `/kaggle/input/imagesoasis`
+for the dataset, and Kaggle's current mount layout puts it at
+`/kaggle/input/datasets/ninadaithal/imagesoasis` instead. The comparability run carries one
+added cell between her first and second cells that resets `DATA_ROOT` to the real mount,
+commented as environment only. Her five cells are byte-identical and no configuration
+parameter changed.
+
 ## What is not here, and why
 
 - **No images, no subject identifiers, no per-subject predictions.** OASIS-1 is

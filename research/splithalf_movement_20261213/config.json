@@ -1,0 +1,38 @@
+{
+  "probe": "splithalf_movement_20261213",
+  "spec_status": "pre-registered",
+  "spec_written": "2026-12-13",
+  "run_date": "2026-12-13",
+  "spec_note": "The design and the decision rule were fixed at 07:05 IST on 2026-12-13, before the run at 07:41 and before any value from it existed: two disjoint training halves of the same people, one volume to fit A and one to fit B, movement scored on the same held-out volume under each, correlated across people with a bootstrap interval, with the reading fixed in the same message. The panel, the readouts and the fit are experiments/03_wrong_label_adoption/exp2.py's and are not this probe's choices.",
+  "inputs": {
+    "data_root": "OASIS_AUDIT_DATA_ROOT",
+    "dataset": "Hugging Face mirror ProbioticFarmer/oasis-1-lab-processed, public and ungated; the same 796 raw MPRAGE volumes and sessions.parquet the Table 2 re-run read",
+    "features": "16x32x32 float16 arrays built by experiments/03_wrong_label_adoption/feat.py from those volumes",
+    "hashes": {
+      "sessions_parquet_sha256": "968d85744a634a2f3e77fa7d37a83469800a65a3980e33c71000179866d944ff",
+      "volumes_sha256_of_sorted_list": "86c8406e5c130a19b13e221da545312a4a34864ac8b1d23bd383b7ba0cfcf5f5",
+      "features_sha256_of_sorted_list": "5ce7e6f34d9539514eba8cd99da0c7b268d1111404204bd06a0455557ae02bd3",
+      "feature_arrays": 796
+    }
+  },
+  "params": {
+    "panel": "205 documented OASIS-1 subjects at CDR 0 or 0.5 with at least three raw MPRAGE repeats, reduced to 70 disjoint same-sex nearest-age pairs, 140 evaluation subjects",
+    "fit_A_training_acquisition": "mpr-1 of every subject",
+    "fit_B_training_acquisition": "mpr-2 of every subject",
+    "evaluation_acquisition": "the last raw repeat, identical under both fits, never trained on",
+    "arms_per_fit": "correct labels, and swapped labels on both training acquisitions of all 140 evaluation subjects",
+    "readouts": ["1nn", "5nn", "centroid", "logistic", "mlp"],
+    "readout_fit_seeds": [0, 1, 2],
+    "mlp": "64 components, 400 Adam epochs, learning rate 1e-2, L2 1e-3",
+    "logistic": "L-BFGS-B on the cross-entropy, L2 1e-3",
+    "movement": "sign_i * (swapped score - correct score) on the evaluation acquisition, sign_i = +1 for CDR 0 and -1 for CDR 0.5",
+    "statistic": "Pearson correlation of movement under fit A with movement under fit B across the 140 people; Spearman beside it",
+    "bootstrap_draws": 2000,
+    "bootstrap_seed": 20261213,
+    "bootstrap_unit": "matched pair, both members enter or leave together",
+    "controls": "correlation of the two correct arms' scores, and a pair-preserving permutation of movement under fit B across people",
+    "decision_rule": "an interval clearing zero on the positive side fails the fit-level account; an interval containing zero supports it"
+  },
+  "outputs": ["outputs/splithalf_movement.json"],
+  "delivered_sha256": {}
+}

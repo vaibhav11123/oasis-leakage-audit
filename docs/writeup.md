@@ -246,15 +246,24 @@ packages computes either rule or contains those values: they are carried from th
 run, and the rules are named here without the standing of a delivered result.
 
 The mechanism is worth more than the failure, because it explains all three. The movement is
-fit-dependent rather than a person-level quantity: on the full-frame arms, mean movement among
-the people a model was fitted on is 0.40 to 0.45, and among people that same model never saw it
-is 0.05 to 0.25. The
-association does not reappear inside a held-out half either, plus 0.19 one way and minus 0.12
-the other on the export's full frame. So the association is real, but it describes the fitting
-regime rather than an individual's susceptibility to a wrong label: a rule fitted on one half
-does not carry to the other, because the quantity itself is a property of the fit. That is why
-three attempts failed the same way, and it is why the signed-similarity rule above is the
-exception worth keeping, since it predicts who flips on features both halves share.
+a property of the person, and it is only visible where the person was in the fit: on the
+full-frame arms, mean movement among the people a model was fitted on is 0.40 to 0.45, and
+among people that same model never saw it is 0.05 to 0.25. The person-level half is a
+pre-specified test, and it is the second test in this section to fail the account it was
+written against. Refitting the wrong-label model on two disjoint training halves of the same
+people, one acquisition to each fit, and scoring the same held-out volume under both, a
+person's movement under one fit correlates with their movement under the other at 0.749
+[0.658, 0.823] for 5-NN, 0.834 [0.745, 0.899] for nearest centroid, 0.834 [0.762, 0.887] for
+logistic and 0.773 [0.576, 0.876] for the MLP, over 140 people and 70 pairs. The two correct
+arms, which share the people and see different halves, agree at 0.844 to 0.979, and a
+pair-preserving permutation of one fit's movement gives -0.035 to 0.025, so the correlation is
+not an artefact of the marginals. A fit-level quantity would not reproduce across halves; this
+one does. What the fit decides is not whether a person moves but whether the movement can be
+seen at all, and the association above does not reappear inside a held-out half either, plus
+0.19 one way and minus 0.12 the other on the export's full frame: a rule fitted on one half
+does not carry to the other. That is why three attempts failed the same way, and it is why the
+signed-similarity rule above is the exception worth keeping, since it predicts who flips on
+features both halves share.
 
 One process note, given this document's subject. The first version of this run refitted the
 logistic inside the held-out half, which is a leak, and the run caught it before reporting
@@ -682,7 +691,7 @@ provenance field naming where its artefact lives. This section says what that fi
 what happened when the rows with nothing behind them were rerun.
 
 The table's own census row puts the split as
-105 path, 72 archive, 5 quoted, 29 no artefact in repo, 1 unsupported ({{anchor:census}}): 105 rows name a path in the repository, 72 a
+111 path, 72 archive, 5 quoted, 29 no artefact in repo, 1 unsupported ({{anchor:census}}): 111 rows name a path in the repository, 72 a
 run package that ships with it, 5 a published source with the citation and the locator it is
 quoted from, 29 a number that exists and was run where this repository does not hold what a
 reviewer would need to regenerate it, the script with the exact settings or the input it was
@@ -693,8 +702,8 @@ Two lists of rows follow, and neither is a census of the table. The first two pa
 twenty-four rows the rerun campaign touched, every one of which now names a file in the repository:
 fourteen came back at the value the row states, and ten did not. The third list is the thirty rows
 that name nothing a reviewer can open, which is the other side of the census above. Twenty-four plus
-thirty is fifty-four, and the remaining 158 rows are the ones the campaign did not touch, because
-they already named a file, a shipped run package or a published source before it began.
+thirty is fifty-four, and every row not named in those two lists is one the campaign did not touch,
+because it already named a file, a shipped run package or a published source before it began.
 
 **Came back and reproduced, 14 rows.** The donor arm, N26, N37, N38 and N39; the smoothing arms,
 V01, V02, V03, V04, N25 and N41; the per-slice maxima, D22; and the identity readouts, I01, I02 and
