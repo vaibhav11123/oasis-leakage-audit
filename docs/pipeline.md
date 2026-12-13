@@ -191,3 +191,14 @@ subjects: about 20 seconds, almost all of it the 2,000-draw bootstrap.
 Code: MIT (`LICENSE`). Data: not included, not redistributable. If you use the
 dataset, cite Marcus et al. 2007, *Journal of Cognitive Neuroscience*
 19(9):1498-1508, doi 10.1162/jocn.2007.19.9.1498.
+## Delivered paths that this file still names
+
+Some paths in the delivered text were written before this tree's layout existed. They are kept as
+they were written, and their current homes are:
+
+| delivered path | where it lives now |
+| --- | --- |
+| `claims/SPEC_provenance.md` | `docs/spec-provenance.md` |
+| `claims/check_on_delivered_export.md` | `docs/claim-check.md` |
+| `claims/withheld.md` | `docs/withheld.md` |
+| `data/README.md` | `docs/input-schema.md` |

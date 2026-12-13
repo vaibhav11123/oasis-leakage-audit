@@ -75,3 +75,14 @@ cross-session run, the crossover and widened-panel mechanism runs, the donor arm
 readout comparison, the embedding dump and the four cited publications. If any of those
 packages lands in the tree, its rows move to `archive:` and its name goes into
 `provenance/archives.txt` in the same commit.
+## Delivered paths that this file still names
+
+Some paths in the delivered text were written before this tree's layout existed. They are kept as
+they were written, and their current homes are:
+
+| delivered path | where it lives now |
+| --- | --- |
+| `claims/SPEC_provenance.md` | `docs/spec-provenance.md` |
+| `claims/check_on_delivered_export.md` | `docs/claim-check.md` |
+| `claims/withheld.md` | `docs/withheld.md` |
+| `data/README.md` | `docs/input-schema.md` |

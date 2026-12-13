@@ -43,7 +43,7 @@ the designed behaviour. `make test` runs without any data.
 Intervals resample subjects, never slices. Balanced accuracy averages per-class recall
 over all four classes, so the two-subject Moderate class enters at recall 0. Macro F1
 keeps a never-predicted class at 0. AUC is macro one-vs-rest with ties counted half.
-All four are enforced in `src/oasis_audit/metrics.py`.
+All four are enforced in `experiments/01_four_cells/metrics.py`.
 
 ## Seeds
 
