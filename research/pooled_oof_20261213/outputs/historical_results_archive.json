@@ -1,0 +1,36 @@
+{
+ "image_level": {
+  "accuracy": 1.0,
+  "arm": "image_level",
+  "balanced_accuracy": 1.0,
+  "n_subjects": 347,
+  "n_test": 12966,
+  "n_train": 60505,
+  "n_val": 12966,
+  "recall_by_class": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ "inflation": {
+  "accuracy_inflation_points": 16.981132075471695,
+  "balanced_accuracy_inflation_points": null
+ },
+ "subject_grouped": {
+  "accuracy": 0.8301886792452831,
+  "arm": "subject_grouped",
+  "balanced_accuracy": null,
+  "n_subjects": 53,
+  "n_test": 13298,
+  "n_train": 60512,
+  "n_val": 12627,
+  "recall_by_class": [
+   0.0,
+   null,
+   0.9512195121951219,
+   0.5555555555555556
+  ]
+ }
+}

@@ -1,0 +1,118 @@
+{
+ "classes": [
+  "non_demented",
+  "very_mild",
+  "mild",
+  "moderate"
+ ],
+ "n_patients": 347,
+ "confusion": [
+  [
+   264,
+   0,
+   2,
+   0
+  ],
+  [
+   54,
+   0,
+   4,
+   0
+  ],
+  [
+   17,
+   0,
+   4,
+   0
+  ],
+  [
+   1,
+   0,
+   1,
+   0
+  ]
+ ],
+ "support": [
+  266,
+  58,
+  21,
+  2
+ ],
+ "recall_pooled": [
+  0.9924812030075187,
+  0.0,
+  0.19047619047619047,
+  0.0
+ ],
+ "pooled_oof_patient_balanced_accuracy": 0.2957393483709273,
+ "pooled_accuracy": 0.7723342939481268,
+ "moderate_recall_shown_as": "0 over 2",
+ "per_fold": [
+  {
+   "fold": 0,
+   "n_patients": 72,
+   "accuracy": 0.75,
+   "recall_by_class": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "balanced_accuracy": 0.25,
+   "moderate_support": 1
+  },
+  {
+   "fold": 1,
+   "n_patients": 69,
+   "accuracy": 0.7681159420289855,
+   "recall_by_class": [
+    1.0,
+    0.0,
+    0.0,
+    null
+   ],
+   "balanced_accuracy": null,
+   "moderate_support": 0
+  },
+  {
+   "fold": 2,
+   "n_patients": 70,
+   "accuracy": 0.7857142857142857,
+   "recall_by_class": [
+    0.9622641509433962,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "balanced_accuracy": 0.49056603773584906,
+   "moderate_support": 1
+  },
+  {
+   "fold": 3,
+   "n_patients": 68,
+   "accuracy": 0.7794117647058824,
+   "recall_by_class": [
+    1.0,
+    0.0,
+    0.0,
+    null
+   ],
+   "balanced_accuracy": null,
+   "moderate_support": 0
+  },
+  {
+   "fold": 4,
+   "n_patients": 68,
+   "accuracy": 0.7794117647058824,
+   "recall_by_class": [
+    1.0,
+    0.0,
+    0.0,
+    null
+   ],
+   "balanced_accuracy": null,
+   "moderate_support": 0
+  }
+ ],
+ "note": "pooled out-of-fold patient balanced accuracy: one held-out prediction per patient, confusion counts summed across the five outer folds, each class's recall computed from the pooled counts, then the four recalls averaged. It measures the pooled cohort and is not an average of fold scores."
+}
