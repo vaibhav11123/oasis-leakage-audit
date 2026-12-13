@@ -631,5 +631,6 @@
    0.4712,
    0.03
   ]
- ]
+ ],
+ "limit": "Lateral brain icon, not a mid-sagittal section. Chosen because the CC0 mid-sagittal source (Openclipart 268039) would not reduce to a usable single closed contour. It reads as a brain at the sizes the frozen-scan figure uses and stops reading as one at about 8 canvas units, so no figure may draw it larger than that; a figure that needs a big tile needs a different device, not this path scaled up."
 }

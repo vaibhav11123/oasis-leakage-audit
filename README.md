@@ -84,12 +84,14 @@ coordinate, and the figure's schematic is labelled as a schematic rather than as
 How it was measured: [stored index, and what it is not](docs/pages/task2-slice-position.md) ·
 Trace the result: [claim rows P01-P17 and M04-M06](claims/claim_table.csv)
 
-**Task 3 · which part of the input carries the shortcut.** Head geometry carries 0.35 to 0.42
-balanced accuracy against 0.25 chance, and masking does not remove the inflation: 0.138
-unmasked against 0.133 masked. The mask arm reproduces published work rather than discovering
-it, and per-slice intensity maxima of 221 to 255 rule out a global brightness map. That last
-number comes from the delivered run rather than from anything this checkout can recompute: the
-JPEGs it was measured on are not in the tree.
+**Task 3 · which part of the input carries the shortcut.** One of the three interventions was
+run: the intensity control, Gaussian blur, which moves wrong-label transfer from 0.950 to
+0.495 on the brain interior while unseen-person AUROC falls only 0.011. Heavy smoothing
+removes most of the transfer and costs almost nothing, which is the tradeoff the page is
+about. The border edit and the mask were declared and never run, and the page draws them as
+empty rather than borrowing a result. Head geometry, which the write-up quotes at 0.35 to 0.42
+balanced accuracy against 0.25 chance, comes from the research map (M07) and is quoted here
+rather than recomputed.
 
 ![The interventions actually tested](docs/figures/fig_shortcut_sheet.png)
 
@@ -340,7 +342,12 @@ and it exits non-zero when the split puts the same person or acquisition on both
 
 ## Licence, citation, and the data statement
 
-Code: MIT (`LICENSE`). Data: not included, not redistributable. If you use OASIS-1,
+Code: MIT (`LICENSE`). Figures: the acquisition tile is traced from a CC0 brain icon
+(Wikimedia Commons, File:Red Silhouette - Brain.svg, CC0 1.0, author ben via Openclipart),
+stored as `experiments/03_wrong_label_adoption/assets/brain_tile.json` with its source,
+licence and derivation. It is a lateral brain icon, not a mid-sagittal section: the CC0
+mid-sagittal source would not reduce to a usable single contour, and the icon reads as an
+image of a person at the sizes the figures use. Data: not included, not redistributable. If you use OASIS-1,
 cite Marcus et al. 2007, *Journal of Cognitive Neuroscience* 19(9):1498-1508,
 doi 10.1162/jocn.2007.19.9.1498. If you use ds004856, cite Park et al., *Scientific
 Data* 12, 846 (2025), doi 10.1038/s41597-025-04847-7. `CITATION.cff` has both.
