@@ -1438,10 +1438,10 @@ this page: edit the CSV and run `make claims`.
 - **cohort**: the same 20 people withheld from training
 - **denominator**: 4 readouts
 - **estimate**: 0.460 to 0.482
-- **note**: Every readout at chance, which is what makes the arm A ceiling credible.
-- **source**: identity_cross_session_2026-12-12, quoted
+- **note**: Every readout at chance, which is what makes the arm A ceiling credible. Rerun as research/cross_session_identity_20261213 on the same protocol: every readout at or below chance as the row says, but below its range, 0.388 to 0.452 against 0.460 to 0.482, person-level 5-fold over the twenty with 1-NN 0.452, centroid 0.416, logistic 0.388 and MLP 0.418. The arm still holds qualitatively; its range does not reproduce.
+- **source**: identity_cross_session_2026-12-12, quoted with a recorded partial rerun
 - **checkable here**: no
-- **provenance**: unverified:identity_cross_session_2026-12-12; the run's outputs were never delivered, and the withheld-person readouts in the tree (identity_2afc_summary.json) run 0.068 to 0.516, not the range this row quotes [no artefact can exist: the run's own outputs were never kept]
+- **provenance**: path:research/cross_session_identity_20261213/outputs/identity_grid.json
 - **paper**: section 5
 
 ### N36
@@ -1450,10 +1450,10 @@ this page: edit the CSV and run `make claims`.
 - **cohort**: the same 20 people present, each carrying another person label
 - **denominator**: 4 readouts
 - **estimate**: 0.494 to 0.512
-- **note**: Chance as well: the score tracks agreement between deranged and true labels, so this confirms the scoring path rather than identity.
-- **source**: identity_cross_session_2026-12-12, quoted
+- **note**: Chance as well: the score tracks agreement between deranged and true labels, so this confirms the scoring path rather than identity. Rerun as research/cross_session_identity_20261213: all four readouts at 0.492, which is 0.002 under the published floor of 0.494. Marginal, and reported as outside the interval rather than rounded into it.
+- **source**: identity_cross_session_2026-12-12, quoted with a recorded partial rerun
 - **checkable here**: no
-- **provenance**: unverified:identity_cross_session_2026-12-12; the deranged-label arm's outputs were never delivered; identity_2afc_summary.json carries a deranged arm of its own but not this range [no artefact can exist: the run's own outputs were never kept]
+- **provenance**: path:research/cross_session_identity_20261213/outputs/identity_grid.json
 - **paper**: section 5
 
 ### N37
@@ -1521,7 +1521,7 @@ this page: edit the CSV and run `make claims`.
 - **outcome**: provenance split of the table's rows
 - **cohort**: the claim table itself, all of it
 - **denominator**: 212 rows
-- **estimate**: 92 path, 72 archive, 5 quoted, 42 unverified, 1 unsupported
+- **estimate**: 99 path, 72 archive, 5 quoted, 35 unverified, 1 unsupported
 - **note**: The census the paper's production note quotes, counted with this row included, so a reader who counts the table finds these numbers and not one fewer. The field is machine-checked by scripts/check_provenance.py, and the counts by scripts/check_census.py, so a row that points nowhere stops the build and a census that drifts from its own table stops it too. History, each move dated: 183 rows on 2026-12-13 when N19 was re-provenanced to the delivered archive and N43 and N44 were added from it; 193 rows when the border and shell rows N45 to N54 were added from a reported run with no folder in the tree; 212 rows when the task 2 anatomy rows were merged in. The closure of 2026-12-13 then moved 27 rows off unverified and left every number in the table untouched. The AFIDs anatomy delivery was migrated into research/anatomy_afids_20261213 and seven of its eighteen rows now name the file that carries each number. The border, mask and widened-panel delivery was migrated into research/border_auroc_20261213 and nine more rows name it, six border readouts, the ring composition, and V05 and V06, which reproduce to every digit. N16, N17 and N18 now name the gate sweep's results, which carry their adoption and pull values exactly. Five rows that quote a publication are counted as quoted, each with its citation and locator. N51 and N52 were reconciled from the run's own arm means, which give the rows' numbers and show the delivery's summary d-values to be the transcription, and P37's sentence was corrected against the placement file that contradicted it. The 55 rows still unverified each carry a sentence saying what is missing and whether an artefact could exist at all. P27 then closed from the public AFIDs-OASIS release, committed with a sha256 manifest, which reproduces its 26.4 and 1.4 exactly over all 30 subjects and shows its old denominator of 27 to have been the export subset. N01 then closed from the starter notebook itself, pulled from the email that delivered it and quoted at its one split function, which returns 70.00 / 15.00 / 15.00 at its own seed. So of the 212 rows, 81 name a path in the repository, 72 a run package listed in provenance/archives.txt, 5 a published source, 53 a run no one has re-run here and 1 nothing at all; that last one is N24.
 - **source**: count over this table, summary
 - **checkable here**: no
@@ -1689,10 +1689,10 @@ this page: edit the CSV and run `make claims`.
 - **denominator**: 20 held-out people
 - **estimate**: 1.000
 - **interval**: 20 of 20; Clopper-Pearson lower bound 0.861
-- **note**: A forty-cell sweep over the four undocumented choices, declared before the run, none of which reaches the published values, so the row is uncheckable from the record rather than contradicted. The largest lever is which MR2 acquisition is the probe, which moves 1-NN between 0.70 and 0.88, and a gallery of one scan against four moves it 0.88 against 0.70 to 0.85.
-- **source**: identity_cross_session_2026-12-12, quoted
-- **checkable here**: no
-- **provenance**: unverified:identity_cross_session_2026-12-12; the run's outputs were never delivered, and the identity artefacts in the tree are a different protocol: experiments/14_table2_and_identity/identity_oasis/out carries 1-NN at 0.516 with the person withheld, not this row's 20 held-out MR2 subjects [no artefact can exist: the run's own outputs were never kept]
+- **note**: A forty-cell sweep over the four undocumented choices, declared before the run, none of which reaches the published values, so the row is uncheckable from the record rather than contradicted. The largest lever is which MR2 acquisition is the probe, which moves 1-NN between 0.70 and 0.88, and a gallery of one scan against four moves it 0.88 against 0.70 to 0.85. Rerun as research/cross_session_identity_20261213, on the protocol this row describes rather than the two-alternative task the older sweep above implements: shuffled binary label over the 20 test-retest subjects, gallery MR1, probe MR2, 25 seeds. 1-NN is 20 of 20 on the release's skull-stripped, atlas-registered t88 volume, which is the masked brain-only input the write-up names. On the raw volume and on the threshold-masked raw volume the best cell is 0.778, so the 1.000 is a property of the registered input and not of the readout alone.
+- **source**: identity_cross_session_2026-12-12, regenerated
+- **checkable here**: yes
+- **provenance**: path:research/cross_session_identity_20261213/outputs/identity_grid.json
 - **paper**: section 5
 
 ### I02
@@ -1702,10 +1702,10 @@ this page: edit the CSV and run `make claims`.
 - **denominator**: 20 held-out people
 - **estimate**: 1.000
 - **interval**: across seeds
-- **note**: A forty-cell sweep over the four undocumented choices, declared before the run, none of which reaches the published values, so the row is uncheckable from the record rather than contradicted. The best cell over the whole grid is 1-NN 0.88 and MLP 0.84 against 1.000 and 1.000 published, and no cell has both.
-- **source**: identity_cross_session_2026-12-12, quoted
-- **checkable here**: no
-- **provenance**: unverified:identity_cross_session_2026-12-12; the run's outputs were never delivered, and the identity artefacts in the tree are a different protocol: experiments/14_table2_and_identity/identity_oasis/out carries 1-NN at 0.516 with the person withheld, not this row's 20 held-out MR2 subjects [no artefact can exist: the run's own outputs were never kept]
+- **note**: A forty-cell sweep over the four undocumented choices, declared before the run, none of which reaches the published values, so the row is uncheckable from the record rather than contradicted. The best cell over the whole grid is 1-NN 0.88 and MLP 0.84 against 1.000 and 1.000 published, and no cell has both. Rerun as research/cross_session_identity_20261213: MLP-256 is 20 of 20, the same cell as I01. No combination of the three swept choices gives all four arm-A values together: the grid reproduces the two 1.000 readouts and not the centroid or the logistic.
+- **source**: identity_cross_session_2026-12-12, regenerated
+- **checkable here**: yes
+- **provenance**: path:research/cross_session_identity_20261213/outputs/identity_grid.json
 - **paper**: section 5
 
 ### I03
@@ -1715,10 +1715,10 @@ this page: edit the CSV and run `make claims`.
 - **denominator**: 20 held-out people
 - **estimate**: 0.700
 - **interval**: across seeds
-- **note**: A forty-cell sweep over the four undocumented choices, declared before the run, none of which reaches the published values, so the row is uncheckable from the record rather than contradicted. The brain-only mask moves nothing beyond about 0.02 with a one-scan gallery, and up to 0.12 for 1-NN and 0.23 for the MLP with four scans, where it is the largest lever and still leaves the best cell at 0.84, short of 1.000.
-- **source**: identity_cross_session_2026-12-12, quoted
+- **note**: A forty-cell sweep over the four undocumented choices, declared before the run, none of which reaches the published values, so the row is uncheckable from the record rather than contradicted. The brain-only mask moves nothing beyond about 0.02 with a one-scan gallery, and up to 0.12 for 1-NN and 0.23 for the MLP with four scans, where it is the largest lever and still leaves the best cell at 0.84, short of 1.000. Rerun as research/cross_session_identity_20261213 gives 1.000 against the published 0.700. That is above, not below, and it is not a finding that the published number is wrong: 0.700 sits below what a centroid fitted on these twenty people's own gallery rows produces, which points at the published centroid having been fitted on the wider 205-panel array and applied to the twenty. That variant was not run, because its feature array is held outside this tree, so the row keeps its published number and reads as not what a fit on these twenty produces, with the fitting population the likely explanation.
+- **source**: identity_cross_session_2026-12-12, quoted with a recorded partial rerun
 - **checkable here**: no
-- **provenance**: unverified:identity_cross_session_2026-12-12; the run's outputs were never delivered, and the identity artefacts in the tree are a different protocol: experiments/14_table2_and_identity/identity_oasis/out carries 1-NN at 0.516 with the person withheld, not this row's 20 held-out MR2 subjects [no artefact can exist: the run's own outputs were never kept]
+- **provenance**: path:research/cross_session_identity_20261213/outputs/identity_grid.json
 - **paper**: section 5
 
 ### I04
@@ -1728,10 +1728,10 @@ this page: edit the CSV and run `make claims`.
 - **denominator**: 20 held-out people
 - **estimate**: 0.758
 - **interval**: across seeds
-- **note**: A forty-cell sweep over the four undocumented choices, declared before the run, none of which reaches the published values, so the row is uncheckable from the record rather than contradicted. The brain-only mask moves nothing beyond about 0.02 with a one-scan gallery, and up to 0.12 for 1-NN and 0.23 for the MLP with four scans, where it is the largest lever and still leaves the best cell at 0.84, short of 1.000. The same/different pair formulation collapses logistic to exactly 0.500 in all twenty of its cells, which is degenerate rather than chance and is not evidence in either direction.
-- **source**: identity_cross_session_2026-12-12, quoted
+- **note**: A forty-cell sweep over the four undocumented choices, declared before the run, none of which reaches the published values, so the row is uncheckable from the record rather than contradicted. The brain-only mask moves nothing beyond about 0.02 with a one-scan gallery, and up to 0.12 for 1-NN and 0.23 for the MLP with four scans, where it is the largest lever and still leaves the best cell at 0.84, short of 1.000. The same/different pair formulation collapses logistic to exactly 0.500 in all twenty of its cells, which is degenerate rather than chance and is not evidence in either direction. Rerun as research/cross_session_identity_20261213 gives 1.000 against the published 0.758, the same reading as I03: the published number is below what a logistic fit on the twenty produces, which points at a fit on the wider 205-panel array, and that variant is not in this tree. The row keeps its published number and is recorded as not what a fit on these twenty produces, not as a number shown wrong.
+- **source**: identity_cross_session_2026-12-12, quoted with a recorded partial rerun
 - **checkable here**: no
-- **provenance**: unverified:identity_cross_session_2026-12-12; the run's outputs were never delivered, and the identity artefacts in the tree are a different protocol: experiments/14_table2_and_identity/identity_oasis/out carries 1-NN at 0.516 with the person withheld, not this row's 20 held-out MR2 subjects [no artefact can exist: the run's own outputs were never kept]
+- **provenance**: path:research/cross_session_identity_20261213/outputs/identity_grid.json
 - **paper**: section 5
 
 ### I05
@@ -1741,10 +1741,10 @@ this page: edit the CSV and run `make claims`.
 - **denominator**: 20 held-out people
 - **estimate**: 0.500
 - **interval**: exact
-- **note**: A forty-cell sweep over the four undocumented choices, declared before the run, none of which reaches the published values, so the row is uncheckable from the record rather than contradicted. Five seeds per cell.
-- **source**: identity_cross_session_2026-12-12, quoted
-- **checkable here**: no
-- **provenance**: unverified:identity_cross_session_2026-12-12; the run's outputs were never delivered, and the identity artefacts in the tree are a different protocol: experiments/14_table2_and_identity/identity_oasis/out carries 1-NN at 0.516 with the person withheld, not this row's 20 held-out MR2 subjects [no artefact can exist: the run's own outputs were never kept]
+- **note**: A forty-cell sweep over the four undocumented choices, declared before the run, none of which reaches the published values, so the row is uncheckable from the record rather than contradicted. Five seeds per cell. Rerun as research/cross_session_identity_20261213 reproduces 0.500: chance by construction, since the label is binary and balanced and a constant predictor scores 0.500.
+- **source**: identity_cross_session_2026-12-12, regenerated
+- **checkable here**: yes
+- **provenance**: path:research/cross_session_identity_20261213/outputs/identity_grid.json
 - **paper**: section 5
 
 ### D01

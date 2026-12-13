@@ -351,6 +351,17 @@ the 1-NN row, which does no fitting at all, is retrieval by construction. That i
 and the caveat belongs beside the number every time it appears. The delivered identity protocol itself regenerates cell for cell on the 205-subject
 panel, so the existence proof is reproducible here and not only measured.
 
+Run as the protocol above describes it, those twenty people give 1.000 on 1-NN and on the MLP, so
+two of the four readouts reproduce exactly, and the deranged arm stays at chance. The centroid and
+the logistic come back at 1.000 where the published numbers are 0.700 and 0.758. Both published
+values sit below what a fit on these twenty produces, which points at those two readouts having been
+fitted on the wider 205-panel array and applied to the twenty; that variant is not in this tree, so
+the rows keep their published numbers and are recorded as not what a fit on these twenty produces,
+not as numbers shown wrong. The withheld-person control lands below its published range as well,
+0.388 to 0.452 against 0.460 to 0.482, so the arm holds qualitatively and its range does not. The
+1-NN ceiling belongs to the input rather than to the readout: on raw volumes the same protocol tops
+out at 0.778.
+
 **A second cohort puts a rate on that existence proof.** The Dallas Lifespan Brain Study
 (Park et al., *Scientific Data* 12:846, 2025, doi:10.1038/s41597-025-04847-7; OpenNeuro
 ds004856, CC0) gives 162 cognitively normal people aged 60 to 89 at wave 1, MMSE 26
@@ -506,9 +517,9 @@ process produced errors a check caught and reading did not: an early version cla
 accuracy was stable across model class, and four readouts gave a spread that withdrew the claim.
 Which cells regenerate is listed per arm in the claim table, one row per number with the run that
 carries it and a provenance field saying where each artefact lives. The table's own census row puts the split as
-92 path, 72 archive, 5 quoted, 42 unverified, 1 unsupported ({{anchor:census}}): 92 rows name a path in the repository, 72 a
+99 path, 72 archive, 5 quoted, 35 unverified, 1 unsupported ({{anchor:census}}): 99 rows name a path in the repository, 72 a
 run package that ships with it, 5 a published source with the citation and the locator it is
-quoted from, 42 a run nobody has re-run here and each carrying a sentence saying what is
+quoted from, 35 a run nobody has re-run here and each carrying a sentence saying what is
 missing, and one, N24, names nothing at all. The field is machine-checked, and so is that sentence, so a row that points nowhere, or a
 document that states an older census, stops the build. Four of the cases where the tool was wrong,
 and the number each one turned on, are set out in `docs/ai-use.md`: a border blackout that read as
