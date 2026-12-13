@@ -928,9 +928,9 @@ this page: edit the CSV and run `make claims`.
 - **estimate**: 0.946 to 0.411
 - **interval**: none reported
 - **note**: 0.343 appears in no delivered file except inside an unrelated interval; 0.411 is the endpoint with a record behind it. Earlier drafts carried 0.947 to 0.343.
-- **source**: crossover_2026-12-12, quoted
-- **checkable here**: no
-- **provenance**: unverified:crossover_2026-12-12; the smoothing arms were never delivered, and experiments/20_crossover_mechanism holds only the sigma-0 2x2 panel, which its own README says does not change these rows [no artefact can exist: the run's own outputs were never kept]
+- **source**: smoothing_crossover_20261213, regenerated
+- **checkable here**: yes
+- **provenance**: path:research/smoothing_crossover_20261213/outputs/claim_rows.json
 - **paper**: section 4-5
 
 ### V02
@@ -941,9 +941,9 @@ this page: edit the CSV and run `make claims`.
 - **estimate**: 0.830 vs 0.834
 - **interval**: none reported
 - **note**: Utility preserved while the cue is cut.
-- **source**: representation_intervention_2026-12-12, quoted
-- **checkable here**: no
-- **provenance**: unverified:representation_intervention_2026-12-12; the run's outputs were never delivered, and experiments/15_routeA_smoothing holds a different smoothing run (magnitude AUROC at sigma 3.5, 0.6438 and 0.6074), not this pair [no artefact can exist: the run's own outputs were never kept]
+- **source**: smoothing_crossover_20261213, regenerated
+- **checkable here**: yes
+- **provenance**: path:research/smoothing_crossover_20261213/outputs/claim_rows.json
 - **paper**: section 4-5
 
 ### V03
@@ -954,9 +954,9 @@ this page: edit the CSV and run `make claims`.
 - **estimate**: minus 0.064 and minus 0.066
 - **interval**: both intervals exclude zero
 - **note**: Two folds. A detected cost, so moderate smoothing is a tradeoff rather than a repair.
-- **source**: crossover_2026-12-12, quoted
-- **checkable here**: no
-- **provenance**: unverified:crossover_2026-12-12; the smoothing arms were never delivered, and experiments/20_crossover_mechanism holds only the sigma-0 2x2 panel, which its own README says does not change these rows [no artefact can exist: the run's own outputs were never kept]
+- **source**: smoothing_crossover_20261213, regenerated
+- **checkable here**: yes
+- **provenance**: path:research/smoothing_crossover_20261213/outputs/claim_rows.json
 - **paper**: section 4-5
 
 ### V04
@@ -967,9 +967,9 @@ this page: edit the CSV and run `make claims`.
 - **estimate**: transfer 0.336 and 0.446; AUROC minus 0.02 and minus 0.00
 - **interval**: transfer intervals clear 0.20; AUROC upper bounds plus 0.026 and plus 0.060 against a 0.02 tolerance
 - **note**: The 0.02 tolerance was not testable at 58 pairs, so the cost is a bounded absence within about 0.06, not zero.
-- **source**: crossover_2026-12-12, quoted
-- **checkable here**: no
-- **provenance**: unverified:crossover_2026-12-12; the smoothing arms were never delivered, and experiments/20_crossover_mechanism holds only the sigma-0 2x2 panel, which its own README says does not change these rows [no artefact can exist: the run's own outputs were never kept]
+- **source**: smoothing_crossover_20261213, regenerated
+- **checkable here**: yes
+- **provenance**: path:research/smoothing_crossover_20261213/outputs/claim_rows.json
 - **paper**: section 4-5
 
 ### V05
@@ -1324,9 +1324,9 @@ this page: edit the CSV and run `make claims`.
 - **denominator**: 58 pairs
 - **estimate**: transfer 0.336 and 0.446; AUROC -0.02 and -0.00; upper bounds +0.026 and +0.060; 0.20 bar; 0.02 tolerance; bound within 0.06
 - **note**: A bounded absence at this sample size, not a demonstration that the cost is zero.
-- **source**: crossover run (not in the delivered files), quoted
-- **checkable here**: no
-- **provenance**: unverified:crossover_2026-12-12; the smoothing arms were never delivered, and experiments/20_crossover_mechanism holds only the sigma-0 2x2 panel, which its own README says does not change these rows [no artefact can exist: the run's own outputs were never kept]
+- **source**: smoothing_crossover_20261213, regenerated
+- **checkable here**: yes
+- **provenance**: path:research/smoothing_crossover_20261213/outputs/claim_rows.json
 - **paper**: section 4
 
 ### N26
@@ -1334,10 +1334,10 @@ this page: edit the CSV and run `make claims`.
 - **outcome**: donor arm: class collapse and movement toward the donor class
 - **cohort**: donor arm
 - **estimate**: balanced accuracy 0.500 for four readouts and 0.507 for 5-NN; score moves toward the donor class by 0.334 to 0.464
-- **note**: move_toward_donor_label: correct-arm score minus donor-arm score, mean over all 140 evaluation subjects, every donor CDR 0. MLP, nearest centroid and logistic predict a single class for all 140. Not per-targeted and not control-adjusted. No delivered package carries donor-arm code, a donor assignment or donor scores, and the assignment rule was never recorded, so a rerun would be a reconstruction with a rule this tree invented rather than the code that ran. The original donor-arm code or its assignment is what would close this row.
-- **source**: donor arm rerun (not in the delivered files), quoted
-- **checkable here**: no
-- **provenance**: unverified:donor arm rerun; the arm's outputs were never delivered and no file in the tree carries its balanced accuracies or its movement range [no artefact can exist: the run's own outputs were never kept]
+- **note**: move_toward_donor_label: correct-arm score minus donor-arm score, mean over all 140 evaluation subjects, every donor CDR 0. MLP, nearest centroid and logistic predict a single class for all 140. Not per-targeted and not control-adjusted. No delivered package carries donor-arm code, a donor assignment or donor scores, and the assignment rule was never recorded, so a rerun would be a reconstruction with a rule this tree invented rather than the code that ran. The original donor-arm code or its assignment is what would close this row. Rerun as research/donor_140swap_20261213 on the public mirror: the tree's exp2.py reproduces the re-run's results_final.json bit for bit, and from it the donor arm's balanced accuracy, 0.500 on four readouts and 0.507 on 5-NN, and its movement range, 0.334 to 0.464, come back at the precision the row writes. The assignment that reproduces them is exp2.py's nearest-age same-sex unpaired CDR 0 control, which is evidence about the rule rather than a record of it.
+- **source**: donor_140swap_20261213, regenerated
+- **checkable here**: yes
+- **provenance**: path:research/donor_140swap_20261213/outputs/results.json
 - **paper**: section 5
 
 ### N27
@@ -1461,10 +1461,10 @@ this page: edit the CSV and run `make claims`.
 - **cohort**: donor arm, 140 evaluation subjects
 - **denominator**: 140 subjects
 - **estimate**: 0.169 to 0.462
-- **note**: A different quantity from the donor-class movement in N26; it is the only donor number that may be called wrong-label movement. No delivered package carries donor-arm code, a donor assignment or donor scores, and the assignment rule was never recorded, so a rerun would be a reconstruction with a rule this tree invented rather than the code that ran. The original donor-arm code or its assignment is what would close this row.
-- **source**: donor settlement (not in the delivered files), quoted
-- **checkable here**: no
-- **provenance**: unverified:donor arm rerun; the arm's outputs were never delivered and no file in the tree carries its balanced accuracies or its movement range [no artefact can exist: the run's own outputs were never kept]
+- **note**: A different quantity from the donor-class movement in N26; it is the only donor number that may be called wrong-label movement. No delivered package carries donor-arm code, a donor assignment or donor scores, and the assignment rule was never recorded, so a rerun would be a reconstruction with a rule this tree invented rather than the code that ran. The original donor-arm code or its assignment is what would close this row. Rerun as research/donor_140swap_20261213 reproduces 0.169 to 0.462 over the 65 targeted subjects. Over all 140 the same quantity is 0.146 to 0.500, so the row's own numbers are what fix the denominator at 65.
+- **source**: donor_140swap_20261213, regenerated
+- **checkable here**: yes
+- **provenance**: path:research/donor_140swap_20261213/outputs/results.json
 - **paper**: section 5
 
 ### N38
@@ -1473,10 +1473,10 @@ this page: edit the CSV and run `make claims`.
 - **cohort**: 65 targeted subjects, 65-swap against 140-swap
 - **denominator**: five readouts
 - **estimate**: 1-NN 1.000 and 1.000; 5-NN 0.375 and 0.388; nearest centroid 0.441 and 0.455; logistic 0.448 and 0.397; MLP 0.956 and 0.952
-- **note**: Holds on four of five readouts; logistic falls. Person-specific movement needs no control, so this is the primary form of the claim. A fresh run reproduces the 65-swap column, 1.0000, 0.3754, 0.4411, 0.4478 and 0.9559, but the per-subject table behind the published 65-subject value was withheld from the package and the 140-subject figure it does carry is a different denominator, so the row stays quoted. Rerun against the public mirror (archive:table2_oasis_2026-12-12): the 5-NN first number, 0.375, matches main/5nn/d3m at 0.3754 and the nearest-centroid first number, 0.441, matches main/centroid/d3m at 0.4411. The second number of every pair (1.000, 0.388, 0.455, 0.397, 0.952) has no column in that file at three decimals, and neither do the logistic first number 0.448 nor the MLP pair. Two cells reproduce, the rest have no counterpart.
-- **source**: wrong-label transfer export (not in the delivered files), quoted
-- **checkable here**: no
-- **provenance**: unverified:wrong-label transfer export; the 65-swap column reproduces from experiments/14_table2_and_identity/table2_oasis/wrong_label/out/results_final.json, but the 140-swap column it is quoted against was never delivered [no artefact can exist: the run's own outputs were never kept]
+- **note**: Holds on four of five readouts; logistic falls. Person-specific movement needs no control, so this is the primary form of the claim. A fresh run reproduces the 65-swap column, 1.0000, 0.3754, 0.4411, 0.4478 and 0.9559, but the per-subject table behind the published 65-subject value was withheld from the package and the 140-subject figure it does carry is a different denominator, so the row stays quoted. Rerun against the public mirror (archive:table2_oasis_2026-12-12): the 5-NN first number, 0.375, matches main/5nn/d3m at 0.3754 and the nearest-centroid first number, 0.441, matches main/centroid/d3m at 0.4411. The second number of every pair (1.000, 0.388, 0.455, 0.397, 0.952) has no column in that file at three decimals, and neither do the logistic first number 0.448 nor the MLP pair. Two cells reproduce, the rest have no counterpart. Rerun as research/donor_140swap_20261213: both columns come back on the 65 targeted subjects, 1.000 and 1.000, 0.375 and 0.388, 0.441 and 0.455, 0.448 and 0.397, 0.956 and 0.952, so the second number of every pair is the 140-swap arm and the earlier reading that it has no counterpart is superseded. The all-140 average the tree stored, 0.434, 0.423, 0.352 and 0.909 for 5-NN, centroid, logistic and MLP, is a different denominator and is not this column.
+- **source**: donor_140swap_20261213, regenerated
+- **checkable here**: yes
+- **provenance**: path:research/donor_140swap_20261213/outputs/results.json
 - **paper**: section 3
 
 ### N39
@@ -1485,10 +1485,10 @@ this page: edit the CSV and run `make claims`.
 - **cohort**: 65 targeted subjects, 65-swap against 140-swap
 - **denominator**: five readouts
 - **estimate**: 1-NN 1.000 and 1.000; 5-NN 0.391 and 0.403; nearest centroid 0.417 and 0.431; logistic 0.406 and 0.355; MLP 0.935 and 0.931
-- **note**: Secondary reading: the 140-swap arm has no magnitude-matched control, so these are computed against a 65-flip control of half the size and are indicative rather than like-for-like. The Table 2 re-run computes this quantity in its diff field: 1.0000, 0.3782, 0.3922, 0.3907 and 0.9540 against the published 1.000, 0.391, 0.417, 0.406 and 0.935. That is the same small shift T04 records as within noise, so the row keeps the published numbers rather than the fresh ones. No counterpart at all. The rerun's results_final.json carries per-readout d3m, d42 and diff columns and none of them is any of these numbers; its control-adjusted column is the 65-flip control, which is the reading N38 carries, not this 140-swap one. Unverified, and the package cannot settle it.
-- **source**: wrong-label transfer export (not in the delivered files), quoted
-- **checkable here**: no
-- **provenance**: unverified:wrong-label transfer export; the 65-swap column reproduces from the gate sweep's pull values in research/gate_wronglabel_20261213/delivered/gate_results.json, but the 140-swap column it is quoted against was never delivered [no artefact can exist: the run's own outputs were never kept]
+- **note**: Secondary reading: the 140-swap arm has no magnitude-matched control, so these are computed against a 65-flip control of half the size and are indicative rather than like-for-like. The Table 2 re-run computes this quantity in its diff field: 1.0000, 0.3782, 0.3922, 0.3907 and 0.9540 against the published 1.000, 0.391, 0.417, 0.406 and 0.935. That is the same small shift T04 records as within noise, so the row keeps the published numbers rather than the fresh ones. No counterpart at all. The rerun's results_final.json carries per-readout d3m, d42 and diff columns and none of them is any of these numbers; its control-adjusted column is the 65-flip control, which is the reading N38 carries, not this 140-swap one. Unverified, and the package cannot settle it. Rerun as research/donor_140swap_20261213: with the control on the same 65 subjects the published column reproduces exactly, 1.000, 0.391, 0.417, 0.406 and 0.935, and the gap to exp2.py's diff field, 1.000, 0.378, 0.392, 0.391 and 0.954, is the control's denominator and not run-to-run noise: diff subtracts a control averaged over all 140 while the movement term is over the 65. The row's numbers stand; the reading of the gap does not.
+- **source**: donor_140swap_20261213, regenerated
+- **checkable here**: yes
+- **provenance**: path:research/donor_140swap_20261213/outputs/results.json
 - **paper**: section 3
 
 ### N40
@@ -1510,9 +1510,9 @@ this page: edit the CSV and run `make claims`.
 - **denominator**: 58 and 81 pairs
 - **estimate**: 0.777 on the 58-pair panel, 0.758 on the 81-pair panel
 - **note**: Not to be differenced: the panel and the clinical contrast both changed.
-- **source**: crossover and widened-panel runs, quoted
-- **checkable here**: no
-- **provenance**: unverified:crossover_2026-12-12; the smoothing arms were never delivered, and experiments/20_crossover_mechanism holds only the sigma-0 2x2 panel, which its own README says does not change these rows [no artefact can exist: the run's own outputs were never kept]
+- **source**: smoothing_crossover_20261213, regenerated
+- **checkable here**: yes
+- **provenance**: path:research/smoothing_crossover_20261213/outputs/claim_rows.json
 - **paper**: section 4
 
 ### N42
@@ -1520,7 +1520,7 @@ this page: edit the CSV and run `make claims`.
 - **outcome**: provenance split of the table's rows
 - **cohort**: the claim table itself, all of it
 - **denominator**: 212 rows
-- **estimate**: 81 path, 72 archive, 5 quoted, 53 unverified, 1 unsupported
+- **estimate**: 92 path, 72 archive, 5 quoted, 42 unverified, 1 unsupported
 - **note**: The census the paper's production note quotes, counted with this row included, so a reader who counts the table finds these numbers and not one fewer. The field is machine-checked by scripts/check_provenance.py, and the counts by scripts/check_census.py, so a row that points nowhere stops the build and a census that drifts from its own table stops it too. History, each move dated: 183 rows on 2026-12-13 when N19 was re-provenanced to the delivered archive and N43 and N44 were added from it; 193 rows when the border and shell rows N45 to N54 were added from a reported run with no folder in the tree; 212 rows when the task 2 anatomy rows were merged in. The closure of 2026-12-13 then moved 27 rows off unverified and left every number in the table untouched. The AFIDs anatomy delivery was migrated into research/anatomy_afids_20261213 and seven of its eighteen rows now name the file that carries each number. The border, mask and widened-panel delivery was migrated into research/border_auroc_20261213 and nine more rows name it, six border readouts, the ring composition, and V05 and V06, which reproduce to every digit. N16, N17 and N18 now name the gate sweep's results, which carry their adoption and pull values exactly. Five rows that quote a publication are counted as quoted, each with its citation and locator. N51 and N52 were reconciled from the run's own arm means, which give the rows' numbers and show the delivery's summary d-values to be the transcription, and P37's sentence was corrected against the placement file that contradicted it. The 55 rows still unverified each carry a sentence saying what is missing and whether an artefact could exist at all. P27 then closed from the public AFIDs-OASIS release, committed with a sha256 manifest, which reproduces its 26.4 and 1.4 exactly over all 30 subjects and shows its old denominator of 27 to have been the export subset. N01 then closed from the starter notebook itself, pulled from the email that delivered it and quoted at its one split function, which returns 70.00 / 15.00 / 15.00 at its own seed. So of the 212 rows, 81 name a path in the repository, 72 a run package listed in provenance/archives.txt, 5 a published source, 53 a run no one has re-run here and 1 nothing at all; that last one is N24.
 - **source**: count over this table, summary
 - **checkable here**: no
@@ -2002,9 +2002,9 @@ this page: edit the CSV and run `make claims`.
 - **denominator**: 61 slices per volume on the audited subject; 183 JPEGs packed for that subject
 - **estimate**: per-slice maxima 221 to 255, with 11 to 13 of 61 slices pinned at 255
 - **note**: Rules out both a single global intensity map and a per-slice max-to-255 rule. The native-RAW rebuild is a separate confirmation from the release side and has not landed; this row does not rest on it.
-- **source**: per-slice maxima measured by the agent holding the crossover export, on the 183 JPEGs it packed (not in the delivered files), quoted
-- **checkable here**: no
-- **provenance**: unverified:per-slice maxima; the 183 JPEGs and the measurement made on them are both absent from the tree [no artefact can exist: the run's own outputs were never kept]
+- **source**: oasis_export_maxima_20261213, regenerated
+- **checkable here**: yes
+- **provenance**: path:research/oasis_export_maxima_20261213/outputs/slice_maxima.json
 - **paper**: section 4
 
 ### D23
