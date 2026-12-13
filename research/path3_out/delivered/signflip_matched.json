@@ -1,0 +1,8 @@
+{
+ "test": "sign-flip randomization, per subject, matched subset only",
+ "n": 33,
+ "observed": 0.2,
+ "p_one_sided": 0.0002,
+ "draws": 20000,
+ "note": "valid for a paired design; it is not a label permutation at pair level and should not be called one"
+}

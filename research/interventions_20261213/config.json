@@ -1,0 +1,56 @@
+{
+  "probe": "interventions_20261213",
+  "spec_status": "reconstructed-after-run",
+  "spec_written": "2026-12-13",
+  "run_date": "2026-12-13",
+  "spec_note": "The delivered folder carries no pre-registration. This spec was written on 13 December 2026 from the delivered README, config.json and code, after the run had produced its numbers. It records what the run did; it does not make the readout list, the arms, the subsets or the temperature grid choices that were fixed in advance.",
+  "inputs": {
+    "data_root": "OASIS_AUDIT_DATA_ROOT",
+    "dataset": "the same staged volumes and sessions manifest as gate_wronglabel_20261213, whose delivered/inputs_volumes.sha256 hashes all 615",
+    "feature_arrays": "not delivered: 796 volumes at 16x32x32 float16 per mode, about 26 MB each, rebuilt by delivered/feat_v.py"
+  },
+  "params": {
+    "modes": [
+      "baseline",
+      "bbox",
+      "masked"
+    ],
+    "feature_builder": "delivered/feat_v.py, the repository's own experiments/03_wrong_label_adoption/feat_v.py",
+    "features": {
+      "slices": 16,
+      "in_plane": 32,
+      "window": 160,
+      "slice_positions": "linspace(0.12, 0.88) over the head extent at 0.25 of the slice-axis maximum",
+      "mask": "per slice, above 0.25 of that slice's 99.5th percentile, falling back to the full slice when under 500 voxels",
+      "scaling": "log1p(feature / mean of the masked window)",
+      "dtype": "float16"
+    },
+    "arms": [
+      "correct",
+      "swapped",
+      "arm3m",
+      "unrelated",
+      "donor"
+    ],
+    "seeds": [
+      0
+    ],
+    "targeted_seed": 7,
+    "bootstrap_draws": 1000,
+    "bootstrap_seed": 11,
+    "bootstrap_draws_note": "variant.py draws 1000 pair-bootstrap resamples, not the 2000 the gate sweep and path3_out use; the intervals here are 1000-draw and single-seed"
+  },
+  "outputs": [
+    "delivered/results_variant_baseline.json",
+    "delivered/results_variant_bbox.json",
+    "delivered/results_variant_masked.json"
+  ],
+  "delivered_sha256": {
+    "delivered/README.md": "fff3ea9e885cdf6db49c6ff84ff2a77b5365aad764cd1f979cff526e7b46952e",
+    "delivered/feat_v.py": "03e141e40d437ebaaeb8f63b6e834fd9b916e4c0c9a9bad1cee64e1dbfbc6720",
+    "delivered/results_variant_baseline.json": "d9f011034769b32f23016431b59225f2f26b2d99ce6a4894a24a9265ebb4d5c5",
+    "delivered/results_variant_bbox.json": "afcf4c2d297fbfe845fae98ff577051b6588c977d0c243bc52dbb0e89082b0bd",
+    "delivered/results_variant_masked.json": "a626fc0acd122acc8c41f194d17f5b841a9dec9d6b4250f8bfa310ea3cfa98f6",
+    "delivered/variant.py": "4e8e8c43730a3e6f44af20096a8e80a1ce43a3e430e154976033acc587c01298"
+  }
+}
