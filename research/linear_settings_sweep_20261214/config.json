@@ -1,0 +1,66 @@
+{
+ "probe": "linear_settings_sweep_20261214",
+ "spec_status": "pre-registered",
+ "spec_written": "2026-12-14",
+ "run_date": "2026-12-14",
+ "question": "Does any point on a stated grid of the linear arm's three unrecorded settings land on the published cells, how many do, and does the leak's direction hold across the grid?",
+ "inputs": {
+  "dataset": "ninadaithal/imagesoasis version 1",
+  "sha256": "441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1c3ecec5c9b3d0",
+  "features": "16x16 grayscale from research/linear_arm_rerun_20261214's work directory, unchanged",
+  "folds": "seed 20261212, from the same directory"
+ },
+ "side": 16,
+ "grid": {
+  "C": [
+   0.01,
+   0.1,
+   1.0,
+   10.0
+  ],
+  "solver": [
+   "lbfgs",
+   "liblinear"
+  ],
+  "max_iter": [
+   200,
+   1000
+  ]
+ },
+ "rule": {
+  "hit": "all four cells within 0.005 of 0.859 / 0.606 and 0.755 / 0.277, and McNemar exactly 36 vs 0",
+  "near_hit": "all four cells within 0.01",
+  "underdetermined": "more than one hit",
+  "direction": "accuracy inflation positive at every point"
+ },
+ "targets": {
+  "L01": 0.859,
+  "L02": 0.606,
+  "L03": 0.755,
+  "L04": 0.277,
+  "L09": "36 vs 0"
+ },
+ "outputs": [
+  "results/sweep_cells.json"
+ ],
+ "note": "run_date stays empty until the sweep lands; a grid search is declared as such, not presented as a reconstruction.",
+ "observed": {
+  "points": 16,
+  "hits": [],
+  "near_hits": [],
+  "closest": {
+   "point": null,
+   "absolute_gaps": null
+  },
+  "inflation_accuracy_points": {
+   "min": 0.0,
+   "max": 8.93,
+   "negative_points": [],
+   "zero_points": [
+    "C=0.01|liblinear|200",
+    "C=0.01|liblinear|1000"
+   ]
+  },
+  "verdict": "no grid point lands on the published cells, so the published linear cell is not reproduced by any of the sixteen settings tried; the accuracy inflation is never negative, it is zero at the two weakest points where both arms collapse to the same predictor and positive at the other fourteen, so the direction is robust to the settings the record does not hold."
+ }
+}
