@@ -32,17 +32,16 @@ for an oversight.
 
 | dataset | access route | status | data held |
 | --- | --- | --- | --- |
-| MIRIAD (Minimal Interval Resonance Imaging in Alzheimer's Disease) | registration through the UCL site | registered, awaiting the site administrator's enablement: registration submitted 12 December 2026 at 06:29, email verified, and the data use agreement accepted with its five terms | **none**: no data access yet |
+| MIRIAD (Minimal Interval Resonance Imaging in Alzheimer's Disease) | registration through the UCL site | registered: registration submitted 12 December 2026 at 06:29, data use agreement accepted, account enabled on 15 December 2026, no data downloaded | **none**: no data downloaded |
 
-A reader should conclude from that row that no MIRIAD data has been accessed and that no number in
+A reader should conclude from that row that no MIRIAD data has been downloaded and that no number in
 the paper depends on it: it is named because the replication plan names it, not because anything
 here rests on it.
 
-It is not a shipped dataset and it has no licence recorded here, because no licence has been
-granted: a registration that is pending is not a permission, and writing the terms of one as
-though it were would be the same error as quoting a number with no row behind it. When it is
-granted, the row moves into the table above with its licence, size and the sha256 of the bytes
-actually used.
+It is not a shipped dataset and it has no licence recorded here: the data use agreement has been
+accepted but its terms are not reproduced in this repository, and no byte has been downloaded.
+When data is downloaded, the row moves into the table above with its licence, size and the
+sha256 of the bytes actually used.
 
 **One of these needs an account.** The OASIS-1 release does: the discs and the two
 workbooks require a data-use request to OASIS. The Hugging Face processed volumes do not,
