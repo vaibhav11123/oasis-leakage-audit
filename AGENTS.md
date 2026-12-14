@@ -23,8 +23,9 @@ Each part is a set of claim rows, and every number in the documents resolves to 
    1.000 for a parameter-free rule to 0.391 for 5-NN (T01-T04), and it is the person's own rows that
    supply the votes (N70).
 3. **The published accuracy cancellation does not reproduce.** Published −0.3 points; this
-   project's rebuild of the documented recipe gives +22.8 (C07), and her notebook's own
-   configuration gives an inflation, not a cancellation (N72, N77).
+   project's re-run of the documented recipe, with every artefact retained, gives +19.59 (C06) and
+   +18.28 (C07), and her notebook's own configuration gives an inflation, not a cancellation
+   (N72, N77).
 4. **The mechanism first offered for part 2 fails its own test.** Movement is a property of the
    person, not the fit: 0.749 across two disjoint fits for 5-NN (N55-N60).
 
@@ -62,8 +63,9 @@ arithmetic on hand-computed rows and needs no data.
 
 Older prose may still assume the earlier answer. The table and these four win.
 
-- The CNN arm does not reproduce: ten fresh fits give 0.8588 / 0.4892 where the rows say
-  0.772 / 0.567, McNemar 105 against 26 (C01, C02, C05-C07, N10).
+- The CNN arm is now the re-run: ten fresh fits, every artefact shipped in
+  research/cnn_arm_rerun_20261214, give 0.8703 / 0.5140 with McNemar 84 against 16 (C01, C02,
+  C05-C07, N10). The published cells they replace are kept in each row's note.
 - Identity is not the axis the panel was ordered on: nearest centroid and logistic come back at
   1.000 where I03 and I04 say 0.700 and 0.758.
 - The fit-level account of the wrong-label effect fails: movement correlates 0.749 across two

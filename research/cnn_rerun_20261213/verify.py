@@ -46,9 +46,12 @@ check("patch C03 untouched", "C03" in rows, False)
 
 with open(REPO / "claims/claim_table.csv", encoding="utf-8") as fh:
     table = {r["claim_id"]: r for r in csv.DictReader(fh)}
+# The claim table carried the published values when this probe ran. It now carries the
+# 2026-12-14 re-run, which ships its arrays; this probe's record stays historical, so what is
+# checked here is that the table has moved onto that run rather than back onto a quoted value.
 for cid in rows:
-    check("%s original matches the claim table" % cid, rows[cid]["original"]["value"],
-          table[cid]["estimate"] if cid != "N10" else table[cid]["estimate"])
+    check("%s now carries the 2026-12-14 re-run" % cid,
+          table[cid]["source_run"], "cnn_arm_rerun_20261214")
 
 
 cfg = json.loads((HERE / "config.json").read_text())

@@ -195,8 +195,25 @@ def main():
                         "remove the exemption" % (cid, "the file it names"))
     for p in problems:
         print("PROBLEM " + p)
+    budget_path = os.path.join(ROOT, "claims", "declared_limits.budget")
+    budget = None
+    if os.path.exists(budget_path):
+        for line in open(budget_path, encoding="utf-8"):
+            line = line.strip()
+            if line and not line.startswith("#"):
+                budget = int(line)
+                break
+    if budget is not None and exempt > budget:
+        problems.append(
+            "claims/declared_limits.csv holds %d rows against a budget of %d: a new claim row quotes a "
+            "number no shipped file carries. Either ship a file that carries it, or raise "
+            "claims/declared_limits.budget in this commit and say why, because a declaration is a debt "
+            "and not a pass" % (exempt, budget))
     print("provenance values: %d backed, %d declared with a reason, %d problem(s)"
           % (backed, exempt, len(problems)))
+    if budget is not None:
+        print("declared debt: %d row(s) against a budget of %d%s"
+              % (exempt, budget, "" if exempt <= budget else " - over budget"))
     return 1 if problems else 0
 
 

@@ -1,0 +1,61 @@
+{
+ "probe": "linear_arm_rerun_20261214",
+ "spec_status": "pre-registered",
+ "spec_written": "2026-12-14",
+ "run_date": "",
+ "question": "Re-run the linear 16x16 arm from the delivered images with every artefact retained, so N07 and the four linear cells are backed by files a reviewer can recompute.",
+ "inputs": {
+  "dataset": "ninadaithal/imagesoasis version 1",
+  "bytes": 1322017985,
+  "sha256": "441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1c3ece5c9b3d0",
+  "rows": "86,437 slices, 347 subjects",
+  "folds": "experiments/16_cnn_reconstruction_sweep/code/run1_folds.py, 5 folds, seed 20261212"
+ },
+ "params": {
+  "input": "16x16 grayscale uint8, /255 float32",
+  "classifier": "multinomial logistic regression",
+  "solver": "lbfgs",
+  "C": 1.0,
+  "max_iter": 200,
+  "aggregation": "mean softmax within subject, then argmax",
+  "level": "subject",
+  "bootstrap_draws": 2000,
+  "bootstrap_seed": 20261212,
+  "mcnemar": "exact, paired subject correctness",
+  "open_choices_fixed_here": {
+   "regularisation": "C = 1.0",
+   "solver": "lbfgs",
+   "iteration_budget": "max_iter 200"
+  }
+ },
+ "targets": {
+  "L01": 0.859,
+  "L01_ci": [
+   0.821,
+   0.896
+  ],
+  "L02": 0.606,
+  "L02_ci": [
+   0.441,
+   0.771
+  ],
+  "L03": 0.755,
+  "L03_ci": [
+   0.712,
+   0.801
+  ],
+  "L04": 0.277,
+  "L04_ci": [
+   0.254,
+   0.303
+  ],
+  "L09": "36 vs 0"
+ },
+ "outputs": [
+  "results/cells.json",
+  "results/slice_predictions.csv.gz",
+  "results/subject_predictions.csv",
+  "results/manifest.sha256"
+ ],
+ "note": "run_date stays empty until the fits land; make check reads that as not run yet."
+}

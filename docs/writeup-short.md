@@ -39,10 +39,12 @@ subjects, four CDR classes:
 | --- | --- | --- | --- |
 | Linear, slice-random | 0.859 [0.821, 0.896] | 0.606 [0.441, 0.771] | 36 vs 0 |
 | Linear, patient-grouped | 0.755 [0.712, 0.801] | 0.277 [0.254, 0.303] | p = 2.9e-11 |
-| CNN, slice-random | 0.772 [0.729, 0.816] | 0.567 [0.515, 0.793] | 49 vs 50 |
-| CNN, patient-grouped | 0.775 [0.732, 0.818] | 0.285 [0.255, 0.323] | p = 1.0 |
+| CNN, slice-random | 0.8703 [0.8357, 0.9049] | 0.5140 [0.4542, 0.7243] | 84 vs 16 |
+| CNN, patient-grouped | 0.6744 [0.6254, 0.7233] | 0.3312 [0.2974, 0.4623] | p = 2.6e-12 |
 
-Intervals resample subjects, not slices. Two things there are worth more than the point
+The two CNN rows print four decimals where the rest print three: the run behind them reports to
+four, and rounding it to fit the column would change the number the claim table carries. Intervals
+resample subjects, not slices. Two things there are worth more than the point
 estimates. The McNemar is 36 against zero: every subject the grouped split gets right the leaky
 split also gets right, and the leak adds thirty-six subjects while losing none. And under
 grouping neither model gets a mild subject right, and neither predicts moderate at all, on a
@@ -54,16 +56,18 @@ I expected accuracy to hide a leak and balanced accuracy to show it. The false h
 the interesting result.
 
 I ran a from-scratch CNN on the same export, the same folds, the same aggregation and the same
-bootstrap. Its accuracy inflation is **minus 0.3 points**: 0.772 slice-random against 0.775
-patient-grouped, and its McNemar has no direction at all, 49 against 50 at p = 1.0. Its
-balanced-accuracy inflation is **28.2 points**, essentially the linear model's 32.9. So on that
-run the leak is undiminished and only the accuracy reading has gone blind, and the two models
-give opposite McNemar directions on the same contamination. That reading is exploratory: the
-51-construction sweep below did not reproduce it, and what stands from it is the sensitivity of
-the measured inflation to implementation choices.
+bootstrap. Its accuracy inflation is **19.59 points**: 0.8703 slice-random against 0.6744
+patient-grouped, and its McNemar runs the same way the linear arm's does, 84 against 16 at
+p = 2.6e-12. Its balanced-accuracy inflation is **18.28 points**, against the linear model's 32.9.
+So on the run this document reports the leak shows in accuracy as well as in balanced accuracy, and
+the two models agree in direction on the same contamination. The claim this section tests is the
+published arm's, whose accuracy gap was near zero and whose McNemar had no direction; that arm's
+outputs were never retained, so it is named here and not tabulated. The 51-construction sweep below
+agrees with the re-run, and what stands from the published arm is the sensitivity of the measured
+inflation to the settings it never recorded.
 
 The sweep. All 51 configurations produced positive accuracy gaps, from +3.2 to +48.7 points, and
-grouped accuracy ranged from 0.432 to 0.723, below the earlier 0.775. Two configurations reach
+grouped accuracy ranged from 0.432 to 0.723, below the published grouped value. Two configurations reach
 or exceed the published balanced-accuracy gap, both at the four-block capacity: mean softmax at
 +28.6 with accuracy +45.0, and mean logits at +34.2 with accuracy +48.7. The original
 cancellation remains unverified, and the contribution is the measured sensitivity of the
@@ -102,8 +106,8 @@ Because a grouped fold without a moderate subject cannot form a balanced accurac
 documented recipe was also run on five outer folds with the two moderate subjects in different test
 folds: pooled out-of-fold patient balanced accuracy 0.2957, pooled accuracy 0.7723 over 347
 patients, pooled recalls 0.9925, 0.0000, 0.1905 and 0.0000 on supports 266, 58, 21 and 2, moderate
-recall 0 over 2. Against the published single fold's 0.775 accuracy and 0.285 balanced accuracy
-that is a move of about a point, with the class that fold had to leave out now countable.
+recall 0 over 2. Against the delivered export's single fold that is a move of about a point, with the class that
+fold had to leave out now countable.
 
 ## 3. A deliberately wrong label, on a scan the model never saw
 
@@ -306,9 +310,9 @@ signature. The deadline is 20 December, with no time of day and no timezone.
 Every number in this paper resolves to a row of `claims/claim_table.csv`, and every row carries a
 provenance field naming where its artefact lives.
 
-The table's own census row puts the split as 133 path, 72 archive, 5 quoted, 42 no artefact in repo, 1 unsupported: the path rows
+The table's own census row puts the split as 139 path, 72 archive, 5 quoted, 36 no artefact in repo, 1 unsupported: the path rows
 name a file in the repository, 72 a run package that ships with the record, 5 a published source
-with its citation and locator, 42 a number that exists and was run where this repository does not
+with its citation and locator, 36 a number that exists and was run where this repository does not
 hold what a reviewer would need to regenerate it, the script with the exact settings or the input
 it was computed from, and one, N24, names nothing at all. 
 
@@ -320,9 +324,9 @@ which the four identity rows I03, I04, N35 and N36 name the probe that contradic
 published centroid and logistic sitting below what a fit on the twenty produces, and the six CNN
 rows C01, C02, C05, C06, C07 and N10 name nothing a reviewer can open, none of them reproducing
 on a box measured deterministic first). The third list is the rows that name nothing a
-reviewer can open: the forty-two marked `no artefact in repo`, of which eleven come from the
+reviewer can open: the thirty-six marked `no artefact in repo`, of which eleven come from the
 working research map, which is in the repository and is superseded by this paper wherever the two
-disagree, so it is not counted as an artefact, six are the earlier CNN arm, whose per-slice predictions were not retained, six need the gated native OASIS-1 volumes, three need
+disagree, so it is not counted as an artefact, six need the gated native OASIS-1 volumes, three need
 the feature dump the gallery and identity reconstructions read, which is not shipped, six are
 records with nothing to recompute from, three are the ds008792 paired-participant rows whose run's
 outputs were not delivered, two, P22 and P24, had a rerun attempted that did not reproduce, counted
@@ -330,12 +334,12 @@ here and not in the ten because their attempt's artefact does not carry the row'
 is partly reproduced, one, N76, names a table another agent holds outside this repository, one,
 N87, is a published cohort whose numbers are its release's own, and two, N91 and N92, were produced
 by no run in this repository at all, N91 a set of attribution readouts reported during the project
-and N92 the invented probabilities of a worked example: eleven plus six (the CNN arm) plus six plus three plus six plus
-three plus two plus one plus one plus one plus two is forty-two, and the one unsupported row, N24,
-makes forty-three. Seven further rows name a file that does not carry the number they assert and are
+and N92 the invented probabilities of a worked example: eleven plus six plus three plus six plus
+three plus two plus one plus one plus one plus two is thirty-six, and the one unsupported row, N24,
+makes thirty-seven. Seven further rows name a file that does not carry the number they assert and are
 listed with their reason in `claims/declared_limits.csv`. Twenty-four rows the campaign touched,
-forty-three that name nothing a reviewer can open and seven whose named file does not carry their
-number make sixty-eight once the six CNN rows, counted in both the first and the second, are taken once, and every other row names a file in the repository, a run package that
+thirty-seven that name nothing a reviewer can open and seven whose named file does not carry their
+number make sixty-eight, and every other row names a file in the repository, a run package that
 ships with it, or a published source.
 
 ## Sources

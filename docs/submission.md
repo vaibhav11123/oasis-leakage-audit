@@ -36,10 +36,10 @@ time. That is the mechanism, it is arithmetic on the export, and it does not dep
 model being right.
 
 **The cancellation is unverified, not refuted.** The published claim is that accuracy cancels
-between the two splits while balanced accuracy does not. Rebuilding that arm from the
-documented recipe on this machine does not reproduce it: the rebuild gives 0.8588 and 0.4892
-where the paper's rows say 0.772 and 0.567, and its own accuracy inflation is +22.8 points
-against a published -0.3. Nothing here shows the original run is wrong; what is shown is that
+between the two splits while balanced accuracy does not. Re-running that arm from the
+documented recipe on this machine, with every artefact kept, does not reproduce it: the re-run
+gives 0.8703 and 0.5140, and its own accuracy inflation is +19.59 points against a published
+figure near zero. Nothing here shows the original run is wrong; what is shown is that
 the recipe as documented does not regenerate it, so the cancellation stands as an unverified
 claim rather than a refuted one. The comparability run that would settle it has since finished. Three readings of the starter
 notebook's own configuration, two of them committed runs of the same kernel with the same code,

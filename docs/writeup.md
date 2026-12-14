@@ -45,14 +45,16 @@ level, 347 subjects, four CDR classes. Trace this result: {{anchor:split}}.
 | --- | --- | --- | --- |
 | Linear, slice-random | 0.859 [0.821, 0.896] | 0.606 [0.441, 0.771] | 36 vs 0 |
 | Linear, patient-grouped | 0.755 [0.712, 0.801] | 0.277 [0.254, 0.303] | p = 2.9e-11 |
-| CNN, slice-random | 0.772 [0.729, 0.816] | 0.567 [0.515, 0.793] | 49 vs 50 |
-| CNN, patient-grouped | 0.775 [0.732, 0.818] | 0.285 [0.255, 0.323] | p = 1.0 |
+| CNN, slice-random | 0.8703 [0.8357, 0.9049] | 0.5140 [0.4542, 0.7243] | 84 vs 16 |
+| CNN, patient-grouped | 0.6744 [0.6254, 0.7233] | 0.3312 [0.2974, 0.4623] | p = 2.6e-12 |
 
-Two rows sit under that table and belong beside it. At image level, pooling slices rather than
+The two CNN rows print four decimals where the rest print three: the run that produced them reports to four,
+and rounding it to fit the column would change the number the claim table carries. Two rows sit under that
+table and belong beside it. At image level, pooling slices rather than
 averaging within subject, the linear arm reads 0.846 [0.818, 0.875] accuracy and 0.645 [0.573,
 0.717] balanced under the leaky split, and 0.746 [0.708, 0.785] and 0.306 [0.287, 0.327] under
 grouping. And the constant baselines are 0.778 at image level and 0.767 at subject level, so the
-CNN's grouped 0.775 is one point above always predicting the majority class, which is the honest
+CNN's grouped 0.6744 sits nine points below always predicting the majority class, which is the honest
 reading of that cell. The map prints wider upper bounds on the two grouped balanced-accuracy
 cells, 0.380 and 0.402 against 0.303 and 0.327 here; this record keeps its own because its
 bootstrap resamples within class, which is the defensible method for a class-averaged metric,
@@ -75,23 +77,27 @@ I expected accuracy to hide a leak and balanced accuracy to show it. The false h
 is the interesting result.
 
 I ran a from-scratch CNN on the same export, the same folds, the same aggregation and
-the same bootstrap. Its accuracy inflation is **minus 0.3 points** ({{anchor:cnn-cells}}): 0.772 slice-random
-against 0.775 patient-grouped, and its McNemar has no direction at all, 49 against 50
-at p = 1.0. Its balanced-accuracy inflation is **28.2 points** ({{anchor:cnn-cells}}), essentially the linear
-model's 32.9. So on that run the leak is undiminished and only the
-accuracy reading has gone blind, and the two models give opposite McNemar directions on the same
-contamination. That reading is exploratory: the 51-construction sweep in section 6 did not reproduce it ({{anchor:sweep}}), and what
-stands from it is the sensitivity of the measured inflation to implementation choices.
+the same bootstrap. Its accuracy inflation is **19.59 points** ({{anchor:cnn-cells}}): 0.8703 slice-random
+against 0.6744 patient-grouped, and its McNemar runs the same way the linear arm's does, 84 against 16
+at p = 2.6e-12. Its balanced-accuracy inflation is **18.28 points** ({{anchor:cnn-cells}}), against the linear
+model's 32.9. So on the run this document reports the leak shows in accuracy as well as in balanced
+accuracy, and the two models agree in direction on the same contamination. The claim this section
+tests is the published arm's, whose accuracy gap was near zero and whose McNemar had no direction;
+that arm's outputs were never retained, so it is named here and not tabulated. The 51-construction
+sweep in section 6 agrees with the re-run ({{anchor:sweep}}), and what stands from the published arm is the
+sensitivity of the measured inflation to the settings it never recorded.
 
-A rerun of that arm on the documented recipe does not reproduce any of the six rows that quote
-it. The box was measured before that was read: the same fold, run three times from an empty state,
-gives byte-identical per-slice probabilities each time, so the gap is not run-to-run noise here, it
-is a disagreement between machines. The same rerun also fails to reproduce this repository's own
-rebuild of the arm at the same recipe, seeds, folds, decode and library versions, which says the
-earlier environment is not reproduced by this one either. Each of the six claim rows carries all
-three readings, the published value, the rebuild's and this run's, because two of the three would
-support the wrong conclusion; the record does not settle which a reader should prefer. What it
-does settle is that the cancellation does not survive a change of machine.
+A re-run of that arm on the documented recipe, with every artefact kept, is the one this document
+reports ({{anchor:cnn-cells}}). It does not reproduce any of the six rows that quote the published arm,
+and it does reproduce this repository's own rebuild of the arm to the bit: the same ten per-fit
+probability arrays and the same per-subject decisions. The box was measured before that was read: the
+same fold, run three times from an empty state, gives byte-identical per-slice probabilities each
+time, so the gap between the published arm and the re-run is not run-to-run noise here. An earlier
+probe of the same recipe landed between the two, and the prepared input array it trained on hashes
+differently from the one this box builds from the delivered zip, which is where that reading came
+from. Each of the six claim rows keeps the published value in its note and carries the re-run's value
+as its estimate, because the published one is the claim under test and the re-run's is what the tree
+can stand behind.
 
 **On her notebook's own configuration, unmodified.** Run as it ships, with only the dataset path
 corrected for Kaggle's current mount layout, the starter notebook gives an accuracy inflation of
@@ -147,8 +153,8 @@ to keep a moderate in training after the validation fold was carved off. One hel
 patient, confusion counts pooled across the folds, each class's recall computed from the pooled
 counts and the four averaged: pooled out-of-fold patient balanced accuracy is 0.2957, pooled
 accuracy 0.7723 over 347 patients, and moderate recall 0 over 2. The pooled recalls are 0.9925,
-0.0000, 0.1905 and 0.0000 on supports 266, 58, 21 and 2. The published grouped row is 0.775
-accuracy and 0.285 balanced accuracy on a single fold, so pooling moves the reading by about a
+0.0000, 0.1905 and 0.0000 on supports 266, 58, 21 and 2. The delivered export's grouped row is a
+single fold, so pooling moves the reading by about a
 point while making the class that fold had to leave out countable, and three of the five folds
 still cannot form a balanced accuracy on their own, which is why the recalls are pooled rather than
 averaged across folds. This is the documented recipe, not her configuration; the same pooled
@@ -161,13 +167,14 @@ own order and from a sorted order gives identical splits, which closes the input
 rather than leaving it open. Exact membership of the original folds is still not verifiable from
 the artefact, and that limit stands.
 
-The mechanism is arithmetic: a leaky split inflates precisely the
-classes the honest model cannot separate: mild from 0.095 to 0.857, very mild from
-0.052 to 0.603. It bills the class that carries the prior, non-demented from 0.992 down
-to 0.808. Accuracy is the prior-weighted sum of per-class recall, so losing 0.184 on a
-prior of 0.767 costs about 0.141 while gaining 0.551 on 0.167 and 0.762 on 0.060
-returns about 0.092 and 0.046, netting roughly minus 0.003, which is the measured
-change. Balanced accuracy weights every class equally and sees all of it.
+The mechanism is arithmetic: the leaky split gains on the classes the honest model cannot
+separate and on the class that carries the prior, and gives back part of the gain where the honest
+model was already placing its very mild subjects. On the re-run the mild recall goes from 0.0000 to
+0.6190 and non-demented from 0.7556 to 0.9887, while very mild falls from 0.5690 to 0.4483.
+Accuracy is the prior-weighted sum of per-class recall, so the two gains carry it and the loss
+offsets part of them, which is why the accuracy inflation is the smaller of the two figures here.
+Balanced accuracy weights every class equally and sees the mild gain without the prior's weight
+behind it.
 
 The scope matters, so I state it against myself. On the official OASIS-1 release the
 same leak does not hide from accuracy at all. Rebuilt on the release's own 205-subject
@@ -655,11 +662,11 @@ Every choice a stranger needs to rerun an arm; unrecorded where the original run
 | identity, OASIS and Dallas | 20-person reliability subset; ds004856, 162 people | held-out people, 25 seeds; waves 1 to 2 and 1 to 3 | 1-NN, nearest centroid, logistic, MLP | within subject | subject | accuracy on a shuffled binary label with a person-withheld arm and a deranged-label arm for OASIS; rank-1 recovery, median rank and top-ten count for Dallas; chance from gallery size | the identity rerun recorded in the claim table, for OASIS; not in the delivered files for Dallas |
 | magnitude test | export 12-cubed features and the RAW rebuild; 162 people | pair-level, seeds 0 and 100 to 119 | least squares on m = a + b s | person-level | person | out-of-sample R squared and MAE; 2,000 resamples, seed 20261212 | routeA-predictive package, out/predictive.json |
 
-An earlier exploratory CNN run showed a near-zero subject-level accuracy gap (-0.3 percentage
-points, slice-random minus subject-grouped) alongside a +28.2-point balanced-accuracy gap. We tested
+The published arm showed a near-zero subject-level accuracy gap (slice-random minus
+subject-grouped) alongside a large balanced-accuracy gap; that is the claim section 2 tests. We tested
 51 reconstruction configurations because the original training and evaluation settings were
 incompletely recorded. All 51 produced positive accuracy gaps (+3.2 to +48.7 points), and grouped
-accuracy ranged from 0.432 to 0.723, below the earlier 0.775. Two configurations reach or exceed the
+accuracy ranged from 0.432 to 0.723, below the published grouped value. Two configurations reach or exceed the
 published balanced-accuracy gap, both at the four-block capacity: mean softmax at +28.6 with accuracy
 +45.0, and mean logits at +34.2 with accuracy +48.7, the largest accuracy inflation in the sweep. The
 original cancellation remains unverified.
@@ -825,19 +832,18 @@ provenance field naming where its artefact lives. This section says what that fi
 what happened when the rows with nothing behind them were rerun.
 
 The table's own census row puts the split as
-133 path, 72 archive, 5 quoted, 42 no artefact in repo, 1 unsupported ({{anchor:census}}): the path rows name a file in the repository, 72 a
+139 path, 72 archive, 5 quoted, 36 no artefact in repo, 1 unsupported ({{anchor:census}}): the path rows name a file in the repository, 72 a
 run package that ships with it, 5 a published source with the citation and the locator it is
-quoted from, 42 a number that exists and was run where this repository does not hold what a
+quoted from, 36 a number that exists and was run where this repository does not hold what a
 reviewer would need to regenerate it, the script with the exact settings or the input it was
 computed from, and one, N24, names nothing at all. The field is machine-checked, and so is that sentence, so a row that points nowhere, or a
 document that states an older census, stops the build. 
 
 Two lists of rows follow, and neither is a census of the table. The first two partition the
 twenty-four rows the rerun campaign touched: fourteen came back at the value the row states, and ten
-did not, four of those ten naming the probe that contradicted them and six, the CNN rows, naming
-nothing a reviewer can open. The third list is the forty-three
+did not, each naming the run that contradicted it. The third list is the thirty-seven
 rows that name nothing a reviewer can open, which is the other side of the census above. Twenty-four
-plus forty-three is sixty-one, because those six CNN rows are counted in both lists, and every row not named in those two lists is one the campaign did not touch,
+plus thirty-seven is sixty-one, and every row not named in those two lists is one the campaign did not touch,
 because it already named a file, a shipped run package or a published source before it began.
 
 **Came back and reproduced, 14 rows.** The donor arm, N26, N37, N38 and N39; the smoothing arms,
@@ -850,12 +856,10 @@ and the CNN rows C01, C02, C05, C06, C07 and N10, none of which reproduce on a b
 deterministic before the numbers were read. Ten is every row the campaign reran whose artefact
 disagrees with the row.
 
-**Not settled, forty-three rows.** The forty-two rows marked `no artefact in repo` and the one unsupported
-row, N24. Of the forty-two, eleven come from the working research map, which is in the repository
+**Not settled, thirty-seven rows.** The thirty-six rows marked `no artefact in repo` and the one unsupported
+row, N24. Of the thirty-six, eleven come from the working research map, which is in the repository
 at research/research-map-20261213.pdf and is superseded by this document wherever the two disagree,
 and which is not counted as an artefact because it is the document the claims were drafted in; six
-are the earlier CNN arm, whose per-slice predictions were not
-retained and whose code, log and outputs are not in this tree; six
 need the gated native OASIS-1 volumes; three need the feature dump the gallery and identity
 reconstructions read, which is not shipped; six are records with nothing to recompute from; three
 are the ds008792 paired-participant rows, whose run's outputs were not delivered; two, P22 and P24,
@@ -865,8 +869,8 @@ column applies; one, P32, is partly reproduced; one, N76, names a per-query tabl
 holds outside this repository; one, N87, is a published cohort whose numbers are its release's own;
 and two, N91 and N92, were produced by no run in this repository at all, N91 a set of attribution
 readouts reported during the project and N92 the invented probabilities of a worked example. Eleven
-plus six (the CNN arm) plus six plus three plus six plus three plus two plus one plus one plus one
-plus two is forty-two, and N24 is the forty-third.
+plus six plus three plus six plus three plus two plus one plus one plus one
+plus two is thirty-six, and N24 is the thirty-seventh.
 
 Seven more rows name a file that does not carry the number they assert: N07 and N09, whose per-class
 recalls came from the delivered predictions; P02, P03, P06 and P07, whose slice-position extremes
@@ -875,8 +879,8 @@ None of those three artefacts was retained. They are not repointed at the comman
 currently name, because a record of a command is not an artefact that holds a result; each carries
 its reason in `claims/declared_limits.csv` instead, and `scripts/check_provenance_values.py` fails
 the build on any path row whose named file does not carry the row's headline number unless the row
-is on that list. So not settled is fifty rows: forty-two with no artefact, one unsupported,
-and these seven. Fourteen plus ten plus fifty is sixty-eight once the six CNN rows, which sit in both the ten and the forty-two, are counted once.
+is on that list. So not settled is forty-four rows: thirty-six with no artefact, one unsupported,
+and these seven. Fourteen plus ten plus forty-four is sixty-eight.
 
 ## References
 

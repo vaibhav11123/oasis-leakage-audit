@@ -101,6 +101,13 @@ cmd = {"argv": sys.argv, "zip": str(Path(a.zip).resolve()), "work": str(work),
        "nproc": os.cpu_count(), "versions": versions}
 (OUT / "command.txt").write_text(json.dumps(cmd, indent=1) + "\n")
 
+# the two inflations in the points the claim rows and the paper state, derived from the cells
+cells = json.loads((OUT / "run1_cells.json").read_text())
+points = {"accuracy_points": round(100 * cells["inflation"]["accuracy"], 2),
+          "balanced_points": round(100 * cells["inflation"]["balanced_accuracy"], 2),
+          "from": "results/run1_cells.json inflation, times 100, two decimals"}
+(OUT / "inflation_points.json").write_text(json.dumps(points, indent=1) + "\n")
+
 lines = []
 for p in sorted(OUT.rglob("*")):
     if p.is_file() and p.name != "manifest.sha256":
