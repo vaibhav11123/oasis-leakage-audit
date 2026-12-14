@@ -99,6 +99,20 @@ from. Each of the six claim rows keeps the published value in its note and carri
 as its estimate, because the published one is the claim under test and the re-run's is what the tree
 can stand behind.
 
+**What the settings nobody recorded can and cannot explain.** The published arm's classifier was
+never written down: its regularisation, its solver and its iteration budget are all open, so one re-run
+at one setting cannot separate a bad reconstruction from a lost record. I fixed a grid before fitting
+anything, sixteen settings across those three choices, and report every point on it. None reproduces the
+published cells. The closest, C = 10 with lbfgs at 200 iterations, gives 0.8473 and 0.5766 on the leaky
+arm against 0.859 and 0.606, 0.7637 and 0.2760 under grouping against 0.755 and 0.277, and a McNemar of
+29 against 0 where the row says 36. At C = 10 with a longer budget the accuracy alone comes inside the
+0.005 tolerance, at 0.8559, while balanced accuracy overshoots to 0.7178 against 0.606: the accuracy
+figure is nearly reachable and the pair is not, which is what says the published cell is not a point on
+this family. What the grid does settle is the direction. Accuracy inflation is exactly 0.00 at the two
+weakest settings, where both arms collapse to a single predictor, positive at the other fourteen, and
+reaches +8.93 points; nothing on it cancels. The grid, the rule it was judged by and every point are in
+`research/linear_settings_sweep_20261214`, with the subject decisions each figure is computed from.
+
 **On her notebook's own configuration, unmodified.** Run as it ships, with only the dataset path
 corrected for Kaggle's current mount layout, the starter notebook gives an accuracy inflation of
 between 13.21 and 16.98 points across three readings of it. Two of the three are committed runs of
@@ -448,7 +462,10 @@ because it is not the run that produced the cancellation; if that configuration 
 negative result falls. It is the only unknown in this section that can invert a result rather than
 bound one, and three readings of it now give 16.98, 15.09 and 13.21 points with the image-level arm
 identical in all of them, so the arm carries about four points of run-to-run spread in the grouped
-accuracy and no single number from it is quoted as the number.
+accuracy and no single number from it is quoted as the number. The linear arm has the same gap in a milder form: its export records predictions rather than how
+they were made, and its regularisation, solver and iteration budget are unrecorded, which is why
+section 2 reports a sweep of those three rather than a reproduction.
+
 
 **Two results I held back are resolved, and neither was what it looked like.** The donor
 arm was a reporting problem rather than a failed control. Its balanced accuracy is 0.500
@@ -832,7 +849,7 @@ provenance field naming where its artefact lives. This section says what that fi
 what happened when the rows with nothing behind them were rerun.
 
 The table's own census row puts the split as
-139 path, 72 archive, 5 quoted, 36 no artefact in repo, 1 unsupported ({{anchor:census}}): the path rows name a file in the repository, 72 a
+142 path, 72 archive, 5 quoted, 36 no artefact in repo, 1 unsupported ({{anchor:census}}): the path rows name a file in the repository, 72 a
 run package that ships with it, 5 a published source with the citation and the locator it is
 quoted from, 36 a number that exists and was run where this repository does not hold what a
 reviewer would need to regenerate it, the script with the exact settings or the input it was

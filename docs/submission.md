@@ -46,7 +46,13 @@ notebook's own configuration, two of them committed runs of the same kernel with
 settings, inputs and accelerator, put the inflation between 13.21 and 16.98 accuracy points, and the
 two committed runs differ from each other by 1.89 points, so the grouped arm is not reproducible run
 to run while the inflation stays positive in every reading and never approaches the published minus
-0.3. Nothing in this document depends on it: the leakage claim rests on the linear arm and on the
+0.3. The settings nobody recorded were swept as well. Sixteen settings across regularisation, solver and
+iteration budget, fixed before the fits, and none reproduces the published linear cell within 0.005
+while none produces a cancellation: the accuracy figure alone is nearly reachable at C = 10 and the
+pair is not. That the settings were never recorded is why section 2 of the paper reports a sweep
+rather than a reproduction.
+
+Nothing in this document depends on it: the leakage claim rests on the linear arm and on the
 nearest-neighbour count, not on any CNN run.
 
 **Where in the volume the model looks.** The leakage question has a second half: if the model
