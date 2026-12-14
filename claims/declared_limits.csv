@@ -1,27 +1,27 @@
 claim_id,reason
-C01,"published value, quoted; the named path is the rerun that contradicts it, which is what the row's status records"
-C02,"published value, quoted; the named path is the rerun that contradicts it"
-C06,"published value, quoted; the named path is the rerun that contradicts it"
-C07,"published value, quoted; the named path is the rerun that contradicts it"
-N10,"published value, quoted; the named path is the rerun that contradicts it"
+C01,"the number is the earlier CNN arm's, run cnn_cancellation_2026-12-12, whose per-slice predictions were not retained and whose code, log and outputs are not in this tree; the named path is the 2026-12-13 rerun, which gives 0.8588 where the row says 0.772, so it contradicts the row rather than backing it"
+C02,"the number is the earlier CNN arm's, run cnn_cancellation_2026-12-12, whose per-slice predictions were not retained and whose code, log and outputs are not in this tree; the named path is the 2026-12-13 rerun, which gives 0.4892 where the row says 0.567, so it contradicts the row rather than backing it"
+C06,"derived from C01 and C03, so it inherits the earlier CNN arm, run cnn_cancellation_2026-12-12, whose outputs are not in this tree; the named path is the 2026-12-13 rerun, which gives +22.77 points where the row says -0.3, so it contradicts the row rather than backing it"
+C07,"derived from C02 and C04, so it inherits the earlier CNN arm, run cnn_cancellation_2026-12-12, whose outputs are not in this tree; the named path is the 2026-12-13 rerun, which gives +16.20 points where the row says 28.2, so it contradicts the row rather than backing it"
+N10,"the number is the earlier CNN arm's, run cnn_cancellation_2026-12-12, whose per-slice predictions were not retained and whose code, log and outputs are not in this tree; the named path is the 2026-12-13 rerun, which gives 0.9887 / 0.3966 / 0.5714 / 0.0000 where the row says 0.808 / 0.603 / 0.857 / 0.000, so it contradicts the row rather than backing it"
 N01,"70/15/15 is the percentage of the split counts the named file holds, not a value stored in it"
 N06,"the slice count lives in the export, not in the aggregation command record the row names"
 N07,"number quoted from the delivered predictions, which were not retained"
 N09,"number quoted from the delivered predictions, which were not retained"
 N23,"the row names the rule's script; its statistics came from the magnitude run, whose outputs were not kept"
 N34,"the row asserts a seed; the named file is the command record that carries it, and a record is not an artefact"
-X01,"the row asserts the resample counts and the seed; the named file is the table's command record"
-P01,"the row names the slice-position command record; the per-slice predictions it was computed from are not shipped"
-P05,"the row names the slice-position command record; the per-slice predictions are not shipped"
-P08,"the row names the slice-position command record; the per-slice predictions are not shipped"
-P17,"the row names the slice-position command record; the per-slice predictions are not shipped"
+X01,the row asserts the resample counts and the seed; the named file is the table's command record
+P01,the row names the slice-position command record; the per-slice predictions it was computed from are not shipped
+P05,the row names the slice-position command record; the per-slice predictions are not shipped
+P08,the row names the slice-position command record; the per-slice predictions are not shipped
+P17,the row names the slice-position command record; the per-slice predictions are not shipped
 P02,"number quoted from the delivered per-slice predictions, which were not retained"
 P03,"number quoted from the delivered per-slice predictions, which were not retained"
 P06,"number quoted from the delivered per-slice predictions, which were not retained"
 P07,"number quoted from the delivered per-slice predictions, which were not retained"
 P28,"the 14.4-index spread is derived from the delivered per-subject CSV, which stores the shifts and not the standard deviation"
 P36,"the 14.4-index spread is derived from the delivered per-subject CSV, which stores the shifts and not the standard deviation"
-C05,"published value, quoted; the named path is the rerun that contradicts it, which gives 105 against 26 where the row says 49 against 50"
+C05,"the number is the earlier CNN arm's, run cnn_cancellation_2026-12-12, whose per-slice predictions were not retained and whose code, log and outputs are not in this tree; the named path is the 2026-12-13 rerun, which gives 105 against 26 where the row says 49 against 50, so it contradicts the row rather than backing it"
 P38,"27 of 30 is a count over the named file's rows, which holds 30 rows with an in_export column; the 27 is not stored as a value"
 N73,"the per-class supports are counts the archive does not store; it keeps rates under image_level, subject_grouped and inflation, and the supports follow from the export's class mix"
 N70,the 65 targets appear as the key targeted_65 and its four statistics; the subset size itself is not stored as a value
