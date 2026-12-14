@@ -63,6 +63,10 @@ arithmetic on hand-computed rows and needs no data.
 
 Older prose may still assume the earlier answer. The table and these four win.
 
+- A claim row whose number no shipped file carries fails the build. The only way past is a row in
+  `claims/declared_limits.csv`, which is counted as debt against `claims/declared_limits.budget`
+  and printed on every run; a new declaration trips the budget until someone ships the artefact
+  or raises the budget in the same commit with a reason.
 - The CNN arm is now the re-run: ten fresh fits, every artefact shipped in
   research/cnn_arm_rerun_20261214, give 0.8703 / 0.5140 with McNemar 84 against 16 (C01, C02,
   C05-C07, N10). The published cells they replace are kept in each row's note.
