@@ -21,3 +21,7 @@ P06,"number quoted from the delivered per-slice predictions, which were not reta
 P07,"number quoted from the delivered per-slice predictions, which were not retained"
 P28,"the 14.4-index spread is derived from the delivered per-subject CSV, which stores the shifts and not the standard deviation"
 P36,"the 14.4-index spread is derived from the delivered per-subject CSV, which stores the shifts and not the standard deviation"
+C05,"published value, quoted; the named path is the rerun that contradicts it, which gives 105 against 26 where the row says 49 against 50"
+P38,"27 of 30 is a count over the named file's rows, which holds 30 rows with an in_export column; the 27 is not stored as a value"
+N73,"the per-class supports are counts the archive does not store; it keeps rates under image_level, subject_grouped and inflation, and the supports follow from the export's class mix"
+N70,the 65 targets appear as the key targeted_65 and its four statistics; the subset size itself is not stored as a value
