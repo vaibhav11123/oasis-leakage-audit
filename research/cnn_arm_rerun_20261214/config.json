@@ -1,0 +1,255 @@
+{
+ "probe": "cnn_arm_rerun_20261214",
+ "spec_status": "pre-registered",
+ "spec_written": "2026-12-14",
+ "run_date": "2026-12-14",
+ "question": "Re-run the from-scratch CNN arm on the documented method and retain every input, parameter, prediction and fitted artefact, so the six quoted rows are backed by files a reviewer can recompute.",
+ "inputs": {
+  "dataset": "ninadaithal/imagesoasis version 1, public Kaggle download endpoint, no account",
+  "bytes": 1322017985,
+  "sha256": "441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1c3ecec5c9b3d0",
+  "sample": "every fourth slice of each 61-slice series: 22,672 slices, 347 subjects, 1,417 series",
+  "folds": "experiments/01_four_cells/make_splits.py, 5 folds, seed 20261212, drawn on the full 86,437-row manifest"
+ },
+ "params": {
+  "input": "64x64 grayscale uint8, /255 float32",
+  "architecture": "Conv(1-16,3x3,pad1)+BN+ReLU+MaxPool2, Conv(16-32), Conv(32-64), global average pool, Linear(64-4)",
+  "optimiser": "Adam 1e-3, batch 64, unweighted cross-entropy, no pretraining",
+  "epochs": 3,
+  "torch_seed": 1234,
+  "batch_order_seed": "1000+fold",
+  "arms": [
+   "slice_random",
+   "patient_grouped"
+  ],
+  "aggregation": "mean softmax within subject, then argmax",
+  "level": "subject",
+  "bootstrap_draws": 2000,
+  "bootstrap_seed": 20261212,
+  "mcnemar": "exact, paired subject correctness",
+  "open_choices_fixed_here": {
+   "fold_population": "full 86,437-row manifest, evaluated on the 22,672 sample",
+   "init_seed": 1234,
+   "aggregation": "mean softmax",
+   "training_budget": "3 epochs"
+  },
+  "code": "experiments/16_cnn_reconstruction_sweep/code: manifest_from_zip.py, run1_folds.py, run1_prep.py, run1_fit.py, run1_collect.py, unmodified",
+  "environment": "1 vCPU, Python 3.10.12, torch 2.14.1+cpu, numpy 2.2.6"
+ },
+ "expected": {
+  "from": "research/cnn_rerun_20261213 (2026-12-13, same box, same code)",
+  "cells": {
+   "slice_random": {
+    "n_subjects": 347,
+    "accuracy": 0.8588,
+    "balanced_accuracy": 0.4892,
+    "macro_f1": 0.53,
+    "macro_auc_ovr": 0.9418,
+    "recall_non_demented": 0.9887,
+    "recall_very_mild": 0.3966,
+    "recall_mild": 0.5714,
+    "recall_moderate": 0.0,
+    "accuracy_ci": [
+     0.8242,
+     0.8963
+    ],
+    "balanced_accuracy_ci": [
+     0.4324,
+     0.6942
+    ]
+   },
+   "patient_grouped": {
+    "n_subjects": 347,
+    "accuracy": 0.6311,
+    "balanced_accuracy": 0.3272,
+    "macro_f1": 0.2852,
+    "macro_auc_ovr": 0.6577,
+    "recall_non_demented": 0.688,
+    "recall_very_mild": 0.6207,
+    "recall_mild": 0.0,
+    "recall_moderate": 0.0,
+    "accuracy_ci": [
+     0.5793,
+     0.683
+    ],
+    "balanced_accuracy_ci": [
+     0.2944,
+     0.4584
+    ]
+   }
+  },
+  "mcnemar": {
+   "slice_random_only_right": 105,
+   "patient_grouped_only_right": 26,
+   "p_exact": 1.8819103170396106e-12,
+   "paired_subjects": 347
+  },
+  "inflation": {
+   "accuracy": 0.2277,
+   "balanced_accuracy": 0.162
+  },
+  "probs_sha256": {
+   "probs_grouped_0.npz": "168a7efdc8ecf2961948bbd25d157526d264823ff7e64b4b5737d8a1eb8ad13b",
+   "probs_grouped_1.npz": "8cce5fc8cefae9c2ea2709bc2eba1a1cdb00a9fa3ba412913713402606fc5dd7",
+   "probs_grouped_2.npz": "0da9952347554dc8688b042a97806676826a9149d948d1ebd539afb25565083e",
+   "probs_grouped_3.npz": "1b2e30e5447f9f79fd328e3f7c3b00a82cd8e10358bee6d8864b4210783d114e",
+   "probs_grouped_4.npz": "ad9e262f7386da8b4874392e7b16a302961c25dee05616a9d125aec0014d3c69",
+   "probs_random_0.npz": "a6243b321eecee8deae55b413988d58aa2eab6ca776ac8e309e3aa4efe93a24f",
+   "probs_random_1.npz": "a8acd6dad9e60f018966069dca2cc41e7a66e006d0abefe3fc34ac4f6ddddc4f",
+   "probs_random_2.npz": "45196d67a133e5dd8051879093a2d33a9ceaf2d319b0898f66a6fb9015df1dd8",
+   "probs_random_3.npz": "5035dba3f2839f8b8294feb59226bdbfd804f7db6460c4746952e1228c2cc0d4",
+   "probs_random_4.npz": "69f2a004278d597a8ef7a9319967d3124626eda17671e477ed8fdb0b9df56d19"
+  }
+ },
+ "retained": [
+  "results/run1_slice_predictions.csv.gz",
+  "results/run1_subject_predictions.csv",
+  "results/run1_cells.json",
+  "results/probs/",
+  "results/meta/",
+  "results/state/",
+  "results/run.log",
+  "results/command.txt",
+  "results/manifest.sha256"
+ ],
+ "observed": {
+  "cells": {
+   "slice_random": {
+    "n_subjects": 347,
+    "accuracy": 0.8703,
+    "balanced_accuracy": 0.514,
+    "macro_f1": 0.5459,
+    "macro_auc_ovr": 0.954,
+    "recall_non_demented": 0.9887,
+    "recall_very_mild": 0.4483,
+    "recall_mild": 0.619,
+    "recall_moderate": 0.0,
+    "accuracy_ci": [
+     0.8357,
+     0.9049
+    ],
+    "balanced_accuracy_ci": [
+     0.4542,
+     0.7243
+    ]
+   },
+   "patient_grouped": {
+    "n_subjects": 347,
+    "accuracy": 0.6744,
+    "balanced_accuracy": 0.3312,
+    "macro_f1": 0.2986,
+    "macro_auc_ovr": 0.6817,
+    "recall_non_demented": 0.7556,
+    "recall_very_mild": 0.569,
+    "recall_mild": 0.0,
+    "recall_moderate": 0.0,
+    "accuracy_ci": [
+     0.6254,
+     0.7233
+    ],
+    "balanced_accuracy_ci": [
+     0.2974,
+     0.4623
+    ]
+   }
+  },
+  "mcnemar": {
+   "slice_random_only_right": 84,
+   "patient_grouped_only_right": 16,
+   "p_exact": 2.6059358186561008e-12,
+   "paired_subjects": 347
+  },
+  "inflation": {
+   "accuracy": 0.1959,
+   "balanced_accuracy": 0.1828
+  },
+  "predicted_counts": {
+   "slice_random": {
+    "non_demented": 298,
+    "very_mild": 31,
+    "mild": 18,
+    "moderate": 0
+   },
+   "patient_grouped": {
+    "non_demented": 234,
+    "very_mild": 111,
+    "mild": 2,
+    "moderate": 0
+   }
+  },
+  "probs_sha256": {
+   "probs_grouped_0.npz": "120b2d45ae693d3aa94e4aa7d1e656185f96d9ee071208c20e579a63888f2cf5",
+   "probs_grouped_1.npz": "04c552c3286fff8cb6dae1bf6fd23202a646ebb5d4ae8bd3dedb3877f19bac66",
+   "probs_grouped_2.npz": "d5c0a6f1ddabad7d01fcd5574e62291c5975264ee01256dbfece43a6d6c1211a",
+   "probs_grouped_3.npz": "0099b73fa7b998bd5a7760d76729cbe5974e9761eb90fde10fe98d5fd123023c",
+   "probs_grouped_4.npz": "492f66083042fcde6ad7e7668a1a1c5ecd3dbf5921c6b9516d9bf96e9660fee7",
+   "probs_random_0.npz": "65ce56ec2848d459587cb1898b8f1131b4efe0bac95227c771294774097d5c72",
+   "probs_random_1.npz": "3b4a8cc9f10f22642f1dcc9c3ec1221f14d02f4e5df70601323faa1f959db47b",
+   "probs_random_2.npz": "7f713af270ded279db7fb76d78791a0fb2c14e14012aee3bbe719bc3c4e2ab67",
+   "probs_random_3.npz": "cef4a1a59f3b005c6dc7588ee0aa995eb4a7fca229fdbfaf384360298a6b4d49",
+   "probs_random_4.npz": "d4695728546357c9ed6dba7b30820910270273499d0939af411c9f0b7b1535c9"
+  },
+  "note": "Recorded after the run. These are the values this probe produced and shipped; verify.py recomputes them from the retained per-slice predictions and checks the arrays against the hashes below.",
+  "matches_tree_rebuild": {
+   "cells": true,
+   "probs_sha256": true,
+   "subject_export_sha256": true,
+   "what": "experiments/16_cnn_reconstruction_sweep/results/run1_cells.json, the committed rebuild of this recipe"
+  },
+  "against_20261213_expectation": {
+   "slice_random_accuracy": [
+    0.8588,
+    0.8703
+   ],
+   "slice_random_balanced_accuracy": [
+    0.4892,
+    0.514
+   ],
+   "patient_grouped_accuracy": [
+    0.6311,
+    0.6744
+   ],
+   "patient_grouped_balanced_accuracy": [
+    0.3272,
+    0.3312
+   ],
+   "mcnemar": [
+    {
+     "slice_random_only_right": 105,
+     "patient_grouped_only_right": 26,
+     "p_exact": 1.8819103170396106e-12,
+     "paired_subjects": 347
+    },
+    {
+     "slice_random_only_right": 84,
+     "patient_grouped_only_right": 16,
+     "p_exact": 2.6059358186561008e-12,
+     "paired_subjects": 347
+    }
+   ],
+   "inflation": [
+    {
+     "accuracy": 0.2277,
+     "balanced_accuracy": 0.162
+    },
+    {
+     "accuracy": 0.1959,
+     "balanced_accuracy": 0.1828
+    }
+   ],
+   "arrays_hash_identically": false,
+   "note": "The 2026-12-13 probe's values are the declared expectation and this run does not land on them. It lands instead on the committed rebuild's values, with the per-fit probability arrays hashing identically to that rebuild's. Reported, not silently adopted."
+  }
+ },
+ "outputs": [
+  "results/run1_cells.json",
+  "results/run1_slice_predictions.csv.gz",
+  "results/run1_subject_predictions.csv",
+  "results/manifest.sha256",
+  "results/command.txt",
+  "results/run.log",
+  "results/probs",
+  "results/meta",
+  "results/state"
+ ]
+}
