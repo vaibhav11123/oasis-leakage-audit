@@ -284,14 +284,11 @@ in both fills, and neither own-mask effect clears the floor an arbitrary mask se
 pass resampled slices rather than subjects and is kept only as a superseded record, whose
 narrower intervals are never quoted.
 
-**What would settle what is left.** Two cohorts settle the two open questions, and we hold
-neither. MIRIAD, 69 people with repeat scans and a diagnosis, settles inflation measured outside
-OASIS: it is labelled, external and repeated, so a grouped split and a leaky split can be compared
-on it directly. It cannot settle the scanner question, because all 708 of its scans come from one
-1.5 T system. ADNI's dual-field pairs, 562 subjects with two back-to-back 1.5 T acquisitions at
-baseline and year one and 111 of those with two 3 T acquisitions at both visits, are the only route
-to a scanner change. The application is not filed, so these are the cohort that would settle it
-and not data in hand. Nothing we hold settles either question.
+**What would settle what is left.** MIRIAD, 69 people with repeat scans and a diagnosis, settles
+inflation measured outside OASIS: it is labelled, external and repeated, so a grouped split and a
+leaky split can be compared on it directly. We do not hold it. It cannot settle the scanner
+question, because all 708 of its scans come from one 1.5 T system, and no cohort we hold pairs the
+same people across two scanners. Nothing we hold measures a scanner change.
 
 ## 6. What ships with this
 
@@ -326,7 +323,7 @@ signature. The deadline is 20 December, with no time of day and no timezone.
 Every number in this paper resolves to a row of `claims/claim_table.csv`, and every row carries a
 provenance field naming where its artefact lives.
 
-The table's own census row puts the split as 142 path, 72 archive, 5 quoted, 36 no artefact in repo, 1 unsupported: the path rows
+The table's own census row puts the split as 141 path, 72 archive, 5 quoted, 36 no artefact in repo, 1 unsupported: the path rows
 name a file in the repository, 72 a run package that ships with the record, 5 a published source
 with its citation and locator, 36 a number that exists and was run where this repository does not
 hold what a reviewer would need to regenerate it, the script with the exact settings or the input

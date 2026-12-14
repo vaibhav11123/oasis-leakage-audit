@@ -647,14 +647,11 @@ first pass resampled slices rather than subjects; that pass is kept only as a su
 and its narrower intervals are never quoted. This is a result about a linear model over a coarse
 grid and is not evidence about her architecture.
 
-**What would settle what is left.** Two cohorts settle the two open questions, and we hold
-neither. MIRIAD, 69 people with repeat scans and a diagnosis, settles inflation measured outside
-OASIS: it is labelled, external and repeated, so a grouped split and a leaky split can be compared
-on it directly. It cannot settle the scanner question, because all 708 of its scans come from one
-1.5 T system. ADNI's dual-field pairs, 562 subjects with two back-to-back 1.5 T acquisitions at
-baseline and year one and 111 of those with two 3 T acquisitions at both visits, are the only route
-to a scanner change. The application is not filed, so these are the cohort that would settle it
-and not data in hand. Nothing we hold settles either question.
+**What would settle what is left.** MIRIAD, 69 people with repeat scans and a diagnosis, settles
+inflation measured outside OASIS: it is labelled, external and repeated, so a grouped split and a
+leaky split can be compared on it directly. We do not hold it. It cannot settle the scanner
+question, because all 708 of its scans come from one 1.5 T system, and no cohort we hold pairs the
+same people across two scanners. Nothing we hold measures a scanner change.
 
 **What the audit does not attempt**, said plainly because it is the difference between
 an audit and a survey. It is fifteen published results on this benchmark, reconciled one at a time
@@ -849,7 +846,7 @@ provenance field naming where its artefact lives. This section says what that fi
 what happened when the rows with nothing behind them were rerun.
 
 The table's own census row puts the split as
-142 path, 72 archive, 5 quoted, 36 no artefact in repo, 1 unsupported ({{anchor:census}}): the path rows name a file in the repository, 72 a
+141 path, 72 archive, 5 quoted, 36 no artefact in repo, 1 unsupported ({{anchor:census}}): the path rows name a file in the repository, 72 a
 run package that ships with it, 5 a published source with the citation and the locator it is
 quoted from, 36 a number that exists and was run where this repository does not hold what a
 reviewer would need to regenerate it, the script with the exact settings or the input it was
