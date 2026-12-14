@@ -1,0 +1,6 @@
+# The most rows claims/declared_limits.csv may hold.
+# A declaration is a debt, not a pass: the build prints the debt on every run and fails
+# when it grows past this number. Lower it whenever an artefact lands. Raising it is a
+# deliberate act: ship the artefact, or raise this in the same commit and say why in the
+# commit message, so a reader can see the debt was chosen and not leaked in.
+19
