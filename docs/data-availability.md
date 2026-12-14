@@ -23,27 +23,26 @@ The layout is in `README.md`. The citation for each dataset is in
 | OpenNeuro ds004712 (ON-Harmony) | 165 T1w volumes, 1.5 GB | `https://s3.amazonaws.com/openneuro.org/ds004712/`, DOI `10.18112/openneuro.ds004712.v2.0.1` | **no** | all 165 in `experiments/08_onharmony/inputs_sha256.txt`, shipped |
 | OASIS-1 clinical CSV, public mirror | 436 rows, 416 subjects | `https://github.com/jddunn/dementia-progression-analysis/blob/master/oasis_cross-sectional.csv` | no | `2091ee6b8edc0fe2b6d507794cc0e90f0a0b318da497f58a1d357f54a8a9720d` for the mirror (MD5 `ecd859abdf68c60cf1ab704966bdda6c`) |
 
-## Registered and pending, not shipped
+## Registered, not shipped
 
-Two cohorts appear on the replication page's list of six and are not in the table above,
-because neither has been accessed and no byte of either is in this repository. They are
-recorded here so that the register is complete and so that a reader does not mistake their
-absence for an oversight.
+One cohort appears on the replication page's list of six and is not in the table above,
+because it has not been accessed and no byte of it is in this repository. It is recorded
+here so that the register is complete and so that a reader does not mistake its absence
+for an oversight.
 
 | dataset | access route | status | data held |
 | --- | --- | --- | --- |
 | MIRIAD (Minimal Interval Resonance Imaging in Alzheimer's Disease) | registration through the UCL site | registered, awaiting the site administrator's enablement: registration submitted 12 December 2026 at 06:29, email verified, and the data use agreement accepted with its five terms | **none**: no data access yet |
-| ADNI (Alzheimer's Disease Neuroimaging Initiative) | the ADNI application and data use agreement | **not filed**: this one needs the account holder to apply, and nothing has been submitted | **none**: no data access yet |
 
-A reader should conclude from these two rows that no data from either cohort has been accessed
-and that no number in the paper depends on either of them yet: they are named because the
-replication plan names them, not because anything here rests on them.
+A reader should conclude from that row that no MIRIAD data has been accessed and that no number in
+the paper depends on it: it is named because the replication plan names it, not because anything
+here rests on it.
 
-Neither is a shipped dataset and neither has a licence recorded here, because no licence
-has been granted: an application that is pending is not a permission, and writing the terms
-of one as though it were would be the same error as quoting a number with no row behind it.
-When either is granted, the row moves into the table above with its licence, size and the
-sha256 of the bytes actually used.
+It is not a shipped dataset and it has no licence recorded here, because no licence has been
+granted: a registration that is pending is not a permission, and writing the terms of one as
+though it were would be the same error as quoting a number with no row behind it. When it is
+granted, the row moves into the table above with its licence, size and the sha256 of the bytes
+actually used.
 
 **One of these needs an account.** The OASIS-1 release does: the discs and the two
 workbooks require a data-use request to OASIS. The Hugging Face processed volumes do not,

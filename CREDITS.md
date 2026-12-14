@@ -141,8 +141,8 @@ sha256 and the email that delivered it instead.
 
 ### Registered but not accessed
 
-MIRIAD and ADNI are named on the replication page and are not used by any number here; see
-`docs/data-availability.md`. Neither has been accessed, so neither has a licence recorded.
+MIRIAD is named on the replication page and is not used by any number here; see
+`docs/data-availability.md`. It has not been accessed, so it has no licence recorded.
 
 ## 2. Software
 
