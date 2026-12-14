@@ -2,7 +2,7 @@
  "probe": "linear_arm_rerun_20261214",
  "spec_status": "pre-registered",
  "spec_written": "2026-12-14",
- "run_date": "",
+ "run_date": "2026-12-14",
  "question": "Re-run the linear 16x16 arm from the delivered images with every artefact retained, so N07 and the four linear cells are backed by files a reviewer can recompute.",
  "inputs": {
   "dataset": "ninadaithal/imagesoasis version 1",
@@ -57,5 +57,75 @@
   "results/subject_predictions.csv",
   "results/manifest.sha256"
  ],
- "note": "run_date stays empty until the fits land; make check reads that as not run yet."
+ "note": "run_date stays empty until the fits land; make check reads that as not run yet.",
+ "observed": {
+  "cells": {
+   "slice_random": {
+    "n_subjects": 347,
+    "accuracy": 0.8329,
+    "balanced_accuracy": 0.5398,
+    "recall_non_demented": 0.9812,
+    "recall_very_mild": 0.3448,
+    "recall_mild": 0.3333,
+    "recall_moderate": 0.5
+   },
+   "patient_grouped": {
+    "n_subjects": 347,
+    "accuracy": 0.7666,
+    "balanced_accuracy": 0.2736,
+    "recall_non_demented": 0.9737,
+    "recall_very_mild": 0.1207,
+    "recall_mild": 0.0,
+    "recall_moderate": 0.0
+   }
+  },
+  "mcnemar": {
+   "slice_random_only_right": 23,
+   "patient_grouped_only_right": 0,
+   "p_exact": 2.384185791015625e-07,
+   "paired_subjects": 347
+  },
+  "inflation": {
+   "accuracy": 0.0663,
+   "balanced_accuracy": 0.2662
+  },
+  "probs_sha256": {
+   "probs_patient_grouped_0.npz": "5627ada7978da4bb4074c0da7d86e037f38b0badd975cc1e5bf17608a5a3b7c9",
+   "probs_patient_grouped_1.npz": "9f8e87fa3686ead6cad135c1d0bd303d1570c8e568cca43c7511a5cffc569058",
+   "probs_patient_grouped_2.npz": "cfc4b86461acdaf0e9b7724522b6768d2ab3c59f0b4fc9d4b6ca37d9ee2a5b53",
+   "probs_patient_grouped_3.npz": "adaeb8a72a53536c53ffdde7140bf8eb4c07b09a1f3b48790bd484e2ceefc23b",
+   "probs_patient_grouped_4.npz": "66df594e2b83cda9278d7091590a9602e37dee37dc48453c38433e9245d00b57",
+   "probs_slice_random_0.npz": "189a5365195227563dc37d39945e0475f342a95687f5782a50930132dfbef94f",
+   "probs_slice_random_1.npz": "96ba0ff9b1b315a23ccd1e647bfb7395f8d15cd6674d7246a52fd6a6d1dba889",
+   "probs_slice_random_2.npz": "e03a3035e75211311657fcbd618d9edead818fe5530b2d660a4f95f34cc7831a",
+   "probs_slice_random_3.npz": "ee9917e66f8f1e8adf895ccff10d0de95ac814ce6298099ece82ffb2cca09b29",
+   "probs_slice_random_4.npz": "51d6ebbfa3547fbfd5a04cae39532dfb1948095a61bf82e1144165f27894f396"
+  },
+  "against_targets": {
+   "L01": [
+    0.859,
+    0.8329
+   ],
+   "L02": [
+    0.606,
+    0.5398
+   ],
+   "L03": [
+    0.755,
+    0.7666
+   ],
+   "L04": [
+    0.277,
+    0.2736
+   ],
+   "L09": [
+    "36 vs 0",
+    [
+     23,
+     0
+    ]
+   ],
+   "verdict": "does not land on the published cells; the gaps are 2.6 and 6.6 points on the slice-random arm and 1.2 and 0.3 on the grouped arm, and the McNemar is 23 against 0 rather than 36 against 0. The classifier's regularisation, solver and iteration budget are unrecorded for the published arm and were fixed here before the run, so the gap is consistent with those settings; no published number changes on this probe's authority."
+  }
+ }
 }
