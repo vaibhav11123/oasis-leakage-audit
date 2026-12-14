@@ -30,8 +30,8 @@ Five things, and they answer different questions.
 
 | path | what it is |
 | --- | --- |
-| `claims/claim_table.csv` | 253 rows, one per number the documents assert: cohort, denominator, estimate, interval, the run behind it, and where its artefact lives. 138 name a path in this tree, 72 an archive that ships with it, 5 a published source, 34 no artefact, 1 nothing at all (N42) |
-| `claims/declared_limits.csv` | the 22 rows that name a file which does not carry their headline number, each with the reason it cannot; the build fails on any other such row |
+| `claims/claim_table.csv` | 253 rows, one per number the documents assert: cohort, denominator, estimate, interval, the run behind it, and where its artefact lives. 133 name a path in this tree, 72 an archive that ships with it, 5 a published source, 42 no artefact, 1 nothing at all (N42) |
+| `claims/declared_limits.csv` | the 20 rows that name a file which does not carry their headline number, each with the reason it cannot; the build fails on any other such row |
 | `docs/` | the three documents, their markdown, the build script, and the note on AI use; `docs/RUNS.md` is the register of runs, `docs/HANDOVER.md` is the state of the tree |
 | `research/` | 21 probes. Each has a spec written before its run, a config with the pinned hashes, a `run.py` that regenerates the output, a `verify.py` that `make check` runs, and a README. `research/REGISTRY.md` is the one-row-per-probe table |
 | `experiments/` | 22 directories of the delivered code, one per experiment, each with a `run_spec.json` carrying its construction record: input, split rule, seed, model, training budget, artefact |
@@ -72,8 +72,8 @@ and N36, and the CNN rows C01, C02, C05, C06, C07 and N10.
 
 Three more statuses exist and are recorded rather than implied. **Superseded**: the slice-level
 pass of the mask control, kept as `research/mask_control_sealed_20261213/results/sealed_out_slice_level_superseded.json`
-and never quoted. **Stated limit**: the 22 rows in `claims/declared_limits.csv`. **No artefact**:
-the 33 rows that name nothing a reviewer can open, itemised in `docs/writeup.md` section 10.
+and never quoted. **Stated limit**: the 20 rows in `claims/declared_limits.csv`. **No artefact**:
+the 43 rows that name nothing a reviewer can open, itemised in `docs/writeup.md` section 10.
 
 Next: `research/REGISTRY.md` for one line per probe, `docs/RUNS.md` for one line per run.
 
