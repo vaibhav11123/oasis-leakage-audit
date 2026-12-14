@@ -825,18 +825,19 @@ provenance field naming where its artefact lives. This section says what that fi
 what happened when the rows with nothing behind them were rerun.
 
 The table's own census row puts the split as
-139 path, 72 archive, 5 quoted, 36 no artefact in repo, 1 unsupported ({{anchor:census}}): the path rows name a file in the repository, 72 a
+133 path, 72 archive, 5 quoted, 42 no artefact in repo, 1 unsupported ({{anchor:census}}): the path rows name a file in the repository, 72 a
 run package that ships with it, 5 a published source with the citation and the locator it is
-quoted from, 36 a number that exists and was run where this repository does not hold what a
+quoted from, 42 a number that exists and was run where this repository does not hold what a
 reviewer would need to regenerate it, the script with the exact settings or the input it was
 computed from, and one, N24, names nothing at all. The field is machine-checked, and so is that sentence, so a row that points nowhere, or a
 document that states an older census, stops the build. 
 
 Two lists of rows follow, and neither is a census of the table. The first two partition the
-twenty-four rows the rerun campaign touched, every one of which now names a file in the repository:
-fourteen came back at the value the row states, and ten did not. The third list is the thirty-seven
+twenty-four rows the rerun campaign touched: fourteen came back at the value the row states, and ten
+did not, four of those ten naming the probe that contradicted them and six, the CNN rows, naming
+nothing a reviewer can open. The third list is the forty-three
 rows that name nothing a reviewer can open, which is the other side of the census above. Twenty-four
-plus thirty-seven is sixty-one, and every row not named in those two lists is one the campaign did not touch,
+plus forty-three is sixty-one, because those six CNN rows are counted in both lists, and every row not named in those two lists is one the campaign did not touch,
 because it already named a file, a shipped run package or a published source before it began.
 
 **Came back and reproduced, 14 rows.** The donor arm, N26, N37, N38 and N39; the smoothing arms,
@@ -849,10 +850,12 @@ and the CNN rows C01, C02, C05, C06, C07 and N10, none of which reproduce on a b
 deterministic before the numbers were read. Ten is every row the campaign reran whose artefact
 disagrees with the row.
 
-**Not settled, thirty-seven rows.** The thirty-six rows marked `no artefact in repo` and the one unsupported
-row, N24. Of the thirty-six, eleven come from the working research map, which is in the repository
+**Not settled, forty-three rows.** The forty-two rows marked `no artefact in repo` and the one unsupported
+row, N24. Of the forty-two, eleven come from the working research map, which is in the repository
 at research/research-map-20261213.pdf and is superseded by this document wherever the two disagree,
 and which is not counted as an artefact because it is the document the claims were drafted in; six
+are the earlier CNN arm, whose per-slice predictions were not
+retained and whose code, log and outputs are not in this tree; six
 need the gated native OASIS-1 volumes; three need the feature dump the gallery and identity
 reconstructions read, which is not shipped; six are records with nothing to recompute from; three
 are the ds008792 paired-participant rows, whose run's outputs were not delivered; two, P22 and P24,
@@ -862,8 +865,8 @@ column applies; one, P32, is partly reproduced; one, N76, names a per-query tabl
 holds outside this repository; one, N87, is a published cohort whose numbers are its release's own;
 and two, N91 and N92, were produced by no run in this repository at all, N91 a set of attribution
 readouts reported during the project and N92 the invented probabilities of a worked example. Eleven
-plus six plus three plus six plus three plus two plus one plus one plus one plus two is thirty-six,
-and N24 is the thirty-seventh.
+plus six (the CNN arm) plus six plus three plus six plus three plus two plus one plus one plus one
+plus two is forty-two, and N24 is the forty-third.
 
 Seven more rows name a file that does not carry the number they assert: N07 and N09, whose per-class
 recalls came from the delivered predictions; P02, P03, P06 and P07, whose slice-position extremes
@@ -872,8 +875,8 @@ None of those three artefacts was retained. They are not repointed at the comman
 currently name, because a record of a command is not an artefact that holds a result; each carries
 its reason in `claims/declared_limits.csv` instead, and `scripts/check_provenance_values.py` fails
 the build on any path row whose named file does not carry the row's headline number unless the row
-is on that list. So not settled is forty-one rows: thirty-two with no artefact, one unsupported,
-and these seven. Fourteen plus ten plus forty-one is sixty-five.
+is on that list. So not settled is fifty rows: forty-two with no artefact, one unsupported,
+and these seven. Fourteen plus ten plus fifty is sixty-eight once the six CNN rows, which sit in both the ten and the forty-two, are counted once.
 
 ## References
 

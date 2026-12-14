@@ -306,22 +306,23 @@ signature. The deadline is 20 December, with no time of day and no timezone.
 Every number in this paper resolves to a row of `claims/claim_table.csv`, and every row carries a
 provenance field naming where its artefact lives.
 
-The table's own census row puts the split as 139 path, 72 archive, 5 quoted, 36 no artefact in repo, 1 unsupported: the path rows
+The table's own census row puts the split as 133 path, 72 archive, 5 quoted, 42 no artefact in repo, 1 unsupported: the path rows
 name a file in the repository, 72 a run package that ships with the record, 5 a published source
-with its citation and locator, 36 a number that exists and was run where this repository does not
+with its citation and locator, 42 a number that exists and was run where this repository does not
 hold what a reviewer would need to regenerate it, the script with the exact settings or the input
 it was computed from, and one, N24, names nothing at all. 
 
 Two lists follow, and neither is a census of the table. The first two partition the twenty-four
-rows the rerun campaign touched, all of which now name a file in the repository: fourteen came back
+rows the rerun campaign touched: fourteen came back
 at the value the row states (the donor arm N26, N37, N38 and N39; the smoothing arms V01 to V04,
-N25 and N41; the per-slice maxima D22; the identity readouts I01, I02 and I05), and ten did not (the
-identity rows I03, I04, N35 and N36, where the published centroid and logistic sit below what a fit
-on the twenty produces, and the CNN rows C01, C02, C05, C06, C07 and N10, none of which reproduce
+N25 and N41; the per-slice maxima D22; the identity readouts I01, I02 and I05), and ten did not, of
+which the four identity rows I03, I04, N35 and N36 name the probe that contradicted them, their
+published centroid and logistic sitting below what a fit on the twenty produces, and the six CNN
+rows C01, C02, C05, C06, C07 and N10 name nothing a reviewer can open, none of them reproducing
 on a box measured deterministic first). The third list is the rows that name nothing a
-reviewer can open: the thirty-six marked `no artefact in repo`, of which eleven come from the
+reviewer can open: the forty-two marked `no artefact in repo`, of which eleven come from the
 working research map, which is in the repository and is superseded by this paper wherever the two
-disagree, so it is not counted as an artefact, six need the gated native OASIS-1 volumes, three need
+disagree, so it is not counted as an artefact, six are the earlier CNN arm, whose per-slice predictions were not retained, six need the gated native OASIS-1 volumes, three need
 the feature dump the gallery and identity reconstructions read, which is not shipped, six are
 records with nothing to recompute from, three are the ds008792 paired-participant rows whose run's
 outputs were not delivered, two, P22 and P24, had a rerun attempted that did not reproduce, counted
@@ -329,12 +330,12 @@ here and not in the ten because their attempt's artefact does not carry the row'
 is partly reproduced, one, N76, names a table another agent holds outside this repository, one,
 N87, is a published cohort whose numbers are its release's own, and two, N91 and N92, were produced
 by no run in this repository at all, N91 a set of attribution readouts reported during the project
-and N92 the invented probabilities of a worked example: eleven plus six plus three plus six plus
-three plus two plus one plus one plus one plus two is thirty-six, and the one unsupported row, N24,
-makes thirty-seven. Seven further rows name a file that does not carry the number they assert and are
+and N92 the invented probabilities of a worked example: eleven plus six (the CNN arm) plus six plus three plus six plus
+three plus two plus one plus one plus one plus two is forty-two, and the one unsupported row, N24,
+makes forty-three. Seven further rows name a file that does not carry the number they assert and are
 listed with their reason in `claims/declared_limits.csv`. Twenty-four rows the campaign touched,
-thirty-seven that name nothing a reviewer can open and seven whose named file does not carry their
-number make sixty-eight, and every other row names a file in the repository, a run package that
+forty-three that name nothing a reviewer can open and seven whose named file does not carry their
+number make sixty-eight once the six CNN rows, counted in both the first and the second, are taken once, and every other row names a file in the repository, a run package that
 ships with it, or a published source.
 
 ## Sources
