@@ -73,6 +73,20 @@ or exceed the published balanced-accuracy gap, both at the four-block capacity: 
 cancellation remains unverified, and the contribution is the measured sensitivity of the
 inflation to choices the original run never recorded, not the cancellation itself.
 
+**What the settings nobody recorded can and cannot explain.** The published arm's classifier was
+never written down: its regularisation, its solver and its iteration budget are all open, so one re-run
+at one setting cannot separate a bad reconstruction from a lost record. I fixed a grid before fitting
+anything, sixteen settings across those three choices, and report every point on it. None reproduces the
+published cells. The closest, C = 10 with lbfgs at 200 iterations, gives 0.8473 and 0.5766 on the leaky
+arm against 0.859 and 0.606, 0.7637 and 0.2760 under grouping against 0.755 and 0.277, and a McNemar of
+29 against 0 where the row says 36. At C = 10 with a longer budget the accuracy alone comes inside the
+0.005 tolerance, at 0.8559, while balanced accuracy overshoots to 0.7178 against 0.606: the accuracy
+figure is nearly reachable and the pair is not, which is what says the published cell is not a point on
+this family. What the grid does settle is the direction. Accuracy inflation is exactly 0.00 at the two
+weakest settings, where both arms collapse to a single predictor, positive at the other fourteen, and
+reaches +8.93 points; nothing on it cancels. The grid, the rule it was judged by and every point are in
+`research/linear_settings_sweep_20261214`, with the subject decisions each figure is computed from.
+
 On her notebook's own configuration, unmodified. Run as it ships, with only the dataset path
 corrected, it gives an accuracy inflation of between 13.21 and 16.98 points across three readings,
 and which one holds is settled as neither: two committed runs of the same kernel, with the same
@@ -219,7 +233,9 @@ note, which cited nothing. So its cancellation is unverified rather than refuted
 the delivered files can move it. The only run that can be made honestly from here is the starter
 notebook's own configuration, as a comparability arm and never as the original, because it is not the
 run that produced the cancellation; if that configuration cancels, the central negative result falls.
-It is the only unknown in this section that can invert a result rather than bound one.
+It is the only unknown in this section that can invert a result rather than bound one. The linear arm has the same gap in a milder form: its export records predictions rather than how
+they were made, and its regularisation, solver and iteration budget are unrecorded, which is why
+section 2 reports a sweep of those three rather than a reproduction.
 
 The identity result is an existence proof, not a population estimate ({{anchor:identity}}): on the 20 reliability
 people, who are young and non-demented because that is what the release provides, 1-NN recovers
@@ -310,7 +326,7 @@ signature. The deadline is 20 December, with no time of day and no timezone.
 Every number in this paper resolves to a row of `claims/claim_table.csv`, and every row carries a
 provenance field naming where its artefact lives.
 
-The table's own census row puts the split as 139 path, 72 archive, 5 quoted, 36 no artefact in repo, 1 unsupported: the path rows
+The table's own census row puts the split as 142 path, 72 archive, 5 quoted, 36 no artefact in repo, 1 unsupported: the path rows
 name a file in the repository, 72 a run package that ships with the record, 5 a published source
 with its citation and locator, 36 a number that exists and was run where this repository does not
 hold what a reviewer would need to regenerate it, the script with the exact settings or the input

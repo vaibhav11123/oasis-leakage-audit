@@ -189,7 +189,7 @@ the root README is the one to read.
 ```
 README.md                  this file
 data/README.md             input schema, what is excluded, how the splits are built
-claims/claim_table.csv     253 rows: cohort, outcome, denominator, estimate, interval, source, source kind
+claims/claim_table.csv     256 rows: cohort, outcome, denominator, estimate, interval, source, source kind
 claims/withheld.md         what is contested or withdrawn, and why it is not reported
 provenance/*.json          one record per result: command, seed, input hashes, script version
 scripts/                   pipeline (see above)
