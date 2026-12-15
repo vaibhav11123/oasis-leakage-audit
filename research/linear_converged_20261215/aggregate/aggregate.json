@@ -1,0 +1,157 @@
+{
+ "classes": [
+  "non_demented",
+  "very_mild",
+  "mild",
+  "moderate"
+ ],
+ "n_slices": 86437,
+ "n_subjects": 347,
+ "matrices": {
+  "slice_random.slice_level": [
+   [
+    64776,
+    2099,
+    346,
+    1
+   ],
+   [
+    8139,
+    5249,
+    337,
+    0
+   ],
+   [
+    2562,
+    701,
+    1737,
+    2
+   ],
+   [
+    220,
+    4,
+    33,
+    231
+   ]
+  ],
+  "slice_random.patient_level": [
+   [
+    261,
+    5,
+    0,
+    0
+   ],
+   [
+    38,
+    20,
+    0,
+    0
+   ],
+   [
+    13,
+    2,
+    6,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    1
+   ]
+  ],
+  "patient_grouped.slice_level": [
+   [
+    62220,
+    3747,
+    1227,
+    28
+   ],
+   [
+    9981,
+    2577,
+    1165,
+    2
+   ],
+   [
+    3485,
+    1089,
+    428,
+    0
+   ],
+   [
+    339,
+    61,
+    88,
+    0
+   ]
+  ],
+  "patient_grouped.patient_level": [
+   [
+    259,
+    7,
+    0,
+    0
+   ],
+   [
+    50,
+    7,
+    1,
+    0
+   ],
+   [
+    19,
+    2,
+    0,
+    0
+   ],
+   [
+    2,
+    0,
+    0,
+    0
+   ]
+  ]
+ },
+ "paired": {
+  "slice_level": {
+   "both_correct": 64888,
+   "only_slice_random": 7105,
+   "only_patient_grouped": 337,
+   "neither_correct": 14107,
+   "n": 86437
+  },
+  "patient_level": {
+   "both_correct": 266,
+   "only_slice_random": 22,
+   "only_patient_grouped": 0,
+   "neither_correct": 59,
+   "n": 347
+  }
+ },
+ "expected": {
+  "slice_random.slice_level": {
+   "accuracy": 0.8329,
+   "balanced_accuracy": 0.5417
+  },
+  "slice_random.patient_level": {
+   "accuracy": 0.83,
+   "balanced_accuracy": 0.5279
+  },
+  "patient_grouped.slice_level": {
+   "accuracy": 0.7546,
+   "balanced_accuracy": 0.2997
+  },
+  "patient_grouped.patient_level": {
+   "accuracy": 0.7666,
+   "balanced_accuracy": 0.2736
+  },
+  "paired.slice_level": {
+   "mcnemar_p": 0.0
+  },
+  "paired.patient_level": {
+   "mcnemar_p": 4.76837158203125e-07
+  }
+ },
+ "what": "Aggregate verification package: four 4x4 confusion matrices, one per split policy and scoring unit, and paired correctness counts, built from the retained predictions of the converged linear run. check.py recomputes accuracy, balanced accuracy and the exact McNemar test with the standard library only."
+}

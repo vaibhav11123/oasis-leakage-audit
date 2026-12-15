@@ -19,6 +19,9 @@ of 347 patients, and its balanced accuracy falls to 0.274 with zero recall on th
 none of the 2 moderate patients: the collapse of the minority classes is what says it has stopped
 recognising them, and it is the number to quote.
 
+
+The four evaluation cells were independently re-scored from the retained predictions. This bundle includes the aggregate counts and a command to verify the headline metrics. Full score replay requires separately authorized access to the prediction arrays.
+
 ![The two split assignments and the four cells they produce. Linear 16x16 arm, patient level, 347 patients, five folds at seed 20261212, fresh run `research/linear_converged_20261215`; claim rows L01 to L04 and the inflations L10 and L11. Intervals resample patients and are conditional on the fitted models and this fixed split.](../figures/fig_page1_two_by_two.png){w=52}
 
 The same gap appears at the image level, where the unit is the slice rather than the person, and
