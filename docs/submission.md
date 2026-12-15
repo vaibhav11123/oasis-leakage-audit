@@ -41,20 +41,24 @@ Under patient grouping the linear arm gained seven correct Very Mild predictions
 correct Non Demented ones against always predicting Non Demented, so accuracy stayed at 266/347 while
 balanced accuracy moved from 25.00% to 27.36%.
 
-The same audit on the from-scratch CNN, fitted twice from the verified export: 0.8588 accuracy and
-0.4892 balanced accuracy on the slice-random split, 0.6311 and 0.3272 on the grouped one, so the split
-moves accuracy by 22.77 points and balanced accuracy by 16.20 (claim rows C01 to C07,
-`research/cnn_fresh_20261215`, patient level, 347 patients, five folds at seed 20261212, every fourth
-slice, 22,672 of 86,437, intervals resampling patients).
+The same audit on the from-scratch CNN, refitted four times on four hosts and two devices from the same
+verified export: same code, same frame, same seeds, same folds, same scorer. On this box (CPU) 0.8588 and
+0.4892 on the slice-random split against 0.6311 and 0.3272 grouped, a gap of 22.77 and 16.20 points, 105
+against 26; on Kaggle's CPU 0.8703 and 0.5140 against 0.6744 and 0.3312, 19.59 and 18.28, 84 against 16,
+which is also what the 14 December host gives; on a Kaggle T4 0.8876 and 0.5997 against 0.6715 and 0.3336,
+21.61 and 26.61, 89 against 14. One row per run, with the per-batch time and every array hash, is
+`research/cnn_refit_20261215/run_table.json` and `docs/run-table.md`. Every run leaks by 19.59 to 22.77
+points of accuracy and 16.20 to 26.61 of balanced accuracy, and no two agree on the digits: a leakage audit
+reporting three decimals without saying which machine produced them is not reproducible in the way it
+appears to be. The claim is reproducible, the digits are not.
 
-The grouped CNN is nine points *worse* than the do-nothing line: 0.6311 against 0.7666 on the same
-347 patients, with zero recall on the mild and the moderate patients. Its 0.8588 on the leaky split
-is not a better model, it is the same model scored on a split that lets it see the person. Two
-checks stand behind this table and they are different checks. The table is regenerated from the
-run's saved out-of-fold predictions by a scorer that fits nothing and reads no image, in a
-directory of its own. And all ten saved probability arrays hash identically to the ten the earlier
-run retained, fold by fold, so a clean full refit reproduces that run rather than a re-score
-agreeing with itself.
+The grouped CNN is nine to thirteen points *worse* than the do-nothing line: 0.6311 to 0.6744 against
+0.7666 on the same 347 patients, with zero recall on the mild and the moderate patients. Its 0.8588 to
+0.8876 on the leaky split is not a better model, it is the same model scored on a split that lets it see
+the person. Two
+checks stand behind it. Each row is regenerated from that run's saved out-of-fold predictions by a
+scorer that fits nothing and reads no image. And within a host the arrays are stable: the Kaggle CPU run
+reproduces its own single-fold array exactly, the T4 run does not reproduce its own.
 
 **The count that needs no model.** 0.9565 of the 21,167 slices in the one-series-per-subject dump have
 their nearest neighbour in pixel space in the same person, and at five neighbours the rate is 0.9918;
@@ -70,11 +74,11 @@ CDR classes, supports 266 non-demented, 58 very mild, 21 mild and 2 moderate.
 | --- | --- | --- |
 | always predict non-demented | 76.66% | 25.00% |
 | patient-grouped linear baseline, 16x16 | 76.66% (0.746 to 0.787) | 27.36% (0.254 to 0.297) |
-| this report's CNN, patient-grouped | 63.11% | 32.72% |
+| this report's CNN, patient-grouped (this box, CPU) | 63.11% | 32.72% |
 
 Table 4. Each row is one model's own patient-level score, not a paired comparison, and the rows are
 not on the same folds. Linear: claim rows L03 and L04 over all 86,437 slices, from the converged run.
-CNN: Table 3's patient-grouped cell, same run. Majority: the baseline file in the instruction run.
+CNN: this box's CPU run, patient-grouped cell, from the four-run set above. Majority: the baseline file in the instruction run.
 
 The CNN's grouped cell carries zero recall on the mild patients and none of the 2 moderate patients
 while its non-demented recall stays near complete; on the leaky split both minority recalls are
@@ -168,12 +172,10 @@ in both directions needs documented repeat scans with flips matched to controls.
 make the subject-level split the default, aggregate slices to a person before scoring, report balanced
 accuracy beside accuracy, and treat the border and the scaling as part of the input pipeline.
 
-**How it was run.** From the Kaggle 2D slice export, 86,437 slices, 347 subjects, 1,417 series of 61,
-four CDR classes: five folds at a fixed seed, drawn twice from one generator, once over images and once
-over subjects, and the arms differ in the unit of the split and in one thing besides, the subject arm
-being stratified by class and the image arm not. Every fit reached the solver's tolerance. Slice scores
-are averaged within a subject and scored once, so a slice-level metric cannot reward a model for how
-many slices a person has, and every paired comparison resamples its pairing unit.
+**How it was run.** From the Kaggle 2D slice export, 86,437 slices, 347 subjects, 1,417 series, four CDR
+classes: five folds at a fixed seed, drawn twice from one generator, over images and over subjects, the
+subject arm stratified by class and the image arm not. Slice scores are averaged within a subject and
+scored once, so a slice-level metric cannot reward a model for how many slices a person has.
 
 **What would change my mind.** The removal test bounds where the score lives, not where the model
 looks: it cannot separate a window the model reads from one it needs, and it bounds a crop, not a
