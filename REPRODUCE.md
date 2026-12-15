@@ -249,3 +249,21 @@ With the dependencies from step 1 and network access to the public mirror (or a 
 copy), this runs the tests and checks, renders both PDFs, verifies the mirror and runs the
 metadata arithmetic check. It finishes by reporting which work it did not run and why.
 It does not fetch gated data, download the large Kaggle archive, install PyTorch or launch training.
+
+## The primary linear cells, replayed from the authorised bundle
+
+The bundle is not in this repository: it holds per-slice probabilities keyed to OASIS subject ids and
+travels with the authorised inputs. With it in hand, one command replays every cell and says what
+matched:
+
+```sh
+python3 research/linear_converged_20261215/replay.py --bundle /path/to/state1000_and_score_inputs.tgz
+```
+
+It checks the bundle's sha256 (`8c7d080b…`) before running, fits nothing, and writes
+`research/linear_converged_20261215/results/replay_receipt.json` with the commands, the environment,
+the compared objects and the number of differences. Run from a fresh clone of this repository it
+returns zero differences against `results/cells.json` and `results/bootstrap.json`.
+
+This is a score replay, not a refit. A refit would prepare the features and folds from the verified
+export and run the ten fits; it is a separate receipt and has not been run here.

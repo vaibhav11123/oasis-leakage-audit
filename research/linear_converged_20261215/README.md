@@ -122,3 +122,10 @@ python3 research/linear_converged_20261215/compare.py --a "$R/results" --b "$R/r
 ```
 
 Measured on one core: 10 to 13 s per converged fit, ten fits in about two minutes.
+
+## Replay
+
+`replay.py --bundle <state1000_and_score_inputs.tgz>` checks the bundle's sha256, runs `run.py check`
+and `score.py` in a temporary directory, and compares the four cells, the per-class counts and the
+paired intervals with the committed results. It writes `results/replay_receipt.json`. Zero
+differences from a fresh clone; a refit is a separate receipt and has not been run.
