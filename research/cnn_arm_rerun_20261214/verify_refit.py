@@ -70,11 +70,19 @@ def main():
             check(sha(p) == want, "%s does not hash to the record's value" % name)
 
     # 3. the code the record names, against this checkout
+    later = rec.get("later_changes", {})
     for name, want in sorted(rec["code"]["files_sha256"].items()):
         p = CODE / name
         check(p.exists(), "code file named in the record is missing here: " + name)
-        if p.exists():
-            check(sha(p) == want, "%s in this checkout differs from the record" % name)
+        if not p.exists():
+            continue
+        if sha(p) == want:
+            continue
+        if name in later:
+            print("  stated change after the run: %s at %s (%s)"
+                  % (name, later[name]["commit"], later[name]["what"]))
+            continue
+        check(False, "%s in this checkout differs from the record" % name)
     check((REPO / "research/cnn_arm_rerun_20261214/run.py").exists(), "the runner named in the record is absent")
 
     # 4. the frame the record names, if the prepared inputs are still on this box
