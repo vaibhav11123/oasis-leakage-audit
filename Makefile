@@ -12,6 +12,11 @@ export OASIS_AUDIT_DATA_ROOT := $(DATA_ROOT)
 ARTEFACT_STRICT := $(shell test -f research/cnn_arm_rerun_20261214/results/run1_slice_predictions.csv.gz && echo 1 || echo 0)
 
 PYTHON ?= python3
+
+.PHONY: ledger
+ledger:
+	$(PYTHON) scripts/build_ledger.py
+
 SEED   ?= 20261212
 DRAWS  ?= 2000
 OUT    ?= $(DATA_ROOT)/results
@@ -63,6 +68,7 @@ check:
 	$(PYTHON) scripts/check_run_specs.py
 	$(PYTHON) scripts/check_results_to_code.py --allow-pending-map
 	$(PYTHON) scripts/verify_checksums.py
+	$(PYTHON) scripts/build_ledger.py --check
 	$(PYTHON) scripts/render_claims.py --check
 	$(PYTHON) scripts/anchors.py --check
 	$(PYTHON) scripts/check_links.py
