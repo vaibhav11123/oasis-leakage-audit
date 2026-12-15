@@ -31,8 +31,8 @@ predictions of the same ten fits, not from four separate fits.
 | accuracy | 0.833 (0.816 to 0.851) | 0.755 (0.736 to 0.773) |
 | balanced accuracy | 0.542 (0.436 to 0.650) | 0.300 (0.281 to 0.320) |
 
-*Table 2. Linear 16x16 arm, image level, 86,437 slices, five folds at seed 20261212, intervals
-resampling patients.*
+Table 2. Linear 16x16 arm, image level, 86,437 slices, five folds at seed 20261212, intervals
+resampling patients.
 
 Under patient grouping the linear arm gained seven correct Very Mild predictions and lost seven
 correct Non Demented ones against always predicting Non Demented, so accuracy stayed at 266/347 while
@@ -69,10 +69,9 @@ CDR classes, supports 266 non-demented, 58 very mild, 21 mild and 2 moderate.
 | patient-grouped linear baseline, 16x16 | 76.66% (0.746 to 0.787) | 27.36% (0.254 to 0.297) |
 | this report's CNN, patient-grouped | 67.44% | 33.12% |
 
-*Table 4. Each row is one model's own patient-level score, not a paired comparison, and the rows are
-not on the same folds. Linear: claim rows L03 and L04 over all 86,437 slices, from
-`research/linear_converged_20261215`. CNN: Table 3's patient-grouped cell, same run. Majority:
-`research/cnn_instr_20261213/artifacts/baseline.json`.*
+Table 4. Each row is one model's own patient-level score, not a paired comparison, and the rows are
+not on the same folds. Linear: claim rows L03 and L04 over all 86,437 slices, from the converged run.
+CNN: Table 3's patient-grouped cell, same run. Majority: the baseline file in the instruction run.
 
 The CNN's grouped cell carries zero recall on the mild patients and none of the 2 moderate patients
 while its non-demented recall stays near complete; on the leaky split both minority recalls are
@@ -134,7 +133,7 @@ neighbour to a fitted network, get the same corrupted training set and the same 
 | 5-NN | 0.754 | +0.391 |
 | nearest centroid | 0.738 | +0.417 |
 
-*Table 5. Five readouts on the 65 targeted subjects. Adoption is the share whose decision moves to the imposed class under a strict majority or an argmax; movement is control-adjusted, sign x (p imposed minus p unrelated), in probability points. Both columns are aggregate checks on the 2026-12-12 delivery, not re-derivable runs.*
+Table 5. Five readouts on the 65 targeted subjects. Adoption is the share whose decision moves to the imposed class under a strict majority or an argmax; movement is control-adjusted, sign x (p imposed minus p unrelated), in probability points. Both columns are aggregate checks on the 2026-12-12 delivery, not re-derivable runs.
 
 A parameter-free rule adopts the wrong label completely: the leak is a property of the
 representation and the split, not of an over-fitted model, and any account needing a particular
