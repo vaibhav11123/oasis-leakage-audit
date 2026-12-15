@@ -122,9 +122,11 @@ and its run record under `runs/provenance/`, both under the data root.
 make check
 ```
 
-`make check` passes in a fresh checkout. Three probes verify per-subject or per-slice
-arrays that stay in the private data root; a clone without them prints those three under
-`NOT HERE`, and `make check` with the data root present runs them and fails on any mismatch.
+`make check` passes in a fresh checkout. Three probes cannot verify there: two of them check
+per-subject or per-slice arrays that stay in the private data root, and the third is a run whose
+outputs never shipped, so its config carries a run date with no output beside it. A clone prints
+those three under `NOT HERE` with the reason on each line, and `make check` with the data root
+present runs them and fails on any mismatch.
 
 This passes before any gated input is supplied. It checks coverage and provenance for 267
 claims, the census in both write-ups, 35 result-map rows, run specs and the checksum manifest.
