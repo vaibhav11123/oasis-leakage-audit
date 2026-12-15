@@ -33,6 +33,7 @@
   "self_test": "python3 research/cnn_fresh_20261215/score.py --self-test"
  },
  "outputs": [
-  "results/table.json"
+  "results/table.json",
+  "results/refit_agreement.json"
  ]
 }

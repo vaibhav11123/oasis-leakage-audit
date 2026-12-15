@@ -59,6 +59,18 @@ retained, so this is a clean full refit that reproduces that run fold by fold. T
 SCORE's output on the saved predictions, run from a different directory with no torch and no
 images: the same predictions scored twice, once by the fitting run and once from a clean directory.
 
+## The second clean fit
+
+All ten folds were fitted again in a separate run directory, `/home/sandbox/cnn-cpu-20261215b`,
+prepared from the same verified export and never reading the first run's state. Every saved
+out-of-fold probability array is byte-identical to the first run's, all ten, and SCORE regenerates
+the same cells, the same confusion matrices and the same McNemar from either. The comparison is
+recorded in `results/refit_agreement.json`, hashes only.
+
+That is the training-reproduction check, and it is a different check from the scoring replay: the
+replay shows the table regenerates from saved predictions, this shows a second full fit produces
+the same predictions.
+
 ## Files
 
 | path | what it is |
