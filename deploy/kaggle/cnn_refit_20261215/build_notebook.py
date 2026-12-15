@@ -71,8 +71,12 @@ until the bundle written here is retrieved from outside the notebook and replaye
     code("""import base64, hashlib, json, os, platform, shutil, subprocess, sys, time
 print("python", platform.python_version(), "| platform", platform.platform())
 import torch
-print("torch", torch.__version__, "| cuda available", torch.cuda.is_available(),
-      "| devices", torch.cuda.device_count())
+print("torch", torch.__version__, "| cuda build", torch.version.cuda,
+      "| cuda available", torch.cuda.is_available(), "| devices", torch.cuda.device_count())
+DEVICE = os.environ.get("REFIT_DEVICE", "cpu")
+print("fit device:", DEVICE, "|", "cuda" if DEVICE == "cuda" else
+      "cpu on purpose: the retained arrays are CPU arrays, and a GPU fit is a different computation")
+assert DEVICE != "cuda" or torch.cuda.is_available(), "REFIT_DEVICE=cuda but cuda is not available"
 for root, dirs, files in os.walk("/kaggle/input"):
     if root.count("/") - 2 > 2:
         continue
@@ -202,7 +206,8 @@ for stage in (["code/manifest_from_zip.py"], ["code/run1_folds.py"], ["code/run1
     print(" ".join(stage), "exit", p.returncode, "in %.0f s" % (time.time() - t0), flush=True)
     assert p.returncode == 0, "prepare stage %s failed; nothing below is evidence" % stage[0]
 t0 = time.time()
-cmd = [sys.executable, "code/run1_fit.py", "--fold", str(FOLD), "--arm", ARM, "--budget", "3000"]
+cmd = [sys.executable, "code/run1_fit.py", "--fold", str(FOLD), "--arm", ARM, "--budget", "3000",
+       "--device", DEVICE]
 p = subprocess.run(cmd, cwd=WORK, env=dict(os.environ, OASIS_ZIP=ZIP))
 print(" ".join(cmd), "exit", p.returncode, "in %.0f s" % (time.time() - t0), flush=True)
 assert p.returncode == 0, "the fit failed; nothing below is evidence"
@@ -212,7 +217,7 @@ for name in ("probs_%s_%d.npz" % (ARM, FOLD), "meta_%s_%d.json" % (ARM, FOLD)):
     assert os.path.exists(src), "the fit wrote no " + name
     shutil.copy2(src, os.path.join(STEP, name))
     print("step artefact", name, "sha256", sha256(src))
-print("STEP %s fold %d done" % (ARM, FOLD))
+print("STEP %s fold %d done on %s" % (ARM, FOLD, DEVICE))
 """.replace("__ARM__", arm).replace("__FOLD__", str(fold)))
     else:
         code("""# The run: the repository's own runner, unmodified.

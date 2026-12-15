@@ -57,6 +57,8 @@ def main():
     ap.add_argument("--fold", type=int, required=True)
     ap.add_argument("--arm", required=True, choices=["grouped", "random"])
     ap.add_argument("--budget", type=float, default=100.0)
+    ap.add_argument("--device", default="cpu",
+                    help="cpu by default: the retained numbers are CPU numbers, and a GPU fit is a different computation")
     ap.add_argument("--resume", action="store_true",
                     help="continue from an existing checkpoint; without this a fit refuses to start from one")
     a = ap.parse_args()
@@ -68,8 +70,11 @@ def main():
     train_idx = np.where(fold != F)[0]
     eval_idx = np.where(fold == F)[0]
 
+    dev = torch.device(a.device)
+    if dev.type == "cuda" and not torch.cuda.is_available():
+        sys.exit("%s fold %d: --device cuda was asked for but cuda is not available" % (ARM, F))
     torch.manual_seed(1234)
-    net = Net()
+    net = Net().to(dev)
     opt = torch.optim.Adam(net.parameters(), lr=1e-3)
     lossf = nn.CrossEntropyLoss()
     perm = np.random.RandomState(1000 + F).permutation(len(train_idx))
@@ -94,8 +99,8 @@ def main():
         i = pos % n
         bidx = perm[i:i + B] if i + B <= n else np.concatenate([perm[i:], perm[:(i + B) - n]])
         rows = train_idx[bidx]
-        xb = torch.from_numpy(X[rows].astype(np.float32) / 255.0).unsqueeze(1)
-        yb = torch.from_numpy(d["y"][rows])
+        xb = torch.from_numpy(X[rows].astype(np.float32) / 255.0).unsqueeze(1).to(dev)
+        yb = torch.from_numpy(d["y"][rows]).to(dev)
         opt.zero_grad()
         loss = lossf(net(xb), yb)
         loss.backward()
@@ -107,8 +112,8 @@ def main():
     torch.save({"model": net.state_dict(), "opt": opt.state_dict(), "pos": pos}, st)
     done = pos >= n * EPOCHS
     el = time.time() - t0
-    print("%s fold %d pos=%d/%d (%.0f%%) %.0fs %d batches %.1f ms/batch done=%s"
-          % (ARM, F, pos, n * EPOCHS, 100.0 * pos / (n * EPOCHS), el, nb,
+    print("%s fold %d device=%s pos=%d/%d (%.0f%%) %.0fs %d batches %.1f ms/batch done=%s"
+          % (ARM, F, dev, pos, n * EPOCHS, 100.0 * pos / (n * EPOCHS), el, nb,
              1000 * el / max(nb, 1), done), flush=True)
 
     if done:
@@ -117,14 +122,14 @@ def main():
         with torch.no_grad():
             for s in range(0, len(eval_idx), 512):
                 ii = eval_idx[s:s + 512]
-                xb = torch.from_numpy(X[ii].astype(np.float32) / 255.0).unsqueeze(1)
-                probs.append(torch.softmax(net(xb), dim=1).numpy())
+                xb = torch.from_numpy(X[ii].astype(np.float32) / 255.0).unsqueeze(1).to(dev)
+                probs.append(torch.softmax(net(xb), dim=1).cpu().numpy())
         probs = np.concatenate(probs).astype(np.float32)
         np.savez_compressed(STATE / ("probs_%s_%d.npz" % (ARM, F)),
                             idx=eval_idx, probs=probs)
         json.dump({"arm": ARM, "fold": F, "train": int(n), "eval": int(len(eval_idx)),
                    "epochs": EPOCHS, "batch": B, "lr": 1e-3, "torch_seed": 1234,
-                   "perm_seed": 1000 + F, "pos": int(pos), "started_from": started_from,
+                   "perm_seed": 1000 + F, "pos": int(pos), "started_from": started_from, "device": str(dev),
                    "secs_total_this_call": round(el, 1)},
                   open(STATE / ("meta_%s_%d.json" % (ARM, F)), "w"), indent=1)
         print("DONE %s fold %d: %d eval slices scored" % (ARM, F, len(eval_idx)), flush=True)
