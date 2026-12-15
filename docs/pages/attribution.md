@@ -24,34 +24,45 @@ The occlusion peak also moves between splits, 132 to 136 on the slice-random spl
 144 on the patient-grouped one, so a single position claim is not supported by this panel even
 before the two methods are compared.
 
-## The matched-budget removal test on the full axis
+## The matched-budget removal test on the full axis, fold-routed
 
 `research/window_removal_20261215` removes the same number of positions from the same frozen
-checkpoints in every comparison, on the stored axis rather than the sampled one: 61 positions, 100
-to 160, a width of 17 fixed in advance because it matches the span of the earlier 120 to 136
-window, and 4,000 training-side slices per fold at a fixed seed for selection. The held-out slices
-are not opened until the two windows are fixed, so this is a comparison at a matched budget and not
-a selection on the outcome. The five patient-grouped checkpoints are frozen; nothing is refitted.
+checkpoints in every comparison, on the stored axis rather than the sampled one: 61 positions, 100 to
+160, a width of 17 fixed in advance because it matches the span of the earlier 120 to 136 window, and
+4,000 training-side slices per fold at a fixed seed for selection. The held-out slices are not opened
+until the two windows are fixed. The five patient-grouped checkpoints are frozen; nothing is refitted.
+
+Scoring is fold-routed: each fold's window is removed from that fold's held-out patients only, the five
+routed edits are stitched into one pooled 347-patient panel, and the point estimates and the paired
+intervals come from that same pooled vector. The whole-panel reading this replaces removed each fold's
+window from every patient and averaged the five results, and its interval came from the first of them;
+it is kept below as history.
 
 | condition | true-class score | balanced accuracy |
 | --- | --- | --- |
 | nothing removed | 0.6290 | 0.3302 |
-| gradient-selected window | 0.6252 | 0.3165 |
-| occlusion-selected window | 0.6252 | 0.3213 |
-| average of 1,000 random windows, same width | 0.6273 | 0.3215 |
+| gradient-selected window, routed | 0.6263 | 0.3192 |
+| occlusion-selected window, routed | 0.6246 | 0.3302 |
+| average of 200 routed random windows, same width | 0.6271 | 0.3219 |
 
-The gradient window costs 0.0059 of true-class score [-0.0086, -0.0032] and the occlusion window
-0.0049 [-0.0075, -0.0022], both intervals clear of zero. Random windows of the same width average
-0.0017, with 200 fold-averaged draws spanning -0.0053 to +0.0030 between their 2.5th and 97.5th
-percentiles, a minimum of -0.0060 and a maximum of +0.0045. So the middle is load-bearing for the
-score: both selected windows cost more than the average random window.
+The gradient window costs 0.0026 of true-class score [-0.0056, +0.0004] and the occlusion window 0.0044
+[-0.0072, -0.0018]. Random windows of the same width average 0.0019, with a 2.5th to 97.5th percentile
+span of -0.0072 to +0.0055 and a minimum of -0.0080. Both selected windows sit inside that spread, so
+neither is distinguishable from a random window of the same width, and only the occlusion window's
+interval clears zero. Balanced accuracy moves under neither: -0.0111 [-0.0274, +0.0019] for the gradient window and
+-0.0047 to +0.0047 for the occlusion one.
 
-What that does not establish, and this page will not let the table imply it. The gradient window
-sits at the minimum of the random distribution rather than outside it, and the occlusion window
-just inside its 2.5th percentile, so neither is distinguished from the most costly random window.
-Balanced accuracy moves under neither, -0.0096 [-0.0240, +0.0009] and -0.0077 [-0.0221, +0.0028],
-which keeps the effect on the score rather than on correctness. And the middle is not uniquely
-important: the five-position result below does not carry over to this axis.
+The corrected analysis is exploratory, because the cohort informed the hypothesis. It does not establish
+anatomical specificity, and a null result here would not have either: the removal test bounds where the
+score lives, not where the model looks.
+
+### History: the whole-panel reading
+
+Before the routing correction, each fold's window was removed from every patient and the five
+whole-panel results were averaged, with the interval taken from the first. That reading gave -0.0059
+[-0.0086, -0.0032] for the gradient window and -0.0049 [-0.0075, -0.0022] for the occlusion window
+against a random mean of -0.0017. It is retained in `outputs/windows.json` and is superseded, not
+deleted: the fold-routed numbers above are the ones the report quotes.
 
 ## The slice-removal test
 

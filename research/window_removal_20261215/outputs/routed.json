@@ -1,0 +1,310 @@
+{
+ "base": {
+  "accuracy": 0.6714697406340058,
+  "balanced_accuracy": 0.33021130412237487,
+  "true_class_score": 0.6289791787863974
+ },
+ "windows": {
+  "gradient": {
+   "0": [
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142,
+    143,
+    144,
+    145
+   ],
+   "1": [
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138
+   ],
+   "2": [
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137
+   ],
+   "3": [
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133
+   ],
+   "4": [
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138
+   ]
+  },
+  "occlusion": {
+   "0": [
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142
+   ],
+   "1": [
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142,
+    143,
+    144,
+    145,
+    146
+   ],
+   "2": [
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142,
+    143
+   ],
+   "3": [
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133
+   ],
+   "4": [
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130
+   ]
+  }
+ },
+ "conditions": {
+  "gradient": {
+   "accuracy": 0.6685878962536023,
+   "balanced_accuracy": 0.31915996888773657,
+   "true_class_score": 0.6263406689531726,
+   "removed_slices": 24089
+  },
+  "occlusion": {
+   "accuracy": 0.6714697406340058,
+   "balanced_accuracy": 0.33021130412237487,
+   "true_class_score": 0.6245647932546103,
+   "removed_slices": 24089
+  }
+ },
+ "paired": {
+  "gradient": {
+   "true_class_score": {
+    "mean": -0.0026385098332247273,
+    "ci": [
+     -0.005643207277995522,
+     0.0003552258876546546
+    ],
+    "draws": 2000,
+    "seed": 20261215
+   },
+   "balanced_accuracy": {
+    "mean": -0.011051335234638304,
+    "ci": [
+     -0.027362587503240898,
+     0.0018796992481203158
+    ],
+    "draws": 2000,
+    "seed": 20261215,
+    "resample": "patients within class, both arms in the same draw"
+   }
+  },
+  "occlusion": {
+   "true_class_score": {
+    "mean": -0.004414385531787091,
+    "ci": [
+     -0.0071721517094894775,
+     -0.0018049241419347993
+    ],
+    "draws": 2000,
+    "seed": 20261215
+   },
+   "balanced_accuracy": {
+    "mean": 0.0,
+    "ci": [
+     -0.0046992481203007586,
+     0.0046992481203007586
+    ],
+    "draws": 2000,
+    "seed": 20261215,
+    "resample": "patients within class, both arms in the same draw"
+   }
+  }
+ },
+ "random": {
+  "replicates": 200,
+  "true_class_score": 0.6270914314581958,
+  "balanced_accuracy": 0.32186236064298673,
+  "true_class_score_change": -0.0018877473282015716,
+  "true_class_score_span": [
+   -0.007204371814851884,
+   0.005549469204992498
+  ],
+  "true_class_score_min": -0.008026630915338062,
+  "balanced_accuracy_change": -0.008348943479388093,
+  "balanced_accuracy_span": [
+   -0.017241379310344807,
+   0.0028195488721804995
+  ],
+  "note": "one random contiguous 17-position window per fold per replicate, routed, then scored on the same pooled 347-patient panel"
+ },
+ "five_position": {
+  "MIDDLE5": {
+   "true_class_score": 0.6317132454884976,
+   "balanced_accuracy": 0.3268408089188488,
+   "true_class_score_change": 0.0027340667021001908
+  },
+  "LOW5": {
+   "true_class_score": 0.6323944491705606,
+   "balanced_accuracy": 0.3268408089188488,
+   "true_class_score_change": 0.003415270384163227
+  },
+  "HIGH5": {
+   "true_class_score": 0.6283671471631119,
+   "balanced_accuracy": 0.3268408089188488,
+   "true_class_score_change": -0.0006120316232854917
+  }
+ },
+ "checks": {
+  "patients": 347,
+  "one_prediction_per_patient": true,
+  "removed_slices_gradient": 24089,
+  "removed_slices_occlusion": 24089,
+  "width": 17,
+  "positions": 61,
+  "feasible_starts": 45,
+  "inputs": {
+   "probs61.npy": "83492cd5cd44a5e064113b4d8d74498bd698046ecf0926db2f7412be22db3b47",
+   "idx61.npz": "b7b8e98d603c00f3775e00f09df22e9fcbdab6d0780988decbed319fe8aa87a4",
+   "attrib.npz": "d503d40c811d16abe5165772c0247d028e4887435b63b7440025bf4cc155948c"
+  }
+ },
+ "what_this_is": "a fold-routed re-score of retained probabilities: each fold's window is removed from that fold's held-out patients only, the five routed edits are stitched into one pooled panel, and both the point estimates and the paired intervals come from that same pooled vector. Exploratory: the cohort informed the hypothesis."
+}

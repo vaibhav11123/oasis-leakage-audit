@@ -100,17 +100,19 @@ report balanced accuracy, accuracy and recall by class. A second run of the same
 different protocol, which withholds a validation fold from fitting, is reported in the appendix with
 its own run id rather than beside this one.
 
-**Where in the volume the model looks.** The attribution is exploratory and uses a
-reconstructed CNN, because the original weights were unavailable, and its gradient and occlusion
-profiles disagree. On the full 61-position axis, with 17 positions removed in every comparison and
-the window chosen on training-side slices before any held-out score was read, the middle is
-load-bearing for the score: the gradient-selected window costs 0.0059 [-0.0086, -0.0032] and the
-occlusion-selected one 0.0049 [-0.0075, -0.0022], against 0.0017 for the average of a thousand
-random windows of the same width. That is not a claim that the middle is uniquely important. The
-gradient window sits inside the lower tail of the random distribution rather than outside it, balanced
-accuracy moves under neither window, and the five-position result from the sampled axis does not
-carry over to this one. The profiles, the moving peak and both removal tests are on
-`docs/pages/attribution.md` and in the evidence appendix.
+**Where in the volume the model looks.** The attribution is exploratory and uses a reconstructed CNN,
+because the original weights were unavailable, and its gradient and occlusion profiles disagree. On the
+full 61-position axis, with 17 positions removed in every comparison, each fold's window removed from
+that fold's held-out patients only, and the window chosen on training-side slices before any held-out
+score was read, the corrected reading is weaker than the whole-panel one it replaces: the
+gradient-selected window costs 0.0026 of true-class score [-0.0056, +0.0004] and the
+occlusion-selected one 0.0044 [-0.0072, -0.0018], against 0.0019 for the average of two hundred
+fold-routed random windows of the same width. Both selected windows sit inside the random spread, so
+neither is distinguishable from a random window of the same width, and the gradient window's interval
+includes zero. The middle is not uniquely important, balanced accuracy moves under neither window, and
+the five-position result from the sampled axis does not carry over. This corrected analysis is
+exploratory: the cohort informed the hypothesis. The whole-panel reading it replaces, which removed
+each fold's window from every patient, is retained as history on `docs/pages/attribution.md`.
 
 **What exposure buys.** On a fixed panel of 347 patients and a fixed gallery, adding other
 acquisitions of the evaluated patients moves the score from 0.7522 accuracy and 0.2731 balanced
