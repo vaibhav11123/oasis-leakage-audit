@@ -74,6 +74,29 @@ def pages(path):
     return -1
 
 
+def set_numerator(root, claim_id, value):
+    """Change one row's numerator cell through the CSV, not through a text match.
+
+    A text match finds the first occurrence anywhere in the file, which for this table is usually a
+    note that quotes the same number; the drill would then change nothing a checker reads and would
+    pass for the wrong reason.
+    """
+    import csv as _csv
+    path = os.path.join(root, "claims", "claim_table.csv")
+    with open(path, encoding="utf-8", newline="") as fh:
+        rows = list(_csv.reader(fh))
+    header = rows[0]
+    col = header.index("numerator")
+    for row in rows[1:]:
+        if row and row[0] == claim_id:
+            row[col] = value
+            break
+    else:
+        raise SystemExit("drill: no row %s" % claim_id)
+    with open(path, "w", encoding="utf-8", newline="") as fh:
+        _csv.writer(fh, lineterminator="\n").writerows(rows)
+
+
 def copy_tree(src, dest):
     shutil.copytree(src, dest, symlinks=True)
 
@@ -188,8 +211,7 @@ def main() -> int:
              # a count moved to a value none of the row's own estimates supports: one patient more
              # happens to match a second estimate printed in the same row, which is why the drill
              # uses a drift no printed number can explain
-             lambda d: patch(os.path.join(d, "claims", "claim_table.csv"),
-                             ",266 of 347,", ",300 of 347,"),
+             lambda d: set_numerator(d, "L03", "300 of 347"),
              [[sys.executable, "scripts/check_provenance.py"],
               [sys.executable, "scripts/check_provenance_values.py"],
               [sys.executable, "scripts/check_stated_counts.py"],
