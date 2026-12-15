@@ -34,6 +34,12 @@ the paired test on patient-level correctness is 22 against 0 with p = 4.8e-07.
 *Table 2. Linear 16x16 arm, image level, 86,437 slices, five folds at seed 20261212, intervals
 resampling patients.*
 
+For the converged linear baseline, random-slice splitting inflated patient-level accuracy by 6.34
+percentage points and balanced accuracy by 25.43 points relative to patient-grouped evaluation.
+Under patient grouping, the model gained seven correct Very Mild predictions and lost seven correct
+Non Demented predictions compared with always predicting Non Demented. Overall accuracy stayed at
+266/347, while balanced accuracy improved from 25.00% to 27.36%.
+
 **The count that needs no model.** 0.9565 of slices have their nearest neighbour in pixel
 space in the same person, and at five neighbours the same-person rate is 0.9918. A random
 slice split therefore puts a person's other slices on both sides of the fence almost every
@@ -80,19 +86,16 @@ the repository and in the long document's evidence appendix.
 moves the score: 0.7522 accuracy and 0.2731 balanced accuracy with none, 0.7752 and 0.2907 at four
 slices per patient, and 0.8646 and 0.5476 at eight, which is 11.2 accuracy points [7.8, 14.4] and 27.5
 balanced-accuracy points [11.4, 43.1] against the same patients at zero. Nothing else moves between
-doses, and every fit exposes the whole evaluated panel, so this is the effect of exposing the panel
-rather than of one patient's own scans alone. Curve, per-dose CSV and command:
+doses, and every fit exposes the whole panel, so this is the effect of exposing the panel. Curve, per-dose CSV and command:
 `research/exposure_curve_20261215/`.
 
 **What is reproducible.** Every number in this document resolves to a row of
-`claims/claim_table.csv`, and each row names the file behind it. The research registry links each probe to its specification and available
-verification artifacts; `make check` runs them all, and `make test` runs the pipeline's own
-assertions. The published linear cells are no longer quoted here: Tables 1 and 2 are a fresh run of the
-documented recipe under both split policies, recorded as `research/linear_converged_20261215`,
-whose ten per-fold probability arrays are retained and whose every fold converged to the specified solver tolerance. The
-published arm's settings were never recorded, so the long copy still reports a sweep of them
-against the published cells: sixteen settings fixed before the fits, none reproducing the published
-cell within 0.005.
+`claims/claim_table.csv`, and each row names the file behind it. The research registry links each
+probe to its specification and verification artifacts; `make check` runs them all, and `make test`
+runs the pipeline's own assertions. The published linear cells are no longer quoted: Tables 1 and 2
+are `research/linear_converged_20261215`, whose ten per-fold arrays are retained. The published
+arm's settings were never recorded, so the long copy still reports a sweep of sixteen settings
+against them, none reproducing the published cell within 0.005.
 
 **What each probe found.**
 
@@ -112,10 +115,6 @@ cell within 0.005.
   which is a scaling artefact in the export itself.
 - Cross-session identity, I01: 1-NN recovers the person from the other acquisition at 1.000,
   20 of 20.
-- Anatomy: AFIDs raters agreed within 0.32 mm at the commissures and 0.72–0.76 mm at the
-  frontal horns (P23). These are rater-agreement measurements. Mapping the landmarks to exported
-  slices still requires access to the native volumes and a validated registration. Whether the
-  model uses anatomical cues remains open.
 - Smoothing, V01: control-subtracted transfer falls from 0.946 to 0.411 by sigma 8, so the cue
   can be weakened but not removed for free.
 - Split-half movement, N55: a person's movement toward a wrong label under one fit correlates
@@ -132,10 +131,9 @@ cell within 0.005.
 long copy and the four-cell table above; the slice-position analysis is the attribution section
 and its own page, with the caveat that the published model's weights are not available and the
 attribution is from our reconstruction; the confound work is the wrong-label, donor, gate and
-intervention probes; the write-up you are reading is the three-page copy, with a longer version
-in the repository; the repository carries a written spec, a verifier and a registry row for
-every probe; and the AI-use note records five cases where the tool gave a
-confident answer that turned out to be false, each with the row that corrects it.
+intervention probes; the repository carries a written spec, a verifier and a registry row for every
+probe; and the AI-use note records five cases where the tool gave a confident answer that turned out
+to be false, each with the row that corrects it.
 
 **The effect is not an artefact of one readout.** Five rules, from a parameter-free nearest
 neighbour to a fitted network, are given the same corrupted training set and the same held-out
@@ -194,7 +192,8 @@ details, because both move the score by more than the effect being studied.
 **How it was run.** Everything starts from the Kaggle 2D slice export: 86,437 slices, 347
 subjects, 1,417 series of 61 slices, four CDR classes. Splits are five folds generated once at a
 fixed seed, drawn twice from the same generator, once over images and once over subjects, so the
-only thing that differs between the two arms is the unit of the split. Slice scores are averaged
+only thing that differs between the two arms is the unit of the split. Every linear fit in the
+converged run reached the solver's tolerance rather than stopping at the iteration cap. Slice scores are averaged
 within a subject and the subject is then scored once, because a slice-level metric rewards a
 model for the number of slices a person happens to have. Intervals are percentile bootstraps,
 resampling subjects, and every paired comparison resamples the same unit the pairing uses. Each
@@ -203,6 +202,5 @@ every figure it reports, and a verifier that fails the build if a value drifts.
 
 **What would change my mind.** The split-half and attribution results rest on a 140-person panel
 and a 22,672-slice sample with sixteen sampled positions per series, so a position effect that
-moves between splits, as the occlusion peak does, should be treated as a weak claim until it is
-measured on the full slice range. Second, the interventions test bounds what a simple crop or
-mask does, not what a determined shortcut removal would do.
+moves between splits should be treated as a weak claim until it is measured on the full slice range.
+The interventions test bounds what a simple crop or mask does, not what a determined removal would.
