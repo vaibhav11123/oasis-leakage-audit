@@ -1,0 +1,33 @@
+{
+ "probe": "cnn_fresh_20261215",
+ "spec_status": "pre-registered",
+ "spec_written": "2026-12-15",
+ "run_date": "",
+ "inputs": {
+  "zip": "/home/sandbox/oasis/imagesoasis.zip",
+  "zip_sha256": "441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1c3ecec5c9b3d0",
+  "zip_bytes": 1322017985,
+  "sample": "every fourth slice of each 61-slice series: 22,672 slices, 347 subjects, 1,417 series",
+  "folds": "experiments/01_four_cells/make_splits.py, 5 folds, seed 20261212, on the full 86,437-row manifest"
+ },
+ "params": {
+  "architecture": "Conv(1-16)+BN+ReLU+MaxPool, Conv(16-32), Conv(32-64), global average pool, Linear(64-4)",
+  "optimiser": "Adam 1e-3, batch 64, unweighted cross-entropy, no pretraining",
+  "epochs": 3,
+  "torch_seed": 1234,
+  "batch_order_seed": "1000+fold",
+  "aggregation": "mean softmax within patient, then argmax",
+  "arms": ["random", "grouped"],
+  "folds": 5,
+  "bootstrap_draws": 2000,
+  "bootstrap_seed": 20261215,
+  "tuning": "none"
+ },
+ "commands": {
+  "fit": "OASIS_ZIP=<zip> python3 research/cnn_fresh_20261215/run.py --stage fit --work <run dir>",
+  "score": "python3 research/cnn_fresh_20261215/run.py --stage score --work <run dir> --out results/table.json",
+  "fold_metrics": "python3 research/cnn_fresh_20261215/score.py --work <run dir> --fold-metrics --out results/folds.json",
+  "self_test": "python3 research/cnn_fresh_20261215/score.py --self-test"
+ },
+ "outputs": ["results/table.json", "results/folds.json"]
+}
