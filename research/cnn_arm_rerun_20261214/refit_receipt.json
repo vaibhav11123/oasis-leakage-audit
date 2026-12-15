@@ -1,55 +1,31 @@
 {
- "what": "cold refit of the CNN arm on this box, from a fresh clone of the repository, reading the verified export from disk rather than a Kaggle mount",
- "why": "version 4 of notebookab8fa5af0c could not be shown to be running with output, so the same recipe was run where its inputs and its frame can be checked directly",
- "checkout": {
-  "path": "/tmp/refit_run",
-  "head": "1aa231d (frame_check added; see run.py)"
+ "what": "cold refit of the CNN arm on this box from a fresh clone, reading the verified export from disk; re-issued bundle cnn_refit_20261215",
+ "bundle": {
+  "location": "/home/sandbox/oasis-audit-data/probe_bundles_20261215/cnn_refit_20261215",
+  "files": 39,
+  "manifest_sha256": "15d6d81ae0dd6b1ea32ede60b286ec0c7c5feff512022a798ccdb4bcb297482e"
  },
+ "checkout": "fresh clone of the repository at 1aa231d; the fit code is unchanged since 6f2d436 (2026-12-12)",
  "data_route": {
-  "path": "/home/sandbox/oasis/imagesoasis.zip",
-  "sha256": "441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1c3ecec5c9b3d0",
-  "how_read": "the zip on disk, opened by the repository's own manifest_from_zip.py and run1_prep.py",
-  "manifest_images_csv_sha256": "8f24c18029321ca94fd94510ae9884a27433b9795f02a7424bf6c8a48164f1ea",
-  "sample_csv_sha256": "5dad0ed4e810a61da0872f53c67242587e065e179886b14008a6bc8087eba26c"
- },
- "frame_actually_loaded": {
+  "zip": "/home/sandbox/oasis/imagesoasis.zip",
+  "zip_sha256": "441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1c3ecec5c9b3d0",
+  "frame_sha256": "dcbaab19d29ee586e6c7d17984e013822ddeac7152ba5e3debe666c04acfb743",
   "rows": 22672,
-  "cols": [
-   "subj",
-   "y",
-   "session",
-   "series",
-   "sl",
-   "path",
-   "fold_grouped",
-   "fold_random"
-  ],
-  "shape": [
-   22672,
-   64,
-   64
-  ],
-  "dtype": "uint8",
-  "subjects": 347,
-  "series": 1417,
-  "per_class": {
-   "non_demented": 17632,
-   "very_mild": 3600,
-   "mild": 1312,
-   "moderate": 128
-  },
-  "pixels_sha256": "6cb156e793a70c663f4cb1e0d6527f5a3195574045f5930c7b4930b9bc3643bd",
-  "index_sha256": "10f0a84691de885499c5036f4ab45f1621aed06896d86e250feeda8c628971ec",
-  "frame_sha256": "dcbaab19d29ee586e6c7d17984e013822ddeac7152ba5e3debe666c04acfb743"
+  "prepared": {
+   "X.npy": "a6b2013ad0d02305b81bd63797165b9417ef28d915f9d24ce0ec0bead9b25695",
+   "idx.npz": "77012f08d965c2d53287665a69b8a73720c2e30fc63d666c29811cc2c8019268"
+  }
  },
  "fits": {
   "arms": 2,
   "folds": 5,
-  "rows": 22672,
   "epochs": 3,
-  "recipe": "experiments/16_cnn_reconstruction_sweep/code/run1_fit.py, unmodified"
+  "budget": "600",
+  "invocations": 1,
+  "started": "2026-12-15T17:09:02+0530",
+  "finished": "2026-12-15T17:20:55+0530"
  },
- "probs_sha256": {
+ "arrays_sha256": {
   "probs_grouped_0.npz": "168a7efdc8ecf2961948bbd25d157526d264823ff7e64b4b5737d8a1eb8ad13b",
   "probs_grouped_1.npz": "8cce5fc8cefae9c2ea2709bc2eba1a1cdb00a9fa3ba412913713402606fc5dd7",
   "probs_grouped_2.npz": "0da9952347554dc8688b042a97806676826a9149d948d1ebd539afb25565083e",
@@ -61,55 +37,11 @@
   "probs_random_3.npz": "5035dba3f2839f8b8294feb59226bdbfd804f7db6460c4746952e1228c2cc0d4",
   "probs_random_4.npz": "69f2a004278d597a8ef7a9319967d3124626eda17671e477ed8fdb0b9df56d19"
  },
- "probs_identical_to_20261214_bundle": false,
- "probs_mismatch": {
-  "probs_grouped_0.npz": [
-   "168a7efdc8ecf2961948bbd25d157526d264823ff7e64b4b5737d8a1eb8ad13b",
-   "120b2d45ae693d3aa94e4aa7d1e656185f96d9ee071208c20e579a63888f2cf5"
-  ],
-  "probs_grouped_1.npz": [
-   "8cce5fc8cefae9c2ea2709bc2eba1a1cdb00a9fa3ba412913713402606fc5dd7",
-   "04c552c3286fff8cb6dae1bf6fd23202a646ebb5d4ae8bd3dedb3877f19bac66"
-  ],
-  "probs_grouped_2.npz": [
-   "0da9952347554dc8688b042a97806676826a9149d948d1ebd539afb25565083e",
-   "d5c0a6f1ddabad7d01fcd5574e62291c5975264ee01256dbfece43a6d6c1211a"
-  ],
-  "probs_grouped_3.npz": [
-   "1b2e30e5447f9f79fd328e3f7c3b00a82cd8e10358bee6d8864b4210783d114e",
-   "0099b73fa7b998bd5a7760d76729cbe5974e9761eb90fde10fe98d5fd123023c"
-  ],
-  "probs_grouped_4.npz": [
-   "ad9e262f7386da8b4874392e7b16a302961c25dee05616a9d125aec0014d3c69",
-   "492f66083042fcde6ad7e7668a1a1c5ecd3dbf5921c6b9516d9bf96e9660fee7"
-  ],
-  "probs_random_0.npz": [
-   "a6243b321eecee8deae55b413988d58aa2eab6ca776ac8e309e3aa4efe93a24f",
-   "65ce56ec2848d459587cb1898b8f1131b4efe0bac95227c771294774097d5c72"
-  ],
-  "probs_random_1.npz": [
-   "a8acd6dad9e60f018966069dca2cc41e7a66e006d0abefe3fc34ac4f6ddddc4f",
-   "3b4a8cc9f10f22642f1dcc9c3ec1221f14d02f4e5df70601323faa1f959db47b"
-  ],
-  "probs_random_2.npz": [
-   "45196d67a133e5dd8051879093a2d33a9ceaf2d319b0898f66a6fb9015df1dd8",
-   "7f713af270ded279db7fb76d78791a0fb2c14e14012aee3bbe719bc3c4e2ab67"
-  ],
-  "probs_random_3.npz": [
-   "5035dba3f2839f8b8294feb59226bdbfd804f7db6460c4746952e1228c2cc0d4",
-   "cef4a1a59f3b005c6dc7588ee0aa995eb4a7fca229fdbfaf384360298a6b4d49"
-  ],
-  "probs_random_4.npz": [
-   "69f2a004278d597a8ef7a9319967d3124626eda17671e477ed8fdb0b9df56d19",
-   "d4695728546357c9ed6dba7b30820910270273499d0939af411c9f0b7b1535c9"
-  ]
+ "agreement": {
+  "with_2026_12_13_probe": "10 of 10 arrays byte-identical to config.json expected.probs_sha256",
+  "with_2026_12_14_bundle": "0 of 10; that bundle's arrays are not reproduced by the recorded configuration"
  },
- "differences": {
-  "run1_cells.json": "values differ",
-  "run1_slice_predictions.csv.gz": "bytes differ",
-  "run1_subject_predictions.csv": "bytes differ"
- },
- "cells": {
+ "numbers": {
   "slice_random": {
    "n_subjects": 347,
    "accuracy": 0.8588,
@@ -147,45 +79,35 @@
     0.2944,
     0.4584
    ]
+  },
+  "mcnemar": {
+   "slice_random_only_right": 105,
+   "patient_grouped_only_right": 26,
+   "p_exact": 1.8819103170396106e-12,
+   "paired_subjects": 347
+  },
+  "inflation_points": {
+   "accuracy_points": 22.77,
+   "balanced_points": 16.2,
+   "from": "results/run1_cells.json inflation, times 100, two decimals"
   }
  },
- "mcnemar": {
-  "slice_random_only_right": 105,
-  "patient_grouped_only_right": 26,
-  "p_exact": 1.8819103170396106e-12,
-  "paired_subjects": 347
+ "determinism": {
+  "runs": 5,
+  "evidence": "fold 0 random reproduced a6243b321eecee8deae55b413988d58aa2eab6ca776ac8e309e3aa4efe93a24f at budget 600 uninterrupted, at budget 30 with three resumes, at the 14 December bundle's budget 100, under a pinned run (PYTHONHASHSEED=0, OMP and MKL threads 1, torch.use_deterministic_algorithms), and under the patched fit code"
  },
- "inflation_points": {
-  "accuracy_points": 22.77,
-  "balanced_points": 16.2,
-  "from": "results/run1_cells.json inflation, times 100, two decimals"
+ "2026_12_14_record_gap": {
+  "what": "its run.log begins at 19:50:31 with random fold 2 already trained to the end, and random folds 0 and 1 were written at 19:46 and 19:49, so two of its ten fits have no invocation, command or timing in its record",
+  "code": "byte-identical to today's (one commit, 6f2d436); its frame was byte-identical too (X.npy a6b2013a, idx.npz 77012f08)",
+  "conclusion": "the bundle cannot be reproduced from its own record, and the gap is the only place the difference can live"
  },
- "command": {
-  "argv": [
-   "research/cnn_arm_rerun_20261214/run.py",
-   "--zip",
-   "/home/sandbox/oasis/imagesoasis.zip",
-   "--work",
-   "/tmp/refit_work",
-   "--budget",
-   "600",
-   "--stage",
-   "all"
-  ],
-  "versions": {
-   "python": "3.10.12",
-   "platform": "Linux-7.3.4-x86_64-with-glibc2.35",
-   "numpy": "2.2.6",
-   "torch": "2.14.1+cpu",
-   "pandas": "2.3.3",
-   "PIL": "12.3.0"
-  },
-  "nproc": 1,
-  "started": "2026-12-15T17:09:02+0530",
-  "finished": "2026-12-15T17:20:55+0530"
+ "fixed_forward": {
+  "checkpoint_guard": "run1_fit.py refuses to start from an existing checkpoint without --resume (df10cc6), and every meta file records started_from as the checkpoint's sha256 or the string seed",
+  "bundle_record": "RECORD.json states the commit, the run-time code hashes, the frame and export hashes, the invocation with its command and budget, each fit's elapsed seconds, and all ten array hashes",
+  "verifier": "research/cnn_arm_rerun_20261214/verify_refit.py, one command, passes from a fresh clone"
  },
  "claims": {
-  "this_receipt": "the CNN arm's numbers regenerate from the verified export on a different machine state than the 2026-12-14 run, and the fitted probability arrays are compared byte for byte",
-  "not_this_receipt": "that the notebook route works; it does not, and this run does not test it"
+  "this_receipt": "the CNN arm's numbers regenerate from the verified export, and the fitted arrays are compared byte for byte",
+  "not_this_receipt": "that the 2026-12-14 bundle's numbers are reproducible; they are not, and the write-up uses these numbers instead"
  }
 }
