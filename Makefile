@@ -86,6 +86,7 @@ claims-page:
 test:
 	$(PYTHON) experiments/01_four_cells/selftest.py
 	$(PYTHON) research/n69_resample_20261215/selftest.py
+	$(PYTHON) research/window_removal_20261215/test_routing.py
 	$(PYTHON) research/cnn_fresh_20261215/score.py --self-test
 
 # Research probes. A probe is a folder under research/ that carries a spec written before
