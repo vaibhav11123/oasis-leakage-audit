@@ -1,0 +1,68 @@
+{
+ "probe": "exposure_curve_20261215",
+ "spec_status": "pre-registered",
+ "spec_written": "2026-12-15",
+ "run_date": "2026-12-15",
+ "spec_note": "Design, eligibility counts and dose grid written from the archive's member names before any image was decoded or any score computed.",
+ "inputs": {
+  "data_root": "local",
+  "hashes": {
+   "zip_sha256": "441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1c3ecec5c9b3d0",
+   "zip_path": "/home/sandbox/oasis/imagesoasis.zip"
+  }
+ },
+ "params": {
+  "seed": 20260615,
+  "feature": {
+   "size": 16,
+   "resample": "PIL.Image.BOX",
+   "channels": 1,
+   "scale": "uint8/255"
+  },
+  "metric": "squared euclidean",
+  "k": 5,
+  "tie_rule": "distance then gallery row index",
+  "folds": {
+   "n": 5,
+   "seed": 20260615,
+   "stratify": "class"
+  },
+  "evaluation_positions": [
+   100,
+   105,
+   110,
+   115,
+   120,
+   125,
+   130,
+   135,
+   140,
+   145,
+   150,
+   155,
+   160
+  ],
+  "doses": [
+   0,
+   1,
+   2,
+   4,
+   8
+  ],
+  "bootstrap": {
+   "draws": 1000,
+   "seed": 20260615
+  },
+  "private_root": "~/oasis-audit-data/exposure_curve_20261215"
+ },
+ "outputs": [
+  "outputs/inventory.json",
+  "outputs/panel.json",
+  "outputs/curve_cells.json",
+  "outputs/curve_pooled.json",
+  "outputs/curve.csv",
+  "outputs/curve.png"
+ ],
+ "delivered_sha256": {},
+ "command": "python3 research/exposure_curve_20261215/run.py all"
+}

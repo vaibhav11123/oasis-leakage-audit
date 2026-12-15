@@ -1,0 +1,379 @@
+{
+ "cells": [
+  {
+   "fold": 0,
+   "dose": 0,
+   "accuracy": 0.7361111111111112,
+   "balanced_accuracy": 0.26157407407407407,
+   "recall": [
+    0.9629629629629629,
+    0.08333333333333333,
+    0.0,
+    0.0
+   ],
+   "n_patients": 72,
+   "gallery_rows": 16775
+  },
+  {
+   "fold": 0,
+   "dose": 1,
+   "accuracy": 0.75,
+   "balanced_accuracy": 0.2824074074074074,
+   "recall": [
+    0.9629629629629629,
+    0.16666666666666666,
+    0.0,
+    0.0
+   ],
+   "n_patients": 72,
+   "gallery_rows": 16775
+  },
+  {
+   "fold": 0,
+   "dose": 2,
+   "accuracy": 0.75,
+   "balanced_accuracy": 0.2824074074074074,
+   "recall": [
+    0.9629629629629629,
+    0.16666666666666666,
+    0.0,
+    0.0
+   ],
+   "n_patients": 72,
+   "gallery_rows": 16775
+  },
+  {
+   "fold": 0,
+   "dose": 4,
+   "accuracy": 0.7638888888888888,
+   "balanced_accuracy": 0.28703703703703703,
+   "recall": [
+    0.9814814814814815,
+    0.16666666666666666,
+    0.0,
+    0.0
+   ],
+   "n_patients": 72,
+   "gallery_rows": 16775
+  },
+  {
+   "fold": 0,
+   "dose": 8,
+   "accuracy": 0.8333333333333334,
+   "balanced_accuracy": 0.375,
+   "recall": [
+    1.0,
+    0.5,
+    0.0,
+    0.0
+   ],
+   "n_patients": 72,
+   "gallery_rows": 16775
+  },
+  {
+   "fold": 1,
+   "dose": 0,
+   "accuracy": 0.7571428571428571,
+   "balanced_accuracy": 0.25,
+   "recall": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "n_patients": 70,
+   "gallery_rows": 16897
+  },
+  {
+   "fold": 1,
+   "dose": 1,
+   "accuracy": 0.7571428571428571,
+   "balanced_accuracy": 0.25,
+   "recall": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "n_patients": 70,
+   "gallery_rows": 16897
+  },
+  {
+   "fold": 1,
+   "dose": 2,
+   "accuracy": 0.7571428571428571,
+   "balanced_accuracy": 0.25,
+   "recall": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "n_patients": 70,
+   "gallery_rows": 16897
+  },
+  {
+   "fold": 1,
+   "dose": 4,
+   "accuracy": 0.7714285714285715,
+   "balanced_accuracy": 0.2708333333333333,
+   "recall": [
+    1.0,
+    0.08333333333333333,
+    0.0,
+    0.0
+   ],
+   "n_patients": 70,
+   "gallery_rows": 16897
+  },
+  {
+   "fold": 1,
+   "dose": 8,
+   "accuracy": 0.8714285714285714,
+   "balanced_accuracy": 0.6458333333333334,
+   "recall": [
+    1.0,
+    0.5833333333333334,
+    0.0,
+    1.0
+   ],
+   "n_patients": 70,
+   "gallery_rows": 16897
+  },
+  {
+   "fold": 2,
+   "dose": 0,
+   "accuracy": 0.7391304347826086,
+   "balanced_accuracy": 0.24056603773584906,
+   "recall": [
+    0.9622641509433962,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "n_patients": 69,
+   "gallery_rows": 16958
+  },
+  {
+   "fold": 2,
+   "dose": 1,
+   "accuracy": 0.7391304347826086,
+   "balanced_accuracy": 0.24056603773584906,
+   "recall": [
+    0.9622641509433962,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "n_patients": 69,
+   "gallery_rows": 16958
+  },
+  {
+   "fold": 2,
+   "dose": 2,
+   "accuracy": 0.7391304347826086,
+   "balanced_accuracy": 0.24056603773584906,
+   "recall": [
+    0.9622641509433962,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "n_patients": 69,
+   "gallery_rows": 16958
+  },
+  {
+   "fold": 2,
+   "dose": 4,
+   "accuracy": 0.7536231884057971,
+   "balanced_accuracy": 0.24528301886792453,
+   "recall": [
+    0.9811320754716981,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "n_patients": 69,
+   "gallery_rows": 16958
+  },
+  {
+   "fold": 2,
+   "dose": 8,
+   "accuracy": 0.8695652173913043,
+   "balanced_accuracy": 0.4375,
+   "recall": [
+    1.0,
+    0.5,
+    0.25,
+    0.0
+   ],
+   "n_patients": 69,
+   "gallery_rows": 16958
+  },
+  {
+   "fold": 3,
+   "dose": 0,
+   "accuracy": 0.75,
+   "balanced_accuracy": 0.3163593481989708,
+   "recall": [
+    0.9245283018867925,
+    0.09090909090909091,
+    0.25,
+    0.0
+   ],
+   "n_patients": 68,
+   "gallery_rows": 17019
+  },
+  {
+   "fold": 3,
+   "dose": 1,
+   "accuracy": 0.75,
+   "balanced_accuracy": 0.3163593481989708,
+   "recall": [
+    0.9245283018867925,
+    0.09090909090909091,
+    0.25,
+    0.0
+   ],
+   "n_patients": 68,
+   "gallery_rows": 17019
+  },
+  {
+   "fold": 3,
+   "dose": 2,
+   "accuracy": 0.75,
+   "balanced_accuracy": 0.3163593481989708,
+   "recall": [
+    0.9245283018867925,
+    0.09090909090909091,
+    0.25,
+    0.0
+   ],
+   "n_patients": 68,
+   "gallery_rows": 17019
+  },
+  {
+   "fold": 3,
+   "dose": 4,
+   "accuracy": 0.7941176470588235,
+   "balanced_accuracy": 0.34852058319039453,
+   "recall": [
+    0.9622641509433962,
+    0.18181818181818182,
+    0.25,
+    0.0
+   ],
+   "n_patients": 68,
+   "gallery_rows": 17019
+  },
+  {
+   "fold": 3,
+   "dose": 8,
+   "accuracy": 0.8676470588235294,
+   "balanced_accuracy": 0.42613636363636365,
+   "recall": [
+    1.0,
+    0.45454545454545453,
+    0.25,
+    0.0
+   ],
+   "n_patients": 68,
+   "gallery_rows": 17019
+  },
+  {
+   "fold": 4,
+   "dose": 0,
+   "accuracy": 0.7794117647058824,
+   "balanced_accuracy": 0.30403087478559176,
+   "recall": [
+    0.9433962264150944,
+    0.2727272727272727,
+    0.0,
+    0.0
+   ],
+   "n_patients": 68,
+   "gallery_rows": 17019
+  },
+  {
+   "fold": 4,
+   "dose": 1,
+   "accuracy": 0.7794117647058824,
+   "balanced_accuracy": 0.30403087478559176,
+   "recall": [
+    0.9433962264150944,
+    0.2727272727272727,
+    0.0,
+    0.0
+   ],
+   "n_patients": 68,
+   "gallery_rows": 17019
+  },
+  {
+   "fold": 4,
+   "dose": 2,
+   "accuracy": 0.7794117647058824,
+   "balanced_accuracy": 0.30403087478559176,
+   "recall": [
+    0.9433962264150944,
+    0.2727272727272727,
+    0.0,
+    0.0
+   ],
+   "n_patients": 68,
+   "gallery_rows": 17019
+  },
+  {
+   "fold": 4,
+   "dose": 4,
+   "accuracy": 0.7941176470588235,
+   "balanced_accuracy": 0.30874785591766724,
+   "recall": [
+    0.9622641509433962,
+    0.2727272727272727,
+    0.0,
+    0.0
+   ],
+   "n_patients": 68,
+   "gallery_rows": 17019
+  },
+  {
+   "fold": 4,
+   "dose": 8,
+   "accuracy": 0.8823529411764706,
+   "balanced_accuracy": 0.48863636363636365,
+   "recall": [
+    1.0,
+    0.45454545454545453,
+    0.5,
+    0.0
+   ],
+   "n_patients": 68,
+   "gallery_rows": 17019
+  }
+ ],
+ "asserts": {
+  "zero_patient_overlap_dose0": true,
+  "no_eval_image_in_gallery": true,
+  "identical_evaluation_rows": true,
+  "equal_gallery_size": true,
+  "equal_class_counts": true,
+  "position_and_class_match": true,
+  "nested_doses": true,
+  "no_double_removal": true,
+  "unmatched_replacements": 0
+ },
+ "eval_row_hashes": [
+  "8097e75e0115a300bd161af546c9bd65c1a6b6f5e33c12251a06f19a1ee14d7c",
+  "9d604a9f37ff37217915ad55273bebfd40ff740f1971f072c6e8a3493fca32fa",
+  "b170f0a4623acb2100e52a6aac74761a6563bd59e0e158b450ed15b8b4a7f6bc",
+  "f39d33466cb9738ee3d9e87d17130379e3cc620b44ad63b12d24f1c452dbfaeb",
+  "f4fe910de0c7226a945b361156e650b6ee2a5b1c7d6fb0bf30457b8c111c2e50"
+ ],
+ "gallery_sizes": {
+  "0": 16775,
+  "1": 16897,
+  "2": 16958,
+  "3": 17019,
+  "4": 17019
+ }
+}

@@ -1,0 +1,3183 @@
+{
+ "patients": [
+  {
+   "patient": "0001",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0002",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0003",
+   "class": "Very mild Dementia",
+   "class_index": 1,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0004",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0005",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0006",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0007",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0009",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0010",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0011",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0012",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0013",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0014",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0015",
+   "class": "Very mild Dementia",
+   "class_index": 1,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0016",
+   "class": "Very mild Dementia",
+   "class_index": 1,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0017",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0018",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0019",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0020",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0021",
+   "class": "Very mild Dementia",
+   "class_index": 1,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0022",
+   "class": "Very mild Dementia",
+   "class_index": 1,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0023",
+   "class": "Very mild Dementia",
+   "class_index": 1,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0025",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0026",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0027",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0028",
+   "class": "Mild Dementia",
+   "class_index": 2,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0029",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 2,
+   "exposure_acq": 3,
+   "fold": 0
+  },
+  {
+   "patient": "0030",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0031",
+   "class": "Mild Dementia",
+   "class_index": 2,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0032",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0033",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0034",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0035",
+   "class": "Mild Dementia",
+   "class_index": 2,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0037",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0038",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0039",
+   "class": "Very mild Dementia",
+   "class_index": 1,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0040",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0041",
+   "class": "Very mild Dementia",
+   "class_index": 1,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0042",
+   "class": "Very mild Dementia",
+   "class_index": 1,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0043",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0044",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0045",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0046",
+   "class": "Very mild Dementia",
+   "class_index": 1,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0047",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0049",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0050",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0051",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0052",
+   "class": "Mild Dementia",
+   "class_index": 2,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0053",
+   "class": "Mild Dementia",
+   "class_index": 2,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0054",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0055",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0056",
+   "class": "Mild Dementia",
+   "class_index": 2,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0057",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0058",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0059",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0060",
+   "class": "Very mild Dementia",
+   "class_index": 1,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0061",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0062",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0063",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0064",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0065",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0066",
+   "class": "Very mild Dementia",
+   "class_index": 1,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0067",
+   "class": "Mild Dementia",
+   "class_index": 2,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0068",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0069",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0070",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0071",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0072",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0073",
+   "class": "Mild Dementia",
+   "class_index": 2,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0074",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0075",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0076",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0077",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0078",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0079",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0080",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0081",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0082",
+   "class": "Very mild Dementia",
+   "class_index": 1,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0083",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0084",
+   "class": "Very mild Dementia",
+   "class_index": 1,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0085",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0086",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0087",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0088",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0090",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0091",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0092",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0094",
+   "class": "Very mild Dementia",
+   "class_index": 1,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0095",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0096",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0097",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0098",
+   "class": "Very mild Dementia",
+   "class_index": 1,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0099",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0101",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0102",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0103",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0104",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0105",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0106",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0107",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0108",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0109",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0110",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0111",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0112",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0113",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0114",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0115",
+   "class": "Very mild Dementia",
+   "class_index": 1,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0116",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0117",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0119",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0120",
+   "class": "Very mild Dementia",
+   "class_index": 1,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0121",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0122",
+   "class": "Mild Dementia",
+   "class_index": 2,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0123",
+   "class": "Very mild Dementia",
+   "class_index": 1,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0124",
+   "class": "Very mild Dementia",
+   "class_index": 1,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0125",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0126",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0127",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0129",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0130",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0131",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0132",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0133",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0134",
+   "class": "Mild Dementia",
+   "class_index": 2,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0135",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0136",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0137",
+   "class": "Mild Dementia",
+   "class_index": 2,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0138",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0139",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0140",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0141",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0142",
+   "class": "Very mild Dementia",
+   "class_index": 1,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0143",
+   "class": "Very mild Dementia",
+   "class_index": 1,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0144",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0145",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0146",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0147",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0148",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0150",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0151",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0152",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0153",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0155",
+   "class": "Very mild Dementia",
+   "class_index": 1,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0156",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0157",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0158",
+   "class": "Very mild Dementia",
+   "class_index": 1,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0159",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0160",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0161",
+   "class": "Very mild Dementia",
+   "class_index": 1,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0162",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0163",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0164",
+   "class": "Very mild Dementia",
+   "class_index": 1,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0165",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0166",
+   "class": "Very mild Dementia",
+   "class_index": 1,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0167",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0168",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0169",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0170",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0173",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0174",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0176",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0177",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0178",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0179",
+   "class": "Very mild Dementia",
+   "class_index": 1,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0180",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0181",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0182",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0183",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0184",
+   "class": "Mild Dementia",
+   "class_index": 2,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0185",
+   "class": "Mild Dementia",
+   "class_index": 2,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0186",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0188",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0189",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0190",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0191",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0192",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0193",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0195",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0197",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0198",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0199",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0200",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0201",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0202",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0203",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0204",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0205",
+   "class": "Very mild Dementia",
+   "class_index": 1,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0206",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0207",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0208",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0209",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0210",
+   "class": "Very mild Dementia",
+   "class_index": 1,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0211",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0212",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0213",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0214",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0216",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0217",
+   "class": "Very mild Dementia",
+   "class_index": 1,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0218",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0220",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0221",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0222",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0223",
+   "class": "Mild Dementia",
+   "class_index": 2,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0224",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0226",
+   "class": "Very mild Dementia",
+   "class_index": 1,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0227",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0228",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0229",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0230",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0231",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0232",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0233",
+   "class": "Very mild Dementia",
+   "class_index": 1,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0234",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0235",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0236",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0237",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0238",
+   "class": "Very mild Dementia",
+   "class_index": 1,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0239",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0240",
+   "class": "Very mild Dementia",
+   "class_index": 1,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0241",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0243",
+   "class": "Very mild Dementia",
+   "class_index": 1,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0244",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0246",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0247",
+   "class": "Very mild Dementia",
+   "class_index": 1,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0249",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0250",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0253",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0254",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0255",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0256",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0258",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0259",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0260",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0261",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0262",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0263",
+   "class": "Very mild Dementia",
+   "class_index": 1,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0264",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0265",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0266",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0267",
+   "class": "Very mild Dementia",
+   "class_index": 1,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0268",
+   "class": "Mild Dementia",
+   "class_index": 2,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0269",
+   "class": "Mild Dementia",
+   "class_index": 2,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0270",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0271",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0272",
+   "class": "Very mild Dementia",
+   "class_index": 1,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0273",
+   "class": "Very mild Dementia",
+   "class_index": 1,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0274",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0275",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0277",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0278",
+   "class": "Mild Dementia",
+   "class_index": 2,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0279",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0280",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0281",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0282",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0283",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0284",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0285",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0286",
+   "class": "Very mild Dementia",
+   "class_index": 1,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0287",
+   "class": "Very mild Dementia",
+   "class_index": 1,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0288",
+   "class": "Very mild Dementia",
+   "class_index": 1,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0289",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0290",
+   "class": "Very mild Dementia",
+   "class_index": 1,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0291",
+   "class": "Mild Dementia",
+   "class_index": 2,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0292",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0293",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0294",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0295",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0296",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0298",
+   "class": "Very mild Dementia",
+   "class_index": 1,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0299",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0300",
+   "class": "Very mild Dementia",
+   "class_index": 1,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0301",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0302",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0303",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0304",
+   "class": "Very mild Dementia",
+   "class_index": 1,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0305",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0307",
+   "class": "Very mild Dementia",
+   "class_index": 1,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0308",
+   "class": "Moderate Dementia",
+   "class_index": 3,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0309",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0310",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0311",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0312",
+   "class": "Very mild Dementia",
+   "class_index": 1,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0313",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0314",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0315",
+   "class": "Very mild Dementia",
+   "class_index": 1,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0316",
+   "class": "Mild Dementia",
+   "class_index": 2,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0317",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0318",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0319",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0321",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0322",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0323",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0325",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0326",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0327",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0328",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0329",
+   "class": "Very mild Dementia",
+   "class_index": 1,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0330",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0331",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0332",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0333",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0335",
+   "class": "Very mild Dementia",
+   "class_index": 1,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0336",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0337",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0338",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0339",
+   "class": "Very mild Dementia",
+   "class_index": 1,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0340",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0341",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0342",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0343",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0344",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0345",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0346",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0348",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0349",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0350",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0351",
+   "class": "Moderate Dementia",
+   "class_index": 3,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0352",
+   "class": "Very mild Dementia",
+   "class_index": 1,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0353",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0354",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0355",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0356",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0357",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0358",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0359",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  },
+  {
+   "patient": "0361",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0362",
+   "class": "Very mild Dementia",
+   "class_index": 1,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0363",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0365",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0366",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0367",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0368",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0369",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0370",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0371",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0372",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0373",
+   "class": "Mild Dementia",
+   "class_index": 2,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0374",
+   "class": "Very mild Dementia",
+   "class_index": 1,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0375",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 4
+  },
+  {
+   "patient": "0376",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0377",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0378",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 0
+  },
+  {
+   "patient": "0379",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 2
+  },
+  {
+   "patient": "0380",
+   "class": "Very mild Dementia",
+   "class_index": 1,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0381",
+   "class": "Non Demented",
+   "class_index": 0,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 1
+  },
+  {
+   "patient": "0382",
+   "class": "Mild Dementia",
+   "class_index": 2,
+   "session": 1,
+   "eval_acq": 1,
+   "exposure_acq": 2,
+   "fold": 3
+  }
+ ],
+ "positions": [
+  100,
+  105,
+  110,
+  115,
+  120,
+  125,
+  130,
+  135,
+  140,
+  145,
+  150,
+  155,
+  160
+ ],
+ "n_patients": 347,
+ "fold_sizes": {
+  "0": 72,
+  "1": 70,
+  "2": 69,
+  "3": 68,
+  "4": 68
+ },
+ "fold_class_supports": {
+  "0": {
+   "Non Demented": 54,
+   "Very mild Dementia": 12,
+   "Mild Dementia": 5,
+   "Moderate Dementia": 1
+  },
+  "1": {
+   "Non Demented": 53,
+   "Very mild Dementia": 12,
+   "Mild Dementia": 4,
+   "Moderate Dementia": 1
+  },
+  "2": {
+   "Non Demented": 53,
+   "Very mild Dementia": 12,
+   "Mild Dementia": 4,
+   "Moderate Dementia": 0
+  },
+  "3": {
+   "Non Demented": 53,
+   "Very mild Dementia": 11,
+   "Mild Dementia": 4,
+   "Moderate Dementia": 0
+  },
+  "4": {
+   "Non Demented": 53,
+   "Very mild Dementia": 11,
+   "Mild Dementia": 4,
+   "Moderate Dementia": 0
+  }
+ },
+ "evaluation_slices": 4511
+}
