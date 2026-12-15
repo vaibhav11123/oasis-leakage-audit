@@ -3,7 +3,7 @@
 Prepared for Dr Sheethal Bhat. Every number below resolves to a row of `claims/claim_table.csv`
 in the accompanying repository, pinned at the revision these numbers were checked at.
 
-[https://github.com/vaibhav11123/oasis-leakage-audit/tree/e0e08e2](https://github.com/vaibhav11123/oasis-leakage-audit/tree/e0e08e2)
+[https://github.com/vaibhav11123/oasis-leakage-audit/tree/7bc5b7c](https://github.com/vaibhav11123/oasis-leakage-audit/tree/7bc5b7c)
 
 **The finding.** The mechanism needs no model: under the slice-random split all 347 subjects share at
 least one slice with their own fold's training set, and under the patient-grouped split none do, 0 of
