@@ -31,6 +31,21 @@ whose `delivered/inputs_volumes.sha256` hashes all 615 panel volumes and whose R
 the metadata manifest hash. Features are 16x16x32 arrays from the repository's own
 `experiments/03_wrong_label_adoption/feat.py`.
 
+## The archive is not on this machine
+
+Checked 2026-12-15: `oasis_path3_out_20261213.tar.gz` is absent from the data root and from the
+rest of the disk, so two checks named in the ticket cannot run here and neither is reported as done.
+
+- the withheld file's hash: `delivered/scores_per_subject.csv`, sha256
+  `21cf5a8358a5290453c59fd66d9ceb330a83aad914aa2bcd8a098d92bb0c569a`, verifies only against the
+  archive's own `checksums.sha256`, and only when the archive is in hand
+- `run.py --archive`, the replay of the three effects from the retained scores
+
+What does run here: `make probe-verify NAME=path3_out`, 37 values, 0 problems, which covers the ten
+delivered files present in this tree and reconciles `results.json`'s intervals against
+`recomputed.json`. Restoring the archive at the data root completes both missing checks; nothing in
+the report depends on them changing.
+
 ## Regenerate
 
 ```sh
