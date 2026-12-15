@@ -239,6 +239,8 @@ for name in sorted(os.listdir(os.path.join(RUNDIR, "results"))):
 print("TIMING device=%%s total=%%.1f s fits=%%s" %% (DEVICE, time.time() - T_START, json.dumps(fit_times)))
 print("STEP all folds done on %%s" %% DEVICE)
 """)
+        # that cell is written without %-formatting, so its %% escapes must collapse to single %
+        cells[-1]["source"] = [ln.replace("%%", "%") for ln in cells[-1]["source"]]
 
     code("""# What ran, recorded beside the array: the device, the frame it read, and the code it used.
 record = {"run_id": "cnn_refit_20261215", "step": {"arm": ARM, "fold": FOLD, "device": DEVICE},
