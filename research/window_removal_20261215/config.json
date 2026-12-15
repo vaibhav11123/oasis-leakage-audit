@@ -1,0 +1,34 @@
+{
+ "probe": "window_removal_20261215",
+ "spec_status": "pre-registered",
+ "spec_written": "2026-12-15",
+ "run_date": "2026-12-15",
+ "inputs": {
+  "zip": "/home/sandbox/oasis/imagesoasis.zip",
+  "zip_sha256": "441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1c3ecec5c9b3d0",
+  "checkpoints": "research/cnn_arm_rerun_20261214/results/state/grouped_{0..4}.pt",
+  "manifest": "experiments/16_cnn_reconstruction_sweep/manifest/images.csv",
+  "folds": "experiments/16_cnn_reconstruction_sweep/manifest/splits/folds_patient_grouped.csv",
+  "slices": 86437,
+  "patients": 347
+ },
+ "params": {
+  "positions": "100 to 160 step 1, 61 per series",
+  "window_width": 17,
+  "random_windows_per_fold": 200,
+  "seed": 20261215,
+  "aggregation": "mean softmax within patient, then argmax",
+  "attribution": "gradient-times-input absolute mass, and occlusion drop in true-class probability against a blank 64x64 field",
+  "selection": "top 17 contiguous positions by mean training-side attribution, per fold and per method",
+  "interval": "patients resampled within class, both arms in the same draw, 2000 draws",
+  "attribution_sample": 4000
+ },
+ "commands": {
+  "run": "python3 research/window_removal_20261215/run.py --stage all --work <private data dir>"
+ },
+ "outputs": [
+  "outputs/windows.json",
+  "outputs/positions.json",
+  "outputs/removal.csv"
+ ]
+}
