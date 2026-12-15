@@ -28,3 +28,8 @@ table.construction td:nth-child(n) { font-variant-numeric: normal; }
 h3 { font-size: 11.5pt; margin: 3.2mm 0 1.4mm 0; font-weight: bold; }
 ul { margin: 0 0 2.6mm 0; padding-left: 5mm; }
 li { margin: 0 0 1.2mm 0; }
+
+/* A canvas in a document: one width for every figure, its caption under it. */
+figure { margin: 6pt 0 8pt 0; page-break-inside: avoid; }
+img.fig { width: 100%; display: block; }
+figcaption { font-size: 8pt; color: #555; margin-top: 2pt; line-height: 1.25; }

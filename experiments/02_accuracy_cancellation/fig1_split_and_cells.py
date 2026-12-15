@@ -60,10 +60,18 @@ def grid(ax, pattern, colour_map, title, subtitle, note):
 
 
 def interval_text(cell_value):
-    """The range a cell prints, without the prose note some rows carry after a semicolon."""
+    """The numeric range a cell prints, and nothing after it.
+
+    Some rows carry a sentence after the range ("written in the report as 0.804 to 0.856"),
+    which printed inside the box and ran over the arrow between the columns. The range is the
+    only part that belongs on a canvas; the sentence belongs in the claim row it came from.
+    """
     part = cell_value.split(";")[0].strip()
-    m = re.match(r"^(\d+\.\d+)-(\d+\.\d+)$", part)
-    return f"{m.group(1)}, {m.group(2)}" if m else part
+    m = re.search(r"(\d+\.\d+)\s*[-\u2013]\s*(\d+\.\d+)", part)
+    if m:
+        return f"{m.group(1)}, {m.group(2)}"
+    m = re.search(r"[-+]?\d+\.\d+", part)
+    return m.group(0) if m else part
 
 
 def cell(ax, x, y, value, interval, colour, w=0.86, h=0.60):
@@ -155,12 +163,12 @@ def main():
                                  transform=axs.transAxes, facecolor=S.PANEL,
                                  edgecolor="none"))
     axs.text(0.015, 0.62,
-             "from-scratch CNN, same folds:  accuracy 0.772 → 0.775 (−0.3 points)   "
-             "balanced accuracy 0.567 → 0.285 (+28.2 points)",
+             "from-scratch CNN, the same ten fits:  accuracy 0.870 → 0.674 (−19.59 points)   "
+             "balanced accuracy 0.514 → 0.331 (−18.28 points)",
              transform=axs.transAxes, fontsize=7.4, color=S.INK, fontweight="bold")
     axs.text(0.015, 0.22,
-             "The −0.3 is the earlier run (C06). None of the 51 reconstruction constructions "
-             "reproduces it; all 51 land between +3.2 and +48.7 (C09).",
+             "The fresh paired run, research/cnn_fresh_20261215 (C01-C07): one recipe, two splits. "
+             "The earlier cancellation was a different arm and is history.",
              transform=axs.transAxes, fontsize=6.6, color=S.REF)
 
     S.footer(fig,
