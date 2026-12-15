@@ -90,7 +90,9 @@ if a.stage in ("all", "fit"):
         for f in range(5):
             if (state / ("probs_%s_%d.npz" % (arm, f))).exists():
                 continue
-            run(["code/run1_fit.py", "--fold", str(f), "--arm", arm, "--budget", a.budget])
+            ck = state / ("%s_%d.pt" % (arm, f))
+            extra = ["--resume"] if ck.exists() else []
+            run(["code/run1_fit.py", "--fold", str(f), "--arm", arm, "--budget", a.budget] + extra)
     missing = [n for n in ("probs_%s_%d.npz" % (arm, f)
                            for arm in ("random", "grouped") for f in range(5))
                if not (state / n).exists()]
