@@ -1,0 +1,10 @@
+# The same recipe on every host and device tried
+
+One row per run. Same code, same frame (`dcbaab19d29ee586e6c7d17984e013822ddeac7152ba5e3debe666c04acfb743`), same seeds, same folds, same collector. The arrays differ run to run, which is why the paper quotes the range across runs and not one host's point estimate.
+
+| run | host | device | ms/batch | slice-random acc | slice-random bal | patient-grouped acc | patient-grouped bal | acc gap (pts) | bal gap (pts) | McNemar slice-only vs grouped-only | p | `probs_random_0` sha256 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| dec14-host | 14 December host | cpu | not recorded | 0.8703 | 0.5140 | 0.6744 | 0.3312 | +19.59 | +18.28 | 84 vs 16 | 2.61e-12 | `65ce56ec2848d459` |
+| local-cpu-20261215 | local Linux box (one core, this repository) | cpu | 67.1 | 0.8588 | 0.4892 | 0.6311 | 0.3272 | +22.77 | +16.20 | 105 vs 26 | 1.88e-12 | `a6243b321eecee8d` |
+
+Across these runs the slice-random minus patient-grouped accuracy gap is between 19.59 and 22.77 points, and the balanced-accuracy gap between 16.20 and 18.28 points; every run leaks in the same direction. The slice-random accuracy ranges from 0.8588 to 0.8703. 2 distinct arrays came out of 2 runs.

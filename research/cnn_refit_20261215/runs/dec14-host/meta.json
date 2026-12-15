@@ -1,0 +1,8 @@
+{
+ "run": "dec14-host",
+ "host": "14 December host",
+ "device": "cpu",
+ "ms_per_batch": null,
+ "probs_random_0_sha256": "65ce56ec2848d459587cb1898b8f1131b4efe0bac95227c771294774097d5c72",
+ "note": "the 14 December bundle's own run; per-batch time not recorded in it"
+}

@@ -1,0 +1,8 @@
+{
+ "run": "local-cpu-20261215",
+ "host": "local Linux box (one core, this repository)",
+ "device": "cpu",
+ "ms_per_batch": 67.1,
+ "probs_random_0_sha256": "a6243b321eecee8deae55b413988d58aa2eab6ca776ac8e309e3aa4efe93a24f",
+ "note": "the run this repository treats as its own reference; ten fits, budget 600 uninterrupted"
+}

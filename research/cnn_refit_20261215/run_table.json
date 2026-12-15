@@ -1,0 +1,54 @@
+{
+ "what": "the same refit recipe on every host and device tried, one row per run",
+ "frame_sha256": "dcbaab19d29ee586e6c7d17984e013822ddeac7152ba5e3debe666c04acfb743",
+ "rows": [
+  {
+   "run": "dec14-host",
+   "host": "14 December host",
+   "device": "cpu",
+   "ms_per_batch": null,
+   "slice_random_accuracy": 0.8703,
+   "slice_random_balanced": 0.514,
+   "patient_grouped_accuracy": 0.6744,
+   "patient_grouped_balanced": 0.3312,
+   "accuracy_gap_points": 19.59,
+   "balanced_gap_points": 18.28,
+   "mcnemar_slice_only": 84,
+   "mcnemar_grouped_only": 16,
+   "mcnemar_p": 2.6059358186561008e-12,
+   "probs_random_0_sha256": "65ce56ec2848d459587cb1898b8f1131b4efe0bac95227c771294774097d5c72"
+  },
+  {
+   "run": "local-cpu-20261215",
+   "host": "local Linux box (one core, this repository)",
+   "device": "cpu",
+   "ms_per_batch": 67.1,
+   "slice_random_accuracy": 0.8588,
+   "slice_random_balanced": 0.4892,
+   "patient_grouped_accuracy": 0.6311,
+   "patient_grouped_balanced": 0.3272,
+   "accuracy_gap_points": 22.77,
+   "balanced_gap_points": 16.2,
+   "mcnemar_slice_only": 105,
+   "mcnemar_grouped_only": 26,
+   "mcnemar_p": 1.8819103170396106e-12,
+   "probs_random_0_sha256": "a6243b321eecee8deae55b413988d58aa2eab6ca776ac8e309e3aa4efe93a24f"
+  }
+ ],
+ "range": {
+  "slice_random_accuracy": [
+   0.8588,
+   0.8703
+  ],
+  "accuracy_gap_points": [
+   19.59,
+   22.77
+  ],
+  "balanced_gap_points": [
+   16.2,
+   18.28
+  ],
+  "all_runs_leak": true,
+  "distinct_arrays": 2
+ }
+}

@@ -44,6 +44,7 @@ def arg(name, default=None):
 
 
 def main():
+    all_folds = "--all" in sys.argv
     arm = arg("--arm", "random")
     fold = int(arg("--fold", "0"))
     device = arg("--device", "cpu")
@@ -186,6 +187,58 @@ print("TIMING arm=%%s fold=%%d device=%%s fit=%%.1f s total=%%.1f s"
       %% (ARM, FOLD, DEVICE, FIT_SECONDS, time.time() - T_START))
 print("STEP %%s fold %%d done on %%s" %% (ARM, FOLD, DEVICE))
 """ % (arm, fold))
+
+    if all_folds:
+        cells.pop()  # drop the single-step cell; the loop cell below replaces it
+        code("""# All ten fits, one at a time, each one printed and hashed before the next starts.
+# Every fit is its own checkable step: its array is on disk and its sha256 is in the log before the
+# next fold begins, so a wrong start dies at fold one rather than after the last one.
+STEP = "/kaggle/working/step"
+os.makedirs(STEP, exist_ok=True)
+
+t0 = time.time()
+p = subprocess.run([sys.executable, os.path.join(RUNDIR, "code/frame_check.py")], cwd=RUNDIR,
+                   capture_output=True, text=True)
+print(p.stdout.strip())
+print("frame_check exit", p.returncode, "in %%.0f s" %% (time.time() - t0), flush=True)
+assert p.returncode == 0, "the frame check failed; nothing below is evidence"
+
+state = os.path.join(FRAME, "run1/state")
+fit_times = {}
+for ARM in ("random", "grouped"):
+    for FOLD in range(5):
+        t0 = time.time()
+        cmd = [sys.executable, os.path.join(RUNDIR, "code/run1_fit.py"), "--fold", str(FOLD),
+               "--arm", ARM, "--budget", "3000", "--device", DEVICE]
+        p = subprocess.run(cmd, cwd=RUNDIR, capture_output=True, text=True)
+        print(p.stdout.strip())
+        if p.stderr.strip():
+            print(p.stderr.strip())
+        el = time.time() - t0
+        fit_times["%%s_%%d" %% (ARM, FOLD)] = round(el, 1)
+        print("FIT %%s %%d device=%%s exit=%%d %%.1f s" %% (ARM, FOLD, DEVICE, p.returncode, el), flush=True)
+        assert p.returncode == 0, "the fit %%s %%d failed; nothing below is evidence" %% (ARM, FOLD)
+        src = os.path.join(state, "probs_%%s_%%d.npz" %% (ARM, FOLD))
+        assert os.path.exists(src), "the fit wrote no array for %%s %%d" %% (ARM, FOLD)
+        print("ARRAY %%s_%%d sha256 %%s" %% (ARM, FOLD, sha256(src)), flush=True)
+
+t0 = time.time()
+p = subprocess.run([sys.executable, os.path.join(RUNDIR, "code/run1_collect.py")], cwd=RUNDIR,
+                   capture_output=True, text=True)
+print(p.stdout.strip()[-3000:])
+if p.stderr.strip():
+    print(p.stderr.strip())
+print("collect exit", p.returncode, "in %%.0f s" %% (time.time() - t0), flush=True)
+assert p.returncode == 0, "the collector failed; the fits above are still evidence, the cells are not"
+
+for name in sorted(os.listdir(state)):
+    if name.startswith("probs_") or name.startswith("meta_"):
+        shutil.copy2(os.path.join(state, name), os.path.join(STEP, name))
+for name in sorted(os.listdir(os.path.join(RUNDIR, "results"))):
+    shutil.copy2(os.path.join(RUNDIR, "results", name), os.path.join(STEP, "results_" + name))
+print("TIMING device=%%s total=%%.1f s fits=%%s" %% (DEVICE, time.time() - T_START, json.dumps(fit_times)))
+print("STEP all folds done on %%s" %% DEVICE)
+""")
 
     code("""# What ran, recorded beside the array: the device, the frame it read, and the code it used.
 record = {"run_id": "cnn_refit_20261215", "step": {"arm": ARM, "fold": FOLD, "device": DEVICE},

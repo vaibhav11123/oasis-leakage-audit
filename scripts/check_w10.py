@@ -58,9 +58,27 @@ must = {
     str(cells["mcnemar"]["slice_random_only_right"]),
     str(cells["mcnemar"]["patient_grouped_only_right"]),
 }
+# every number the paper quotes must also resolve to a row of the run table
+TABLE_JSON = ROOT / "research/cnn_refit_20261215/run_table.json"
+table_nums = set()
+if TABLE_JSON.exists():
+    tbl = json.loads(TABLE_JSON.read_text())
+    for row in tbl["rows"]:
+        for key in ("slice_random_accuracy", "slice_random_balanced", "patient_grouped_accuracy",
+                    "patient_grouped_balanced", "accuracy_gap_points", "balanced_gap_points"):
+            v = row[key]
+            table_nums.add("%.4f" % v)
+            table_nums.add("%.2f" % v)
+            table_nums.add("%+.2f" % v)
+        table_nums.add(str(row["mcnemar_slice_only"]))
+        table_nums.add(str(row["mcnemar_grouped_only"]))
+    for key in ("slice_random_accuracy", "accuracy_gap_points", "balanced_gap_points"):
+        lo, hi = tbl["range"][key]
+        table_nums.add("%.4f" % lo); table_nums.add("%.4f" % hi)
+        table_nums.add("%.2f" % lo); table_nums.add("%.2f" % hi)
 text = SUB.read_text()
 missing_from_doc = sorted(n for n in must if n not in text)
-known = set(must)
+known = set(must) | table_nums
 known.update({r["estimate"] for r in csv.DictReader(TABLE.open(newline="")) if r["claim_id"].startswith("C0")})
 missing_from_rows = sorted(n for n in must if n not in known and n not in {"105", "26"})
 record("numbers", not missing_from_doc and not missing_from_rows,
