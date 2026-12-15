@@ -1,0 +1,132 @@
+{
+ "probe": "cnn_refit_20261215",
+ "spec_status": "pre-registered",
+ "run_date": "2026-12-15",
+ "question": "can the CNN arm's four cells be produced by a refit this box reproduces today, with every array retained and the frame checked before any fit",
+ "inputs": {
+  "zip": "/home/sandbox/oasis/imagesoasis.zip",
+  "zip_sha256": "441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1c3ecec5c9b3d0",
+  "frame_sha256": "dcbaab19d29ee586e6c7d17984e013822ddeac7152ba5e3debe666c04acfb743",
+  "rows": 22672,
+  "pixels_sha256": "6cb156e793a70c663f4cb1e0d6527f5a3195574045f5930c7b4930b9bc3643bd",
+  "index_sha256": "10f0a84691de885499c5036f4ab45f1621aed06896d86e250feeda8c628971ec",
+  "subjects": 347,
+  "per_class_slices": {
+   "non_demented": 17632,
+   "very_mild": 3600,
+   "mild": 1312,
+   "moderate": 128
+  },
+  "prepared": {
+   "X.npy": "a6b2013ad0d02305b81bd63797165b9417ef28d915f9d24ce0ec0bead9b25695",
+   "idx.npz": "77012f08d965c2d53287665a69b8a73720c2e30fc63d666c29811cc2c8019268"
+  }
+ },
+ "params": {
+  "epochs": 3,
+  "batch": 64,
+  "lr": 0.001,
+  "torch_seed": 1234,
+  "batch_order_seed": "1000+fold",
+  "aggregation": "mean softmax within patient then argmax",
+  "folds": "make_splits.py, seed 20261212, on the full 86,437-row manifest"
+ },
+ "observed": {
+  "cells": {
+   "slice_random": {
+    "n_subjects": 347,
+    "accuracy": 0.8588,
+    "balanced_accuracy": 0.4892,
+    "macro_f1": 0.53,
+    "macro_auc_ovr": 0.9418,
+    "recall_non_demented": 0.9887,
+    "recall_very_mild": 0.3966,
+    "recall_mild": 0.5714,
+    "recall_moderate": 0.0,
+    "accuracy_ci": [
+     0.8242,
+     0.8963
+    ],
+    "balanced_accuracy_ci": [
+     0.4324,
+     0.6942
+    ]
+   },
+   "patient_grouped": {
+    "n_subjects": 347,
+    "accuracy": 0.6311,
+    "balanced_accuracy": 0.3272,
+    "macro_f1": 0.2852,
+    "macro_auc_ovr": 0.6577,
+    "recall_non_demented": 0.688,
+    "recall_very_mild": 0.6207,
+    "recall_mild": 0.0,
+    "recall_moderate": 0.0,
+    "accuracy_ci": [
+     0.5793,
+     0.683
+    ],
+    "balanced_accuracy_ci": [
+     0.2944,
+     0.4584
+    ]
+   }
+  },
+  "mcnemar": {
+   "slice_random_only_right": 105,
+   "patient_grouped_only_right": 26,
+   "p_exact": 1.8819103170396106e-12,
+   "paired_subjects": 347
+  },
+  "inflation": {
+   "accuracy": 0.2277,
+   "balanced_accuracy": 0.162
+  },
+  "probs_sha256": {
+   "probs_grouped_0.npz": "168a7efdc8ecf2961948bbd25d157526d264823ff7e64b4b5737d8a1eb8ad13b",
+   "probs_grouped_1.npz": "8cce5fc8cefae9c2ea2709bc2eba1a1cdb00a9fa3ba412913713402606fc5dd7",
+   "probs_grouped_2.npz": "0da9952347554dc8688b042a97806676826a9149d948d1ebd539afb25565083e",
+   "probs_grouped_3.npz": "1b2e30e5447f9f79fd328e3f7c3b00a82cd8e10358bee6d8864b4210783d114e",
+   "probs_grouped_4.npz": "ad9e262f7386da8b4874392e7b16a302961c25dee05616a9d125aec0014d3c69",
+   "probs_random_0.npz": "a6243b321eecee8deae55b413988d58aa2eab6ca776ac8e309e3aa4efe93a24f",
+   "probs_random_1.npz": "a8acd6dad9e60f018966069dca2cc41e7a66e006d0abefe3fc34ac4f6ddddc4f",
+   "probs_random_2.npz": "45196d67a133e5dd8051879093a2d33a9ceaf2d319b0898f66a6fb9015df1dd8",
+   "probs_random_3.npz": "5035dba3f2839f8b8294feb59226bdbfd804f7db6460c4746952e1228c2cc0d4",
+   "probs_random_4.npz": "69f2a004278d597a8ef7a9319967d3124626eda17671e477ed8fdb0b9df56d19"
+  }
+ },
+ "number_sets": {
+  "what": "the same recipe, the same code bytes, the same prepared arrays and the same seeds give two different fits on two different hosts, and each host reproduces itself exactly",
+  "set_A_this_box": {
+   "arrays": "a6243b32 for probs_random_0, 168a7efd for probs_grouped_0, ten of ten identical to config.json expected.probs_sha256",
+   "checkpoint": "random_0.pt 73697b185796b531b3eed73dd38d3e32256afdd5b281aa237f2b26e4c01bdfb7",
+   "numbers": "0.8588 / 0.4892 slice-random, 0.6311 / 0.3272 patient-grouped, McNemar 105 vs 26, +22.77 and +16.20 points",
+   "runs": "five, at budgets 600, 30 with resumes, 100, pinned, and under the checkpoint guard"
+  },
+  "set_B_14_December_host": {
+   "arrays": "65ce56ec for probs_random_0, 120b2d45 for probs_grouped_0",
+   "checkpoint": "random_0.pt 7ed5080cab502f5738606b818062b33ecc8206841feaf0a7cdd975a2194eb146",
+   "numbers": "0.8703 / 0.5140 slice-random, 0.6744 / 0.3312 patient-grouped, McNemar 84 vs 16, +19.59 and +18.28 points",
+   "reproduced_on": "2026-12-15 at 09:02:36 in /home/sandbox/cnn-cpu-20261215, whose random_0.pt is byte-identical to the 14 December bundle's"
+  },
+  "not_the_cause": "code (43b7f553, one commit, identical in both), data (X.npy a6b2013a and idx.npz 77012f08 in both), folds, seeds, epochs, batch size, library versions, or the metric (mean softmax within patient then argmax in both)",
+  "cause": "host-level floating point in the training path, amplified over three epochs of Adam into different weights; the two hosts disagree while each is internally bit-exact",
+  "recommendation": "carry set A, because it regenerates in one command from the bundle on this box and set B cannot be regenerated here at all; record set B as the other host's values with the disagreement stated",
+  "what_would_overturn_it": "a third host landing on set B. Kaggle version 5 is that test and was still running at 18:59"
+ },
+ "outputs": [
+  "results/run1_cells.json",
+  "results/run1_slice_predictions.csv.gz",
+  "results/run1_subject_predictions.csv",
+  "results/manifest.sha256",
+  "results/command.txt",
+  "results/run.log",
+  "results/frame_check.json",
+  "results/inflation_points.json",
+  "results/probs",
+  "results/meta",
+  "results/state",
+  "RECORD.json"
+ ],
+ "spec_written": "2026-12-15"
+}

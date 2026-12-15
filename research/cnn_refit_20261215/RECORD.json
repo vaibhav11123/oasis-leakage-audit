@@ -1,0 +1,161 @@
+{
+ "probe": "cnn_refit_20261215",
+ "what": "the CNN arm refitted from the verified export by the repository's own runner, on this box, with every invocation recorded",
+ "code": {
+  "commit": "1aa231d",
+  "files_sha256": {
+   "run1_fit.py": "43b7f5538c925cbe13a72345b87d72643de56ff2f1aac1779d3d1225ec666af5",
+   "run1_prep.py": "b51904f4b358429ad5653e061c6e58b0ffc52e15c39c1f2856224d883964c9e8",
+   "run1_folds.py": "c2f2a7d706681d39ed5801b6a9349ac08f644a886716b08d58860abb6097c3b4",
+   "make_splits.py": "65203e9c5ae44d983bd998a368c4814374ddabc1034736cc393146beece36c3a",
+   "manifest_from_zip.py": "e00d65ff5e1a2e32a71493a283d11845bdb6269d2d3706ce8746b98b9ab24d25",
+   "run1_collect.py": "9d45800c918100ea2feb62e9e56592c432b98ca62695ad7c4d1fc0c8c6ce137d",
+   "frame_check.py": "4686fa9547608d3d9cc5c0b106ac669a67cf2e83da8be44c0b95e8c33c977495"
+  },
+  "note": "run1_fit.py, run1_prep.py, run1_folds.py, make_splits.py, manifest_from_zip.py and run1_collect.py are unchanged since 6f2d436 (2026-12-12); git diff 1d206e7..1aa231d over experiments/16_cnn_reconstruction_sweep/code touches only frame_check.py, which this refit adds"
+ },
+ "inputs": {
+  "zip": "/home/sandbox/oasis/imagesoasis.zip",
+  "zip_sha256": "441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1c3ecec5c9b3d0",
+  "frame_sha256": "dcbaab19d29ee586e6c7d17984e013822ddeac7152ba5e3debe666c04acfb743",
+  "rows": 22672,
+  "pixels_sha256": "6cb156e793a70c663f4cb1e0d6527f5a3195574045f5930c7b4930b9bc3643bd",
+  "index_sha256": "10f0a84691de885499c5036f4ab45f1621aed06896d86e250feeda8c628971ec",
+  "subjects": 347,
+  "per_class_slices": {
+   "non_demented": 17632,
+   "very_mild": 3600,
+   "mild": 1312,
+   "moderate": 128
+  },
+  "prepared": {
+   "X.npy": "a6b2013ad0d02305b81bd63797165b9417ef28d915f9d24ce0ec0bead9b25695",
+   "idx.npz": "77012f08d965c2d53287665a69b8a73720c2e30fc63d666c29811cc2c8019268"
+  }
+ },
+ "invocations": {
+  "count": 1,
+  "headers": [
+   "== invocation 2026-12-15T17:09:02+0530 stage=all budget=600"
+  ],
+  "fits": [
+   "DONE random fold 0: 4455 eval slices scored",
+   "DONE random fold 1: 4549 eval slices scored",
+   "DONE random fold 2: 4515 eval slices scored",
+   "DONE random fold 3: 4601 eval slices scored",
+   "DONE random fold 4: 4552 eval slices scored",
+   "DONE grouped fold 0: 4736 eval slices scored",
+   "DONE grouped fold 1: 4688 eval slices scored",
+   "DONE grouped fold 2: 4400 eval slices scored",
+   "DONE grouped fold 3: 4208 eval slices scored",
+   "DONE grouped fold 4: 4640 eval slices scored"
+  ],
+  "command": [
+   "research/cnn_arm_rerun_20261214/run.py",
+   "--zip",
+   "/home/sandbox/oasis/imagesoasis.zip",
+   "--work",
+   "/tmp/refit_work",
+   "--budget",
+   "600",
+   "--stage",
+   "all"
+  ],
+  "budget": "600",
+  "started": "2026-12-15T17:09:02+0530",
+  "finished": "2026-12-15T17:20:55+0530",
+  "note": "one invocation ran the whole chain, so every fit is inside it; the DONE lines carry each fit's elapsed seconds"
+ },
+ "environment": {
+  "nproc": 1,
+  "versions": {
+   "python": "3.10.12",
+   "platform": "Linux-7.3.4-x86_64-with-glibc2.35",
+   "numpy": "2.2.6",
+   "torch": "2.14.1+cpu",
+   "pandas": "2.3.3",
+   "PIL": "12.3.0"
+  }
+ },
+ "arrays": {
+  "probs_grouped_0.npz": "168a7efdc8ecf2961948bbd25d157526d264823ff7e64b4b5737d8a1eb8ad13b",
+  "probs_grouped_1.npz": "8cce5fc8cefae9c2ea2709bc2eba1a1cdb00a9fa3ba412913713402606fc5dd7",
+  "probs_grouped_2.npz": "0da9952347554dc8688b042a97806676826a9149d948d1ebd539afb25565083e",
+  "probs_grouped_3.npz": "1b2e30e5447f9f79fd328e3f7c3b00a82cd8e10358bee6d8864b4210783d114e",
+  "probs_grouped_4.npz": "ad9e262f7386da8b4874392e7b16a302961c25dee05616a9d125aec0014d3c69",
+  "probs_random_0.npz": "a6243b321eecee8deae55b413988d58aa2eab6ca776ac8e309e3aa4efe93a24f",
+  "probs_random_1.npz": "a8acd6dad9e60f018966069dca2cc41e7a66e006d0abefe3fc34ac4f6ddddc4f",
+  "probs_random_2.npz": "45196d67a133e5dd8051879093a2d33a9ceaf2d319b0898f66a6fb9015df1dd8",
+  "probs_random_3.npz": "5035dba3f2839f8b8294feb59226bdbfd804f7db6460c4746952e1228c2cc0d4",
+  "probs_random_4.npz": "69f2a004278d597a8ef7a9319967d3124626eda17671e477ed8fdb0b9df56d19"
+ },
+ "cells": {
+  "slice_random": {
+   "n_subjects": 347,
+   "accuracy": 0.8588,
+   "balanced_accuracy": 0.4892,
+   "macro_f1": 0.53,
+   "macro_auc_ovr": 0.9418,
+   "recall_non_demented": 0.9887,
+   "recall_very_mild": 0.3966,
+   "recall_mild": 0.5714,
+   "recall_moderate": 0.0,
+   "accuracy_ci": [
+    0.8242,
+    0.8963
+   ],
+   "balanced_accuracy_ci": [
+    0.4324,
+    0.6942
+   ]
+  },
+  "patient_grouped": {
+   "n_subjects": 347,
+   "accuracy": 0.6311,
+   "balanced_accuracy": 0.3272,
+   "macro_f1": 0.2852,
+   "macro_auc_ovr": 0.6577,
+   "recall_non_demented": 0.688,
+   "recall_very_mild": 0.6207,
+   "recall_mild": 0.0,
+   "recall_moderate": 0.0,
+   "accuracy_ci": [
+    0.5793,
+    0.683
+   ],
+   "balanced_accuracy_ci": [
+    0.2944,
+    0.4584
+   ]
+  }
+ },
+ "mcnemar": {
+  "slice_random_only_right": 105,
+  "patient_grouped_only_right": 26,
+  "p_exact": 1.8819103170396106e-12,
+  "paired_subjects": 347
+ },
+ "inflation_points": {
+  "accuracy_points": 22.77,
+  "balanced_points": 16.2,
+  "from": "results/run1_cells.json inflation, times 100, two decimals"
+ },
+ "reproduced": {
+  "2026_12_13_probe_arrays": true,
+  "note": "all ten arrays are byte-identical to research/cnn_arm_rerun_20261214/config.json expected.probs_sha256, which records the 2026-12-13 probe; they are not the 2026-12-14 bundle's arrays"
+ },
+ "not_recorded_before": [
+  "commit id",
+  "per-file code hashes",
+  "frame hash",
+  "the two invocations that produced random folds 0 and 1 on 2026-12-14"
+ ],
+ "later_changes": {
+  "run1_fit.py": {
+   "commit": "df10cc6",
+   "what": "the fit stage now refuses to start from an existing checkpoint without --resume, and records started_from in each meta file",
+   "arithmetic": "unchanged: the guard sits before the checkpoint load and adds one meta field, so the training loop is the same code",
+   "evidence": "the patched file re-produced probs_random_0.npz a6243b321eecee8deae55b413988d58aa2eab6ca776ac8e309e3aa4efe93a24f in a fresh state directory, the same array as the run recorded here"
+  }
+ }
+}

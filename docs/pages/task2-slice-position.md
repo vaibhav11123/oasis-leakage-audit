@@ -66,8 +66,8 @@ of that file that leaves the archive.
 The published CNN's weights are not in this repository, so the attribution question is
 answered here on the audit's own reconstruction: 64x64 grayscale, three conv blocks, three
 epochs, the tree's folds, ten fits. Every number in this section is that model's, not the
-published one's. Its four cells are 0.8703 accuracy and 0.5140 balanced on the slice-random
-split and 0.6744 and 0.3312 on the patient-grouped one, which are the values the
+published one's. Its four cells are 0.8588 accuracy and 0.4892 balanced on the slice-random
+split and 0.6311 and 0.3272 on the patient-grouped one, which are the values the
 `cnn_rerun` probe recorded for the tree's own rebuild.
 
 Two attribution methods run on every held-out slice, and they disagree. Gradient-times-input

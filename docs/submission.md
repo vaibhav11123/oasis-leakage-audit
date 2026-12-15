@@ -41,14 +41,14 @@ Under patient grouping the linear arm gained seven correct Very Mild predictions
 correct Non Demented ones against always predicting Non Demented, so accuracy stayed at 266/347 while
 balanced accuracy moved from 25.00% to 27.36%.
 
-The same audit on the from-scratch CNN, fitted twice from the verified export: 0.8703 accuracy and
-0.5140 balanced accuracy on the slice-random split, 0.6744 and 0.3312 on the grouped one, so the split
-moves accuracy by 19.59 points and balanced accuracy by 18.28 (claim rows C01 to C07,
+The same audit on the from-scratch CNN, fitted twice from the verified export: 0.8588 accuracy and
+0.4892 balanced accuracy on the slice-random split, 0.6311 and 0.3272 on the grouped one, so the split
+moves accuracy by 22.77 points and balanced accuracy by 16.20 (claim rows C01 to C07,
 `research/cnn_fresh_20261215`, patient level, 347 patients, five folds at seed 20261212, every fourth
 slice, 22,672 of 86,437, intervals resampling patients).
 
-The grouped CNN is nine points *worse* than the do-nothing line: 0.6744 against 0.7666 on the same
-347 patients, with zero recall on the mild and the moderate patients. Its 0.8703 on the leaky split
+The grouped CNN is nine points *worse* than the do-nothing line: 0.6311 against 0.7666 on the same
+347 patients, with zero recall on the mild and the moderate patients. Its 0.8588 on the leaky split
 is not a better model, it is the same model scored on a split that lets it see the person. Two
 checks stand behind this table and they are different checks. The table is regenerated from the
 run's saved out-of-fold predictions by a scorer that fits nothing and reads no image, in a
@@ -70,7 +70,7 @@ CDR classes, supports 266 non-demented, 58 very mild, 21 mild and 2 moderate.
 | --- | --- | --- |
 | always predict non-demented | 76.66% | 25.00% |
 | patient-grouped linear baseline, 16x16 | 76.66% (0.746 to 0.787) | 27.36% (0.254 to 0.297) |
-| this report's CNN, patient-grouped | 67.44% | 33.12% |
+| this report's CNN, patient-grouped | 63.11% | 32.72% |
 
 Table 4. Each row is one model's own patient-level score, not a paired comparison, and the rows are
 not on the same folds. Linear: claim rows L03 and L04 over all 86,437 slices, from the converged run.

@@ -50,7 +50,7 @@ with open(REPO / "claims/claim_table.csv", encoding="utf-8") as fh:
 # ships its arrays: the 2026-12-14 re-run, and from 2026-12-15 the clean refit that reproduces it
 # array for array. This probe's record stays historical, so what is checked here is that the table
 # has moved onto a run with retained predictions rather than back onto a quoted value.
-SHEET_RUNS = ("cnn_arm_rerun_20261214", "cnn_fresh_20261215")
+SHEET_RUNS = ("cnn_arm_rerun_20261214", "cnn_fresh_20261215", "cnn_refit_20261215")
 for cid in rows:
     check("%s now carries a run with retained arrays" % cid,
           table[cid]["source_run"] in SHEET_RUNS, True)
