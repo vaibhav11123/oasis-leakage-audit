@@ -29,7 +29,7 @@ import check_coverage as cc  # noqa: E402  - reuse the report's own tokeniser
 OUT = os.path.join(HERE, "docs", "ledger.md")
 TABLE = os.path.join(HERE, "claims", "claim_table.csv")
 REPORT = os.path.join(HERE, "docs", "submission.md")
-CANDIDATE = "517909ceb071dcd8a61d5c650d1ab503f79b4cf5"
+CANDIDATE = "e0e08e2"
 EXPORT_SHA = "441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1c3ecec5c9b3d0"
 
 # The thirteen findings of the first independent review, with the location of the
@@ -215,8 +215,9 @@ number added to the report without a row, or a row whose values change, shows up
 
 ## What is frozen
 
-- **Candidate revision:** `%s`, the head of `main`, `master` and `integration/all` on
-  15 December 2026.
+- **Candidate revision:** `%s`, the commit whose numbers the report and this ledger carry; the
+  release commit that ships this file differs from it only in this line and in the rebuilt PDF that
+  prints it, so the PDF's link names the revision the numbers were checked at.
 - **Pinned evidence revision:** `b54ccd527794f7de3cc16a65b90b0f432b0711e8`, the revision that
   carries every fixed passage of the two review passes.
 - **Reviewed revisions, kept separate from the candidate:** `cd1ccd1e4ea4ec43a3e2b86642e0c08fcaf27685`
