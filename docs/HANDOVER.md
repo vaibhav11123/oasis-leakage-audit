@@ -8,7 +8,7 @@ cut from that commit, `git clone` of it runs `make check` and `make test` clean,
 been pushed: the remote is untouched and visibility
 is as it was. Pushing the repository and making it public are his decision and are due on the 16th;
 until then the work sits here, complete and reproducible, with the AI-use note at
-`docs/ai-use.md` naming five cases where the tool was wrong.
+`docs/ai-use.md` naming six cases where the tool was wrong.
 
 `docs/WORK.md` is the brief for someone arriving cold: the question, the answer, the map of the
 repository, every line of work with its status, the four findings that changed the documents, how

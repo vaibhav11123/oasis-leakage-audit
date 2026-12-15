@@ -124,7 +124,7 @@ smoothing, split-half and ON-Harmony probes are in the long copy with their own 
 and the two-by-two grid above; the slice-position analysis is the attribution page, on a reconstruction
 because the published weights are unavailable; the confound work is the wrong-label, donor, gate and
 intervention probes, each with a spec, a verifier and a registry row except the external ON-Harmony run
-(N76); and the AI-use note records five cases where the tool was confidently wrong.
+(N76); and the AI-use note records six cases where the tool was confidently wrong.
 
 **The effect is not an artefact of one readout.** Five rules, from a parameter-free nearest
 neighbour to a fitted network, get the same corrupted training set and the same held-out scan.
@@ -154,7 +154,7 @@ gap between the two estimates does not measure the size of comparator bias. Move
 control-adjusted and signed, sign x (p imposed minus p unrelated) in probability points; adoption is a
 separate column, a decision under a strict majority rule.
 
-**Where the tool was wrong.** The AI-use note records five cases, and one is the shape of the whole
+**Where the tool was wrong.** The AI-use note records six cases, and one is the shape of the whole
 exercise. Blacking out the image border, the obvious test, moved the own-class score by 0.028, which
 reads as the model barely using it; swapping in another subject's border moved the same score by
 0.1943, and by 0.299 on a class-weighted refit. The obvious design gave a far smaller answer than the

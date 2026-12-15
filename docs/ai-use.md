@@ -1,6 +1,6 @@
-# AI use: five cases where the tool was wrong
+# AI use: six cases where the tool was wrong
 
-This audit was produced with an AI assistant. Five places where it gave a confident answer that
+This audit was produced with an AI assistant. Six places where it gave a confident answer that
 turned out to be false are recorded here, because a note that lists only what the tool did well is
 not a note. Each number below names the claim row that carries it.
 
@@ -51,3 +51,15 @@ The fifth runs the other way, and is the more useful one to leave in: a right nu
 the wrong arm, corrected only because a check was run that could have broken it.
 That is the argument for the harness in `research/`, which requires a written spec before the
 numbers exist and a declared value behind every figure, rather than an argument for the tool.
+
+**The silently resumed fit.** A refit was reported as reproducible because a second run reproduced the
+first one's fitted arrays byte for byte. It had not: the fit stage loaded any checkpoint already in its
+work directory without recording that it had, so the second run began from the first run's weights and
+could only ever agree with it. The same defect explains the 14 December bundle: its run log begins at
+19:50:31 with random fold 2 already trained to the end, two of its ten fits have no invocation recorded
+at all, and nothing in it says whether they began from the seed. The guard is now in the code
+(`experiments/16_cnn_reconstruction_sweep/code/run1_fit.py`): a fit refuses to start from an existing
+checkpoint without `--resume`, and every meta file records `started_from`, either the checkpoint's
+sha256 or the string `seed`. The two number sets in
+`research/cnn_refit_20261215/refit_receipt.json` are what that guard exposed: two hosts, each
+reproducing itself exactly, and only one of them re-runnable here.

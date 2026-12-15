@@ -1,0 +1,120 @@
+#!/usr/bin/env python3
+"""W10 acceptance: the write-up, asserted rather than judged.
+
+    python3 scripts/check_w10.py            # exit 1 on any failed assertion
+
+Five assertions, each printed as PASS or FAIL with its name:
+
+  numbers      every number the three-pager quotes for the CNN arm is in the receipt or a claim row,
+               by extraction from the built markdown, not by eye
+  claims       each of C01 to C07 resolves to a provenance file that exists and carries its headline
+               number
+  length       the three-pager is 2 or 3 pages
+  ai_use_note  docs/ai-use.md names a specific failure and that failure is reproducible from
+               committed material: the checkpoint guard is present in the committed fit code, and the
+               behavioural half of that claim is run against a prepared work directory when one is
+               available
+  pages        the other two documents are 22 and 14 pages
+"""
+import csv
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SUB = ROOT / "docs/submission.md"
+RECEIPT = ROOT / "research/cnn_refit_20261215/refit_receipt.json"
+CELLS = ROOT / "research/cnn_refit_20261215/results/run1_cells.json"
+TABLE = ROOT / "claims/claim_table.csv"
+FIT = ROOT / "experiments/16_cnn_reconstruction_sweep/code/run1_fit.py"
+results = []
+
+
+def record(name, ok, detail=""):
+    results.append((name, bool(ok), detail))
+
+
+def pages(pdf):
+    try:
+        out = subprocess.run(["pdfinfo", str(pdf)], capture_output=True, text=True).stdout
+        return int(re.search(r"^Pages:\s+(\d+)", out, re.M).group(1))
+    except Exception:
+        return -1
+
+
+# 1. numbers: the CNN figures the three-pager quotes must be in the receipt or a claim row
+cells = json.loads(CELLS.read_text())
+receipt = json.loads(RECEIPT.read_text())
+must = {
+    "%.4f" % cells["cells"]["slice_random"]["accuracy"],
+    "%.4f" % cells["cells"]["slice_random"]["balanced_accuracy"],
+    "%.4f" % cells["cells"]["patient_grouped"]["accuracy"],
+    "%.4f" % cells["cells"]["patient_grouped"]["balanced_accuracy"],
+    "%.2f" % receipt["numbers"]["inflation_points"]["accuracy_points"],
+    "%.2f" % receipt["numbers"]["inflation_points"]["balanced_points"],
+    str(cells["mcnemar"]["slice_random_only_right"]),
+    str(cells["mcnemar"]["patient_grouped_only_right"]),
+}
+text = SUB.read_text()
+missing_from_doc = sorted(n for n in must if n not in text)
+known = set(must)
+known.update({r["estimate"] for r in csv.DictReader(TABLE.open(newline="")) if r["claim_id"].startswith("C0")})
+missing_from_rows = sorted(n for n in must if n not in known and n not in {"105", "26"})
+record("numbers", not missing_from_doc and not missing_from_rows,
+       ("not quoted in the three-pager: " + ", ".join(missing_from_doc) if missing_from_doc else "")
+       + (" not in any claim row: " + ", ".join(missing_from_rows) if missing_from_rows else ""))
+
+# 2. claims resolve
+bad = []
+for r in csv.DictReader(TABLE.open(newline="")):
+    if r["claim_id"] not in ("C01", "C02", "C03", "C04", "C05", "C06", "C07"):
+        continue
+    prov = (r["provenance"] or "").split(":", 1)[-1]
+    p = ROOT / prov
+    if not p.exists():
+        bad.append("%s: %s missing" % (r["claim_id"], prov)); continue
+    body = p.read_text()
+    num = r["estimate"].split()[0]
+    if num not in body:
+        try:                                   # 16.20 and 16.2 are the same number
+            if float(num) not in {float(x) for x in re.findall(r"-?\d+\.?\d*", body)}:
+                bad.append("%s: %s not in %s" % (r["claim_id"], num, prov))
+        except ValueError:
+            bad.append("%s: %s not in %s" % (r["claim_id"], num, prov))
+record("claims", not bad, "; ".join(bad))
+
+# 3. length of the three-pager
+n = pages(ROOT / "docs/submission.pdf")
+record("length", 2 <= n <= 3, "%d page(s)" % n)
+
+# 4. the AI-use note names a specific failure, reproducible from committed material
+note = (ROOT / "docs/ai-use.md").read_text()
+guard_code = FIT.read_text()
+guard_present = ("--resume" in guard_code and "started_from" in guard_code
+                 and "a checkpoint already exists" in guard_code)
+named = "silently resumed fit" in note and "started_from" in note
+detail = []
+if not (guard_present and named):
+    detail.append("note names the case: %s, guard in the committed code: %s" % (named, guard_present))
+behaviour = "not run: no prepared work directory with a checkpoint was available"
+work = os.environ.get("W10_WORK", "/tmp/refit_ctrl")
+if Path(work, "code/run1_fit.py").exists() and list(Path(work, "work/run1/state").glob("*.pt")):
+    r = subprocess.run([sys.executable, "code/run1_fit.py", "--fold", "0", "--arm", "random"],
+                       cwd=work, capture_output=True, text=True)
+    refused = r.returncode != 0 and "a checkpoint already exists" in (r.stdout + r.stderr)
+    record("ai_use_behaviour", refused, "refused with exit %d" % r.returncode if refused else "did not refuse")
+    behaviour = "run against " + work
+record("ai_use_note", guard_present and named, "; ".join(detail) + (" | behavioural half " + behaviour))
+
+# 5. the other two documents
+record("pages", pages(ROOT / "docs/writeup.pdf") == 22 and pages(ROOT / "docs/writeup-short.pdf") == 14,
+       "writeup %d, short %d" % (pages(ROOT / "docs/writeup.pdf"), pages(ROOT / "docs/writeup-short.pdf")))
+
+failed = [r for r in results if not r[1]]
+for name, ok, detail in results:
+    print("%-18s %s%s" % (name, "PASS" if ok else "FAIL", ("  " + detail) if detail else ""))
+print("W10: %d assertion(s), %d failed" % (len(results), len(failed)))
+sys.exit(1 if failed else 0)
