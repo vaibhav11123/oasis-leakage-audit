@@ -32,8 +32,7 @@ def main():
         ("the sham goes through the same edit and leaves the image unchanged",
          bool(np.array_equal(sham, image) and np.array_equal(sham_mask, mask))),
         ("the ring width is what was asked for, on all four edges",
-         int(mask[0].sum() + mask[-1].sum() + mask[:, 0].sum() + mask[:, -1].sum())
-         == 4 * width * 16 - 4 * width * width),
+         int(mask.sum()) == 4 * width * 16 - 4 * width * width),
         ("four arms are named and no fifth is accepted silently",
          A.ARMS == ("original", "self_paste", "same_class_donor", "opposite_class_donor")),
         ("a donor of the wrong shape is refused",
