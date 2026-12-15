@@ -75,6 +75,14 @@
       1,
       0
      ]
+    ],
+    "accuracy_ci": [
+     0.8357348703170029,
+     0.9020172910662824
+    ],
+    "balanced_accuracy_ci": [
+     0.4509207506427617,
+     0.5705781028593571
     ]
    },
    "folds": {
@@ -138,6 +146,14 @@
       0,
       0
      ]
+    ],
+    "accuracy_ci": [
+     0.6281700288184439,
+     0.7204610951008645
+    ],
+    "balanced_accuracy_ci": [
+     0.2955041434197571,
+     0.36429920162451346
     ]
    },
    "folds": {
@@ -154,6 +170,18 @@
   "same_patients_in_both_arms": true,
   "patient_support_is_266_58_21_2": true,
   "balanced_accuracy_is_the_mean_of_four_recalls": true
+ },
+ "mcnemar": {
+  "slice_random_only_right": 84,
+  "patient_grouped_only_right": 16,
+  "paired_patients": 347,
+  "p_exact_two_sided": 2.6059358186561008e-12
+ },
+ "inflation": {
+  "accuracy_points": 19.6,
+  "balanced_points": 18.29,
+  "accuracy_points_from_reported_cells": 19.59,
+  "balanced_points_from_reported_cells": 18.28
  },
  "gap": {
   "slice_random_minus_patient_grouped": {
