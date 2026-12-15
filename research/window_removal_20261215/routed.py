@@ -90,12 +90,89 @@ def score_one(prob, d, pid, fold, by_fold, base_q):
             "_pred": pred, "_score": score, "_base_pred": base_pred, "_base_score": base_score, "_y": y}
 
 
+RECORDED_INPUTS = {
+    "probs61.npy": "83492cd5cd44a5e064113b4d8d74498bd698046ecf0926db2f7412be22db3b47",
+    "idx61.npz": "b7b8e98d603c00f3775e00f09df22e9fcbdab6d0780988decbed319fe8aa87a4",
+    "attrib.npz": "d503d40c811d16abe5165772c0247d028e4887435b63b7440025bf4cc155948c",
+}
+
+
+def validate_inputs(work):
+    """Everything the routing needs, checked before a single score is computed.
+
+    Equal array length is not row alignment, so this checks what the routing actually relies on:
+    the three arrays hash to the values the corrected output recorded, the index carries one fold per
+    patient and covers every fold, every stored position is on the 61-position axis, the probability
+    matrix is one row per slice and its rows are class probabilities, and each attribution map has one
+    row per fold. Anything missing or mismatched stops here rather than producing plausible numbers.
+    """
+    work = Path(work)
+    problems = []
+    for name, want in RECORDED_INPUTS.items():
+        path = work / name
+        if not path.exists():
+            problems.append("missing input: %s" % path)
+            continue
+        got = hashlib.sha256(path.read_bytes()).hexdigest()
+        if got != want:
+            problems.append("%s hashes to %s, not the recorded %s" % (name, got, want))
+    if problems:
+        raise SystemExit("window_removal: " + "; ".join(problems))
+
+    prob = np.load(work / "probs61.npy")
+    d = np.load(work / "idx61.npz", allow_pickle=True)
+    at = np.load(work / "attrib.npz")
+    if prob.ndim != 2 or prob.shape[1] != 4:
+        raise SystemExit("window_removal: probs61.npy is %s, not one row per slice over four classes"
+                         % (prob.shape,))
+    if not np.allclose(prob.sum(1), 1.0, atol=1e-5):
+        raise SystemExit("window_removal: probability rows do not sum to 1")
+    if len(d["sl"]) != len(prob):
+        raise SystemExit("window_removal: %d slice positions against %d probability rows"
+                         % (len(d["sl"]), len(prob)))
+    fold = d["fold"]
+    if set(np.unique(fold).tolist()) != set(range(N_FOLDS)):
+        raise SystemExit("window_removal: folds present are %s, not all of 0 to 4"
+                         % sorted(np.unique(fold).tolist()))
+    pid, uniq = patient_index(d["subj"])
+    per_patient = {}
+    for p_, f_ in zip(pid, fold):
+        per_patient.setdefault(p_, set()).add(int(f_))
+    multi = [k for k, v in per_patient.items() if len(v) > 1]
+    if multi:
+        raise SystemExit("window_removal: %d patients carry more than one fold" % len(multi))
+    off = sorted(set(d["sl"].tolist()) - set(POSITIONS))
+    if off:
+        raise SystemExit("window_removal: %d stored positions are off the axis, first %s"
+                         % (len(off), off[:3]))
+    for key in ("grad", "occ"):
+        if at[key].shape[0] != N_FOLDS:
+            raise SystemExit("window_removal: attrib.%s has %d folds, not %d"
+                             % (key, at[key].shape[0], N_FOLDS))
+    return {"patients": len(uniq), "slices": int(len(prob)), "folds": N_FOLDS,
+            "positions": len(POSITIONS)}
+
+
+def score(work, out_path):
+    """The production scoring path: validate, route, write. Returns the written object."""
+    meta = validate_inputs(work)
+    work = Path(work)
+    argv = sys.argv
+    sys.argv = ["routed.py", "--work", str(work), "--out", str(out_path)]
+    try:
+        main()
+    finally:
+        sys.argv = argv
+    return meta
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--work", required=True)
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     work = Path(a.work).resolve()
+    validate_inputs(work)
     prob = np.load(work / "probs61.npy")
     d = np.load(work / "idx61.npz", allow_pickle=True)
     at = np.load(work / "attrib.npz")

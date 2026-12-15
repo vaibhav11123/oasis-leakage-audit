@@ -3,6 +3,16 @@
 Does the middle of the stored slice axis carry the reconstructed CNN's decision, when the window is
 chosen on training-side data and every compared window removes the same number of positions?
 
+## Which scorer is current
+
+`outputs/routed.json` is the result. It comes from the fold-routed scorer in `routed.py`, which the
+`windows` stage of `run.py` now calls, which `verify.py` checks as current, and which
+`test_routing.py` exercises directly rather than through a copy of its own routing.
+
+`outputs/windows.json` is the historical whole-panel result, kept unchanged as the record of the
+defect ticket 04 names: each fold's window removed from every patient, the five results averaged, and
+the interval taken from the first. `run.py --stage windows-historical` still reproduces it.
+
 ## Design
 
 All 61 stored indices, 100 to 160, for all 86,437 slices of the verified export. The five
