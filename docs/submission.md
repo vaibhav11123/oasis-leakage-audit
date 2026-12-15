@@ -5,8 +5,8 @@ in the accompanying repository, pinned at the revision these numbers were checke
 
 [https://github.com/vaibhav11123/oasis-leakage-audit/tree/70ea5653fce4a51f5c681c10e1cbd64607d1bca2](https://github.com/vaibhav11123/oasis-leakage-audit/tree/70ea5653fce4a51f5c681c10e1cbd64607d1bca2)
 
-**The finding.** A model trained and tested on a random split of *slices* scores 0.859
-accuracy and 0.606 balanced accuracy on held-out people. The same model, same features, same
+**The finding.** Held-out slices aggregated and scored by patient: a model trained on a random split
+of *slices* scores 0.859 accuracy and 0.606 balanced accuracy on held-out people. The same model, same features, same
 folds, with the split drawn over *people*, scores 0.755 and 0.277. Splitting over images
 inflates accuracy by 10.4 points and balanced accuracy by 32.9 points. The accuracy gap is the
 smaller half of the story: the balanced-accuracy collapse is what says the model has stopped
@@ -33,7 +33,9 @@ and the paired test on subject-level correctness is 36 against 0 with p = 2.9e-1
 space in the same person, and at five neighbours the same-person rate is 0.9918. A random
 slice split therefore puts a person's other slices on both sides of the fence almost every
 time. That is the mechanism, it is arithmetic on the export, and it does not depend on any
-model being right.
+model being right. The split itself is replayed in `research/split_replay_20261213`: under the
+slice-random split all 347 subjects share at least one slice with their own fold's training set, and
+under grouping none do (claim row N89).
 
 **What to report for unseen patients.** Three numbers on the same 347 patients and the same four
 CDR classes, supports 266 non-demented, 58 very mild, 21 mild and 2 moderate.
@@ -43,6 +45,12 @@ CDR classes, supports 266 non-demented, 58 very mild, 21 mild and 2 moderate.
 | always predict non-demented | 76.66% | 25.00% |
 | patient-grouped linear baseline, 16x16 | 75.50% (0.712 to 0.801) | 27.70% (0.254 to 0.303) |
 | documented CNN, pooled patient-grouped out-of-fold run | 77.23% | 29.57% |
+
+*Table 4. Each row is one model's own patient-level score, not a paired comparison, and the rows are not
+on the same folds. Linear: `runs/delivered/table1_four_cells.csv`, rows L03 and L04, over all 86,437
+slices. CNN: `research/pooled_oof_20261213`, every-fourth-slice sample, its own five folds with the two
+moderate patients in separate folds, recomputed from one out-of-fold prediction per patient. Majority:
+`research/cnn_instr_20261213/artifacts/baseline.json`.*
 
 The CNN's pooled recalls are 0.99 for non-demented, 0.19 for mild, and zero for very mild and for
 moderate, which is the number to read beside its headline: it calls no very-mild patient and no
@@ -72,13 +80,12 @@ the repository and in the long document's evidence appendix.
 
 **What exposure buys.** On a fixed panel of 347 patients, a fixed gallery of 16,775 to 17,019 rows and the same
 13 evaluation slices at every dose, adding other acquisitions of the evaluated patients to the gallery
-moves the score: 0.7522 accuracy and 0.2731 balanced accuracy with none, 0.7752 and 0.2907 at four slices
-per patient, and 0.8646 and 0.5476 at eight, which is 11.2 accuracy points [7.8, 14.4] and 27.5
-balanced-accuracy points [11.4, 43.1] against the same patients at zero. Nothing else moves between doses:
-the gallery size, its class composition and the evaluation rows are identical, and every replacement
-matches its donor on class and stored position. Every fit exposes the whole evaluated panel, so this is
-the effect of exposing the panel rather than of one patient's own scans alone. The curve, its per-dose CSV
-and the command are in `research/exposure_curve_20261215/`.
+moves the score: 0.7522 accuracy and 0.2731 balanced accuracy with none, 0.7752 and 0.2907 at four
+slices per patient, and 0.8646 and 0.5476 at eight, which is 11.2 accuracy points [7.8, 14.4] and 27.5
+balanced-accuracy points [11.4, 43.1] against the same patients at zero. Nothing else moves between
+doses, and every fit exposes the whole evaluated panel, so this is the effect of exposing the panel
+rather than of one patient's own scans alone. Curve, per-dose CSV and command:
+`research/exposure_curve_20261215/`.
 
 **What is reproducible.** Every number in this document resolves to a row of
 `claims/claim_table.csv`, and each row names the file behind it. The research registry links each probe to its specification and available
