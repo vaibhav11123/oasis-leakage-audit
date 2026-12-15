@@ -12,6 +12,13 @@ control-adjusted movement, 140-swap = person-specific 140-swap - control. The 14
                                    own: the only control arm is the 65-flip unrelated swap, so this value is not
                                    magnitude-matched (140 flips against 65) and must be labelled as such.
 
+adopt (decision rule)             = the readout makes the imposed class its decision. For a majority rule, at least
+                                   three of the five neighbours carry the imposed class, and a 2-2 tie with the fifth
+                                   neighbour abstaining is not adoption; for an argmax rule, the imposed class has
+                                   the strictly largest score. Adoption is a share of people and a decision; score
+                                   movement is a probability-point quantity on the same people. They are reported
+                                   in different columns and never added, subtracted or converted into each other.
+
 untouched spillover movement      = mean over the 75 untouched subjects of sign_i * ( p_i(65-swap) - p_i(correct) ).
                                     Movement caused in people whose own labels were left alone, by the flips
                                     happening elsewhere. Much smaller than the table's fifth column:
@@ -37,6 +44,23 @@ untouched control-adjusted movement = spillover minus the unrelated-arm term, th
 Do not call the unadjusted quantity "movement" and the adjusted one "pull", or the reverse: three times in one
 night a value was carried under the other's label. Use the names above, spelled out, and say which
 arm the 75-subject ones are taken from.
+
+## The three conditions
+
+Every quantity here is measured on the same frozen evaluation acquisition, each subject's last raw
+repeat, which no arm trains on. Only the labels on the training acquisitions change:
+
+- recorded: both training acquisitions carry the subject's recorded label.
+- own-person corruption: the targeted subject's own training acquisitions carry the imposed class
+  (the 65-swap arm on the 65 targeted subjects, the 140-swap arm on all 140).
+- unrelated corruption: other subjects' training acquisitions carry the imposed class and the
+  subject scored is left alone (the unrelated-swap arm, 65 unpaired controls, same count of changes).
+
+Signed movement toward the imposed label is s_i * ( p_i(own) - p_i(recorded) ), with p_i the score for
+class 1 and s_i = +1 for an upward flip and -1 for a downward one, so both directions count as
+movement toward the imposed class. Control-adjusted movement subtracts the unrelated baseline,
+s_i * ( p_i(own) - p_i(unrelated) ). Swapping the baselines or dropping s_i changes the quantity;
+test_signed.py in this directory is the synthetic check that fails in both cases.
 
 ## wrong-label pull, paired (the quantity in readout_table.csv and results_variant_*.json)
 For subject i with recorded label y_i (0 = control, 1 = impaired), held-out evaluation scan E_i, and readout score

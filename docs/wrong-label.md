@@ -72,6 +72,26 @@ five readouts are fitted by `exp2.py`, with the fits averaged over seeds 0, 1 an
 set drawn as `default_rng(7).choice(pset, 65)`, and the paired bootstrap on `default_rng(11)`,
 2,000 draws over the 70 pairs.
 
+## The three conditions, named
+
+Every quantity on this page is measured on the same frozen evaluation acquisition: each subject's
+last raw repeat, which no arm trains on. Only the labels attached to the training acquisitions
+change, in three conditions:
+
+- **recorded**: both training acquisitions carry the subject's recorded label. This is the baseline
+  every contrast is subtracted against.
+- **own-person corruption**: the targeted subject's own training acquisitions carry the imposed
+  class. The 65-swap arm applies it to the 65 targeted subjects; the 140-swap arm applies it to all
+  140.
+- **unrelated corruption**: other subjects' training acquisitions carry the imposed class and the
+  subject being scored is left alone. The unrelated-swap arm applies it to 65 unpaired controls at
+  the same count of label changes, and it is the control for own-person corruption.
+
+Own and unrelated name the corruption, not the arm file. The 140-swap arm's flips are still
+own-person corruption for the people it flips, and the 65-swap reading on the 75 untouched subjects
+is spillover from other people's corruption, which is why the glossary keeps those two quantities
+apart and why neither is the control-adjusted column.
+
 ## The quantities, by their own names
 
 The delivered `definitions.md` opens with a glossary because three times in one night a value was
@@ -81,9 +101,16 @@ with the arm each is taken from:
 - **person-specific movement, 65-swap**: mean over the 65 targeted subjects of
   `sign_i * (p_i(65-swap) - p_i(correct))`, where `sign_i` is +1 for a control subject and -1 for
   an impaired one and `p_i` is the readout's P(impaired) on the frozen scan.
+- **signed movement toward the imposed label**: `s_i * (p_i(own) - p_i(recorded))`, with `p_i` the
+  readout's score for class 1 on the frozen scan, `s_i` = +1 for an upward flip (a CDR 0 subject
+  given the impaired label) and -1 for a downward flip (a CDR 0.5 subject given the control label).
+  The sign is not a free choice: it makes both directions count as movement toward the imposed class,
+  and the synthetic test in `experiments/03_wrong_label_adoption/test_signed.py` fails if the two
+  baselines are swapped or the sign is dropped.
 - **control**: the same expression under the unrelated-swap arm, on the same 65 subjects.
-- **control-adjusted movement**: person-specific movement minus the control. This is Table 2's
-  third column, and the number the ten-point threshold was fixed against.
+- **control-adjusted movement**: person-specific movement minus the control, that is
+  `s_i * (p_i(own) - p_i(unrelated))`, the difference of the two signed movements above. This is
+  Table 2's third column, and the number the ten-point threshold was fixed against.
 - **untouched control-adjusted movement**: the same estimator applied to the 75 untouched
   subjects, `p_i(65-swap) - p_i(unrelated-swap)`, which is Table 2's fifth column. It is not the
   spillover term and not the own-swap term; both of those exist in the same run and neither is a
@@ -179,6 +206,16 @@ same numbers as an interactive, aggregate over the 65 subjects, with no per-subj
 static figure `docs/figures/fig_neighbour_replay.png` is the 4 to 5 view for a reader who never
 clicks.
 
+Worked by hand at k=5, so the rule is visible without the code. Take one targeted subject under
+own-person corruption whose five nearest gallery rows carry the imposed class in three slots and the
+recorded class in two. Three of five is a strict majority, so the readout's decision is the imposed
+class and that subject counts as adopting. Take a second subject whose neighbours split two and two,
+with the fifth at equal similarity to both classes and so unassigned: two of four is not a majority,
+and that subject does not adopt, which is the tie rule the k=4 row above is made of. For an argmax
+readout the same subject adopts only when the imposed class has the strictly largest score, and a tie
+between the two classes does not adopt whatever the remaining class scores. Adoption is a count of
+decisions over people; it is never converted into a probability-point quantity or added to one.
+
 <a id="acquisition-crossover"></a>
 
 ## The acquisition crossover
@@ -206,6 +243,27 @@ whichever is nearer the held-out scan. It is a statement about how the readout b
 measurement of this cohort, because the delivered run holds no per-acquisition distances for the
 frozen-scan subjects. Where the crossover falls for these 205 people is not measured anywhere in
 this repository, and the figure says so on its face rather than in a footnote.
+
+## The replay, and what the archived scores cannot do
+
+The 33-subject directional figure is a replay of retained scores, not a fresh fit. `run.py --out` in
+`research/path3_out/` re-runs the delivered readout against the retained per-block features and
+reproduces `scores_per_subject.csv` byte for byte, at sha256
+`21cf5a8358a5290453c59fd66d9ceb330a83aad914aa2bcd8a098d92bb0c569a`, which is the hash the delivery
+recorded for that withheld file. The two recomputations it writes come back identical to the
+delivered copies: `recomputed.json` at
+`d99b849285c3d404e50beaf3977564e3b767a64e7e3522171314fea4ddd8a48e` and
+`permutation_reference.json` at
+`18c3b3d66250856518b7cb7d47a2e052553ff7918fab692525440df1f9429d90`, both the hashes in the
+delivered `checksums.sha256`. The replay and the delivered copy agree on the file, not only on the
+number.
+
+What a replay cannot do is produce a corruption assignment the run never made. The three archived
+arms carry one assignment each, recorded, own and unrelated, on the fixed targeted set drawn at seed
+7. A two-direction follow-up would need disjoint same-direction donor pools in both CDR groups, with
+eligible counts, the train and score split and the arm contrasts fixed before the outcomes were
+opened, and per-target replay kept in the private data path. Nothing in the archived scores can be
+regrouped into that design, because the people it needs were never assigned to those conditions.
 
 ## What this does not show
 

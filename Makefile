@@ -85,6 +85,7 @@ claims-page:
 # No data needed: arithmetic on hand-computed rows.
 test:
 	$(PYTHON) experiments/01_four_cells/selftest.py
+	$(PYTHON) experiments/03_wrong_label_adoption/test_signed.py
 	$(PYTHON) research/n69_resample_20261215/selftest.py
 	$(PYTHON) research/window_removal_20261215/test_routing.py
 	$(PYTHON) research/cnn_fresh_20261215/score.py --self-test
