@@ -12,3 +12,9 @@ by reference at `~/oasis-audit-data/probe_bundles_20261215/cnn_refit_20261215`, 
 
     python3 research/cnn_refit_20261215/verify.py
     python3 research/cnn_refit_20261215/verify_refit.py --bundle ~/oasis-audit-data/probe_bundles_20261215/cnn_refit_20261215 --refit --zip /path/to/imagesoasis.zip --work /tmp/refit_check
+
+## `cells.json`
+
+The collector's own `run1_cells.json`, committed here because `.gitignore` keeps `results/` out of the
+tree: a fresh clone has to be able to open the file the claim rows bind to. The arrays and the fitted
+state stay out of git and travel in the bundle.

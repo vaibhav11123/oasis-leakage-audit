@@ -40,12 +40,12 @@ BINDINGS = {
             "linear_converged_20261215", "patient_grouped", "patient"),
     # Rebound 2026-12-15 to the refit this box reproduces. The 14 December values, which
     # cnn_fresh_20261215 carries, are the other host's and are recorded in the receipt.
-    "C01": ("research/cnn_refit_20261215/results/run1_cells.json",
+    "C01": ("research/cnn_refit_20261215/cells.json",
             ("cells", "slice_random", "accuracy"), "rebuild-run1-cnn", "slice_random", "patient"),
-    "C03": ("research/cnn_refit_20261215/results/run1_cells.json",
+    "C03": ("research/cnn_refit_20261215/cells.json",
             ("cells", "patient_grouped", "accuracy"), "rebuild-run1-cnn", "patient_grouped",
             "patient"),
-    "C04": ("research/cnn_refit_20261215/results/run1_cells.json",
+    "C04": ("research/cnn_refit_20261215/cells.json",
             ("cells", "patient_grouped", "balanced_accuracy"), "rebuild-run1-cnn",
             "patient_grouped", "patient"),
     # The four endpoint groups, bound to the exact place each number lives.
