@@ -68,7 +68,7 @@ moves between splits, 132 to 136 against 140 to 144, so a single position claim 
 supported.
 
 **What is reproducible.** Every number in this document resolves to a row of
-`claims/claim_table.csv`, and each row names the file behind it. Twenty-one probes in `research/`
+`claims/claim_table.csv`, and each row names the file behind it. Twenty-four probes in `research/`
 carry a written spec, a declared value per figure and a verifier that fails on drift;
 `make check` runs them all, and `make test` runs the pipeline's own assertions.
 

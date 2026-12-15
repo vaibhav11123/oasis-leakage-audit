@@ -14,6 +14,12 @@ someone adds a row or a probe:
   note use to break that group down;
 - the research probe count, on any line that states a number of probes.
 
+A count can also be spelled rather than written in digits. The submission said "Twenty-one probes in
+research/" while the tree held twenty-four, and nothing caught it, because the pattern wanted digits.
+The word form is checked for the probe count only, and only on a line that names research/: a general
+word-to-digit pass would fire on ordinary prose such as "one row" or "two folds", and an experiment
+README saying "all three probes" counts its own folder rather than the repository.
+
 `CHANGES.md` is exempt: it is a dated record, and its old counts are true statements about the tree
 as it was.
 
@@ -34,6 +40,21 @@ ROWS = re.compile(r"(\d[\d,]*)\s+rows\b")
 TABLE_OF = re.compile(r"table of (\d[\d,]*) rows\b")
 NUM_EXISTS = re.compile(r"(\d[\d,]*)\s+a number that exists\b")
 PROBES = re.compile(r"(\d[\d,]*)\s+(?:registered\s+)?probes\b")
+# Spelled counts, one to ninety-nine, hyphenated or spaced: "twenty-one probes", "twenty four probes".
+_UNITS = ("one two three four five six seven eight nine").split()
+_TEENS = ("ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen").split()
+_TENS = ("twenty thirty forty fifty sixty seventy eighty ninety").split()
+WORD_NUMBERS = {w: i + 1 for i, w in enumerate(_UNITS)}
+WORD_NUMBERS.update({w: 10 + i for i, w in enumerate(_TEENS)})
+for _i, _t in enumerate(_TENS):
+    WORD_NUMBERS[_t] = 10 * (_i + 2)
+    for _j, _u in enumerate(_UNITS):
+        WORD_NUMBERS[_t + "-" + _u] = 10 * (_i + 2) + _j + 1
+SPELLED_PROBES = re.compile(
+    r"\b(" + "|".join(sorted(WORD_NUMBERS, key=len, reverse=True)) + r")\s+(?:registered\s+)?probes\b",
+    re.I)
+_HYPHENATE = re.compile(
+    r"\b(" + "|".join(_TENS) + r")[\s-]+(" + "|".join(_UNITS) + r")\b", re.I)
 NAMES_TABLE = ("claim_table", "claim table")
 # A stated count is about the claim table when it sits close to the table's name. Without this the
 # check also fires on the OASIS-1 clinical workbook's 436 rows, which a line can mention in the same
@@ -103,6 +124,14 @@ def main() -> int:
                     stated = int(m.group(1).replace(",", ""))
                     if stated != probes:
                         problems.append(f"{rel}:{lineno} states {stated} probes; the tree holds {probes}")
+                # A spelled count is checked only where the line names research/, because an
+                # experiment README saying "all three probes" counts the probes inside its own
+                # folder, not the repository's. A repository-wide claim names the directory.
+                if "research/" in low:
+                    for m in SPELLED_PROBES.finditer(_HYPHENATE.sub(r"\1-\2", line)):
+                        stated = WORD_NUMBERS[m.group(1).lower()]
+                        if stated != probes:
+                            problems.append(f"{rel}:{lineno} states {stated} probes in words; the tree holds {probes}")
     print(f"stated counts: {rows} claim rows, {probes} research probes, "
           f"{len(problems)} statement(s) out of step")
     for p in problems:
