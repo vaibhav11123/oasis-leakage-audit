@@ -14,9 +14,15 @@ import base64
 import hashlib
 import json
 import os
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 OUT = os.path.join(ROOT, "deploy", "kaggle", "cnn_refit_20261215", "notebook.ipynb")
+SINGLE = None            # "arm:fold" for a one-step notebook; None for the whole run
+if "--single" in sys.argv:
+    SINGLE = sys.argv[sys.argv.index("--single") + 1]
+if "--out" in sys.argv:
+    OUT = sys.argv[sys.argv.index("--out") + 1]
 COMMIT = "a79cc93"
 
 FILES = [
@@ -180,7 +186,36 @@ print("all", len(EXPECT), "files verified byte-identical to the repository")
 """ % json.dumps({t: hashlib.sha256(open(os.path.join(ROOT, r), "rb").read()).hexdigest()
                  for t, r in FILES}, indent=1))
 
-    code("""# The run: the repository's own runner, unmodified.
+    if SINGLE:
+        arm, fold = SINGLE.split(":")
+        code("""# One step: prepare once, then fit exactly one (arm, fold) and leave its artefacts retrievable.
+# This is the chunked form. A version that runs one step finishes in about a minute and its output
+# can be pulled and compared before the next step is pushed, so a wrong start dies at step one.
+WORK = "/kaggle/working/work"
+STEP = "/kaggle/working/step"
+os.makedirs(WORK, exist_ok=True); os.makedirs(STEP, exist_ok=True)
+ARM, FOLD = "__ARM__", __FOLD__
+for stage in (["code/manifest_from_zip.py"], ["code/run1_folds.py"], ["code/run1_prep.py", "3000"],
+              ["code/frame_check.py"]):
+    t0 = time.time()
+    p = subprocess.run([sys.executable] + stage, cwd=WORK, env=dict(os.environ, OASIS_ZIP=ZIP))
+    print(" ".join(stage), "exit", p.returncode, "in %.0f s" % (time.time() - t0), flush=True)
+    assert p.returncode == 0, "prepare stage %s failed; nothing below is evidence" % stage[0]
+t0 = time.time()
+cmd = [sys.executable, "code/run1_fit.py", "--fold", str(FOLD), "--arm", ARM, "--budget", "3000"]
+p = subprocess.run(cmd, cwd=WORK, env=dict(os.environ, OASIS_ZIP=ZIP))
+print(" ".join(cmd), "exit", p.returncode, "in %.0f s" % (time.time() - t0), flush=True)
+assert p.returncode == 0, "the fit failed; nothing below is evidence"
+state = os.path.join(WORK, "work/run1/state")
+for name in ("probs_%s_%d.npz" % (ARM, FOLD), "meta_%s_%d.json" % (ARM, FOLD)):
+    src = os.path.join(state, name)
+    assert os.path.exists(src), "the fit wrote no " + name
+    shutil.copy2(src, os.path.join(STEP, name))
+    print("step artefact", name, "sha256", sha256(src))
+print("STEP %s fold %d done" % (ARM, FOLD))
+""".replace("__ARM__", arm).replace("__FOLD__", str(fold)))
+    else:
+        code("""# The run: the repository's own runner, unmodified.
 WORK = "/kaggle/working/work"
 os.makedirs(WORK, exist_ok=True)
 t0 = time.time()
