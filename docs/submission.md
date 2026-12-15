@@ -94,11 +94,17 @@ averaging fold scores, and report balanced accuracy, accuracy and recall by clas
 `outputs/pooled.json`. This is a four-class benchmark and stays separate from the three-class
 follow-up recommended below.
 
-**Where in the volume the model looks.** The attribution here is exploratory and uses a
-reconstructed CNN, because the original model weights were unavailable. The gradient and occlusion
-profiles disagree and the occlusion peak moves between splits, so no position claim is made from
-it. The profiles, the moving peak and the slice-removal test are on `docs/pages/attribution.md` in
-the repository and in the long document's evidence appendix.
+**Where in the volume the model looks.** The attribution is exploratory and uses a
+reconstructed CNN, because the original weights were unavailable, and its gradient and occlusion
+profiles disagree. On the full 61-position axis, with 17 positions removed in every comparison and
+the window chosen on training-side slices before any held-out score was read, the middle is
+load-bearing for the score: the gradient-selected window costs 0.0059 [-0.0086, -0.0032] and the
+occlusion-selected one 0.0049 [-0.0075, -0.0022], against 0.0017 for the average of a thousand
+random windows of the same width. That is not a claim that the middle is uniquely important. The
+gradient window sits at the minimum of the random distribution rather than outside it, balanced
+accuracy moves under neither window, and the five-position result from the sampled axis does not
+carry over to this one. The profiles, the moving peak and both removal tests are on
+`docs/pages/attribution.md` and in the evidence appendix.
 
 **What exposure buys.** On a fixed panel of 347 patients and a fixed gallery, adding other
 acquisitions of the evaluated patients moves the score from 0.7522 accuracy and 0.2731 balanced
@@ -175,11 +181,11 @@ same score by 0.1943, and by 0.299 on a class-weighted refit. The obvious design
 smaller than the swap, and it erred in the reassuring direction. Every claim in this audit that
 was properly checked came out smaller or weaker than the first reading of it.
 
-**Where this is still limited.** To test whether the attribution disagreement persists, compare
-both methods on the same frozen CNN across all stored positions with matched slice-removal
-controls. To narrow the scanner-margin estimate, use a larger cohort with paired scans within and
-across scanners. To estimate wrong-label transfer in both directions, use documented repeat scans
-with upward and downward flips matched separately to controls.
+**Where this is still limited.** The two attribution methods still disagree on the full axis, so
+what the model reads is bounded by the removal test and not settled by it. To narrow the
+scanner-margin estimate, use a larger cohort with paired scans within and across scanners. To
+estimate wrong-label transfer in both directions, use documented repeat scans with upward and
+downward flips matched separately to controls.
 
 **What I would change in the notebook.** Keep the image-level split, but only as the comparison
 arm, and never as the headline. Make the subject-level split the default, aggregate slices to a
@@ -199,6 +205,6 @@ within a subject and the subject is then scored once, because a slice-level metr
 model for the number of slices a person happens to have. Intervals are percentile bootstraps,
 resampling subjects, and every paired comparison resamples the same unit the pairing uses. 
 
-**What would change my mind.** The attribution rests on sixteen sampled positions per series, so a
-position effect that moves between splits is a weak claim until it is measured on the full slice
-range. The interventions bound what a simple crop or mask does, not what a determined removal would.
+**What would change my mind.** The removal test bounds where the score lives, not where the model
+looks: it cannot separate a window the model reads from a window it needs. The interventions bound
+what a simple crop or mask does, not what a determined removal would.
