@@ -131,8 +131,9 @@ against them, none reproducing the published cell within 0.005.
 
 **What each probe found.** The starter notebook, N01, splits 70/15/15 over images. Wrong-label
 adoption, N16: relabelling a person's own training scans moves the MLP's score toward the wrong label
-by +0.935 [0.901, 0.963]. Interventions, N45: a per-slice crop and a head mask leave balanced accuracy
-at 0.2827 [0.255, 0.319], so neither removes the transfer. Path 3: 0.200 [0.105, 0.297] against an
+by +0.935 [0.901, 0.963]. Region-only fits, N45 to N50: fitting on a region alone
+leaves balanced accuracy between 0.2462 and 0.2827 against a chance line of 0.25, so no region
+carries the class, and no mask or crop against the fitted model has been run. Path 3: 0.200 [0.105, 0.297] against an
 unrelated comparator. Border probe, N52 and N51: blacking the border out moves the own-class score by
 0.028 where swapping in another subject's border moves it by 0.1943; the pair is quoted, both being
 the delivery's arm means, which the probe reconciles against its summary's d-values. Cross-session
