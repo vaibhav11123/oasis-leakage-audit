@@ -69,3 +69,12 @@ docs/writeup-short.html
 /experiments/11_official_mlp_rebuild/out/predictions_*.csv
 /experiments/18_mrart/predictions.csv
 /splits/
+# the CNN rerun's and the settings sweep's aggregate cells tables are the artefacts five claim
+# rows (N09, N10, C17, C18, C19) cite. Only those two files: the same folders hold per-subject and
+# per-slice predictions, which stay in the private data root.
+!research/cnn_arm_rerun_20261214/results/
+research/cnn_arm_rerun_20261214/results/*
+!research/cnn_arm_rerun_20261214/results/run1_cells.json
+!research/linear_settings_sweep_20261214/results/
+research/linear_settings_sweep_20261214/results/*
+!research/linear_settings_sweep_20261214/results/sweep_cells.json
