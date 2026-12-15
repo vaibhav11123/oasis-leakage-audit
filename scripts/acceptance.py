@@ -183,8 +183,11 @@ def main() -> int:
              lambda d: open(os.path.join(d, "docs", "figures", "fig_exposure_curve.png"), "ab").write(b"x"),
              [[sys.executable, "scripts/verify_checksums.py"]]),
             ("wrong denominator",
+             # a count moved to a value none of the row's own estimates supports: one patient more
+             # happens to match a second estimate printed in the same row, which is why the drill
+             # uses a drift no printed number can explain
              lambda d: patch(os.path.join(d, "claims", "claim_table.csv"),
-                             "217 of 347", "218 of 347"),
+                             "217 of 347", "240 of 347"),
              [[sys.executable, "scripts/check_provenance.py"],
               [sys.executable, "scripts/check_provenance_values.py"],
               [sys.executable, "scripts/check_stated_counts.py"]]),

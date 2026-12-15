@@ -1,15 +1,15 @@
-acceptance pass, 2026-12-15 12:29:03 IST
-candidate commit: b118b9f2b0018494d3b3c60a631d23c9b2ebcbc6
-working tree: DIRTY, and a dirty tree is not a candidate
+acceptance pass, 2026-12-15 12:29:40 IST
+candidate commit: dd450eb63480b2656db9c7bc126f7c08db112686
+working tree: clean
 environment: Linux-7.3.4-x86_64-with-glibc2.35, python 3.10.12, 1 cpu
 
-1. fresh checkout: git clone of HEAD into /tmp/acceptance-1qk6m2pe/fresh
+1. fresh checkout: git clone of HEAD into /tmp/acceptance-n2j43714/fresh
    make check  exit 0 in 2.9s
    make test   exit 0 in 0.5s
-   make paper  exit 0 in 4.7s
-   docs/build/submission-rebuilt.pdf 4ca8bde45c24e6e4  pages 3 vs 3, text layer identical, bytes differ (build metadata)
-   docs/build/writeup-rebuilt.pdf 1ef3733341f0880c  pages 22 vs 22, text layer identical, bytes differ (build metadata)
-   docs/build/writeup-short-rebuilt.pdf ceeb5ede1b2c1962  pages 14 vs 14, text layer identical, bytes differ (build metadata)
+   make paper  exit 0 in 4.6s
+   docs/build/submission-rebuilt.pdf 35b32b44a813b158  pages 3 vs 3, text layer identical, bytes differ (build metadata)
+   docs/build/writeup-rebuilt.pdf a1817f9a7e0b7c4e  pages 22 vs 22, text layer identical, bytes differ (build metadata)
+   docs/build/writeup-short-rebuilt.pdf 1f0187a272b8ca60  pages 14 vs 14, text layer identical, bytes differ (build metadata)
 
 2. the corrected Task 2 scorer against the authorised data root
    routed.py exit 0 in 5.0s
@@ -29,4 +29,4 @@ environment: Linux-7.3.4-x86_64-with-glibc2.35, python 3.10.12, 1 cpu
    stale score source   scripts/render_claims.py --check                     exit 1
    stale score source   caught by: scripts/build_ledger.py --check, scripts/check_coverage.py --writeup docs/submission.md, scripts/render_claims.py --check
 
-result: FAILED: the working tree was dirty; nothing caught the wrong denominator drill
+result: FAILED: nothing caught the wrong denominator drill

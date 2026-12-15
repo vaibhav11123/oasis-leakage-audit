@@ -24,15 +24,16 @@ is the record; this page is how to read it.
 | --- | --- | --- |
 | swapped folds | `test_routing.py`'s routing function applies each window to the other fold's patients | the routing fixture, 8 checks, exit 1 |
 | mismatched hash | one byte appended to a committed canvas | `scripts/verify_checksums.py`, exit 1 |
-| wrong denominator | a derived numerator moved by one patient | `scripts/check_numerators.py`, exit 1 |
+| wrong denominator | a derived numerator moved to a count none of the row's estimates supports | `scripts/check_numerators.py`, exit 1 |
 | stale score source | a headline estimate changed in the claim table | `build_ledger.py --check`, `check_coverage.py --writeup docs/submission.md` and `render_claims.py --check`, all exit 1 |
 
 The third drill found a real gap on its first run: no check reconciled a derived numerator with the
-estimate and denominator it was derived from, so a count could drift by one patient and every check
-would still pass. `scripts/check_numerators.py` now closes it for the 35 rows whose numerator says
-`(derived: stored estimate x stored n)`. Where such a row prints several estimates, the count must
-reconcile with one of them, which is the weakest form that still catches a count drifting from all of
-them; the script says so in its own docstring.
+estimate and denominator it was derived from, so a count could drift and every check would still pass.
+`scripts/check_numerators.py` now closes it for the 35 rows whose numerator says `(derived: stored
+estimate x stored n)`. Where such a row prints several estimates the count may reconcile with any of
+them, which is the weakest form that still catches a count drifting from all of them; a drift of one
+patient on the first row tried happened to match a second estimate in that same row, which is why the
+drill moves the count to a value no printed estimate can explain.
 
 ## The evidence tiers
 
