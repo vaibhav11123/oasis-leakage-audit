@@ -106,7 +106,7 @@ check loses its mark in the document rather than keeping a word it no longer ear
 
 | what | where |
 | --- | --- |
-| the claim table, 267 rows | `claims/claim_table.csv` |
+| the claim table, 285 rows | `claims/claim_table.csv` |
 | the provenance check and its forms | `scripts/check_provenance.py`, `docs/spec-provenance.md` |
 | the sweep's own table | `experiments/16_cnn_reconstruction_sweep/results/all_combinations.csv` |
 | the sweep's limits | `experiments/16_cnn_reconstruction_sweep/README.md`, C13 |
