@@ -149,7 +149,7 @@ grouped arm, about four points, and it is a property of the arm rather than of t
 box was measured deterministic first (N72, N77, N86).
 
 **The documents exceed her page ask.** She asked for 2 to 3 pages and got a 3-page submission,
-which is the one written to that limit; the long copy runs 21 pages and the short copy 13, both of
+which is the one written to that limit; the long copy runs 22 pages and the short copy 14, both of
 which are repository documents rather than the submission.
 
 **One experiment's code is a reconstruction.** `experiments/09_exposure_control` was rebuilt from an
