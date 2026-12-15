@@ -247,7 +247,8 @@ record = {"run_id": "cnn_refit_20261215", "step": {"arm": ARM, "fold": FOLD, "de
           "repo_commit": "%s", "frame_dataset": "%s", "frame_sha256": %s,
           "code_inlined": EXPECT, "versions": {"python": platform.python_version(),
           "torch": torch.__version__, "numpy": __import__("numpy").__version__},
-          "cuda_available": torch.cuda.is_available(), "fit_seconds": round(FIT_SECONDS, 1),
+          "cuda_available": torch.cuda.is_available(),
+          "fit_seconds": round(globals().get("FIT_SECONDS", sum(globals().get("fit_times", {}).values())), 1),
           "total_seconds": round(time.time() - T_START, 1)}
 json.dump(record, open(os.path.join(STEP, "step_record.json"), "w"), indent=1)
 print(json.dumps(record, indent=1))
