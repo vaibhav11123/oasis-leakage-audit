@@ -1,0 +1,32 @@
+{
+ "probe": "border_refit_20261215",
+ "spec_status": "reconstructed-after-run",
+ "run_date": "2026-12-15",
+ "spec_note": "The protocol was fixed in protocol.py and written to outputs/protocol.json by the run before any score was read, but the prose spec.md was written after the run, so the honest label is reconstructed-after-run. The 13 December border delivery shipped 28 aggregate rows, no spec and no code, so its fits are unrecoverable. This run refits the probe under a frozen protocol and ships the fitted pipelines, a SHA-256 manifest and a clean-directory replay receipt.",
+ "inputs": {
+  "zip": "/home/sandbox/oasis/imagesoasis.zip",
+  "sha256": "441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1c3ecec5c9b3d0",
+  "panel": "research/exposure_curve_20261215/outputs/panel.json",
+  "panel_seed": 20260615
+ },
+ "params": {
+  "ring_width_px": 2,
+  "C": 1.0,
+  "max_iter": 1000,
+  "solver": "lbfgs",
+  "weightings": ["unweighted", "classweighted"],
+  "positive_class": "CDR 0.5 or worse",
+  "readout": "patient-level mean positive probability, AUROC",
+  "bootstrap_draws": 2000
+ },
+ "outputs": [
+  "outputs/protocol.json",
+  "outputs/scores.json",
+  "outputs/replay_receipt.json",
+  "outputs/bundle_manifest.sha256"
+ ],
+ "bundle": {
+  "location": "~/oasis-audit-data/border_refit_20261215",
+  "manifest_sha256": "af501a276bca37b03077fbddadc61122d20bfd74cb61661066b7f5105312f7fa"
+ }
+}
