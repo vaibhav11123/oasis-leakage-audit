@@ -139,11 +139,6 @@ The notebook that arrived with the assignment, authored by Dr Bhat and quoted at
 function. It is not in this tree: `research/oasis_starter_notebook_20261212/` carries its
 sha256 and the email that delivered it instead.
 
-### Registered but not accessed
-
-MIRIAD is named on the replication page and is not used by any number here; see
-`docs/data-availability.md`. It has not been accessed, so it has no licence recorded.
-
 ## 2. Software
 
 | tool | version used | citation | where it is used |

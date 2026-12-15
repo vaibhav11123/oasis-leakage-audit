@@ -23,26 +23,6 @@ The layout is in `README.md`. The citation for each dataset is in
 | OpenNeuro ds004712 (ON-Harmony) | 165 T1w volumes, 1.5 GB | `https://s3.amazonaws.com/openneuro.org/ds004712/`, DOI `10.18112/openneuro.ds004712.v2.0.1` | **no** | all 165 in `experiments/08_onharmony/inputs_sha256.txt`, shipped |
 | OASIS-1 clinical CSV, public mirror | 436 rows, 416 subjects | `https://github.com/jddunn/dementia-progression-analysis/blob/master/oasis_cross-sectional.csv` | no | `2091ee6b8edc0fe2b6d507794cc0e90f0a0b318da497f58a1d357f54a8a9720d` for the mirror (MD5 `ecd859abdf68c60cf1ab704966bdda6c`) |
 
-## Registered, not shipped
-
-One cohort appears on the replication page's list of six and is not in the table above,
-because it has not been accessed and no byte of it is in this repository. It is recorded
-here so that the register is complete and so that a reader does not mistake its absence
-for an oversight.
-
-| dataset | access route | status | data held |
-| --- | --- | --- | --- |
-| MIRIAD (Minimal Interval Resonance Imaging in Alzheimer's Disease) | registration through the UCL site | registered: registration submitted 12 December 2026 at 06:29, data use agreement accepted, account enabled on 15 December 2026, no data downloaded | **none**: no data downloaded |
-
-A reader should conclude from that row that no MIRIAD data has been downloaded and that no number in
-the paper depends on it: it is named because the replication plan names it, not because anything
-here rests on it.
-
-It is not a shipped dataset and it has no licence recorded here: the data use agreement has been
-accepted but its terms are not reproduced in this repository, and no byte has been downloaded.
-When data is downloaded, the row moves into the table above with its licence, size and the
-sha256 of the bytes actually used.
-
 **One of these needs an account.** The OASIS-1 release does: the discs and the two
 workbooks require a data-use request to OASIS. The Hugging Face processed volumes do not,
 which was checked rather than assumed: `GET huggingface.co/api/datasets/ProbioticFarmer/oasis-1-lab-processed`

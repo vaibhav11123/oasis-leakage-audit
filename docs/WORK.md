@@ -30,7 +30,7 @@ Five things, and they answer different questions.
 
 | path | what it is |
 | --- | --- |
-| `claims/claim_table.csv` | 255 rows, one per number the documents assert: cohort, denominator, estimate, interval, the run behind it, and where its artefact lives. 141 name a path in this tree, 72 an archive that ships with it, 5 a published source, 36 no artefact, 1 nothing at all (N42) |
+| `claims/claim_table.csv` | 254 rows, one per number the documents assert: cohort, denominator, estimate, interval, the run behind it, and where its artefact lives. 141 name a path in this tree, 72 an archive that ships with it, 5 a published source, 35 no artefact, 1 nothing at all (N42) |
 | `claims/declared_limits.csv` | the 20 rows that name a file which does not carry their headline number, each with the reason it cannot; the build fails on any other such row |
 | `docs/` | the three documents, their markdown, the build script, and the note on AI use; `docs/RUNS.md` is the register of runs, `docs/HANDOVER.md` is the state of the tree |
 | `research/` | 24 probes. Each has a spec written before its run, a config with the pinned hashes, a `run.py` that regenerates the output, a `verify.py` that `make check` runs, and a README. `research/REGISTRY.md` is the one-row-per-probe table |

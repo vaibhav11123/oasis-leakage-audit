@@ -284,11 +284,12 @@ in both fills, and neither own-mask effect clears the floor an arbitrary mask se
 pass resampled slices rather than subjects and is kept only as a superseded record, whose
 narrower intervals are never quoted.
 
-**What would settle what is left.** MIRIAD, 69 people with repeat scans and a diagnosis, settles
-inflation measured outside OASIS: it is labelled, external and repeated, so a grouped split and a
-leaky split can be compared on it directly. We do not hold it. It cannot settle the scanner
-question, because all 708 of its scans come from one 1.5 T system, and no cohort we hold pairs the
-same people across two scanners. Nothing we hold measures a scanner change.
+**Two questions are left open, and neither is measured here.** Whether the inflation this audit
+measures also appears outside OASIS: the arms that measure inflation are OASIS arms, so nothing in
+this document answers it. And whether a change of scanner moves the margin: no cohort we hold pairs
+the same people across two scanners, so nothing here measures a scanner change. Both questions are
+answerable in principle, by a cohort of people with repeat scans and a diagnosis, and by people
+imaged on two machines; neither is answered here, and neither is left out.
 
 ## 6. What ships with this
 
@@ -323,9 +324,9 @@ signature. The deadline is 20 December, with no time of day and no timezone.
 Every number in this paper resolves to a row of `claims/claim_table.csv`, and every row carries a
 provenance field naming where its artefact lives.
 
-The table's own census row puts the split as 141 path, 72 archive, 5 quoted, 36 no artefact in repo, 1 unsupported: the path rows
+The table's own census row puts the split as 141 path, 72 archive, 5 quoted, 35 no artefact in repo, 1 unsupported: the path rows
 name a file in the repository, 72 a run package that ships with the record, 5 a published source
-with its citation and locator, 36 a number that exists and was run where this repository does not
+with its citation and locator, 35 a number that exists and was run where this repository does not
 hold what a reviewer would need to regenerate it, the script with the exact settings or the input
 it was computed from, and one, N24, names nothing at all. 
 
@@ -337,22 +338,21 @@ which the four identity rows I03, I04, N35 and N36 name the probe that contradic
 published centroid and logistic sitting below what a fit on the twenty produces, and the six CNN
 rows C01, C02, C05, C06, C07 and N10 name nothing a reviewer can open, none of them reproducing
 on a box measured deterministic first). The third list is the rows that name nothing a
-reviewer can open: the thirty-six marked `no artefact in repo`, of which eleven come from the
+reviewer can open: the thirty-five marked `no artefact in repo`, of which eleven come from the
 working research map, which is in the repository and is superseded by this paper wherever the two
 disagree, so it is not counted as an artefact, six need the gated native OASIS-1 volumes, three need
 the feature dump the gallery and identity reconstructions read, which is not shipped, six are
 records with nothing to recompute from, three are the ds008792 paired-participant rows whose run's
 outputs were not delivered, two, P22 and P24, had a rerun attempted that did not reproduce, counted
 here and not in the ten because their attempt's artefact does not carry the row's number, one, P32,
-is partly reproduced, one, N76, names a table another agent holds outside this repository, one,
-N87, is a published cohort whose numbers are its release's own, and two, N91 and N92, were produced
+is partly reproduced, one, N76, names a table another agent holds outside this repository, and two, N91 and N92, were produced
 by no run in this repository at all, N91 a set of attribution readouts reported during the project
 and N92 the invented probabilities of a worked example: eleven plus six plus three plus six plus
-three plus two plus one plus one plus one plus two is thirty-six, and the one unsupported row, N24,
-makes thirty-seven. Seven further rows name a file that does not carry the number they assert and are
+three plus two plus one plus one plus two is thirty-five, and the one unsupported row, N24,
+makes thirty-six. Seven further rows name a file that does not carry the number they assert and are
 listed with their reason in `claims/declared_limits.csv`. Twenty-four rows the campaign touched,
-thirty-seven that name nothing a reviewer can open and seven whose named file does not carry their
-number make sixty-eight, and every other row names a file in the repository, a run package that
+thirty-six that name nothing a reviewer can open and seven whose named file does not carry their
+number make sixty-seven, and every other row names a file in the repository, a run package that
 ships with it, or a published source.
 
 ## Sources
