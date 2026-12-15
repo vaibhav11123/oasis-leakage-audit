@@ -118,8 +118,7 @@ def main() -> int:
            "accuracy / balanced accuracy; accuracy is the do-nothing line, 266 of 347",
            "L03 and L04  ·  claims/claim_table.csv", v)
 
-    rule(ax, 3.2, 88.8, 15.6, color=RULE, width=1.0)
-    ax.text(3.2, 13.2, "one fresh run under both split policies, ten folds, every fit converged "
+    ax.text(3.2, 12.4, "one fresh run under both split policies, ten folds, every fit converged "
             "at the solver tolerance", fontsize=SCALE["label"], color=INK, va="center",
             fontweight="bold")
     ax.text(3.2, 10.2, "the published arm's own settings were never recorded, so the cells above "
