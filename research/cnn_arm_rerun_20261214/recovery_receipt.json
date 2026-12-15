@@ -1,0 +1,18 @@
+{
+ "probe": "cnn_arm_rerun_20261214",
+ "outcome": "bundle found, recovered and verified from a separate checkout",
+ "bundle": {
+  "location": "/home/sandbox/oasis-audit-data/probe_bundles_20261215/cnn_arm_rerun_20261214",
+  "manifest": "/home/sandbox/oasis-audit-data/probe_bundles_20261215/cnn_arm_rerun_20261214/MANIFEST.sha256",
+  "manifest_sha256": "bd628298677ca8965f08d3f4b5c44535ecf12c3a248db39f8ff6ff89aaefe42c",
+  "files": 38
+ },
+ "recovery": {
+  "checkout": "/tmp/recover-w07",
+  "checkout_head": "02c509b6568a8ab86a6d632839b76e01da0a287a",
+  "command": "cp -a <bundle>/results/. <checkout>/research/cnn_arm_rerun_20261214/results/ && python3 research/cnn_arm_rerun_20261214/verify.py",
+  "verifier_output": "arrays hash to the committed rebuild's: True cnn_arm_rerun_20261214: 0 problem(s)"
+ },
+ "differences": 0,
+ "note": "The bundle was never in the tree, which is why a fresh clone failed on it. It exists on this machine, hashes clean against its own manifest, and verifies after being copied into a clean checkout of the same head."
+}
