@@ -13,9 +13,12 @@ notebooks on that account it is the only one with the OASIS export already mount
 on T4 x2). `ch3-collectives` is TPU v5e-8 with no OASIS input, and `notebook22d3306e97` and
 `notebook46f2751d06` are empty.
 
-**Inputs, both attached, because the account's notebooks may not fetch anything mid-run.** The export at
-sha256 `441c7790`, verified by hash inside the notebook and never by filename, and the repository code as a
-second private input with its own manifest.
+**Inputs.** The export at sha256 `441c7790`, verified by hash inside the notebook and never by filename.
+The repository code travels **inside the notebook**: seven files, 32,202 bytes, at commit `3331214`, each
+written by its own cell and each asserting the SHA-256 the repository holds for it, with one more cell
+checking all seven before anything runs. The code dataset route was abandoned because a write-capable
+credential is not available; inlining removes the upload entirely and is verified locally, byte for byte,
+against the committed files.
 
 **Run.** The repository's own runner, `research/cnn_arm_rerun_20261214/run.py --stage all`, unmodified, so
 the refit is the documented recipe rather than a new one.
