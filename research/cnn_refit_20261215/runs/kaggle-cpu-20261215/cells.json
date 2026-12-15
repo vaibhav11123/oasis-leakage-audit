@@ -1,0 +1,89 @@
+{
+  "run": "rebuild-run1-cnn",
+  "n_subjects": 347,
+  "slice_rows": 45344,
+  "cells": {
+    "slice_random": {
+      "n_subjects": 347,
+      "accuracy": 0.8703,
+      "balanced_accuracy": 0.514,
+      "macro_f1": 0.5459,
+      "macro_auc_ovr": 0.954,
+      "recall_non_demented": 0.9887,
+      "recall_very_mild": 0.4483,
+      "recall_mild": 0.619,
+      "recall_moderate": 0.0,
+      "accuracy_ci": [
+        0.8357,
+        0.9049
+      ],
+      "balanced_accuracy_ci": [
+        0.4542,
+        0.7243
+      ]
+    },
+    "patient_grouped": {
+      "n_subjects": 347,
+      "accuracy": 0.6744,
+      "balanced_accuracy": 0.3312,
+      "macro_f1": 0.2986,
+      "macro_auc_ovr": 0.6817,
+      "recall_non_demented": 0.7556,
+      "recall_very_mild": 0.569,
+      "recall_mild": 0.0,
+      "recall_moderate": 0.0,
+      "accuracy_ci": [
+        0.6254,
+        0.7233
+      ],
+      "balanced_accuracy_ci": [
+        0.2974,
+        0.4623
+      ]
+    }
+  },
+  "mcnemar": {
+    "slice_random_only_right": 84,
+    "patient_grouped_only_right": 16,
+    "p_exact": 2.6059358186561008e-12,
+    "paired_subjects": 347
+  },
+  "inflation": {
+    "accuracy": 0.1959,
+    "balanced_accuracy": 0.1828
+  },
+  "class_counts_subjects": {
+    "non_demented": 266,
+    "very_mild": 58,
+    "mild": 21,
+    "moderate": 2
+  },
+  "predicted_counts": {
+    "slice_random": {
+      "non_demented": 298,
+      "very_mild": 31,
+      "mild": 18,
+      "moderate": 0
+    },
+    "patient_grouped": {
+      "non_demented": 234,
+      "very_mild": 111,
+      "mild": 2,
+      "moderate": 0
+    }
+  },
+  "inputs": {
+    "probs_grouped_0.npz": "cd0371617512efea7c6c7da66741d8de56be1fd0f69e295c24d0a3d3f879b09b",
+    "probs_grouped_1.npz": "9779a11009c3eeee4e5bee1242919a3d2d27cd032a7141384c7b792c7105aa1c",
+    "probs_grouped_2.npz": "72e95b44e4928b37b0576f9f172f5d3ed93d0424b03c2bda65b768a082a673c4",
+    "probs_grouped_3.npz": "9c5d5653b951712acbe013248fc4ca0cab0d2593b0a0a3ea80454be623a14232",
+    "probs_grouped_4.npz": "1c3b5b47c44db896b3d6de8248788f53e9277be728d54dde8b4ebb76e54a9d4b",
+    "probs_random_0.npz": "e09402c6b65f966800c3ca31fe3e1eabc9c62f85697b15f782baa7d5cb2cb516",
+    "probs_random_1.npz": "9bd01140082ec1e0af2d6145fa3e5662c9e4db3607ad316ab6b6ad923fb6c812",
+    "probs_random_2.npz": "71f35b37e8bf73d20ca483afa9f24cdb1ae92670dafec37c189f4a4fccc33331",
+    "probs_random_3.npz": "265052ababbbdd498e83b236a9f479590ad16dab3606fafcaada92db5c9bcfb5",
+    "probs_random_4.npz": "5c18f3bf2a749ccea572125ab2a742117904c3be07d8be73ccca600912e0e8c0"
+  },
+  "slice_export_sha256": "f1c7b5a7fcb2a111f1725ee6db9eb80f0c9be2f113b14c04cc49727859a46c1e",
+  "subject_export_sha256": "236a20006c3fc9249df747948db6a7caa1a164669f0180d2cf3c9fa79c201c14"
+}

@@ -1,0 +1,8 @@
+{
+ "run": "kaggle-cpu-20261215",
+ "host": "Kaggle, iitd28 account, CPU",
+ "device": "cpu",
+ "ms_per_batch": 195.0,
+ "probs_random_0_sha256": "e09402c6b65f966800c3ca31fe3e1eabc9c62f85697b15f782baa7d5cb2cb516",
+ "note": "all ten fits in one version on the frame shape, 1832 s total; the last bookkeeping cell errors after the arrays and the cells JSON are written, so the artefacts are the evidence; its fold-0 array matches the single-fold Kaggle CPU run e09402c6, so this host is consistent with itself"
+}
