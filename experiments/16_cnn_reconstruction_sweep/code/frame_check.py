@@ -28,7 +28,7 @@ for p in (X, IDX):
     if not p.exists():
         sys.exit("frame_check: %s is missing, so prep has not finished" % p)
 
-idx = np.load(IDX, allow_pickle=False)
+idx = np.load(IDX, allow_pickle=True)  # string columns are written as object arrays
 Xm = np.load(X, mmap_mode="r")
 n_img = int(Xm.shape[0])
 n_idx = int(len(idx["y"]))
@@ -40,7 +40,11 @@ if n_idx != EXPECT_ROWS:
 pix = hashlib.sha256(np.ascontiguousarray(Xm).tobytes()).hexdigest()
 h = hashlib.sha256(",".join(COLS).encode())
 for c in COLS:
-    h.update(np.ascontiguousarray(idx[c]).tobytes())
+    col = idx[c]
+    if col.dtype.kind in "OUS":          # path, subject, session, series
+        h.update(("\x1f".join(str(v) for v in col.tolist())).encode())
+    else:
+        h.update(np.ascontiguousarray(col).tobytes())
 index = h.hexdigest()
 frame = hashlib.sha256(("%s %s" % (pix, index)).encode()).hexdigest()
 
