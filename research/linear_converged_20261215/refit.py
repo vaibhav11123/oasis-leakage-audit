@@ -39,9 +39,19 @@ def sha(path):
     return h.hexdigest()
 
 
-def run(cmd, log):
+def isolated_checkout(work):
+    """A throwaway clone at the current head. The prep stage appends to a log inside its own probe
+    directory, so running it in the working checkout dirties a tracked file and fails that probe's
+    own verifier. An isolated clone keeps the checkout untouched."""
+    path = os.path.join(work, "_checkout")
+    if not os.path.isdir(path):
+        subprocess.run(["git", "clone", "--quiet", "--local", REPO, path], check=True)
+    return path
+
+
+def run(cmd, log, cwd=REPO):
     t0 = time.time()
-    p = subprocess.run(cmd, cwd=REPO, capture_output=True, text=True)
+    p = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
     log.append({"command": " ".join(cmd), "exit": p.returncode, "seconds": round(time.time() - t0, 1),
                 "tail": (p.stdout or "").strip().splitlines()[-3:]})
     return p.returncode, p.stdout + p.stderr
@@ -83,9 +93,10 @@ def main():
     out = os.path.join(work, "results")
     log = []
     ref = json.load(open(REF, encoding="utf-8"))["inputs"]
+    checkout = isolated_checkout(work)
 
     code, text = run([sys.executable, "research/linear_arm_rerun_20261214/run.py",
-                      "--zip", a.zip, "--work", work, "--stage", "prep"], log)
+                      "--zip", a.zip, "--work", work, "--stage", "prep"], log, cwd=checkout)
     if code:
         print(text[-800:])
         sys.exit("prep failed")
@@ -103,19 +114,19 @@ def main():
 
     code, text = run([sys.executable, "research/linear_converged_20261215/run.py", "fit",
                       "--work", work, "--state", state, "--max-iter", str(a.max_iter),
-                      "--tol", str(a.tol), "--budget", "100000"], log)
+                      "--tol", str(a.tol), "--budget", "100000"], log, cwd=checkout)
     if code:
         print(text[-800:])
         sys.exit("fit failed")
 
     code, text = run([sys.executable, "research/linear_converged_20261215/run.py", "check",
-                      "--state", state, "--max-iter", str(a.max_iter)], log)
+                      "--state", state, "--max-iter", str(a.max_iter)], log, cwd=checkout)
     if code:
         print(text[-1200:])
         sys.exit("check failed: not every fit converged below the cap, so the run is not scorable")
 
     code, text = run([sys.executable, "research/linear_converged_20261215/score.py", "--work", work,
-                      "--state", state, "--out", out], log)
+                      "--state", state, "--out", out], log, cwd=checkout)
     if code:
         print(text[-800:])
         sys.exit("score failed")
@@ -136,6 +147,7 @@ def main():
                 "convergence check, score",
         "zip": {"path": a.zip, "sha256": sha(a.zip)},
         "work": work,
+        "isolated_checkout": checkout,
         "prepared_input_hashes": got,
         "prepared_inputs_match_reference": not bad,
         "fits": {"arms": 2, "folds": 5, "max_iter": a.max_iter, "tol": a.tol,
