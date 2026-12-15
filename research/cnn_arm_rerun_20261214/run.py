@@ -50,6 +50,20 @@ log.write("\n== invocation %s stage=%s budget=%s\n"
           % (time.strftime("%Y-%m-%dT%H:%M:%S%z"), a.stage, a.budget))
 
 
+def sha256_file(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+zip_sha = sha256_file(Path(a.zip).resolve())
+route = "data route: %s  sha256 %s" % (Path(a.zip).resolve(), zip_sha)
+print(route, flush=True)
+log.write(route + "\n")
+
+
 def run(cmd, cwd=work):
     line = "+ " + " ".join(map(str, cmd))
     print(line, flush=True)
@@ -64,7 +78,14 @@ if a.stage in ("all", "fit"):
     if not (state / "probs_random_4.npz").exists() and a.stage == "all":
         run(["code/manifest_from_zip.py"])
         run(["code/run1_folds.py"])
-        run(["code/run1_prep.py", a.budget])
+        for _ in range(20):
+            run(["code/run1_prep.py", a.budget])
+            if (work / "work/idx.npz").exists():
+                break
+        else:
+            sys.exit("prep did not finish after 20 budget calls")
+    # what was actually loaded, stated before any fit runs
+    run(["code/frame_check.py"])
     for arm in ("random", "grouped"):
         for f in range(5):
             if (state / ("probs_%s_%d.npz" % (arm, f))).exists():
@@ -89,6 +110,8 @@ for sub, pattern in (("probs", "probs_*.npz"), ("meta", "meta_*.json"), ("state"
 for name in ("run1_slice_predictions.csv.gz", "run1_subject_predictions.csv"):
     shutil.copy2(work / "predictions" / name, OUT / name)
 shutil.copy2(work / "results/run1_cells.json", OUT / "run1_cells.json")
+frame = json.loads((work / "work/frame_check.json").read_text())
+(OUT / "frame_check.json").write_text(json.dumps(frame, indent=1) + "\n")
 
 versions = {"python": platform.python_version(), "platform": platform.platform()}
 for mod in ("numpy", "torch", "pandas", "PIL"):
@@ -96,7 +119,9 @@ for mod in ("numpy", "torch", "pandas", "PIL"):
         versions[mod] = __import__(mod).__version__
     except Exception:  # noqa: BLE001 - a missing module is reported, not fatal
         versions[mod] = "absent"
-cmd = {"argv": sys.argv, "zip": str(Path(a.zip).resolve()), "work": str(work),
+cmd = {"argv": sys.argv, "zip": str(Path(a.zip).resolve()), "zip_sha256": zip_sha,
+       "input_frame_sha256": frame["frame_sha256"], "input_rows": frame["rows"],
+       "work": str(work),
        "budget": a.budget, "started": started, "finished": finished,
        "nproc": os.cpu_count(), "versions": versions}
 (OUT / "command.txt").write_text(json.dumps(cmd, indent=1) + "\n")
