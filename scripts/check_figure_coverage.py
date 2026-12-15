@@ -60,6 +60,17 @@ TICKS = {
     ("fig_linear_slice_position.pdf", "110"): "x-axis tick, a slice position",
     ("fig_shortcut_baselines.pdf", "0.68"): "y-axis tick",
     ("fig_shortcut_baselines.pdf", "0.70"): "y-axis tick",
+    ("fig_task2_removal.pdf", "100"): "x-axis tick, a stored slice index",
+    ("fig_task2_removal.pdf", "110"): "x-axis tick, a stored slice index",
+    ("fig_task2_removal.pdf", "120"): "x-axis tick, a stored slice index",
+    ("fig_task2_removal.pdf", "130"): "x-axis tick, a stored slice index",
+    ("fig_task2_removal.pdf", "140"): "x-axis tick, a stored slice index",
+    ("fig_task2_removal.pdf", "142"): "the occlusion window's label, 126-142, printed on the canvas",
+    ("fig_task2_removal.pdf", "150"): "x-axis tick, a stored slice index",
+    ("fig_task2_removal.pdf", "160"): "x-axis tick, a stored slice index",
+    ("fig_task2_removal.pdf", "0.0025"): "y-axis tick",
+    ("fig_task2_removal.pdf", "0.0050"): "y-axis tick",
+    ("fig_task2_removal.pdf", "0.0075"): "y-axis tick",
 }
 
 # A run package's name carries a date: cnn_cancellation_2026-12-12. The coverage check's
