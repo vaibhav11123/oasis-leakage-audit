@@ -21,6 +21,9 @@ OUT = os.path.join(ROOT, "deploy", "kaggle", "cnn_refit_20261215", "notebook.ipy
 SINGLE = None            # "arm:fold" for a one-step notebook; None for the whole run
 if "--single" in sys.argv:
     SINGLE = sys.argv[sys.argv.index("--single") + 1]
+DEVICE_DEFAULT = "cpu"   # the retained arrays are CPU arrays; --device cuda is a separate measurement
+if "--device" in sys.argv:
+    DEVICE_DEFAULT = sys.argv[sys.argv.index("--device") + 1]
 if "--out" in sys.argv:
     OUT = sys.argv[sys.argv.index("--out") + 1]
 COMMIT = "159f795"
@@ -68,12 +71,12 @@ The rule this run is held to: a completed notebook is not evidence. Nothing is l
 until the bundle written here is retrieved from outside the notebook and replayed from an empty directory.
 """)
 
-    code("""import base64, hashlib, json, os, platform, shutil, subprocess, sys, time
+    code(("""import base64, hashlib, json, os, platform, shutil, subprocess, sys, time
 print("python", platform.python_version(), "| platform", platform.platform())
 import torch
 print("torch", torch.__version__, "| cuda build", torch.version.cuda,
       "| cuda available", torch.cuda.is_available(), "| devices", torch.cuda.device_count())
-DEVICE = os.environ.get("REFIT_DEVICE", "cpu")
+DEVICE = os.environ.get("REFIT_DEVICE", "__DEVICE__")
 print("fit device:", DEVICE, "|", "cuda" if DEVICE == "cuda" else
       "cpu on purpose: the retained arrays are CPU arrays, and a GPU fit is a different computation")
 assert DEVICE != "cuda" or torch.cuda.is_available(), "REFIT_DEVICE=cuda but cuda is not available"
@@ -81,7 +84,7 @@ for root, dirs, files in os.walk("/kaggle/input"):
     if root.count("/") - 2 > 2:
         continue
     print(" ", root, "->", len(files), "file(s)")
-""")
+""").replace("__DEVICE__", DEVICE_DEFAULT))
 
     code("""# 1. The mount. A dataset that did not attach must fail here, with a message that says so,
 # and never later as a hash mismatch on a file that was never there.
