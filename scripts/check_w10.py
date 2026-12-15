@@ -141,14 +141,26 @@ named = "silently resumed fit" in note and "started_from" in note
 detail = []
 if not (guard_present and named):
     detail.append("note names the case: %s, guard in the committed code: %s" % (named, guard_present))
-behaviour = "not run: no prepared work directory with a checkpoint was available"
-work = os.environ.get("W10_WORK", "/tmp/refit_ctrl")
-if Path(work, "code/run1_fit.py").exists() and list(Path(work, "work/run1/state").glob("*.pt")):
+# The behavioural half is mandatory: a fixture built from the repository's own code, then the fit
+# stage asked to start from its checkpoint without --resume. It used to be skipped when a prepared
+# directory happened to be missing, which meant the strongest assertion in the paper silently did not
+# run on any other machine.
+import tempfile
+work = tempfile.mkdtemp(prefix="w10-aiuse-")
+build = subprocess.run([sys.executable, str(ROOT / "scripts/build_aiuse_fixture.py"), "--out", work],
+                       capture_output=True, text=True)
+if build.returncode != 0:
+    record("ai_use_behaviour", False,
+           "the fixture could not be built: " + (build.stderr or build.stdout).strip()[-300:])
+    behaviour = "fixture build failed"
+else:
     r = subprocess.run([sys.executable, "code/run1_fit.py", "--fold", "0", "--arm", "random"],
                        cwd=work, capture_output=True, text=True)
     refused = r.returncode != 0 and "a checkpoint already exists" in (r.stdout + r.stderr)
-    record("ai_use_behaviour", refused, "refused with exit %d" % r.returncode if refused else "did not refuse")
-    behaviour = "run against " + work
+    record("ai_use_behaviour", refused,
+           "refused with exit %d" % r.returncode if refused
+           else "did not refuse: exit %d %r" % (r.returncode, (r.stdout + r.stderr)[-200:]))
+    behaviour = "built and run in " + work
 record("ai_use_note", guard_present and named, "; ".join(detail) + (" | behavioural half " + behaviour))
 
 # 5. the other two documents
