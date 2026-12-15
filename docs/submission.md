@@ -7,7 +7,7 @@ in the accompanying repository, pinned at the revision these numbers were checke
 
 **The finding.** A model trained and tested on a random split of *slices* scores 0.830 accuracy
 and 0.528 balanced accuracy on the same 347 people, scored at patient level. The same model, same
-features, same folds, with the split drawn over *people*, scores 0.767 and 0.274. Splitting over images inflates accuracy by 6.3
+features, on the same five-fold budget, with the split drawn over *people*, scores 0.767 and 0.274. Splitting over images inflates accuracy by 6.3
 points [4.0, 8.9] and balanced accuracy by 25.4 points [9.2, 41.6]. The accuracy gap is the smaller
 half of the story. Under grouping the model's accuracy, 0.767, is the do-nothing line exactly, 266
 of 347 patients, and its balanced accuracy falls to 0.274 with zero recall on the mild and moderate
@@ -85,10 +85,10 @@ moderate patients in separate folds, recomputed from one out-of-fold prediction 
 recipe on its own folds: 0.7723 where Table 3's refit gives 0.6744, so the grouped cell is not stable
 across runs and the nine-point deficit belongs to this run, not to the recipe.
 
-The CNN's pooled recalls are 0.9925 for non-demented, 0.1905 for mild, and zero for very mild and
-for moderate, which is the number to read beside its headline: it calls no very-mild patient and no
-moderate patient correctly, so what separates it from the do-nothing line is balanced accuracy and
-not accuracy. The patient-grouped linear baseline is the clean case of the same point: its accuracy
+The pooled run's recalls are 0.9925 for non-demented, 0.1905 for mild, and zero for very mild and
+for moderate, which is the number to read beside its headline: that run calls no very-mild patient
+and no moderate patient correctly, so what separates it from the do-nothing line is balanced accuracy
+and not accuracy. The patient-grouped linear baseline is the clean case of the same point: its accuracy
 is the do-nothing line to four decimals, 266 of 347 patients, while its balanced accuracy is 0.274
 because it reaches seven very-mild patients by giving up seven non-demented ones. What to report for a number that means unseen patients: split by patient, aggregate
 slice probabilities to one prediction per patient, pool the out-of-fold confusion counts rather than
