@@ -6,7 +6,7 @@ number added to the report without a row, or a row whose values change, shows up
 
 ## What is frozen
 
-- **Candidate revision:** `e0e08e2`, the commit whose numbers the report and this ledger carry; the
+- **Candidate revision:** `7bc5b7c`, the commit whose numbers the report and this ledger carry; the
   release commit that ships this file differs from it only in this line and in the rebuilt PDF that
   prints it, so the PDF's link names the revision the numbers were checked at.
 - **Pinned evidence revision:** `b54ccd527794f7de3cc16a65b90b0f432b0711e8`, the revision that

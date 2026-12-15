@@ -29,7 +29,7 @@ import check_coverage as cc  # noqa: E402  - reuse the report's own tokeniser
 OUT = os.path.join(HERE, "docs", "ledger.md")
 TABLE = os.path.join(HERE, "claims", "claim_table.csv")
 REPORT = os.path.join(HERE, "docs", "submission.md")
-CANDIDATE = "e0e08e2"
+CANDIDATE = "7bc5b7c"
 EXPORT_SHA = "441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1c3ecec5c9b3d0"
 
 # The thirteen findings of the first independent review, with the location of the
