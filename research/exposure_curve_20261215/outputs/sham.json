@@ -1,0 +1,66 @@
+{
+ "what": "matched exposure sham on the curve's own gallery and slot selector; 5-NN, nothing fitted",
+ "dose": 8,
+ "patients": 347,
+ "arms": {
+  "dose0": {
+   "accuracy": 0.7521613832853026,
+   "balanced_accuracy": 0.2731181401780313
+  },
+  "same_person": {
+   "accuracy": 0.8645533141210374,
+   "balanced_accuracy": 0.5476190476190477
+  },
+  "unrelated": {
+   "accuracy": 0.7550432276657061,
+   "balanced_accuracy": 0.2774284850056175
+  }
+ },
+ "contrasts": {
+  "same_minus_unrelated": {
+   "accuracy_points": 10.951008645533133,
+   "accuracy_interval": [
+    7.780979827089329,
+    14.121037463976949
+   ],
+   "balanced_accuracy_points": 27.019056261343017
+  },
+  "same_minus_dose0": {
+   "accuracy_points": 11.239193083573484,
+   "accuracy_interval": [
+    7.78097982708934,
+    14.41642651296827
+   ],
+   "balanced_accuracy_points": 27.450090744101637
+  },
+  "unrelated_minus_dose0": {
+   "accuracy_points": 0.2881844380403509,
+   "accuracy_interval": [
+    0.0,
+    0.8645533141210415
+   ],
+   "balanced_accuracy_points": 0.4310344827586188
+  }
+ },
+ "draws": 2000,
+ "seed": 20260615,
+ "resample": "patients, paired",
+ "checks": {
+  "identical_slot_lists": true,
+  "equal_gallery_composition": true,
+  "no_query_image_in_gallery": true,
+  "zero_patient_overlap_dose0": true,
+  "one_prediction_per_patient": true,
+  "donors_outside_fold": true,
+  "same_person_arm_reproduces_curve_dose8": true
+ },
+ "unmatched_slots": 0,
+ "gallery_rows": {
+  "0": 16775,
+  "1": 16897,
+  "2": 16958,
+  "3": 17019,
+  "4": 17019
+ },
+ "patients_missing_eval": []
+}
