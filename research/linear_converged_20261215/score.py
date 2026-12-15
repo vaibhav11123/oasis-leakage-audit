@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import sys
 from math import comb
 from pathlib import Path
 
@@ -49,6 +50,33 @@ def main():
     work, state = Path(a.work).resolve(), Path(a.state).resolve()
     out = Path(a.out).resolve()
     out.mkdir(parents=True, exist_ok=True)
+
+    # ---- run metadata, from the run's own config and receipts rather than from this file
+    # The scorer used to stamp a hardcoded run id and a cap of 200 into every cells.json it wrote,
+    # which is how a converged run's table came to carry the id of the truncated run it replaced.
+    # It now reads both from config.json and from the per-fold receipts, and refuses mixed metadata.
+    cfg = json.load(open(Path(__file__).resolve().parent / "config.json", encoding="utf-8"))
+    run_id = cfg.get("run_id") or cfg.get("run")
+    params = cfg.get("params") or {}
+    recipe = {"input": params.get("input"), "classifier": params.get("classifier"),
+              "C": params.get("C"), "max_iter": params.get("max_iter"),
+              "tol": params.get("tol"), "solver": params.get("solver"),
+              "aggregation": params.get("aggregation"),
+              "folds": "5, seed 20261212, experiments/01_four_cells/make_splits.py"}
+    if not run_id or params.get("max_iter") is None:
+        sys.exit("config.json carries no run_id or no max_iter; refusing to stamp a table")
+    fits, receipts = {}, sorted(state.glob("meta_*.json"))
+    for path in receipts:
+        meta = json.load(open(path, encoding="utf-8"))
+        if meta.get("run") not in (None, run_id):
+            sys.exit("%s is from run %r, not %r: mixed fold metadata" % (path.name, meta.get("run"), run_id))
+        if meta.get("max_iter") not in (None, params.get("max_iter")):
+            sys.exit("%s was fitted at max_iter %r, not %r: mixed fold metadata"
+                     % (path.name, meta.get("max_iter"), params.get("max_iter")))
+        fits[path.stem.replace("meta_", "")] = {"n_iter": meta.get("n_iter"),
+                                                "max_iter": meta.get("max_iter")}
+    if len(receipts) not in (0, 10):
+        sys.exit("found %d receipts, expected 10: refusing a partial fit record" % len(receipts))
 
     man = pd.read_csv(work / "manifest" / "images.csv")
     n = len(man)
@@ -210,12 +238,9 @@ def main():
                                                     - cells["patient_grouped"]["slice_level"]["balanced_accuracy"]), 2),
     }
 
-    res = {"run": "linear_fresh_20261215", "checks": checks, "cells": cells,
+    res = {"run": run_id, "checks": checks, "cells": cells,
            "mcnemar": mcnemar, "inflation": inflation, "bootstrap": boot, "majority": maj,
-           "recipe": {"input": "16x16 grayscale /255", "classifier": "multinomial logistic, lbfgs",
-                      "C": 1.0, "max_iter": 200,
-                      "aggregation": "mean probability within patient, then argmax",
-                      "folds": "5, seed 20261212, experiments/01_four_cells/make_splits.py"},
+           "recipe": recipe, "fits": fits,
            "probs_sha256": {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
                             for p in sorted(state.glob("probs_*.npz"))}}
     (out / "cells.json").write_text(json.dumps(res, indent=1) + "\n")
