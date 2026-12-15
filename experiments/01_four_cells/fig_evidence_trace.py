@@ -79,18 +79,18 @@ def arrow(ax, x, y0, y1, color=MUTED):
 
 def column(ax, x, w, title, headline, subline, rows_label, v):
     ax.text(x, 48.6, title, fontsize=SCALE["title"], fontweight="bold", color=NAVY, va="center")
-    ax.text(x, 45.0, headline, fontsize=SCALE["value"], color=INK, va="center", fontweight="bold")
-    ax.text(x + 17.0, 45.0, subline, fontsize=SCALE["label"], color=MUTED, va="center")
-    box(ax, x, 38.4, w, 4.6, "claim rows", [rows_label])
-    box(ax, x, 32.2, w, 4.6, "output", ["research/linear_converged_20261215/results/cells.json"])
-    box(ax, x, 26.0, w, 4.6, "inputs",
+    ax.text(x, 45.2, headline, fontsize=SCALE["value"], color=INK, va="center", fontweight="bold")
+    ax.text(x, 41.8, subline, fontsize=SCALE["label"], color=MUTED, va="center")
+    box(ax, x, 35.6, w, 4.6, "claim rows", [rows_label])
+    box(ax, x, 29.4, w, 4.6, "output", ["research/linear_converged_20261215/results/cells.json"])
+    box(ax, x, 23.2, w, 4.6, "inputs",
         ["imagesoasis.zip sha256 441c7790…  ·  folds at seed 20261212"])
-    box(ax, x, 19.8, w, 4.6, "command",
+    box(ax, x, 17.0, w, 4.6, "command",
         ["python3 research/linear_converged_20261215/run.py --root ."])
-    for y0, y1 in ((38.4, 37.0), (32.2, 30.8), (26.0, 24.6)):
+    for y0, y1 in ((35.6, 34.2), (29.4, 28.0), (23.2, 21.8)):
         arrow(ax, x + w / 2, y0, y1)
-    ax.plot([x + w / 2], [18.6], marker="o", markersize=5.2, color=NAVY, zorder=6)
-    ax.text(x + w / 2 + 1.2, 18.6, "every step resolves in this tree", fontsize=SCALE["label"],
+    ax.plot([x + w / 2], [15.8], marker="o", markersize=5.2, color=NAVY, zorder=6)
+    ax.text(x + w / 2 + 1.2, 15.8, "every step resolves in this tree", fontsize=SCALE["label"],
             color=NAVY, va="center")
 
 
@@ -111,12 +111,11 @@ def main() -> int:
 
     column(ax, 3.2, 39.0, "slice-random split",
            f"{v['acc_leaky']:.3f} / {v['bal_leaky']:.3f}",
-           f"accuracy / balanced accuracy, {v['gap']:.1f} and {v['gap_bal']:.1f} points above the "
-           "grouped arm",
+           f"accuracy / balanced accuracy, {v['gap']:.1f} and {v['gap_bal']:.1f} points above grouped",
            "L01 and L02  ·  claims/claim_table.csv", v)
     column(ax, 48.4, 40.0, "patient-grouped split",
            f"{v['acc_grouped']:.3f} / {v['bal_grouped']:.3f}",
-           "accuracy / balanced accuracy, the do-nothing line on 266 of 347 patients",
+           "accuracy / balanced accuracy; accuracy is the do-nothing line, 266 of 347",
            "L03 and L04  ·  claims/claim_table.csv", v)
 
     rule(ax, 3.2, 88.8, 15.6, color=RULE, width=1.0)
