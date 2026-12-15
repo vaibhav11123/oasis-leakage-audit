@@ -647,11 +647,12 @@ first pass resampled slices rather than subjects; that pass is kept only as a su
 and its narrower intervals are never quoted. This is a result about a linear model over a coarse
 grid and is not evidence about her architecture.
 
-**What would settle what is left.** MIRIAD, 69 people with repeat scans and a diagnosis, settles
-inflation measured outside OASIS: it is labelled, external and repeated, so a grouped split and a
-leaky split can be compared on it directly. We do not hold it. It cannot settle the scanner
-question, because all 708 of its scans come from one 1.5 T system, and no cohort we hold pairs the
-same people across two scanners. Nothing we hold measures a scanner change.
+**Two questions are left open, and neither is measured here.** Whether the inflation this audit
+measures also appears outside OASIS: the arms that measure inflation are OASIS arms, so nothing in
+this document answers it. And whether a change of scanner moves the margin: no cohort we hold pairs
+the same people across two scanners, so nothing here measures a scanner change. Both questions are
+answerable in principle, by a cohort of people with repeat scans and a diagnosis, and by people
+imaged on two machines; neither is answered here, and neither is left out.
 
 **What the audit does not attempt**, said plainly because it is the difference between
 an audit and a survey. It is fifteen published results on this benchmark, reconciled one at a time
@@ -846,18 +847,17 @@ provenance field naming where its artefact lives. This section says what that fi
 what happened when the rows with nothing behind them were rerun.
 
 The table's own census row puts the split as
-141 path, 72 archive, 5 quoted, 36 no artefact in repo, 1 unsupported ({{anchor:census}}): the path rows name a file in the repository, 72 a
+141 path, 72 archive, 5 quoted, 35 no artefact in repo, 1 unsupported ({{anchor:census}}): the path rows name a file in the repository, 72 a
 run package that ships with it, 5 a published source with the citation and the locator it is
-quoted from, 36 a number that exists and was run where this repository does not hold what a
+quoted from, 35 a number that exists and was run where this repository does not hold what a
 reviewer would need to regenerate it, the script with the exact settings or the input it was
 computed from, and one, N24, names nothing at all. The field is machine-checked, and so is that sentence, so a row that points nowhere, or a
 document that states an older census, stops the build. 
 
 Two lists of rows follow, and neither is a census of the table. The first two partition the
 twenty-four rows the rerun campaign touched: fourteen came back at the value the row states, and ten
-did not, each naming the run that contradicted it. The third list is the thirty-seven
-rows that name nothing a reviewer can open, which is the other side of the census above. Twenty-four
-plus thirty-seven is sixty-one, and every row not named in those two lists is one the campaign did not touch,
+did not, each naming the run that contradicted it. The third list is the thirty-six rows that name nothing a reviewer can open, which is the other side of the census above. Twenty-four
+plus thirty-six is sixty, and every row not named in those two lists is one the campaign did not touch,
 because it already named a file, a shipped run package or a published source before it began.
 
 **Came back and reproduced, 14 rows.** The donor arm, N26, N37, N38 and N39; the smoothing arms,
@@ -870,7 +870,7 @@ and the CNN rows C01, C02, C05, C06, C07 and N10, none of which reproduce on a b
 deterministic before the numbers were read. Ten is every row the campaign reran whose artefact
 disagrees with the row.
 
-**Not settled, thirty-seven rows.** The thirty-six rows marked `no artefact in repo` and the one unsupported
+**Not settled, thirty-six rows.** The thirty-five rows marked `no artefact in repo` and the one unsupported
 row, N24. Of the thirty-six, eleven come from the working research map, which is in the repository
 at research/research-map-20261213.pdf and is superseded by this document wherever the two disagree,
 and which is not counted as an artefact because it is the document the claims were drafted in; six
@@ -880,11 +880,10 @@ are the ds008792 paired-participant rows, whose run's outputs were not delivered
 had a rerun attempted that did not reproduce, and they are counted here and not in the ten above
 because the artefact their attempt produced does not carry the row's number, which is the test this
 column applies; one, P32, is partly reproduced; one, N76, names a per-query table another agent
-holds outside this repository; one, N87, is a published cohort whose numbers are its release's own;
-and two, N91 and N92, were produced by no run in this repository at all, N91 a set of attribution
+holds outside this repository; and two, N91 and N92, were produced by no run in this repository at all, N91 a set of attribution
 readouts reported during the project and N92 the invented probabilities of a worked example. Eleven
-plus six plus three plus six plus three plus two plus one plus one plus one
-plus two is thirty-six, and N24 is the thirty-seventh.
+plus six plus three plus six plus three plus two plus one plus one
+plus two is thirty-five, and N24 is the thirty-sixth.
 
 Seven more rows name a file that does not carry the number they assert: N07 and N09, whose per-class
 recalls came from the delivered predictions; P02, P03, P06 and P07, whose slice-position extremes
@@ -893,8 +892,8 @@ None of those three artefacts was retained. They are not repointed at the comman
 currently name, because a record of a command is not an artefact that holds a result; each carries
 its reason in `claims/declared_limits.csv` instead, and `scripts/check_provenance_values.py` fails
 the build on any path row whose named file does not carry the row's headline number unless the row
-is on that list. So not settled is forty-four rows: thirty-six with no artefact, one unsupported,
-and these seven. Fourteen plus ten plus forty-four is sixty-eight.
+is on that list. So not settled is forty-three rows: thirty-five with no artefact, one unsupported,
+and these seven. Fourteen plus ten plus forty-three is sixty-seven.
 
 ## References
 
