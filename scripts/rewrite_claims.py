@@ -139,6 +139,20 @@ def main():
         })
         claim_rows.append(row); next_id += 1
 
+    # The census row counts the table it lives in, so it is recomputed here rather than drifting.
+    counts = {"path": 0, "archive": 0, "quoted": 0, "no artefact in repo": 0, "unsupported": 0}
+    for r in claim_rows:
+        form = (r.get("provenance") or "").strip().split(":", 1)[0]
+        if form in counts:
+            counts[form] += 1
+    census_text = "%d path, %d archive, %d quoted, %d no artefact in repo, %d unsupported" % (
+        counts["path"], counts["archive"], counts["quoted"], counts["no artefact in repo"],
+        counts["unsupported"])
+    for r in claim_rows:
+        if r["claim_id"] == "N42":
+            r["estimate"] = census_text
+    print("census:", census_text)
+
     with CLAIMS.open("w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=fieldnames)
         w.writeheader()
