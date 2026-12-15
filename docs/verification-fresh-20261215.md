@@ -30,7 +30,7 @@ Three probes cannot verify in a fresh worktree, and this is the required failure
 
 - **Check:** the static gates pass or fail. `make check` and `make test` are green at this head, in the
   working tree and in the fresh clone.
-- **Replay:** the shipped bytes regenerate the shipped numbers. 26 probes do; the three above do not,
+- **Replay:** the shipped bytes regenerate the shipped numbers. All but three of them do; the three above do not,
   because their bytes are not shipped at all. A replay is not a refit.
 - **Experiment:** whether a real run happened on verified inputs. W05's sham, W06's refit and W03's
   replay did. W03's cold refit is still blocked, and the three probes above have no retrievable bundle,
