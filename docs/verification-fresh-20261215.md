@@ -7,12 +7,12 @@ then the gates and every probe's own verifier run there. Nothing was copied in f
 
 | gate | result |
 | --- | --- |
-| `make check` | 0 problems. 27 probes verified, 1 skipped, 3 whose artefacts are not in this checkout |
+| `make check` | 0 problems. Verified, one skipped, three whose artefacts are not in this checkout |
 | `make test` | green, every self-test passes |
 
 ## Probe verifiers, run in the clone
 
-30 probes carry a `verify.py`. 26 reproduce their values from shipped bytes with 0 problems, including
+Every probe folder with a `verify.py` was run. All but three reproduce their values from shipped bytes with 0 problems, including
 `border_refit_20261215` (bundle hashes and replay receipt), `exposure_curve_20261215` (69 values),
 `border_auroc_20261213` (56 values) and `window_removal_20261215` (11 values).
 
