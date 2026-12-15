@@ -962,3 +962,31 @@ R01 AG021910, P20 MH071616, U24 RR021382."
 
 The anatomical landmarks are from the AFIDs-OASIS release (Lau et al.), and the two public
 cohorts are OpenNeuro ds004856 (Park et al.) and ds004712 (Warrington et al.), both CC0.
+
+## 9. Appendix: the two CNN protocols
+
+The report quotes one CNN, `research/cnn_fresh_20261215`. A second run of the same recipe exists in the
+tree and is reported here rather than beside it, because the two differ in protocol and the difference
+changes the grouped cell.
+
+| | `research/cnn_fresh_20261215` (the report's CNN) | `research/pooled_oof_20261213` (sensitivity) |
+| --- | --- | --- |
+| cohort and sample | 347 subjects, 22,672 slices, every fourth slice of 1,417 series | 347 subjects, 22,672 slices, every fourth slice |
+| folds | five, seed 20261212, drawn once on the full 86,437-row manifest | five, the probe's own seed and construction |
+| fitting | all four non-test folds per outer fold | the next fold is carved from the training portion and withheld from fitting |
+| class placement | whatever the shared split assigns | the two moderate subjects placed in outer folds 0 and 2, so every class's recall is computable |
+| recipe | Conv(1-16)+BN+ReLU+MaxPool, Conv(16-32), Conv(32-64), global average pool, Linear(64-4); Adam 1e-3, batch 64, unweighted cross-entropy, 3 epochs, no pretraining, no tuning | the documented CNN arm of the reconstruction sweep, same optimiser, learning rate, batch and epochs |
+| aggregation | mean softmax within patient, then argmax | mean softmax within patient, then argmax |
+| patient-grouped accuracy and balanced accuracy | 0.6744 (0.6282 to 0.7205) and 0.3312 (0.2955 to 0.3643) | 0.7723 and 0.2957 |
+| grouped recalls | near complete on non-demented, low on very mild, zero on mild and on both moderate | near complete on non-demented, 0.1905 on mild, zero on very mild and on both moderate |
+| slice-random accuracy and balanced accuracy | 0.8703 (0.8357 to 0.9020) and 0.5140 (0.4509 to 0.5706) | reported with its own folds in its own output |
+| purpose | the report's CNN, and the one whose ten probability arrays were reproduced by a second clean fit | a sensitivity result: same recipe, different protocol |
+
+Two consequences, and they are the point of the table. The grouped cell is not stable across the two:
+0.6744 against 0.7723. And the difference cannot be attributed to the fold seed alone, because three
+things change at once, the fold construction, the validation fold withheld from fitting, and the class
+placement that the pooled run controls deliberately.
+
+The earlier near-zero cancellation reported during the project is an unreconstructed historical result:
+it is kept in the research archive with its own scope and is not quoted as a measurement in this
+document.

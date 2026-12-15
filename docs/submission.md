@@ -83,27 +83,22 @@ CDR classes, supports 266 non-demented, 58 very mild, 21 mild and 2 moderate.
 | --- | --- | --- |
 | always predict non-demented | 76.66% | 25.00% |
 | patient-grouped linear baseline, 16x16 | 76.66% (0.746 to 0.787) | 27.36% (0.254 to 0.297) |
-| documented CNN, pooled patient-grouped out-of-fold run | 77.23% | 29.57% |
+| this report's CNN, patient-grouped | 67.44% | 33.12% |
 
-*Table 4. Each row is one model's own patient-level score, not a paired comparison, and the rows are not
-on the same folds. Linear: claim rows L03 and L04 over all 86,437 slices, from
-`research/linear_converged_20261215`. CNN: `research/pooled_oof_20261213`, every-fourth-slice sample, its own five folds with the two
-moderate patients in separate folds, recomputed from one out-of-fold prediction per patient. Majority:
-`research/cnn_instr_20261213/artifacts/baseline.json`. The third row is a different run of the same
-recipe on its own folds: 0.7723 where Table 3's refit gives 0.6744, so the grouped cell is not stable
-across runs and the nine-point deficit belongs to this run, not to the recipe.
+*Table 4. Each row is one model's own patient-level score, not a paired comparison, and the rows are
+not on the same folds. Linear: claim rows L03 and L04 over all 86,437 slices, from
+`research/linear_converged_20261215`. CNN: Table 3's patient-grouped cell, same run. Majority:
+`research/cnn_instr_20261213/artifacts/baseline.json`.*
 
-The pooled run's recalls are 0.9925 for non-demented, 0.1905 for mild, and zero for very mild and
-for moderate, which is the number to read beside its headline: that run calls no very-mild patient
-and no moderate patient correctly, so what separates it from the do-nothing line is balanced accuracy
-and not accuracy. The patient-grouped linear baseline is the clean case of the same point: its accuracy
-is the do-nothing line to four decimals, 266 of 347 patients, while its balanced accuracy is 0.274
-because it reaches seven very-mild patients by giving up seven non-demented ones. What to report for a number that means unseen patients: split by patient, aggregate
-slice probabilities to one prediction per patient, pool the out-of-fold confusion counts rather than
-averaging fold scores, and report balanced accuracy, accuracy and recall by class. The run is
-`research/pooled_oof_20261213` in the repository, with the per-class recalls and confusion counts in
-`outputs/pooled.json`. This is a four-class benchmark and stays separate from the three-class
-follow-up recommended below.
+The CNN's grouped cell carries zero recall on the mild patients and none of the 2 moderate patients,
+while its non-demented recall stays near complete; on the leaky split the mild and very-mild recalls
+are both non-zero, which is the difference the split makes. That is the number to read beside its
+headline: what separates it from the do-nothing line is balanced accuracy and not accuracy. What to
+report for a number that means unseen patients: split by patient, aggregate slice probabilities to one
+prediction per patient, pool the out-of-fold confusion counts rather than averaging fold scores, and
+report balanced accuracy, accuracy and recall by class. A second run of the same recipe under a
+different protocol, which withholds a validation fold from fitting, is reported in the appendix with
+its own run id rather than beside this one.
 
 **Where in the volume the model looks.** The attribution is exploratory and uses a
 reconstructed CNN, because the original weights were unavailable, and its gradient and occlusion
