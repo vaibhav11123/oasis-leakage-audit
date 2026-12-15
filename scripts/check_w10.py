@@ -104,6 +104,27 @@ for r in csv.DictReader(TABLE.open(newline="")):
             bad.append("%s: %s not in %s" % (r["claim_id"], num, prov))
 record("claims", not bad, "; ".join(bad))
 
+# 2b. the other two documents are held to the same rule: a CNN number they quote must sit in a table row
+claim_nums = set()
+for r in csv.DictReader(TABLE.open(newline="")):
+    for field in ("estimate", "interval", "denominator", "cohort", "outcome"):
+        for tok in re.findall(r"\d+\.\d+", r.get(field) or ""):
+            claim_nums.add(tok)
+EXEMPT = {"0.343", "0.99"}
+doc_problems = []
+for doc in (SUB, ROOT / "docs/writeup.md", ROOT / "docs/writeup-short.md"):
+    body = doc.read_text()
+    for line in body.splitlines():
+        if "cnn" not in line.lower():
+            continue
+        for tok in re.findall(r"\d+\.\d+", line):
+            if tok in EXEMPT or tok in table_nums or tok in claim_nums:
+                continue
+            doc_problems.append("%s: %s" % (doc.name, tok))
+record("numbers_all_docs", not doc_problems,
+       ("CNN numbers with no row: " + ", ".join(sorted(set(doc_problems))[:8])) if doc_problems else
+       "three documents, every CNN number in a row")
+
 # 3. length of the three-pager
 n = pages(ROOT / "docs/submission.pdf")
 record("length", 2 <= n <= 3, "%d page(s)" % n)

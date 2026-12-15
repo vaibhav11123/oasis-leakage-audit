@@ -45,8 +45,8 @@ level, 347 subjects, four CDR classes. Trace this result: {{anchor:split}}.
 | --- | --- | --- | --- |
 | Linear, slice-random | 0.830 [0.804, 0.856] | 0.528 [0.365, 0.693] | 22 vs 0 |
 | Linear, patient-grouped | 0.767 [0.746, 0.787] | 0.274 [0.254, 0.297] | p = 4.8e-07 |
-| CNN, slice-random | 0.8588 [0.8242, 0.8963] | 0.4892 [0.4324, 0.6942] | 105 vs 26 |
-| CNN, patient-grouped | 0.6311 [0.5793, 0.6830] | 0.3272 [0.2944, 0.4584] | p = 1.9e-12 |
+| CNN, slice-random (this box, CPU) | 0.8588 [0.8242, 0.8963] | 0.4892 [0.4324, 0.6942] | 105 vs 26 |
+| CNN, patient-grouped (this box, CPU) | 0.6311 [0.5793, 0.6830] | 0.3272 [0.2944, 0.4584] | p = 1.9e-12 |
 
 The two CNN rows print four decimals where the rest print three: the run that produced them reports to four,
 and rounding it to fit the column would change the number the claim table carries. Two rows sit under that
@@ -77,11 +77,15 @@ I expected accuracy to hide a leak and balanced accuracy to show it. The false h
 is the interesting result.
 
 I ran a from-scratch CNN on the same export, the same folds, the same aggregation and
-the same bootstrap. Its accuracy inflation is **22.77 points** ({{anchor:cnn-cells}}): 0.8588 slice-random
-against 0.6311 patient-grouped, and its McNemar runs the same way the linear arm's does, 105 against 26
-at p = 1.9e-12. Its balanced-accuracy inflation is **16.20 points** ({{anchor:cnn-cells}}), against the linear
-model's 25.4. So on the run this document reports the leak shows in accuracy as well as in balanced
-accuracy, and the two models agree in direction on the same contamination. The claim this section
+the same bootstrap, four times on four hosts and two devices. Every run leaks and no two agree on the
+digits: accuracy inflation runs from 19.59 to 22.77 points and balanced-accuracy inflation from 16.20 to
+26.61 ({{anchor:cnn-cells}}), slice-random accuracy sits between 0.8588 and 0.8876 against grouped
+accuracy between 0.6311 and 0.6744, and McNemar between 89 against 14 and 105 against 26. The four runs,
+with host, device, per-batch time and array hash, are `research/cnn_refit_20261215/run_table.json`, and
+this document quotes that table rather than one host's point estimate. The leak shows in accuracy as well
+as in balanced accuracy on every machine tried, and the two models agree in direction on the same
+contamination. A leakage audit reporting three decimals without saying which machine produced them is
+not reproducible in the way it appears to be; the claim is reproducible, the digits are not. The claim this section
 tests is the published arm's, whose accuracy gap was near zero and whose McNemar had no direction;
 that arm's outputs were never retained, so it is named here and not tabulated. The 51-construction
 sweep in section 6 agrees with the re-run ({{anchor:sweep}}), and what stands from the published arm is the
@@ -89,8 +93,12 @@ sensitivity of the measured inflation to the settings it never recorded.
 
 A re-run of that arm on the documented recipe, with every artefact kept, is the one this document
 reports ({{anchor:cnn-cells}}). It does not reproduce any of the six rows that quote the published arm,
-and it does reproduce this repository's own rebuild of the arm to the bit: the same ten per-fit
-probability arrays and the same per-subject decisions. The box was measured before that was read: the
+and it reproduces this repository's own rebuild of the arm to the bit on this box: the same ten per-fit
+probability arrays and the same per-subject decisions. That agreement is local, which is the finding of
+the four runs above: Kaggle's CPU gives a different array and lands on the 14 December numbers instead,
+a T4 gives a third, and a fold refitted twice on the GPU does not agree with itself. Bit-level agreement
+is a property of a host, not of the recipe, so every number here names the host that produced it. The box
+was measured before that was read: the
 same fold, run three times from an empty state, gives byte-identical per-slice probabilities each
 time, so the gap between the published arm and the re-run is not run-to-run noise here. An earlier
 probe of the same recipe landed between the two, and the prepared input array it trained on hashes
@@ -977,10 +985,10 @@ changes the grouped cell.
 | class placement | whatever the shared split assigns | the two moderate subjects placed in outer folds 0 and 2, so every class's recall is computable |
 | recipe | Conv(1-16)+BN+ReLU+MaxPool, Conv(16-32), Conv(32-64), global average pool, Linear(64-4); Adam 1e-3, batch 64, unweighted cross-entropy, 3 epochs, no pretraining, no tuning | the documented CNN arm of the reconstruction sweep, same optimiser, learning rate, batch and epochs |
 | aggregation | mean softmax within patient, then argmax | mean softmax within patient, then argmax |
-| patient-grouped accuracy and balanced accuracy | 0.6311 (0.5793 to 0.6830) and 0.3272 (0.2944 to 0.4584) | 0.7723 and 0.2957 |
+| patient-grouped accuracy and balanced accuracy (this box, CPU) | 0.6311 (0.5793 to 0.6830) and 0.3272 (0.2944 to 0.4584) | 0.7723 and 0.2957 |
 | grouped recalls | near complete on non-demented, low on very mild, zero on mild and on both moderate | near complete on non-demented, 0.1905 on mild, zero on very mild and on both moderate |
-| slice-random accuracy and balanced accuracy | 0.8588 (0.8242 to 0.8963) and 0.4892 (0.4324 to 0.6942) | reported with its own folds in its own output |
-| purpose | the report's CNN, and the one whose ten probability arrays were reproduced by a second clean fit | a sensitivity result: same recipe, different protocol |
+| slice-random accuracy and balanced accuracy (this box, CPU) | 0.8588 (0.8242 to 0.8963) and 0.4892 (0.4324 to 0.6942) | reported with its own folds in its own output |
+| purpose | the report's CNN, and the one whose ten probability arrays a second clean fit reproduced on this box | a sensitivity result: same recipe, different protocol |
 
 Two consequences, and they are the point of the table. The grouped cell is not stable across the two:
 0.6311 against 0.7723. And the difference cannot be attributed to the fold seed alone, because three
