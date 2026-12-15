@@ -86,6 +86,59 @@ def main():
                        % (head, hosts, span, n))
         changed.append(key)
 
+    # Every run other than the anchor gets its own rows, so a number the paper quotes for another
+    # host resolves to a row like any other. These are regenerated, never hand-written.
+    claim_rows = [r for r in claim_rows if r.get("source_kind") != "run-table"]
+    next_id = 20
+    template = next(r for r in claim_rows if r["claim_id"] == "C01")
+    for run in rows:
+        if run is anchor:
+            continue
+        tag = run["run"]
+        for split, acc_key, bal_key, label in (
+                ("slice_random", "slice_random_accuracy", "slice_random_balanced", "slice-random"),
+                ("patient_grouped", "patient_grouped_accuracy", "patient_grouped_balanced", "patient-grouped")):
+            for key, metric in ((acc_key, "accuracy"), (bal_key, "balanced_accuracy")):
+                row = dict(template)
+                row.update({
+                    "claim_id": "C%d" % next_id,
+                    "outcome": "%s, %s split, subject level, from-scratch CNN, %s (%s)" % (
+                        metric, label, run["host"], run["device"]),
+                    "estimate": "%.4f" % run[key],
+                    "interval": "",
+                    "source_run": tag,
+                    "source_kind": "run-table",
+                    "checkable": "yes",
+                    "split": split,
+                    "metric": metric,
+                    "note": "one run's own value from the table; the paper quotes it with the host and "
+                            "device named, and the range across runs is what it claims",
+                    "provenance": "path:research/cnn_refit_20261215/run_table.json",
+                })
+                claim_rows.append(row); next_id += 1
+        row = dict(template)
+        row.update({
+            "claim_id": "C%d" % next_id,
+            "outcome": "accuracy and balanced-accuracy inflation, %s (%s)" % (run["host"], run["device"]),
+            "estimate": "%.2f / %.2f points" % (run["accuracy_gap_points"], run["balanced_gap_points"]),
+            "interval": "", "source_run": tag, "source_kind": "run-table", "checkable": "yes",
+            "split": "slice_random vs patient_grouped", "metric": "inflation_points",
+            "note": "one run's own gaps from the table",
+            "provenance": "path:research/cnn_refit_20261215/run_table.json",
+        })
+        claim_rows.append(row); next_id += 1
+        row = dict(template)
+        row.update({
+            "claim_id": "C%d" % next_id,
+            "outcome": "McNemar counts, %s (%s)" % (run["host"], run["device"]),
+            "estimate": "%d vs %d" % (run["mcnemar_slice_only"], run["mcnemar_grouped_only"]),
+            "interval": "", "source_run": tag, "source_kind": "run-table", "checkable": "yes",
+            "split": "slice_random vs patient_grouped", "metric": "mcnemar",
+            "note": "one run's own paired counts from the table",
+            "provenance": "path:research/cnn_refit_20261215/run_table.json",
+        })
+        claim_rows.append(row); next_id += 1
+
     with CLAIMS.open("w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=fieldnames)
         w.writeheader()
