@@ -110,5 +110,24 @@
  "claims": {
   "this_receipt": "the CNN arm's numbers regenerate from the verified export, and the fitted arrays are compared byte for byte",
   "not_this_receipt": "that the 2026-12-14 bundle's numbers are reproducible; they are not, and the write-up uses these numbers instead"
+ },
+ "number_sets": {
+  "what": "the same recipe, the same code bytes, the same prepared arrays and the same seeds give two different fits on two different hosts, and each host reproduces itself exactly",
+  "set_A_this_box": {
+   "arrays": "a6243b32 for probs_random_0, 168a7efd for probs_grouped_0, ten of ten identical to config.json expected.probs_sha256",
+   "checkpoint": "random_0.pt 73697b185796b531b3eed73dd38d3e32256afdd5b281aa237f2b26e4c01bdfb7",
+   "numbers": "0.8588 / 0.4892 slice-random, 0.6311 / 0.3272 patient-grouped, McNemar 105 vs 26, +22.77 and +16.20 points",
+   "runs": "five, at budgets 600, 30 with resumes, 100, pinned, and under the checkpoint guard"
+  },
+  "set_B_14_December_host": {
+   "arrays": "65ce56ec for probs_random_0, 120b2d45 for probs_grouped_0",
+   "checkpoint": "random_0.pt 7ed5080cab502f5738606b818062b33ecc8206841feaf0a7cdd975a2194eb146",
+   "numbers": "0.8703 / 0.5140 slice-random, 0.6744 / 0.3312 patient-grouped, McNemar 84 vs 16, +19.59 and +18.28 points",
+   "reproduced_on": "2026-12-15 at 09:02:36 in /home/sandbox/cnn-cpu-20261215, whose random_0.pt is byte-identical to the 14 December bundle's"
+  },
+  "not_the_cause": "code (43b7f553, one commit, identical in both), data (X.npy a6b2013a and idx.npz 77012f08 in both), folds, seeds, epochs, batch size, library versions, or the metric (mean softmax within patient then argmax in both)",
+  "cause": "host-level floating point in the training path, amplified over three epochs of Adam into different weights; the two hosts disagree while each is internally bit-exact",
+  "recommendation": "carry set A, because it regenerates in one command from the bundle on this box and set B cannot be regenerated here at all; record set B as the other host's values with the disagreement stated",
+  "what_would_overturn_it": "a third host landing on set B. Kaggle version 5 is that test and was still running at 18:59"
  }
 }
