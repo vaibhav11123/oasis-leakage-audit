@@ -45,3 +45,13 @@ python3 research/linear_arm_rerun_20261214/verify.py
 ```
 
 The feature build takes about 60 seconds for 86,437 slices and the ten fits about 80 seconds in all.
+
+## The run log is not part of the shipped manifest, 2026-12-15
+
+`results/manifest.sha256` used to pin `run.log`. That entry could never verify outside the machine that
+wrote it: the log is not shipped in the tree, and every rerun appends to it, so the pin was a trap rather
+than evidence. A cold-refit rerun on 2026-12-15 appended to it and the probe's own verifier failed with
+`hash drift: run.log` while the numbers were untouched. The entry is removed and the log stays a working
+file, not a pinned artefact. Everything that carries a number (cells, probabilities, per-subject and
+per-slice predictions, metadata, this manifest) is still pinned. The drifted copy of that run is kept
+outside the tree at `/tmp/run.log.drifted-20261215` and the refit receipt records the rerun.
