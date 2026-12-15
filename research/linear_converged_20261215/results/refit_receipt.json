@@ -1,0 +1,87 @@
+{
+ "what": "cold refit of the converged linear run from an empty directory: prep, gate, ten fits, convergence check, score",
+ "zip": {
+  "path": "/home/sandbox/oasis/imagesoasis.zip",
+  "sha256": "441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1c3ecec5c9b3d0"
+ },
+ "work": "/tmp/w03-refit",
+ "prepared_input_hashes": {
+  "manifest/images.csv": "8f24c18029321ca94fd94510ae9884a27433b9795f02a7424bf6c8a48164f1ea",
+  "manifest/splits/folds_patient_grouped.csv": "e86779024a68be6ba593d78f62fb7ddb8ca5c2d8b9987bc56dd5c27aed60c480",
+  "manifest/splits/folds_slice_random.csv": "248f6dedcc3ac82863cb45d4163089eca169faffbf2142af6f656ddead024669"
+ },
+ "prepared_inputs_match_reference": true,
+ "fits": {
+  "arms": 2,
+  "folds": 5,
+  "max_iter": 1000,
+  "tol": 0.0001,
+  "all_converged": true
+ },
+ "probs_sha256": {
+  "probs_patient_grouped_0.npz": "fe59efb399041d8b26e86ceaca8126f9d8a7e91b079f3aae142dc12552d7f2f9",
+  "probs_patient_grouped_1.npz": "1f575f2f0ea04a5e6093ad18264e14ff2033f98804ec367963164e79660da806",
+  "probs_patient_grouped_2.npz": "3b803153b9dbcfd9c9764bdcbfd078df157c87f9630b927a50f0bbba220f41bd",
+  "probs_patient_grouped_3.npz": "74d7353c6270c8afe7a71f805383a2b1c98be3a5a1d4b53e4364cee719a13b27",
+  "probs_patient_grouped_4.npz": "8a373a66300fea4af4702e18b8bb56ae9c7cf0b17962937d832a57fdfb6f6e1f",
+  "probs_slice_random_0.npz": "bd35276881a8155a65b1c72969b0f46c24e0c6873fbdf7d0a8a13a42608e38d3",
+  "probs_slice_random_1.npz": "8ba5d4ada0bbd2eb9917fc856d0bd5090789de82f55ed678b2b5a4f7c2aacbb9",
+  "probs_slice_random_2.npz": "46230304d55e5a0da58a1a641d40edcb74f257b69b4c9177ea48e23e7d41eeb2",
+  "probs_slice_random_3.npz": "711ab2c477780f4c14521eab11274de6914b5f6b347be59d584dc58b59e2bc95",
+  "probs_slice_random_4.npz": "a4a25574a7877087c9a249808aaf387f999e86569625e2597da10246c888ad20"
+ },
+ "probs_identical_to_bundle": true,
+ "probs_mismatch": {},
+ "differences": {
+  "cells.json": 0,
+  "bootstrap.json": 0,
+  "coverage.json": 0
+ },
+ "first_differences": {},
+ "commands": [
+  {
+   "command": "/usr/bin/python3 research/linear_arm_rerun_20261214/run.py --zip /home/sandbox/oasis/imagesoasis.zip --work /tmp/w03-refit --stage prep",
+   "exit": 0,
+   "seconds": 73.8,
+   "tail": [
+    "+ code/run1_folds.py",
+    "prep done: 86437 rows of 16x16",
+    "stage prep done"
+   ]
+  },
+  {
+   "command": "/usr/bin/python3 research/linear_converged_20261215/run.py fit --work /tmp/w03-refit --state /tmp/w03-refit/state1000 --max-iter 1000 --tol 0.0001 --budget 100000",
+   "exit": 0,
+   "seconds": 117.5,
+   "tail": [
+    "DONE patient_grouped fold 3: n_iter=276/1000 converged=True in 11s",
+    "DONE patient_grouped fold 4: n_iter=266/1000 converged=True in 10s",
+    "fits present: 10/10"
+   ]
+  },
+  {
+   "command": "/usr/bin/python3 research/linear_converged_20261215/run.py check --state /tmp/w03-refit/state1000 --max-iter 1000",
+   "exit": 0,
+   "seconds": 0.1,
+   "tail": [
+    "patient_grouped fold 4  n_iter  266 / 1000  tol 0.0001  warnings 0  converged True",
+    "",
+    "all 10 fits stopped below the 1000-iteration cap with no convergence warning"
+   ]
+  },
+  {
+   "command": "/usr/bin/python3 research/linear_converged_20261215/score.py --work /tmp/w03-refit --state /tmp/w03-refit/state1000 --out /tmp/w03-refit/results",
+   "exit": 0,
+   "seconds": 1.1,
+   "tail": [
+    " },",
+    " \"note\": \"patients resampled with replacement within class, the same patients in both arms in every draw; balanced accuracy averages recall over classes present in the draw; slice-level cells pool the resampled patients' slices; the interval is conditional on the two fitted runs\"",
+    "}"
+   ]
+  }
+ ],
+ "claims": {
+  "this_receipt": "training reproduces from the verified export in an empty directory",
+  "not_this_receipt": "that the original machine's wall-clock, memory or library versions were the same; only the numbers and the fitted probabilities are compared"
+ }
+}
