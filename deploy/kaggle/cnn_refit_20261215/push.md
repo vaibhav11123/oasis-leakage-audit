@@ -1,9 +1,21 @@
 # Pushing and starting the refit
 
-Verified 2026-12-15: the vault's Kaggle credential for this account authenticates as a **Bearer token**.
-`Authorization: Basic <user:key>` returns 401 on `/api/v1/kernels/list`; `Authorization: Bearer <key>`
-returns 200 and lists the account's kernels. The credential is read inside the command from its 0600
-vault file and never printed.
+Verified 2026-12-15, and both facts cost time to learn, so they stay here.
+
+1. **Reads need Bearer.** The vault's Kaggle credential for this account authenticates as a bearer token:
+   `Authorization: Basic <user:key>` returns 401 on `/api/v1/kernels/list`, while
+   `Authorization: Bearer <key>` returns 200 and lists the account's kernels. The key is the
+   `KGAT`-prefixed value and the vault's username field matches the profile name.
+2. **Writes fail at the blob step with this token.** The official client (Kaggle API 1.7.4.5) installs and
+   works, `kaggle datasets list --mine` returns cleanly, but `kaggle datasets create -p <folder> --dir-mode
+   zip` fails at `https://www.kaggle.com/api/v1/blobs/upload` with `401 Client Error: Unauthorized`. The
+   client authenticates with Basic only: there is no Bearer support anywhere in
+   `kaggle/api/kaggle_api_extended.py` or its rest layer, so this is not an endpoint problem and not a
+   payload problem. A 401 at the first write step, with reads succeeding, is what a read-scoped token looks
+   like. The fix is a credential with write scope, or a classic username/key pair, saved in the vault; the
+   command above then works unchanged.
+
+The credential is read inside the command from its 0600 vault file and never printed.
 
 ## 1. The code dataset (private, 11 MB, no data)
 
