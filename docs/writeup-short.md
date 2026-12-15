@@ -37,16 +37,16 @@ subjects, four CDR classes:
 
 | | Accuracy | Balanced accuracy | McNemar, subject level |
 | --- | --- | --- | --- |
-| Linear, slice-random | 0.859 [0.821, 0.896] | 0.606 [0.441, 0.771] | 36 vs 0 |
-| Linear, patient-grouped | 0.755 [0.712, 0.801] | 0.277 [0.254, 0.303] | p = 2.9e-11 |
+| Linear, slice-random | 0.830 [0.804, 0.856] | 0.528 [0.365, 0.693] | 22 vs 0 |
+| Linear, patient-grouped | 0.767 [0.746, 0.787] | 0.274 [0.254, 0.297] | p = 4.8e-07 |
 | CNN, slice-random | 0.8703 [0.8357, 0.9049] | 0.5140 [0.4542, 0.7243] | 84 vs 16 |
 | CNN, patient-grouped | 0.6744 [0.6254, 0.7233] | 0.3312 [0.2974, 0.4623] | p = 2.6e-12 |
 
 The two CNN rows print four decimals where the rest print three: the run behind them reports to
 four, and rounding it to fit the column would change the number the claim table carries. Intervals
 resample subjects, not slices. Two things there are worth more than the point
-estimates. The McNemar is 36 against zero: every subject the grouped split gets right the leaky
-split also gets right, and the leak adds thirty-six subjects while losing none. And under
+estimates. The McNemar is 22 against zero: every patient the grouped split gets right the leaky
+split also gets right, and the leak adds twenty-two patients while losing none. And under
 grouping neither model gets a mild subject right, and neither predicts moderate at all, on a
 support of 2. Two of four classes are effectively unreachable once the person is held out.
 
@@ -58,7 +58,7 @@ the interesting result.
 I ran a from-scratch CNN on the same export, the same folds, the same aggregation and the same
 bootstrap. Its accuracy inflation is **19.59 points**: 0.8703 slice-random against 0.6744
 patient-grouped, and its McNemar runs the same way the linear arm's does, 84 against 16 at
-p = 2.6e-12. Its balanced-accuracy inflation is **18.28 points**, against the linear model's 32.9.
+p = 2.6e-12. Its balanced-accuracy inflation is **18.28 points**, against the linear model's 25.4.
 So on the run this document reports the leak shows in accuracy as well as in balanced accuracy, and
 the two models agree in direction on the same contamination. The claim this section tests is the
 published arm's, whose accuracy gap was near zero and whose McNemar had no direction; that arm's
@@ -78,8 +78,8 @@ never written down: its regularisation, its solver and its iteration budget are 
 at one setting cannot separate a bad reconstruction from a lost record. I fixed a grid before fitting
 anything, sixteen settings across those three choices, and report every point on it. None reproduces the
 published cells. The closest, C = 10 with lbfgs at 200 iterations, gives 0.8473 and 0.5766 on the leaky
-arm against 0.859 and 0.606, 0.7637 and 0.2760 under grouping against 0.755 and 0.277, and a McNemar of
-29 against 0 where the row says 36. At C = 10 with a longer budget the accuracy alone comes inside the
+arm against the published cells, 0.7637 and 0.2760 under grouping against them, and a McNemar of
+29 against 0 where the published row says 36. At C = 10 with a longer budget the accuracy alone comes inside the
 0.005 tolerance, at 0.8559, while balanced accuracy overshoots to 0.7178 against 0.606: the accuracy
 figure is nearly reachable and the pair is not, which is what says the published cell is not a point on
 this family. What the grid does settle is the direction. Accuracy inflation is exactly 0.00 at the two
