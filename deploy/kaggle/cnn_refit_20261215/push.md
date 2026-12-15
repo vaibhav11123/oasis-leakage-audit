@@ -44,6 +44,21 @@ The run takes roughly an hour on T4 x2, so it does not finish inside one session
 bundle under `/kaggle/working/bundle` has to come back, hash-verify, and replay from an empty directory
 before any number from it is quoted.
 
+## How the push actually works, 2026-12-15
+
+Writes are possible with the bearer token; only the CLI is not. `POST /api/v1/kernels/push` with
+`Authorization: Bearer <key>` and a JSON body returns 200 and creates the version, while the same request
+with Basic auth returns 401. The body that worked:
+
+    {"slug": "<user>/<notebook>", "newTitle": "<title>", "text": "<the .ipynb as a string>",
+     "language": "python", "kernelType": "notebook", "isPrivate": true, "enableGpu": true,
+     "enableInternet": false, "datasetDataSources": ["ninadaithal/imagesoasis"],
+     "competitionDataSources": [], "kernelDataSources": [], "categoryIds": ["gpu"]}
+
+Result: `{"versionNumber": 3, "error": "", "invalidDatasetSources": []}`. The same body with Basic auth
+fails at 401 before any field is read, which is why every earlier attempt looked like a scope problem.
+Status afterwards: `GET /api/v1/kernels/status?userName=<user>&kernelSlug=<notebook>` returned `queued`.
+
 ## What is left, 2026-12-15
 
 The notebook now carries the code inline, so no dataset upload is needed. The remaining step is a write
