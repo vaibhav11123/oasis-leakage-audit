@@ -67,3 +67,31 @@ credential: every write endpoint returns 401 with the read-only token, including
 cannot be pushed until a key with write scope is available. A legacy key was generated on the account
 through the browser, but its `kaggle.json` download does not reach anywhere a task can read, so it has to
 be supplied through the vault.
+
+## The chunked form, 2026-12-15
+
+The first four versions were each one silent hour: nothing retrievable until the end, so a failure at
+minute fifty said nothing about minutes one to forty-nine, and a success could not be checked until the
+whole run was over. Version 4 was watched for an hour with an empty log and nobody could say whether it
+was going right, which is the defect this section exists to stop repeating.
+
+The builder now takes a step:
+
+    python3 deploy/kaggle/cnn_refit_20261215/build_notebook.py --single random:0 --out /tmp/nb_step.ipynb
+
+That notebook prepares once (manifest, folds, prep, frame check), fits exactly one `(arm, fold)`, and
+copies `probs_<arm>_<fold>.npz` and `meta_<arm>_<fold>.json` into `/kaggle/working/step/` with their
+hashes printed. The code-hash cell still runs first, so a version that starts wrong dies in seconds.
+
+The protocol for a chained run:
+
+1. push step `random:0`, wait for it to finish, pull `/kaggle/working/step/`, and compare the array's
+   sha256 with `research/cnn_refit_20261215/RECORD.json` for that fold;
+2. only if it matches, push the next step;
+3. a mismatch at step one stops the chain and is a finding about the host, not a reason to run nine
+   more steps;
+4. the ten step artefacts, concatenated, are the same evidence the full run's `results/probs/` holds,
+   so the bundle is assembled from what was pulled, not from a single run's word.
+
+The full run remains available and is what a reviewer opens for the whole picture. The chunked form is
+how it is run.
