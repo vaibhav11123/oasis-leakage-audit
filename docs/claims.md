@@ -3009,12 +3009,12 @@ this page: edit the CSV and run `make claims`.
 - **outcome**: true-class score change, the gradient-selected window removed
 - **cohort**: 347 patients, 86,437 slices, the 61 stored positions 100 to 160, 17 positions removed
 - **denominator**: 347 patients
-- **estimate**: -0.0059
-- **interval**: -0.0086 to -0.0032, paired patient bootstrap 2,000 draws seed 20261215
-- **note**: Five frozen patient-grouped checkpoints, each scoring only the slices of the patients it holds out. The window is chosen on 4,000 training-side slices per fold at seed 20261215 and the held-out slices are not opened until the windows are fixed, so this is a matched-budget comparison and not a selection on the outcome. Every compared window removes the same 17 of 61 positions. Score 0.6252 against 0.6290 with nothing removed. The selected window is 117 to 133 on four of five folds.
+- **estimate**: -0.0026
+- **interval**: -0.0056 to +0.0004, paired patient bootstrap 2,000 draws seed 20261215, fold-routed
+- **note**: Fold-routed: the gradient-selected window is removed from that fold's held-out patients only, the five routed edits are stitched into one pooled 347-patient panel, and the interval comes from the same pooled vector. Score 0.6263 against 0.6290 with nothing removed. The interval includes zero. The whole-panel reading this replaces is retained in outputs/windows.json and labelled as the whole-panel reading: it removed each fold's window from every patient and averaged the five results.
 - **source**: window_removal_20261215, regenerated
 - **checkable here**: yes
-- **provenance**: path:research/window_removal_20261215/outputs/windows.json
+- **provenance**: path:research/window_removal_20261215/outputs/routed.json
 - **paper**: section 7
 
 ### H02
@@ -3047,12 +3047,12 @@ this page: edit the CSV and run `make claims`.
 - **outcome**: true-class score change, the occlusion-selected window removed
 - **cohort**: 347 patients, 86,437 slices, the 61 stored positions 100 to 160, 17 positions removed
 - **denominator**: 347 patients
-- **estimate**: -0.0049
-- **interval**: -0.0075 to -0.0022, paired patient bootstrap 2,000 draws seed 20261215
-- **note**: Five frozen patient-grouped checkpoints, each scoring only the slices of the patients it holds out. The window is chosen on 4,000 training-side slices per fold at seed 20261215 and the held-out slices are not opened until the windows are fixed, so this is a matched-budget comparison and not a selection on the outcome. Every compared window removes the same 17 of 61 positions. Score 0.6252 against 0.6290 with nothing removed. The selected windows run 114 to 146 across the five folds.
+- **estimate**: -0.0044
+- **interval**: -0.0072 to -0.0018, paired patient bootstrap 2,000 draws seed 20261215, fold-routed
+- **note**: Fold-routed as R01. Score 0.6246 against 0.6290. This is the one selected window whose interval clears zero. The whole-panel reading this replaces is retained in outputs/windows.json and labelled as the whole-panel reading: it removed each fold's window from every patient and averaged the five results.
 - **source**: window_removal_20261215, regenerated
 - **checkable here**: yes
-- **provenance**: path:research/window_removal_20261215/outputs/windows.json
+- **provenance**: path:research/window_removal_20261215/outputs/routed.json
 - **paper**: section 7
 
 ### H03
@@ -3085,12 +3085,12 @@ this page: edit the CSV and run `make claims`.
 - **outcome**: true-class score change under random windows of the same width
 - **cohort**: 347 patients, 86,437 slices, the 61 stored positions 100 to 160, 17 positions removed
 - **denominator**: 347 patients
-- **estimate**: -0.0017
-- **interval**: -0.0053 to +0.0030 at the 2.5th and 97.5th percentile of 200 fold-averaged draws; the minimum is -0.0060 and the maximum +0.0045
-- **note**: 200 contiguous random windows per fold at the same width, 1,000 in all, each scored the same way. The gradient window sits at this distribution's minimum and the occlusion window just inside its 2.5th percentile, so both cost more than the average random window but neither is outside the random spread.
+- **estimate**: -0.0019
+- **interval**: -0.0072 to +0.0055 at the 2.5th and 97.5th percentile of 200 fold-routed replicates; the minimum is -0.0080
+- **note**: One random contiguous 17-position window per fold per replicate, routed and scored on the same pooled panel. Both selected windows sit inside this spread, so neither is distinguishable from a random window of the same width.
 - **source**: window_removal_20261215, regenerated
 - **checkable here**: yes
-- **provenance**: path:research/window_removal_20261215/outputs/windows.json
+- **provenance**: path:research/window_removal_20261215/outputs/routed.json
 - **paper**: section 7
 
 ### H04
@@ -3123,11 +3123,11 @@ this page: edit the CSV and run `make claims`.
 - **cohort**: 347 patients, 86,437 slices, the 61 stored positions 100 to 160, 17 positions removed
 - **denominator**: 347 patients
 - **estimate**: no detectable change
-- **interval**: -0.0096 to +0.0009 for the gradient window and -0.0077 to +0.0028 for the occlusion window, paired patient bootstrap 2,000 draws
-- **note**: Both intervals include zero, so the position effect sits on the true-class score and not on correctness.
+- **interval**: -0.0111 to +0.0019 for the gradient window and -0.0047 to +0.0047 for the occlusion window, paired patient bootstrap, fold-routed
+- **note**: Both intervals include zero, so under routing the position effect sits on the true-class score and not on correctness.
 - **source**: window_removal_20261215, regenerated
 - **checkable here**: yes
-- **provenance**: path:research/window_removal_20261215/outputs/windows.json
+- **provenance**: path:research/window_removal_20261215/outputs/routed.json
 - **paper**: section 7
 
 ### H05
@@ -3161,10 +3161,10 @@ this page: edit the CSV and run `make claims`.
 - **denominator**: 347 patients
 - **estimate**: +0.0027, +0.0034 and -0.0006
 - **interval**: single values, no interval: the middle five, the lowest five and the highest five
-- **note**: MIDDLE5 gives 0.6317, LOW5 0.6324 and HIGH5 0.6284 against 0.6290 with nothing removed. Five of 61 positions is a small edit, so the earlier sampled-axis result does not carry over to this axis.
+- **note**: These windows are applied to every fold by construction, so routing does not change them: MIDDLE5 0.6317, LOW5 0.6324 and HIGH5 0.6284 against 0.6290. Five of 61 positions is a small edit.
 - **source**: window_removal_20261215, regenerated
 - **checkable here**: yes
-- **provenance**: path:research/window_removal_20261215/outputs/windows.json
+- **provenance**: path:research/window_removal_20261215/outputs/routed.json
 - **paper**: section 7
 
 ### H06
@@ -3200,10 +3200,10 @@ this page: edit the CSV and run `make claims`.
 - **denominator**: 5 folds, 61 positions, 4,000 training-side slices per fold
 - **estimate**: width 17
 - **interval**: 4,000 slices per fold at seed 20261215, selection before the held-out scores are opened
-- **note**: The width matches the span of the earlier 120 to 136 window so that every compared window removes the same number of positions.
+- **note**: Design row. The width matches the span of the earlier 120 to 136 window so every compared window removes the same number of positions; scoring is fold-routed, and the corrected analysis is exploratory because the cohort informed the hypothesis.
 - **source**: window_removal_20261215, regenerated
 - **checkable here**: yes
-- **provenance**: path:research/window_removal_20261215/outputs/windows.json
+- **provenance**: path:research/window_removal_20261215/outputs/routed.json
 - **paper**: section 7
 
 ### H07
