@@ -78,8 +78,8 @@ CDR classes, supports 266 non-demented, 58 very mild, 21 mild and 2 moderate.
 | documented CNN, pooled patient-grouped out-of-fold run | 77.23% | 29.57% |
 
 *Table 4. Each row is one model's own patient-level score, not a paired comparison, and the rows are not
-on the same folds. Linear: claim rows L03 and L04, `research/linear_converged_20261215/results/cells.json`,
-over all 86,437 slices. CNN: `research/pooled_oof_20261213`, every-fourth-slice sample, its own five folds with the two
+on the same folds. Linear: claim rows L03 and L04 over all 86,437 slices, from
+`research/linear_converged_20261215`. CNN: `research/pooled_oof_20261213`, every-fourth-slice sample, its own five folds with the two
 moderate patients in separate folds, recomputed from one out-of-fold prediction per patient. Majority:
 `research/cnn_instr_20261213/artifacts/baseline.json`. The third row is a different run of the same
 recipe on its own folds: 0.7723 where Table 3's refit gives 0.6744, so the grouped cell is not stable
