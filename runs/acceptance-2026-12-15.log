@@ -1,18 +1,18 @@
-acceptance pass, 2026-12-15 12:29:40 IST
-candidate commit: dd450eb63480b2656db9c7bc126f7c08db112686
+acceptance pass, 2026-12-15 12:30:04 IST
+candidate commit: b56611cc45f0ef975d366222e8d31ba7cc24b734
 working tree: clean
 environment: Linux-7.3.4-x86_64-with-glibc2.35, python 3.10.12, 1 cpu
 
-1. fresh checkout: git clone of HEAD into /tmp/acceptance-n2j43714/fresh
-   make check  exit 0 in 2.9s
+1. fresh checkout: git clone of HEAD into /tmp/acceptance-x2q2f7vt/fresh
+   make check  exit 0 in 3.0s
    make test   exit 0 in 0.5s
    make paper  exit 0 in 4.6s
-   docs/build/submission-rebuilt.pdf 35b32b44a813b158  pages 3 vs 3, text layer identical, bytes differ (build metadata)
-   docs/build/writeup-rebuilt.pdf a1817f9a7e0b7c4e  pages 22 vs 22, text layer identical, bytes differ (build metadata)
-   docs/build/writeup-short-rebuilt.pdf 1f0187a272b8ca60  pages 14 vs 14, text layer identical, bytes differ (build metadata)
+   docs/build/submission-rebuilt.pdf c93adab6fbc0a32c  pages 3 vs 3, text layer identical, bytes differ (build metadata)
+   docs/build/writeup-rebuilt.pdf 4c25ef954c28f1a0  pages 22 vs 22, text layer identical, bytes differ (build metadata)
+   docs/build/writeup-short-rebuilt.pdf 2803d10598a9ea82  pages 14 vs 14, text layer identical, bytes differ (build metadata)
 
 2. the corrected Task 2 scorer against the authorised data root
-   routed.py exit 0 in 5.0s
+   routed.py exit 0 in 4.9s
    output 14ba4bfd11287b17  identical to the committed routed.json
 
 3. deliberate failures, each on its own copy of the fresh checkout
