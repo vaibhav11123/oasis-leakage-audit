@@ -163,6 +163,36 @@ def table(run):
                               ("balanced_accuracy", "balanced_accuracy", diffs_bal)):
         gap[name] = {"mean": out["arms"][a]["patient_level"][base] - out["arms"][b]["patient_level"][base],
                      "ci": [float(np.percentile(diffs, 2.5)), float(np.percentile(diffs, 97.5))]}
+    # per-arm patient intervals, the exact paired McNemar, and the two inflations in points
+    rng2 = np.random.default_rng(SEED)
+    for arm, (pred, labels_) in patients.items():
+        accs, bals = [], []
+        for _ in range(DRAWS):
+            take = rng2.integers(0, len(labels_), len(labels_))
+            yt = labels_[take]
+            accs.append(float((pred[take] == yt).mean()))
+            bals.append(macro_recall(pred[take], yt)[0])
+        out["arms"][arm]["patient_level"]["accuracy_ci"] = [float(np.percentile(accs, 2.5)),
+                                                           float(np.percentile(accs, 97.5))]
+        out["arms"][arm]["patient_level"]["balanced_accuracy_ci"] = [float(np.percentile(bals, 2.5)),
+                                                                    float(np.percentile(bals, 97.5))]
+    from math import comb
+    a_only = int(((pa == la) & (pb != lb)).sum())
+    b_only = int(((pb == lb) & (pa != la)).sum())
+    n = a_only + b_only
+    p_exact = min(1.0, 2 * sum(comb(n, k) for k in range(0, min(a_only, b_only) + 1)) / 2 ** n)
+    out["mcnemar"] = {"slice_random_only_right": a_only, "patient_grouped_only_right": b_only,
+                      "paired_patients": int(len(la)), "p_exact_two_sided": p_exact}
+    out["inflation"] = {"accuracy_points": round(100 * gap["accuracy"]["mean"], 2),
+                        "balanced_points": round(100 * gap["balanced_accuracy"]["mean"], 2),
+                        # the same difference taken between the cells as they are reported, four
+                        # decimals each: the paper's points are these, not the unrounded gap
+                        "accuracy_points_from_reported_cells":
+                            round(100 * (round(out["arms"][a]["patient_level"]["accuracy"], 4)
+                                         - round(out["arms"][b]["patient_level"]["accuracy"], 4)), 2),
+                        "balanced_points_from_reported_cells":
+                            round(100 * (round(out["arms"][a]["patient_level"]["balanced_accuracy"], 4)
+                                         - round(out["arms"][b]["patient_level"]["balanced_accuracy"], 4)), 2)}
     out["gap"] = {"slice_random_minus_patient_grouped": gap, "paired_patients": int(len(la)),
                   "draws": DRAWS, "seed": SEED,
                   "note": "patients resampled, both arms in the same draw; conditional on the fitted runs"}

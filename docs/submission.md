@@ -40,6 +40,25 @@ Under patient grouping, the model gained seven correct Very Mild predictions and
 Non Demented predictions compared with always predicting Non Demented. Overall accuracy stayed at
 266/347, while balanced accuracy improved from 25.00% to 27.36%.
 
+The same audit on the from-scratch CNN, fitted twice from the verified export:
+
+| | slice-random split | patient-grouped split |
+| --- | --- | --- |
+| accuracy | 0.8703 (0.8357 to 0.9020) | 0.6744 (0.6282 to 0.7205) |
+| balanced accuracy | 0.5140 (0.4509 to 0.5706) | 0.3312 (0.2955 to 0.3643) |
+
+*Table 3. From-scratch CNN, patient level, 347 patients, five folds at seed 20261212,
+`research/cnn_fresh_20261215`, intervals resampling patients.*
+
+The grouped CNN is nine points *worse* than the do-nothing line: 0.6744 against 0.7666 on the same
+347 patients, with zero recall on the mild and the moderate patients. Its 0.8703 on the leaky split
+is not a better model, it is the same model scored on a split that lets it see the person. Two
+checks stand behind this table and they are different checks. The table is regenerated from the
+run's saved out-of-fold predictions by a scorer that fits nothing and reads no image, in a
+directory of its own. And all ten saved probability arrays hash identically to the ten the earlier
+run retained, fold by fold, so a clean full refit reproduces that run rather than a re-score
+agreeing with itself.
+
 **The count that needs no model.** 0.9565 of slices have their nearest neighbour in pixel
 space in the same person, and at five neighbours the same-person rate is 0.9918. A random
 slice split therefore puts a person's other slices on both sides of the fence almost every
@@ -81,12 +100,11 @@ profiles disagree and the occlusion peak moves between splits, so no position cl
 it. The profiles, the moving peak and the slice-removal test are on `docs/pages/attribution.md` in
 the repository and in the long document's evidence appendix.
 
-**What exposure buys.** On a fixed panel of 347 patients, a fixed gallery of 16,775 to 17,019 rows and the same
-13 evaluation slices at every dose, adding other acquisitions of the evaluated patients to the gallery
-moves the score: 0.7522 accuracy and 0.2731 balanced accuracy with none, 0.7752 and 0.2907 at four
-slices per patient, and 0.8646 and 0.5476 at eight, which is 11.2 accuracy points [7.8, 14.4] and 27.5
-balanced-accuracy points [11.4, 43.1] against the same patients at zero. Nothing else moves between
-doses, and every fit exposes the whole panel, so this is the effect of exposing the panel. Curve, per-dose CSV and command:
+**What exposure buys.** On a fixed panel of 347 patients and a fixed gallery, adding other
+acquisitions of the evaluated patients moves the score from 0.7522 accuracy and 0.2731 balanced
+accuracy at zero to 0.8646 and 0.5476 at eight slices per patient: 11.2 accuracy points
+[7.8, 14.4] and 27.5 balanced-accuracy points [11.4, 43.1] against the same patients at zero.
+Every fit exposes the whole panel, so this is the effect of exposing the panel.
 `research/exposure_curve_20261215/`.
 
 **What is reproducible.** Every number in this document resolves to a row of
@@ -97,35 +115,18 @@ are `research/linear_converged_20261215`, whose ten per-fold arrays are retained
 arm's settings were never recorded, so the long copy still reports a sweep of sixteen settings
 against them, none reproducing the published cell within 0.005.
 
-**What each probe found.**
-
-- Starter notebook, N01: its split is 70/15/15 over images at its own seed, drawn
-  before any subject grouping exists. The leak is in the code she was given.
-- Wrong-label adoption, N16: relabelling a person's own training scans moves the MLP's score
-  toward the wrong label by +0.935 [0.901, 0.963], so the model is reading the person.
-- Gate sweep, N19: 5-NN adoption is 0.754 and the control-adjusted movement is +0.391, which
-  is the same effect on a readout with no parameters at all.
-- Interventions, N45: a per-slice crop and a threshold head mask leave balanced accuracy at
-  0.2827 [0.255, 0.319], so neither removes the transfer.
-- Path 3, the direction-matched control: 0.200 [0.105, 0.297] against an unrelated comparator,
-  which is the effect with the confound taken out.
-- Border probe, N53: the model reads the image border; blacking it out moves the own-class score
-  by 0.028 where swapping in another subject's border moves it by 0.1943.
-- Export maxima, D22: per-slice maxima run 221 to 255 with 11 to 13 of 61 slices pinned at 255,
-  which is a scaling artefact in the export itself.
-- Cross-session identity, I01: 1-NN recovers the person from the other acquisition at 1.000,
-  20 of 20.
-- Smoothing, V01: control-subtracted transfer falls from 0.946 to 0.411 by sigma 8, so the cue
-  can be weakened but not removed for free.
-- Split-half movement, N55: a person's movement toward a wrong label under one fit correlates
-  0.773 [0.576, 0.876] with their movement under a fit that never saw those scans, so the
-  movement is a property of the person and only visible where the person was in the fit.
-- ON-Harmony identity, N76: the paired similarity margin across nine people with genuine repeats
-  is +12.84 [5.64, 19.81], leave-one-person-out +11.10 to +15.41, so the direction is resolved and
-  the magnitude is not at nine people, and it is not a second test, because with one reference per
-  person a positive margin is exactly a rank-1 hit. The scanner comparison tests how much of a
-  person's recognisable image signature survives a change in acquisition, which matters because a
-  slice-random split lets the model see that person during training.
+**What each probe found.** Starter notebook, N01: its split is 70/15/15 over images at its own
+seed. Wrong-label adoption, N16: relabelling a person's own training scans moves the MLP's score
+toward the wrong label by +0.935 [0.901, 0.963]. Gate sweep, N19: 5-NN adoption 0.754, control-
+adjusted movement +0.391, the same effect on a readout with no parameters. Interventions, N45: a
+per-slice crop and a head mask leave balanced accuracy at 0.2827 [0.255, 0.319], so neither removes
+the transfer. Path 3: 0.200 [0.105, 0.297] against an unrelated comparator. Border probe, N53:
+blacking the border out moves the own-class score by 0.028 where swapping in another subject's
+border moves it by 0.1943. Cross-session identity, I01: 1-NN recovers the person at 1.000, 20 of 20.
+Smoothing, V01: control-subtracted transfer falls from 0.946 to 0.411 by sigma 8. Split-half, N55:
+movement under one fit correlates 0.773 [0.576, 0.876] with movement under a fit that never saw
+those scans. ON-Harmony identity, N76: paired similarity margin +12.84 [5.64, 19.81], leave-one-
+person-out +11.10 to +15.41, resolved in direction and not in magnitude at nine people.
 
 **How this maps to the brief.** The leakage and evaluation audit is sections 1 and 2 of the
 long copy and the four-cell table above; the slice-position analysis is the attribution section
@@ -196,11 +197,8 @@ only thing that differs between the two arms is the unit of the split. Every lin
 converged run reached the solver's tolerance rather than stopping at the iteration cap. Slice scores are averaged
 within a subject and the subject is then scored once, because a slice-level metric rewards a
 model for the number of slices a person happens to have. Intervals are percentile bootstraps,
-resampling subjects, and every paired comparison resamples the same unit the pairing uses. Each
-probe in the repository carries a written spec before its numbers exist, a declared value for
-every figure it reports, and a verifier that fails the build if a value drifts.
+resampling subjects, and every paired comparison resamples the same unit the pairing uses. 
 
-**What would change my mind.** The split-half and attribution results rest on a 140-person panel
-and a 22,672-slice sample with sixteen sampled positions per series, so a position effect that
-moves between splits should be treated as a weak claim until it is measured on the full slice range.
-The interventions test bounds what a simple crop or mask does, not what a determined removal would.
+**What would change my mind.** The attribution rests on sixteen sampled positions per series, so a
+position effect that moves between splits is a weak claim until it is measured on the full slice
+range. The interventions bound what a simple crop or mask does, not what a determined removal would.

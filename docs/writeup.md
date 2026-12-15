@@ -45,8 +45,8 @@ level, 347 subjects, four CDR classes. Trace this result: {{anchor:split}}.
 | --- | --- | --- | --- |
 | Linear, slice-random | 0.830 [0.804, 0.856] | 0.528 [0.365, 0.693] | 22 vs 0 |
 | Linear, patient-grouped | 0.767 [0.746, 0.787] | 0.274 [0.254, 0.297] | p = 4.8e-07 |
-| CNN, slice-random | 0.8703 [0.8357, 0.9049] | 0.5140 [0.4542, 0.7243] | 84 vs 16 |
-| CNN, patient-grouped | 0.6744 [0.6254, 0.7233] | 0.3312 [0.2974, 0.4623] | p = 2.6e-12 |
+| CNN, slice-random | 0.8703 [0.8357, 0.9020] | 0.5140 [0.4509, 0.5706] | 84 vs 16 |
+| CNN, patient-grouped | 0.6744 [0.6282, 0.7205] | 0.3312 [0.2955, 0.3643] | p = 2.6e-12 |
 
 The two CNN rows print four decimals where the rest print three: the run that produced them reports to four,
 and rounding it to fit the column would change the number the claim table carries. Two rows sit under that

@@ -46,12 +46,14 @@ check("patch C03 untouched", "C03" in rows, False)
 
 with open(REPO / "claims/claim_table.csv", encoding="utf-8") as fh:
     table = {r["claim_id"]: r for r in csv.DictReader(fh)}
-# The claim table carried the published values when this probe ran. It now carries the
-# 2026-12-14 re-run, which ships its arrays; this probe's record stays historical, so what is
-# checked here is that the table has moved onto that run rather than back onto a quoted value.
+# The claim table carried the published values when this probe ran. It now carries a run that
+# ships its arrays: the 2026-12-14 re-run, and from 2026-12-15 the clean refit that reproduces it
+# array for array. This probe's record stays historical, so what is checked here is that the table
+# has moved onto a run with retained predictions rather than back onto a quoted value.
+SHEET_RUNS = ("cnn_arm_rerun_20261214", "cnn_fresh_20261215")
 for cid in rows:
-    check("%s now carries the 2026-12-14 re-run" % cid,
-          table[cid]["source_run"], "cnn_arm_rerun_20261214")
+    check("%s now carries a run with retained arrays" % cid,
+          table[cid]["source_run"] in SHEET_RUNS, True)
 
 
 cfg = json.loads((HERE / "config.json").read_text())
