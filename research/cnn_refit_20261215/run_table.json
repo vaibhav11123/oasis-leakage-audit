@@ -19,6 +19,22 @@
    "probs_random_0_sha256": "65ce56ec2848d459587cb1898b8f1131b4efe0bac95227c771294774097d5c72"
   },
   {
+   "run": "kaggle-cuda-20261215",
+   "host": "Kaggle, iitd28 account, T4 x2",
+   "device": "cuda",
+   "ms_per_batch": 13.2,
+   "slice_random_accuracy": 0.8876,
+   "slice_random_balanced": 0.5997,
+   "patient_grouped_accuracy": 0.6715,
+   "patient_grouped_balanced": 0.3336,
+   "accuracy_gap_points": 21.61,
+   "balanced_gap_points": 26.61,
+   "mcnemar_slice_only": 89,
+   "mcnemar_grouped_only": 14,
+   "mcnemar_p": 1.6027765403567583e-14,
+   "probs_random_0_sha256": "b4f2032c110bdce5"
+  },
+  {
    "run": "local-cpu-20261215",
    "host": "local Linux box (one core, this repository)",
    "device": "cpu",
@@ -38,7 +54,7 @@
  "range": {
   "slice_random_accuracy": [
    0.8588,
-   0.8703
+   0.8876
   ],
   "accuracy_gap_points": [
    19.59,
@@ -46,9 +62,9 @@
   ],
   "balanced_gap_points": [
    16.2,
-   18.28
+   26.61
   ],
   "all_runs_leak": true,
-  "distinct_arrays": 2
+  "distinct_arrays": 3
  }
 }
