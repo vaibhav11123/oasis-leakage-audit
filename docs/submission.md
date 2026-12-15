@@ -3,7 +3,7 @@
 Prepared for Dr Sheethal Bhat. Every number below resolves to a row of `claims/claim_table.csv`
 in the accompanying repository, pinned at the revision these numbers were checked at.
 
-[https://github.com/vaibhav11123/oasis-leakage-audit/tree/f7adcffd98921349818670fe17776a2b284d5e24](https://github.com/vaibhav11123/oasis-leakage-audit/tree/f7adcffd98921349818670fe17776a2b284d5e24)
+[https://github.com/vaibhav11123/oasis-leakage-audit/tree/70ea5653fce4a51f5c681c10e1cbd64607d1bca2](https://github.com/vaibhav11123/oasis-leakage-audit/tree/70ea5653fce4a51f5c681c10e1cbd64607d1bca2)
 
 **The finding.** A model trained and tested on a random split of *slices* scores 0.859
 accuracy and 0.606 balanced accuracy on held-out people. The same model, same features, same
