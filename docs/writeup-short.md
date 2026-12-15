@@ -9,7 +9,7 @@
 | task 3, shortcut and confound probing | the record, section 7, and section 4 here | masking and mean intensity here; head position and extent tested in the record |
 | the write-up | this document | |
 | the repository, with reproduction instructions | the record, section 6, and the repository README | what ships, what does not, how to rebuild each table |
-| the AI-use note | `docs/ai-use.md`, and the note on how this was produced in the record | five cases where the tool was wrong, each with the claim row behind its numbers, including a retained arm total read as the wrong arm |
+| the AI-use note | `docs/ai-use.md`, and the note on how this was produced in the record | six cases where the tool was wrong, each with the claim row behind its numbers, including a retained arm total read as the wrong arm |
 
 ## 1. The assigned audit
 
