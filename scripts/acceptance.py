@@ -176,8 +176,10 @@ def main() -> int:
         say("3. deliberate failures, each on its own copy of the fresh checkout")
         drills = [
             ("swapped folds",
-             lambda d: patch(os.path.join(d, "research", "window_removal_20261215", "test_routing.py"),
-                             "mine = fold[pid] == f", "mine = fold[pid] == (1 - f)"),
+             # the mutation goes into the production scorer, not into a copy inside the test: a
+             # drill that breaks the test's own router proves nothing about the code that runs
+             lambda d: patch(os.path.join(d, "research", "window_removal_20261215", "routed.py"),
+                             "mine = fold == f", "mine = fold == (1 - f)"),
              [[sys.executable, "research/window_removal_20261215/test_routing.py"]]),
             ("mismatched hash",
              lambda d: open(os.path.join(d, "docs", "figures", "fig_exposure_curve.png"), "ab").write(b"x"),

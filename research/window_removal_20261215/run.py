@@ -206,7 +206,7 @@ def patient_arm(prob, d, drop_positions, pid=None):
     return list(range(n)), pred, score, labels
 
 
-def stage_windows(work):
+def stage_windows_historical(work):
     prob = np.load(work / "probs61.npy")
     d = np.load(work / "idx61.npz", allow_pickle=True)
     at = np.load(work / "attrib.npz")
@@ -302,9 +302,27 @@ def stage_windows(work):
                      indent=1))
 
 
+def stage_windows(work):
+    """The canonical windows stage: the corrected, fold-routed scorer in routed.py.
+
+    The whole-panel stage it replaces is kept as `windows-historical` and writes
+    `outputs/windows.json`, which stays in the tree as the record of the defect. This stage
+    writes `outputs/routed.json`, validates its inputs before scoring, and is the one a normal
+    run and a normal verify both use.
+    """
+    import importlib.util as _ilu
+    spec = _ilu.spec_from_file_location("routed", Path(__file__).resolve().parent / "routed.py")
+    routed = _ilu.module_from_spec(spec)
+    spec.loader.exec_module(routed)
+    out = OUT / "routed.json"
+    meta = routed.score(work, out)
+    print("routed stage: %s" % json.dumps(meta))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--stage", default="all", choices=("prep", "forward", "attribute", "windows", "all"))
+    ap.add_argument("--stage", default="all", choices=("prep", "forward", "attribute", "windows", "windows-historical", "all"))
     ap.add_argument("--work", required=True)
     a = ap.parse_args()
     work = Path(a.work)
@@ -319,6 +337,7 @@ def main():
             print("attribute already done")
         else:
             {"prep": stage_prep, "forward": stage_forward, "attribute": stage_attribute,
+             "windows": stage_windows, "windows-historical": stage_windows_historical,
              "windows": stage_windows}[s](work)
 
 

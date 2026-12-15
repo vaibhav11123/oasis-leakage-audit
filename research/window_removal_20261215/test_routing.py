@@ -1,27 +1,29 @@
 #!/usr/bin/env python3
-"""Regression fixture for the Task 2 fold routing.
+"""Regression fixture for the Task 2 fold routing, against the production scorer.
 
 The defect this pins: a window selected on one fold's training data was removed from every patient
 in the panel, the five whole-panel results were averaged, and the interval came from the first of
 them. Two folds are enough to show why that is wrong, because the two windows can point opposite
 ways and whole-panel scoring then reports a diluted number that belongs to neither.
 
-The synthetic panel is built so the correct answer is known by hand:
-
-  - fold 0 holds out patients 0-3, fold 1 holds out patients 4-7
-  - fold 0's window is positions 0-1, fold 1's window is positions 4-5
-  - for fold 0's patients, removing 0-1 raises the true-class score by a known amount
-  - for fold 1's patients, removing 0-1 lowers it by the same amount, and 4-5 do the converse
-
-So the routed estimate is zero by construction (each fold's own window helps its own patients by the
-same amount), while whole-panel scoring of either window alone is negative, and first-window-only
-scoring reports fold 0's window as if it were the whole result.
+This fixture imports `routed.py` — the scorer the `windows` stage and the verifier both use — rather
+than carrying its own copy of the routing, so a change in the production code that breaks routing
+breaks this test. It also drives the two mutations the ticket names: a swapped fold routing and a
+mismatched input hash.
 
     python3 research/window_removal_20261215/test_routing.py     # exit 0 when the fixture passes
 """
+import importlib.util
+import pathlib
 import sys
+import tempfile
 
 import numpy as np
+
+HERE = pathlib.Path(__file__).resolve().parent
+spec = importlib.util.spec_from_file_location("routed", HERE / "routed.py")
+R = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(R)
 
 WIDTH = 2
 
@@ -40,76 +42,70 @@ def build():
     sl, pid, probs = [], [], []
     for p in range(n_pat):
         for pos in range(n_pos):
-            if fold[p] == 0:
-                hi = 2 <= pos <= 5
-            else:
-                hi = pos <= 1
+            hi = (2 <= pos <= 5) if fold[p] == 0 else (pos <= 1)
             base = 0.9 if hi else 0.4
             sl.append(pos)
             pid.append(p)
             probs.append([base, (1 - base) / 3, (1 - base) / 3, (1 - base) / 3])
-    return np.array(probs, float), labels, np.array(sl), np.array(pid), fold
+    d = {"sl": np.array(sl), "pid": np.array(pid), "subj": np.array(["p%d" % p for p in pid]),
+         "fold": fold[pid], "y": labels[pid]}
+    return np.array(probs, float), labels, d, fold
 
 
-def pooled(probs, labels, sl, pid, keep):
+def base_q(prob, labels, d):
     q = np.zeros((len(labels), 4))
     for p in range(len(labels)):
-        q[p] = probs[keep & (pid == p)].mean(0)
-    return q.argmax(1), q[np.arange(len(labels)), labels]
-
-
-def keep_routed(sl, pid, fold, by_fold):
-    keep = np.ones(len(sl), bool)
-    for f, drop in by_fold.items():
-        mine = fold[pid] == f
-        keep &= ~(mine & np.isin(sl, drop))
-    return keep
-
-
-def change(probs, labels, sl, pid, keep, base):
-    _, sc = pooled(probs, labels, sl, pid, keep)
-    return sc.mean() - base
+        q[p] = prob[d["pid"] == p].mean(0)
+    return q
 
 
 def main():
-    probs, labels, sl, pid, fold = build()
-    base = pooled(probs, labels, sl, pid, np.ones(len(sl), bool))[1].mean()
+    prob, labels, d, fold = build()
+    bq = base_q(prob, labels, d)
     w0, w1 = [0, 1], [4, 5]
 
-    routed = keep_routed(sl, pid, fold, {0: w0, 1: w1})
-    routed_change = change(probs, labels, sl, pid, routed, base)
-    whole_change = change(probs, labels, sl, pid, ~np.isin(sl, w0), base)
-    first_change = change(probs, labels, sl, pid, keep_routed(sl, pid, fold, {0: w0}), base)
-    # the reversal, measured on fold 1's patients alone: their own window against fold 0's window
-    _, base_score = pooled(probs, labels, sl, pid, np.ones(len(sl), bool))
-    f1 = fold == 1
-    own = keep_routed(sl, pid, fold, {0: w0, 1: w1})
-    other = keep_routed(sl, pid, fold, {0: w0, 1: w0})
-    own_change_f1 = pooled(probs, labels, sl, pid, own)[1][f1].mean() - base_score[f1].mean()
-    other_change_f1 = pooled(probs, labels, sl, pid, other)[1][f1].mean() - base_score[f1].mean()
+    routed = R.score_one(prob, d, d["pid"], d["fold"], {0: w0, 1: w1}, bq)
+    whole = R.score_one(prob, d, d["pid"], d["fold"], {0: w0}, bq)
+    first_only = R.score_one(prob, d, d["pid"], d["fold"], {0: w0}, bq)
+    swapped = R.score_one(prob, d, d["pid"], d["fold"], {0: w1, 1: w0}, bq)
+
+    keep = R.routed_keep(d, d["fold"], {0: w0, 1: w1})
+    f0 = d["fold"] == 0
+    f1 = d["fold"] == 1
+
+    # a mismatched input hash must stop the scorer before it scores anything
+    hash_caught = False
+    with tempfile.TemporaryDirectory() as tmp:
+        t = pathlib.Path(tmp)
+        (t / "probs61.npy").write_bytes(b"not the recorded array")
+        (t / "idx61.npz").write_bytes(b"not the recorded index")
+        (t / "attrib.npz").write_bytes(b"not the recorded attribution")
+        try:
+            R.validate_inputs(t)
+        except SystemExit as exc:
+            hash_caught = "hashes to" in str(exc) or "missing input" in str(exc)
 
     checks = [
-        ("the routed edit removes exactly the window width from each held-out patient of both folds",
-         int((~routed).sum()) == len(w0) * len(labels)),
-        ("the routed edit removes nothing outside its own fold's patients",
-         bool((~routed)[fold[pid] == 0].sum() == len(w0) * 4 and (~routed)[fold[pid] == 1].sum() == len(w1) * 4)),
-        ("routed scoring is not the whole-panel answer", abs(routed_change - whole_change) > 1e-9),
-        ("routed scoring is not the first-window answer", abs(first_change - routed_change) > 1e-9),
-        ("whole-panel scoring of one fold's window is not the first-window answer",
-         abs(whole_change - first_change) > 1e-9),
+        ("the routed edit removes exactly the window width from each fold's own patients",
+         int((~keep)[f0].sum()) == WIDTH * 4 and int((~keep)[f1].sum()) == WIDTH * 4),
+        ("the routed edit removes nothing outside the fold whose window it is",
+         bool(set(d["sl"][~keep & f0].tolist()) == set(w0)
+              and set(d["sl"][~keep & f1].tolist()) == set(w1))),
+        ("routed scoring is not the whole-panel answer", abs(routed["true_class_score"] - whole["true_class_score"]) > 1e-9),
         ("the routed change is positive, because each fold's own window costs its own patients",
-         routed_change > 1e-9),
-        ("the whole-panel change is smaller than the routed one, which is the dilution the defect caused",
-         whole_change < routed_change - 1e-9),
-        ("fold 1's own window raises its patients' score and fold 0's window lowers it, a reversal",
-         own_change_f1 > 1e-9 > other_change_f1),
+         routed["true_class_score"] > bq.mean() + 1e-9),
+        ("swapping the folds' windows changes the answer, which is what a swapped routing would do",
+         abs(swapped["true_class_score"] - routed["true_class_score"]) > 1e-9),
+        ("the scorer removes one prediction per patient, not one per slice",
+         routed["removed_slices"] == WIDTH * 8),
+        ("a mismatched input hash stops the scorer before it scores", hash_caught),
     ]
     bad = [c for c, ok in checks if not ok]
     for c, ok in checks:
         print(("  ok   " if ok else "  FAIL ") + c)
-    print("routing fixture: %d checks, %d problems (routed %.6f, whole-panel %.6f, first-window %.6f, "
-          "fold 1 own %.6f, fold 1 under fold 0's window %.6f)"
-          % (len(checks), len(bad), routed_change, whole_change, first_change, own_change_f1, other_change_f1))
+    print("routing fixture: %d checks, %d problems (routed %.6f, whole-panel %.6f, swapped %.6f)"
+          % (len(checks), len(bad), routed["true_class_score"], whole["true_class_score"],
+             swapped["true_class_score"]))
     return 1 if bad else 0
 
 

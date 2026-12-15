@@ -44,8 +44,31 @@ def arithmetic(probe_dir, config):
     return "5 folds, 2 methods, %d random windows, width %d" % (len(rand), width)
 
 
+def routed_current(probe_dir, config):
+    """The current result: fold-routed, one pooled panel, one contrast behind both endpoints."""
+    d = json.load(open(os.path.join(probe_dir, "outputs", "routed.json"), encoding="utf-8"))
+    checks = d["checks"]
+    if checks["patients"] != 347:
+        raise AssertionError("the routed panel is not 347 patients")
+    if checks["width"] != 17 or checks["positions"] != 61:
+        raise AssertionError("the routed axis or width moved")
+    if checks["removed_slices_gradient"] != checks["removed_slices_occlusion"]:
+        raise AssertionError("the two methods removed different numbers of slices")
+    if not checks["one_prediction_per_patient"]:
+        raise AssertionError("the routed panel is not one prediction per patient")
+    for name, pair in d["paired"].items():
+        for metric, block in pair.items():
+            if not (block["ci"][0] <= block["mean"] <= block["ci"][1]):
+                raise AssertionError("%s %s interval does not contain its point estimate" % (name, metric))
+    if d["random"]["replicates"] != 200:
+        raise AssertionError("the random comparator is not 200 routed windows")
+    return "347 patients, width 17, one prediction per patient"
+
+
 def main():
-    sys.exit(probe_lib.run_verify(HERE, extra=[("the windows and the budgets", arithmetic)]))
+    sys.exit(probe_lib.run_verify(HERE, extra=[
+        ("the routed result is current", routed_current),
+        ("the historical whole-panel windows and their budgets", arithmetic)]))
 
 
 if __name__ == "__main__":
