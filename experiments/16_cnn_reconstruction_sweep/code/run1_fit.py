@@ -20,8 +20,10 @@ Output: work/run1/state/{arm}_{fold}.pt
                                                  for every eval slice)
 """
 import argparse
+import hashlib
 import json
 import os
+import sys
 import time
 from pathlib import Path
 
@@ -55,6 +57,8 @@ def main():
     ap.add_argument("--fold", type=int, required=True)
     ap.add_argument("--arm", required=True, choices=["grouped", "random"])
     ap.add_argument("--budget", type=float, default=100.0)
+    ap.add_argument("--resume", action="store_true",
+                    help="continue from an existing checkpoint; without this a fit refuses to start from one")
     a = ap.parse_args()
     F, ARM = a.fold, a.arm
 
@@ -73,7 +77,12 @@ def main():
     B, EPOCHS = 64, 3
     st = STATE / ("%s_%d.pt" % (ARM, F))
     pos = 0
+    started_from = "seed"
+    if st.exists() and not a.resume:
+        sys.exit("%s fold %d: a checkpoint already exists at %s, so this fit would start from an earlier "
+                 "state rather than from the seed. Pass --resume to continue it deliberately." % (ARM, F, st))
     if st.exists():
+        started_from = hashlib.sha256(st.read_bytes()).hexdigest()
         ck = torch.load(st, weights_only=False)
         net.load_state_dict(ck["model"])
         opt.load_state_dict(ck["opt"])
@@ -115,7 +124,7 @@ def main():
                             idx=eval_idx, probs=probs)
         json.dump({"arm": ARM, "fold": F, "train": int(n), "eval": int(len(eval_idx)),
                    "epochs": EPOCHS, "batch": B, "lr": 1e-3, "torch_seed": 1234,
-                   "perm_seed": 1000 + F, "pos": int(pos),
+                   "perm_seed": 1000 + F, "pos": int(pos), "started_from": started_from,
                    "secs_total_this_call": round(el, 1)},
                   open(STATE / ("meta_%s_%d.json" % (ARM, F)), "w"), indent=1)
         print("DONE %s fold %d: %d eval slices scored" % (ARM, F, len(eval_idx)), flush=True)
