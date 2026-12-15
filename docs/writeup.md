@@ -692,8 +692,8 @@ process produced errors a check caught and reading did not: an early version cla
 accuracy was stable across model class, and four readouts gave a spread that withdrew the claim.
 Which cells regenerate is listed per arm in the claim table, one row per number with the run that
 carries it and a provenance field saying where each artefact lives. Four of the cases where the tool was wrong,
-and the number each one turned on, are set out in `docs/ai-use.md`: a border blackout that read as
-seven times too small, a permutation that was withdrawn, a share of effect that the pooled
+and the number each one turned on, are set out in `docs/ai-use.md`: a border blackout whose
+obvious design read as barely an effect at all, a permutation that was withdrawn, a share of effect that the pooled
 arithmetic does not give, and a re-run comparison that was mislabelled.
 
 ## 7. Task 2 and task 3: slice position, and the confounds behind it

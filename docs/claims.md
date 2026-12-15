@@ -32,7 +32,7 @@ this page: edit the CSV and run `make claims`.
 
 ### L03
 
-- **outcome**: accuracy, patient-grouped split, subject level
+- **outcome**: accuracy, patient-grouped split, subject level; stated in the submission's benchmark table as 75.50 per cent
 - **cohort**: Kaggle 2D slice export: 86,437 slices, 347 subjects, four CDR classes
 - **denominator**: 347 subjects
 - **estimate**: 0.755
@@ -45,7 +45,7 @@ this page: edit the CSV and run `make claims`.
 
 ### L04
 
-- **outcome**: balanced accuracy, patient-grouped split, subject level
+- **outcome**: balanced accuracy, patient-grouped split, subject level; stated in the submission's benchmark table as 27.70 per cent
 - **cohort**: Kaggle 2D slice export: 86,437 slices, 347 subjects, four CDR classes
 - **denominator**: 347 subjects
 - **estimate**: 0.277
@@ -375,7 +375,7 @@ this page: edit the CSV and run `make claims`.
 
 ### C15
 
-- **outcome**: the do-nothing line the pinned CNN arms are measured against
+- **outcome**: the do-nothing line the pinned CNN arms are measured against; stated in the submission's benchmark table as 76.66 per cent accuracy and 25.00 per cent balanced accuracy
 - **cohort**: the 347-subject export, 266 non-demented, 58 very mild, 21 mild, 2 moderate
 - **denominator**: 347 subjects
 - **estimate**: answering non-demented for every subject: 266 of 347, accuracy 0.7665706051873199, balanced accuracy 0.25
@@ -1739,7 +1739,7 @@ this page: edit the CSV and run `make claims`.
 - **denominator**: subjects
 - **estimate**: minus 0.028
 - **interval**: [-0.045, -0.006]
-- **note**: Three times smaller than the donor swap on the balanced model and seven times smaller on the original; a blackout-only design would have concluded the model barely uses the border. Reconciled 2026-12-13: the delivery's summary gave -0.0254, and the run's own arm means give -0.0282, so the row stands and the summary was the transcription.
+- **note**: The blackout moves the own-class score by less than the donor swap does on either model; the two are different edits against different references, so the comparison is a direction and not a ratio. A blackout-only design would have concluded the model barely uses the border. Reconciled 2026-12-13: the delivery's summary gave -0.0254, and the run's own arm means give -0.0282, so the row stands and the summary was the transcription.
 - **source**: border and shell probes 2026-12-13, quoted
 - **checkable here**: no
 - **provenance**: path:research/border_auroc_20261213/outputs/auroc_border_summary.json
@@ -1935,7 +1935,7 @@ this page: edit the CSV and run `make claims`.
 - **cohort**: 347 grouped-test subjects, 22,672 held-out slices, five of sixteen sampled positions removed
 - **denominator**: 347 subjects
 - **estimate**: true-class score 0.5811 with the middle five removed, 0.5996 with the lowest five removed, 0.5848 with none removed
-- **interval**: -0.0185 to -0.0111 on the paired difference
+- **interval**: -0.0253 to -0.0111 on the paired difference
 - **note**: EXPLORATORY: the panel is the one that revealed the occlusion peak, so the windows were frozen before this script scored them but not before the peak was seen. Windows frozen at MIDDLE5 = positions 120, 124, 128, 132, 136 and LOW5 = 100, 104, 108, 112, 116, five in each condition. Paired bootstrap over subjects, 2,000 draws, seed 20261213. Removing the lowest five raises the score above the full model, so the bottom of the sampled range was mildly working against the model's own class.
 - **source**: cnn_saliency_20261213, regenerated
 - **checkable here**: yes
@@ -1948,8 +1948,7 @@ this page: edit the CSV and run `make claims`.
 - **cohort**: 347 grouped-test subjects, 22,672 held-out slices, five of sixteen sampled positions removed
 - **denominator**: 347 subjects
 - **estimate**: balanced accuracy 0.3219 with the middle five removed, 0.3272 with the lowest five removed, 0.3272 with none removed
-- **interval**: -0.0288 to +0.0173 on the paired difference
-- **note**: Same design as N68 and the same exploratory status. The interval contains zero, so the position effect is on the score rather than on correctness on this arm, whose balanced accuracy is 0.33 and whose classes are extremely imbalanced.
+- **note**: Same design as N68 and the same exploratory status. The interval is withdrawn on 2026-12-15: its bootstrap resampled ordinary correctness indicators, which is the right resampling for accuracy and the wrong one for a mean of four per-class recalls, so the row states the point values only until macro recall is recomputed within each paired patient resample. The point values put the position effect on the score rather than on person-level correctness on this arm, whose classes are extremely imbalanced.
 - **source**: cnn_saliency_20261213, regenerated
 - **checkable here**: yes
 - **provenance**: path:research/cnn_saliency_20261213/outputs/slice_removal.json
@@ -1993,7 +1992,7 @@ this page: edit the CSV and run `make claims`.
 
 ### N74
 
-- **outcome**: balanced accuracy on the patient-grouped split when every class's recall is computable
+- **outcome**: balanced accuracy on the patient-grouped split when every class's recall is computable; stated in the submission's benchmark table as 77.23 per cent accuracy and 29.57 per cent balanced accuracy
 - **cohort**: the documented CNN recipe on the every-fourth-slice sample of the hash-verified export, five outer folds over subjects
 - **denominator**: 347 patients, each in exactly one outer test fold; supports 266 non-demented, 58 very mild, 21 mild, 2 moderate
 - **estimate**: pooled out-of-fold patient balanced accuracy 0.2957 and pooled accuracy 0.7723; pooled recalls 0.9924812030075187, 0.0, 0.19047619047619047 and 0.0; moderate recall 0 over 2; per-fold accuracies 0.7500, 0.7681, 0.7857, 0.7794 and 0.7794 on 72, 69, 70, 68 and 68 patients; rounded as written in the write-up the recalls are 0.9925, 0.0000, 0.1905 and 0.0000

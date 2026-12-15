@@ -63,6 +63,7 @@ IDENT = re.compile(r'''
     | \b\d{1,2}\s+(?:January|February|March|April|May|June|July
         |August|September|October|November|December)\s+\d{4}\b        # 14 November 2026
     | \bexperiments/\d+[A-Za-z0-9_]*                                 # experiment path
+    | \bresearch/[A-Za-z0-9_.-]+_\d{8}\b                            # dated probe folder
     | \b\d{2}_[a-z0-9_]+                                             # 03_wrong_label_adoption
     | \b[0-9a-f]{7,40}\b                                            # commit hash
     | \bSM-\d+\b                                                    # pre-registration entry
