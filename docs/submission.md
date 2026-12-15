@@ -149,10 +149,7 @@ five cases where the tool was confidently wrong.
 
 **The effect is not an artefact of one readout.** Five rules, from a parameter-free nearest
 neighbour to a fitted network, get the same corrupted training set and the same held-out scan.
-Adoption is the share of targeted people whose score moves toward the wrong label; movement is the
-paired contrast against those same people under correct labels.
-
-| readout | adoption | movement toward the wrong label |
+| readout | adoption, 65 targeted | control-adjusted movement, 65 targeted |
 | --- | --- | --- |
 | 1-NN | 1.000 | +1.000 |
 | MLP | 0.985 | +0.935 |
@@ -160,27 +157,28 @@ paired contrast against those same people under correct labels.
 | 5-NN | 0.754 | +0.391 |
 | nearest centroid | 0.738 | +0.417 |
 
-*Table 5. Wrong-label adoption on the targeted subjects, five readouts.*
+*Table 5. Five readouts on the 65 targeted subjects. Adoption is the share whose decision moves to the imposed class under a strict majority or an argmax; movement is control-adjusted, sign x (p imposed minus p unrelated), in probability points. Both columns are aggregate checks on the 2026-12-12 delivery, not re-derivable runs.*
 
-A parameter-free rule adopts the wrong label completely, which is the point: this is a property
-of the representation and the split, not of a model that was over-fitted or badly tuned. Any
-account that needs a particular architecture to explain the leak has to explain why 1-NN does it
-perfectly without one.
+A parameter-free rule adopts the wrong label completely: the leak is a property of the
+representation and the split, not of an over-fitted model, and any account needing a particular
+architecture must explain why 1-NN does it perfectly without one.
 
-**What the two controls rule out.** Two designs separate "the model reads the person" from
-"the model reads the label". In the donor rerun, I replaced the scans with those of the
-nearest-age unpaired CDR 0 control, preferring the same sex, while keeping the target's label fixed
-to isolate the effect of changing whose scans the model saw. Balanced accuracy collapses to 0.500
-and 0.507, and the score moves toward the donor's class by 0.334 to 0.464. In the
-direction-matched comparator, a targeted person's label is flipped and the movement is compared
-against an unrelated person whose label was flipped the same way: the effect is 0.200 [0.105,
-0.297] on the 33 subjects the comparator can match, against 0.391 pooled. The pooled figure is larger
-because it mixes two populations, not because the effect is larger.
+**What the two controls rule out.** Two designs separate "the model reads the person" from "the model
+reads the label". In the donor rerun, the scans were replaced with those of the nearest-age unpaired
+CDR 0 control, preferring the same sex, keeping the target's label fixed: balanced accuracy collapses
+to 0.500 and 0.507 and the score moves toward the donor's class by 0.334 to 0.464. The
+verified directional result comes first: on the 33 upward direction-matched targets, where the
+comparator's unrelated pool can match the flip, the effect is 0.200 [0.105, 0.297], and that
+restriction is retrospective. The 0.391 over all 65 targeted subjects is quoted beside it only with
+its difference stated: it mixes 32 downward-flipped targets, whose direction no available subject can
+match, so the gap between the two estimates does not measure the size of comparator bias. Movement
+throughout is control-adjusted and signed, sign x (p imposed minus p unrelated) in probability points;
+adoption is a separate column, a decision under a strict majority rule.
 
 **Where the tool was wrong.** The AI-use note records five cases, and one is the shape of the whole
-exercise. The obvious way to test whether a model reads the image border is to black it out; blacking
-it out moved the own-class score by 0.028, which reads as the model barely using the border. Swapping
-in another subject's border moved the same score by 0.1943, and by 0.299 on a class-weighted refit.
+exercise. Blacking out the image border, the obvious test, moved the own-class score by 0.028, which
+reads as the model barely using it. Swapping in another subject's border moved the same score by
+0.1943, and by 0.299 on a class-weighted refit.
 The obvious design gave a far smaller answer than the swap, and erred in the reassuring direction.
 Every claim here that was properly checked came out smaller or weaker than its first reading.
 
@@ -193,14 +191,14 @@ the default, aggregate slices to a person before scoring, report balanced accura
 treat the border and the scaling as part of the input pipeline rather than as details.
 
 **How it was run.** Everything starts from the Kaggle 2D slice export: 86,437 slices, 347 subjects,
-1,417 series of 61 slices, four CDR classes. Splits are five folds generated once at a fixed seed,
-drawn twice from the same generator, once over images and once over subjects. The two arms differ in
+1,417 series of 61 slices, four CDR classes. Splits are five folds at a fixed seed, drawn twice from the
+same generator, once over images and once over subjects. The two arms differ in
 the unit of the split and in one thing besides: the subject arm is stratified by class and the image
 arm is drawn unstratified. Every fit in the converged run reached the solver's tolerance. Slice scores
-are averaged within a subject, which is then scored once, because a slice-level metric rewards a model
-for how many slices a person has. Intervals are percentile bootstraps resampling subjects, and every
-paired comparison resamples the same unit the pairing uses.
+are averaged within a subject, scored once, because a slice-level metric rewards a model for how many
+slices a person has. Intervals are percentile bootstraps resampling subjects, and every paired
+comparison resamples its pairing unit.
 
 **What would change my mind.** The removal test bounds where the score lives, not where the model
-looks: it cannot separate a window the model reads from one it needs. The interventions bound what a
-simple crop or mask does, not what a determined removal would.
+looks: it cannot separate a window the model reads from one it needs, and it bounds a simple crop or
+mask, not a determined removal.

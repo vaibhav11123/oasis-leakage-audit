@@ -65,7 +65,7 @@ number added to the report without a row, or a row whose values change, shows up
 
 ## Headline numbers
 
-Every number in `docs/submission.md`, with the row that carries it. `215` rows: 1 citation, 6 cohort, 16 derived, 3 external, 11 fresh run, 39 quoted, 4 quoted with a recorded partial rerun, 131 regenerated, 1 score replay, 2 summary, 1 unsupported.
+Every number in `docs/submission.md`, with the row that carries it. `216` rows: 1 citation, 7 cohort, 16 derived, 3 external, 11 fresh run, 39 quoted, 4 quoted with a recorded partial rerun, 131 regenerated, 1 score replay, 2 summary, 1 unsupported.
 
 | claim | cohort | arm | unit | metric | numerator | denominator | estimate | interval | resampling | run | tier | output key | needs authorised data |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -157,6 +157,7 @@ Every number in `docs/submission.md`, with the row that carries it. `215` rows: 
 | N17 | 65 targeted / 75 untouched |  |  |  | 103 of 140 (derived: stored estimate x stored n) | 140 subjects | 0.7385 / 0.2000 / +0.417, quoted at three decimals as 0.738 / 0.200 | [+0.303, +0.523] | subjects | wrong-label transfer run (not in the delivered files) | quoted | path:research/gate_wronglabel_20261213/delivered/gate_results.json | no |
 | N18 | 65 targeted / 75 untouched |  |  |  | 112 of 140 (derived: stored estimate x stored n) | 140 subjects | 0.8000 / 0.2133 / +0.406, quoted at three decimals as 0.800 / 0.213 | [+0.324, +0.486] | subjects | wrong-label transfer run (not in the delivered files) | quoted | path:research/gate_wronglabel_20261213/delivered/gate_results.json | no |
 | N19 | 65 targeted / 75 untouched |  |  |  | none: no artefact in the repository to carry a count | 140 subjects | 0.7538 / 0.2267 / +0.391, quoted at three decimals as 0.754 / 0.227 | [+0.323, +0.464] as quoted; it reproduces from neither delivered folder: gate gives [+0.315, +0.440] and path3 gives [+0.318, +0.468] | subjects | wrong-label transfer run (not in the delivered files) | quoted | archive:oasis_wronglabel_20261213 | no, in the delivered archive |
+| N21 | mixed-label arms |  |  |  | none: the named artefact carries no count this script can read |  | 140 labels in the full swap, 65 in the partial |  | not stated in the row | wrong-label transfer design (not in the delivered files) | cohort | path:experiments/03_wrong_label_adoption/panel_definition.md | no |
 | N22 | MLP, Table 2 |  |  |  | none: the named artefact carries no count this script can read | 140 subjects | 0.985 - 0.040 = 0.945 against a movement of 0.935 |  | not stated in the row | arithmetic over N16 | derived | path:claims/claim_table.csv | no |
 | N23 | MLP, 140 people x 2 mixed arms |  |  |  | 38 of 101 | 280 subject-arm observations | 0.725, sensitivity 0.729, specificity 0.721, confusion 102 / 39 / 38 / 101, permutation p < 0.0005 |  | not stated in the row | experiments/05_magnitude/rule.py in the tree (the script that computes it); its output results_rule.json is in no delivered package | quoted | path:experiments/05_magnitude/rule.py | no |
 | N24 | 140 people split in half |  |  |  | 693 against 0, discordant pairs |  | near-tie 0.693 against 0.707; low-confidence 0.721 against 0.707 |  | not stated in the row | covariate rule run (not in the delivered files) | unsupported | unsupported | no artefact |
@@ -287,10 +288,10 @@ Every number in `docs/submission.md`, with the row that carries it. `215` rows: 
 
 ## Missing evidence
 
-109 of the 215 headline rows carry no numerator, because no count exists in any artefact the repository holds. Each row says which reason applies:
+110 of the 216 headline rows carry no numerator, because no count exists in any artefact the repository holds. Each row says which reason applies:
 
 - no artefact in the repository to carry a count (53 rows): C09, C11, D01, D06, D07, D08, D12, D19, D20, E01, F08, H01, M01, M02, M04, M05, M06, M07, M08, M09, M10, N02, N03, N04, N15, N19, N27, N28, N32, N43, N44, N54, N91, O01, O02, O03, O04, O05, O06, O07, O08, O09, O10, P20, P21, P24, P32, T01, T02, T03, V08, X02, X03
-- the named artefact carries no count this script can read (24 rows): N05, N11, N12, N13, N14, N22, N29, N31, N33, N42, P09, P10, P11, P12, P13, P14, P15, P16, P28, P36, W03, W04, W05, W06
+- the named artefact carries no count this script can read (25 rows): N05, N11, N12, N13, N14, N21, N22, N29, N31, N33, N42, P09, P10, P11, P12, P13, P14, P15, P16, P28, P36, W03, W04, W05, W06
 - the row states no proportion over a countable denominator (21 rows): N01, N06, N08, N26, N38, N39, N45, N46, N47, N48, N49, N50, N51, N52, N53, N65, N70, P01, P37, R04, V01
 - the artefact does not contain a count that reproduces the estimate (11 rows): C14, N07, N09, N25, N41, N84, P02, P03, P06, P07, R03
 
