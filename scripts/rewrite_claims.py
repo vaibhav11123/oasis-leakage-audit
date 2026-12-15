@@ -70,9 +70,20 @@ def main():
             row["estimate"] = "%.4f" % anchor[col]
             span = spans[col]
         row["provenance"] = "path:research/cnn_refit_20261215/run_table.json"
-        row["note"] = ("portable claim: %s is large and survives every host and device tried (%s), "
-                       "observed %s across %d runs. The value in this row is this box's own run, one row of the table, not a "
-                       "result on its own; the table is the source." % (label, hosts, span, n))
+        if key in ("C01", "C02"):
+            head = ("portable claim: %s stays well above the patient-grouped number on every host and "
+                    "device tried, so the leak is not a property of one machine" % label)
+        elif key in ("C03", "C04"):
+            head = ("portable claim: %s stays far below the slice-random number on every host and device "
+                    "tried, so the drop is not a property of one machine" % label)
+        elif key == "C05":
+            head = ("portable claim: the McNemar asymmetry holds on every host and device tried, with "
+                    "slice-random-only-right far exceeding grouped-only-right")
+        else:
+            head = ("portable claim: %s is large and survives every host and device tried" % label)
+        row["note"] = ("%s (%s); observed %s across %d runs. The value in this row is this box's own run, "
+                       "one row of the table, not a result on its own; the table is the source."
+                       % (head, hosts, span, n))
         changed.append(key)
 
     with CLAIMS.open("w", newline="") as fh:
