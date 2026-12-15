@@ -125,9 +125,12 @@ def slice_table(prob, y):
 def table(run):
     d = run["idx"]
     subj, y = d["subj"], d["y"].astype(int)
+    order = sorted(set(subj.tolist()))
+    labels = np.array([int(y[subj == s][0]) for s in order])
     out = {"run": run["config"].get("run"), "cohort": {"slices": int(len(y)),
-           "subjects": len(set(subj.tolist())),
-           "support": {c: int((y == i).sum()) for i, c in enumerate(C.CLASSES)}},
+           "subjects": len(order),
+           "slice_support": {c: int((y == i).sum()) for i, c in enumerate(C.CLASSES)},
+           "support": {c: int((labels == i).sum()) for i, c in enumerate(C.CLASSES)}},
            "inputs": {"zip_sha256": run["config"]["zip"]["sha256"],
                       "config_sha256": C.sha256(C.config_path(run["work"])),
                       "predictions_sha256": C.sha256(run["work"] / "predictions.sha256")},

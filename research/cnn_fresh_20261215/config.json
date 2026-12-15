@@ -2,7 +2,7 @@
  "probe": "cnn_fresh_20261215",
  "spec_status": "pre-registered",
  "spec_written": "2026-12-15",
- "run_date": "",
+ "run_date": "2026-12-15",
  "inputs": {
   "zip": "/home/sandbox/oasis/imagesoasis.zip",
   "zip_sha256": "441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1c3ecec5c9b3d0",
@@ -17,7 +17,10 @@
   "torch_seed": 1234,
   "batch_order_seed": "1000+fold",
   "aggregation": "mean softmax within patient, then argmax",
-  "arms": ["random", "grouped"],
+  "arms": [
+   "random",
+   "grouped"
+  ],
   "folds": 5,
   "bootstrap_draws": 2000,
   "bootstrap_seed": 20261215,
@@ -29,5 +32,7 @@
   "fold_metrics": "python3 research/cnn_fresh_20261215/score.py --work <run dir> --fold-metrics --out results/folds.json",
   "self_test": "python3 research/cnn_fresh_20261215/score.py --self-test"
  },
- "outputs": ["results/table.json", "results/folds.json"]
+ "outputs": [
+  "results/table.json"
+ ]
 }

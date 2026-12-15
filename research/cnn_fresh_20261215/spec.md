@@ -1,6 +1,6 @@
 # Probe: cnn_fresh_20261215
 
-Status: pre-registered. Run date: pending (Prompt 2B).
+Status: pre-registered. Run date 2026-12-15.
 
 ## 1. Question
 
@@ -65,7 +65,26 @@ test in `research/cnn_fresh_20261215` proves the runner and stays out of the rep
 predictions in both arms hash identically to the retained 14 December arrays, which is recorded as
 a runner check, not as a result.
 
-## 9. Declared values
+## 9. Result
 
-Filled from the completed run's `results/table.json` when it exists. Until then this probe has a
-spec and no outputs, and `make check` skips it with a warning rather than passing it.
+Ten fits, both arms, on this box: slice-random 0.8703 accuracy and 0.5140 balanced accuracy,
+patient-grouped 0.6744 and 0.3312, gap +19.60 points of accuracy [14.12, 24.50] and +18.29 of
+balanced accuracy [11.63, 24.49] on 347 paired patients. Per-class recall 0.9887 / 0.4483 / 0.6190
+/ 0.0000 on the slice-random arm and 0.7556 / 0.5690 / 0.0000 / 0.0000 under grouping.
+
+All ten saved out-of-fold probability arrays hash identically to the arrays the 14 December run
+retained, so this is a clean full refit reproducing that run fold by fold, not only in the cells.
+
+## Declared values
+
+| value | declared | file |
+| --- | --- | --- |
+| `arms.random.patient_level.accuracy` | 0.8703 | `results/table.json` |
+| `arms.random.patient_level.balanced_accuracy` | 0.5140 | `results/table.json` |
+| `arms.grouped.patient_level.accuracy` | 0.6744 | `results/table.json` |
+| `arms.grouped.patient_level.balanced_accuracy` | 0.3312 | `results/table.json` |
+| `arms.random.patient_level.recall.non_demented` | 0.9887 | `results/table.json` |
+| `arms.grouped.patient_level.recall.very_mild` | 0.5690 | `results/table.json` |
+| `gap.slice_random_minus_patient_grouped.accuracy.mean` | 0.1960 | `results/table.json` |
+| `gap.slice_random_minus_patient_grouped.balanced_accuracy.mean` | 0.1829 | `results/table.json` |
+| `cohort.subjects` | 347 | `results/table.json` |
