@@ -145,6 +145,31 @@ def numerator(row):
     return "not stated in the row"
 
 
+def evidence_tier(row):
+    """Which of the three availability states a row is in.
+
+    These are different claims and the ledger has to say which one a reader is getting:
+      aggregate      an artefact in this tree carries the number, and the build re-reads it;
+      replay-held    the run package that carries it is listed in provenance/archives.txt and is
+                     not in the checkout, so the number is a receipt with an input dependency;
+      refit          the number comes from a fresh run whose code ships, and nothing in the tree
+                     re-runs it;
+      quoted, none   a publication or a row with no artefact, which are not availability states
+                     at all and are kept apart from them.
+    """
+    prov = (row.get("provenance") or "").strip().lower()
+    kind = (row.get("source_kind") or "").strip().lower()
+    if prov.startswith("path"):
+        return "aggregate" if kind != "fresh run" else "refit"
+    if prov.startswith("archive"):
+        return "replay-held"
+    if prov.startswith("quoted"):
+        return "quoted"
+    if prov.startswith("unsupported"):
+        return "none"
+    return "none"
+
+
 def headline_rows():
     text = cc.blank_references(open(REPORT, encoding="utf-8").read())
     text = cc.IDENT.sub(lambda m: " " * len(m.group(0)), text)
@@ -183,6 +208,28 @@ def table_block(rows):
                  r["interval"], resampling(r["interval"], r["note"]), r["source_run"],
                  r["source_kind"], r["provenance"] or "none", needs]
         lines.append("| " + " | ".join(c.replace("|", "/").replace("\n", " ") for c in cells) + " |")
+    return "\n".join(lines)
+
+
+def tier_block(rows):
+    order = ["aggregate", "replay-held", "refit", "quoted", "none"]
+    label = {
+        "aggregate": "an artefact in this tree carries the number, and `make check` re-reads it",
+        "replay-held": "the run package that carries it is listed in `provenance/archives.txt` and is not in the checkout, so the number is a receipt with an input dependency",
+        "refit": "a fresh run whose code ships, which nothing in this tree re-runs",
+        "quoted": "a publication, cited rather than recomputed",
+        "none": "no artefact, and the row says why",
+    }
+    counts = {k: 0 for k in order}
+    for row in rows:
+        counts[evidence_tier(row)] = counts.get(evidence_tier(row), 0) + 1
+    lines = ["| tier | what it proves | headline rows |", "| --- | --- | --- |"]
+    for k in order:
+        lines.append("| %s | %s | %d |" % (k, label[k], counts.get(k, 0)))
+    lines.append("")
+    lines.append("A passing no-data build is evidence about the aggregate tier only. A row in "
+                 "`replay-held` or `refit` needs its named package before it can be checked, and the "
+                 "ledger never promotes one tier to another.")
     return "\n".join(lines)
 
 
@@ -250,6 +297,10 @@ number added to the report without a row, or a row whose values change, shows up
 | --- | --- | --- |
 %s
 
+## Evidence tiers: what a reader is getting
+
+%s
+
 ## The thirteen findings of the first review
 
 | finding | what it said | where it was fixed | verification |
@@ -291,7 +342,8 @@ It is a map, not a proof. A row saying a number came from a file means the file 
 verifiers under `research/` are what check the arithmetic. Verifiers whose inputs are
 participant-keyed cannot run in a fresh checkout, because those inputs stay in the private data root;
 `make check` names each one under `NOT HERE` with its reason instead of passing it silently.
-""" % (CANDIDATE, EXPORT_SHA, authorised, findings, len(rows), tier_line, table_block(rows), missing)
+""" % (CANDIDATE, EXPORT_SHA, authorised, tier_block(rows), findings, len(rows), tier_line,
+       table_block(rows), missing)
 
 
 def main():
