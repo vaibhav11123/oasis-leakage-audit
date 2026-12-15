@@ -2,7 +2,7 @@
 
 The claim index. Each headline claim has a row in `claims/claim_table.csv` with its cohort,
 scoring unit, source and the precise scope of what stands behind it. This page adds the one
-thing a table of 267 rows cannot say at a glance: which of those numbers a reader can check
+thing a table of 285 rows cannot say at a glance: which of those numbers a reader can check
 here, and which they can only read.
 
 Line numbers are as of the reviewed snapshot `d7a3772`; paths are relative to the repository
