@@ -183,12 +183,56 @@
   }
  },
  "recipe": {
-  "input": "16x16 grayscale /255",
-  "classifier": "multinomial logistic, lbfgs",
+  "input": "16x16 grayscale, PIL convert('L') + bilinear resize, /255 float32",
+  "classifier": "sklearn.linear_model.LogisticRegression",
   "C": 1.0,
-  "max_iter": 200,
-  "aggregation": "mean probability within patient, then argmax",
+  "max_iter": 1000,
+  "tol": 0.0001,
+  "solver": "lbfgs",
+  "aggregation": "mean of the four probabilities within patient, then argmax",
   "folds": "5, seed 20261212, experiments/01_four_cells/make_splits.py"
+ },
+ "fits": {
+  "patient_grouped_0": {
+   "n_iter": 263,
+   "max_iter": 1000
+  },
+  "patient_grouped_1": {
+   "n_iter": 286,
+   "max_iter": 1000
+  },
+  "patient_grouped_2": {
+   "n_iter": 267,
+   "max_iter": 1000
+  },
+  "patient_grouped_3": {
+   "n_iter": 276,
+   "max_iter": 1000
+  },
+  "patient_grouped_4": {
+   "n_iter": 266,
+   "max_iter": 1000
+  },
+  "slice_random_0": {
+   "n_iter": 270,
+   "max_iter": 1000
+  },
+  "slice_random_1": {
+   "n_iter": 247,
+   "max_iter": 1000
+  },
+  "slice_random_2": {
+   "n_iter": 278,
+   "max_iter": 1000
+  },
+  "slice_random_3": {
+   "n_iter": 219,
+   "max_iter": 1000
+  },
+  "slice_random_4": {
+   "n_iter": 294,
+   "max_iter": 1000
+  }
  },
  "probs_sha256": {
   "probs_patient_grouped_0.npz": "fe59efb399041d8b26e86ceaca8126f9d8a7e91b079f3aae142dc12552d7f2f9",

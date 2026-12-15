@@ -1,0 +1,47 @@
+{
+ "what": "re-score of the converged linear run's saved predictions, fitting nothing",
+ "bundle": {
+  "file": "linear_converged_state1000_and_score_inputs.tgz",
+  "sha256": "8c7d080bfba39e94b2d101358a61d0b11a0f3cdcb0d6e7e8281e9c5c376c5764",
+  "manifest_verified": "23 of 23 files OK against MANIFEST.sha256"
+ },
+ "inputs": {
+  "MANIFEST.sha256": "27ffa4d419b29088daf4baefd9a2d152a173ce074cddca4f527279b987e8a5b7",
+  "manifest/images.csv": "8f24c18029321ca94fd94510ae9884a27433b9795f02a7424bf6c8a48164f1ea",
+  "manifest/splits/folds_patient_grouped.csv": "e86779024a68be6ba593d78f62fb7ddb8ca5c2d8b9987bc56dd5c27aed60c480",
+  "manifest/splits/folds_slice_random.csv": "248f6dedcc3ac82863cb45d4163089eca169faffbf2142af6f656ddead024669",
+  "state1000/convergence.json": "d18747947d49665051fdc4004cc7b905debff2d348dec602e7a3c6b557dc7307",
+  "state1000/meta_patient_grouped_0.json": "e36ce662588df34abcd486ccf2e5759c23dfbdfbc0fea1982b175add62dbe461",
+  "state1000/meta_patient_grouped_1.json": "71238e5cc993a5f4e8d83710a09edc6d825f17d794f32a97c0be9202a39d0876",
+  "state1000/meta_patient_grouped_2.json": "64b5ff856601bb796aabb93f01ffd24acebe47e9518304c7206a611cb558edea",
+  "state1000/meta_patient_grouped_3.json": "dc64fcc56ccb10e7ec8458744aad0cf58d16d895f6d514fd172560d3e17d1ef7",
+  "state1000/meta_patient_grouped_4.json": "57302f6604ffda787a2a2deccde87594fc765aa7a12a9b6e6f8ece8061a1ee30",
+  "state1000/meta_slice_random_0.json": "db22391d63cb04b3353b6d18a8442900a87ad7eee7ebea8b11857be3cd94f976",
+  "state1000/meta_slice_random_1.json": "7c94633b42c469395a025d3fe5883713aeac989400f8aa1287c39969fbcd4baf",
+  "state1000/meta_slice_random_2.json": "ed88c22f89069195b19d65f6ba2f4e9b2dbee2e858e3ccaaa7cd2b534f80ab10",
+  "state1000/meta_slice_random_3.json": "cca2a69b0fa3b55a5ed46f01867290bad9d0f5a63039b5bd4f7499f7beae5cb9",
+  "state1000/meta_slice_random_4.json": "9a9ad7cc03ea3f55fe221df7c648cff68b1e8dd04e6bfde9ceb289378e97bacb",
+  "state1000/probs_patient_grouped_0.npz": "fe59efb399041d8b26e86ceaca8126f9d8a7e91b079f3aae142dc12552d7f2f9",
+  "state1000/probs_patient_grouped_1.npz": "1f575f2f0ea04a5e6093ad18264e14ff2033f98804ec367963164e79660da806",
+  "state1000/probs_patient_grouped_2.npz": "3b803153b9dbcfd9c9764bdcbfd078df157c87f9630b927a50f0bbba220f41bd",
+  "state1000/probs_patient_grouped_3.npz": "74d7353c6270c8afe7a71f805383a2b1c98be3a5a1d4b53e4364cee719a13b27",
+  "state1000/probs_patient_grouped_4.npz": "8a373a66300fea4af4702e18b8bb56ae9c7cf0b17962937d832a57fdfb6f6e1f",
+  "state1000/probs_slice_random_0.npz": "bd35276881a8155a65b1c72969b0f46c24e0c6873fbdf7d0a8a13a42608e38d3",
+  "state1000/probs_slice_random_1.npz": "8ba5d4ada0bbd2eb9917fc856d0bd5090789de82f55ed678b2b5a4f7c2aacbb9",
+  "state1000/probs_slice_random_2.npz": "46230304d55e5a0da58a1a641d40edcb74f257b69b4c9177ea48e23e7d41eeb2",
+  "state1000/probs_slice_random_3.npz": "711ab2c477780f4c14521eab11274de6914b5f6b347be59d584dc58b59e2bc95",
+  "state1000/probs_slice_random_4.npz": "a4a25574a7877087c9a249808aaf387f999e86569625e2597da10246c888ad20"
+ },
+ "command": "python3 research/linear_converged_20261215/score.py --work <bundle> --state <bundle>/state1000 --out <fresh dir>",
+ "result": {
+  "numeric_differences": 0,
+  "cells": "identical",
+  "bootstrap": "identical",
+  "coverage": "identical",
+  "metadata": "run id emitted as linear_converged_20261215; recipe now carries max_iter 1000, tol, solver and an n_iter per fold from the ten receipts, where the old table carried max_iter 200 and no fit record"
+ },
+ "separate_claims": {
+  "this_receipt": "the table regenerates from retained inputs (re-score)",
+  "not_this_receipt": "that training reproduces (a second clean fit, which this run has not had)"
+ }
+}
