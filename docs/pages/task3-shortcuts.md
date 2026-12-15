@@ -12,8 +12,14 @@ three ways should be able to see which of the three was actually run.
 
 `docs/figures/fig_shortcut_sheet.png`.
 
-- **Border edit.** Declared, not run. No claim row, no script, no output in the tree.
-- **Mask.** Declared, not run, on the same evidence.
+- **Border edit.** Measured, from the 28-row delivery: `research/border_auroc_20261213` recomputes
+  N51 and N52 from it, 56 values, 0 problems, and the numbers are -0.0282 for a blackout against
+  -0.1943 and -0.2992 for a swap. What is not in the tree is the run that produced the delivery.
+- **Mask.** Declared, not run: no claim row, no script, no output.
+- **Frozen-model donor intervention.** Not run. It needs a mask construction over the export and a
+  compositing routine with a self-paste sham, neither of which exists in this tree; the donor
+  result the report carries is the score-level rerun in `research/donor_140swap_20261213`, verified
+  at 46 values, and the report makes no image-level intervention claim.
 - **Intensity control (Gaussian blur).** Run, and the only row that carries numbers.
 
 The intensity row, from `claim_table.csv` V05 and V06 at sigma 6:
