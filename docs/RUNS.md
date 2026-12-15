@@ -87,6 +87,7 @@ Two conventions, so a row cannot be read as more than it is:
 | `console_pass_1` | 2026-12-13 08:0x | `kaggle-console` | the starter notebook's own split cell, driven in the console | the console session ended without returning the split supports | executing the cell on `box` | failed |
 | `console_pass_2` | 2026-12-13 08:3x | `kaggle-console` | the same cell, second attempt with a fresh session | the same: no supports came back | executing the cell on `box` | failed |
 | `kaggle_notebookab8fa5af0c_commit_1` | 2026-12-13 10:0x | `kaggle-t4x2` | the same kernel, first commit attempt | the commit sat without advancing and its counter reset, so it was treated as hung | the second commit attempt, row `kaggle_notebookab8fa5af0c_v1` above | superseded |
+| `research/n69_resample_20261215` | 2026-12-15 08:53 | `box` | `research/n69_resample_20261215/run.py`, replaying `research/cnn_arm_rerun_20261214/results/run1_slice_predictions.csv.gz` | the retained reconstruction's per-slice predictions, patient_grouped rows, 22,672 slices over 347 patients | `research/n69_resample_20261215/outputs/n69_resample.json` | middle minus low is -0.0158 [-0.0358, +0.0015] on balanced accuracy and -0.0147 [-0.0216, -0.0084] on the true-class score; the highest five cost 0.6223 against the middle's 0.6245 | N68, N69 | in the tree |
 
 ## What `make check` enforces here
 

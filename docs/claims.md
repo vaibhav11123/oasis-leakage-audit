@@ -1934,12 +1934,12 @@ this page: edit the CSV and run `make claims`.
 - **outcome**: removing the middle five sampled positions costs more true-class score than removing the lowest five
 - **cohort**: 347 grouped-test subjects, 22,672 held-out slices, five of sixteen sampled positions removed
 - **denominator**: 347 subjects
-- **estimate**: true-class score 0.5811 with the middle five removed, 0.5996 with the lowest five removed, 0.5848 with none removed
-- **interval**: -0.0253 to -0.0111 on the paired difference
-- **note**: EXPLORATORY: the panel is the one that revealed the occlusion peak, so the windows were frozen before this script scored them but not before the peak was seen. Windows frozen at MIDDLE5 = positions 120, 124, 128, 132, 136 and LOW5 = 100, 104, 108, 112, 116, five in each condition. Paired bootstrap over subjects, 2,000 draws, seed 20261213. Removing the lowest five raises the score above the full model, so the bottom of the sampled range was mildly working against the model's own class.
-- **source**: cnn_saliency_20261213, regenerated
+- **estimate**: true-class score 0.6245 with the middle five removed, 0.6392 with the lowest five removed, 0.6281 with none removed, 0.6223 with the highest five removed
+- **interval**: -0.0216 to -0.0084 on the paired difference
+- **note**: EXPLORATORY: the panel is the one that revealed the occlusion peak, so the windows were frozen before the script scored them but not before the peak was seen. Windows frozen at MIDDLE5 = positions 120, 124, 128, 132, 136 and LOW5 = 100, 104, 108, 112, 116, five in each condition; HIGH5 = 144, 148, 152, 156, 160 is carried so the middle is not read as uniquely important, and it costs 0.6223 against the middle's 0.6245. Recomputed on the retained reconstruction research/cnn_arm_rerun_20261214, paired over subjects, 2,000 draws, seed 20261215. The fit research/cnn_saliency_20261213 first scored this on is not retained, so its 0.5811 / 0.5996 / 0.5848 stay in that probe's record and are not quoted here.
+- **source**: n69_resample_20261215, regenerated
 - **checkable here**: yes
-- **provenance**: path:research/cnn_saliency_20261213/outputs/slice_removal.json
+- **provenance**: path:research/n69_resample_20261215/outputs/n69_resample.json
 - **paper**: section 7
 
 ### N69
@@ -1947,11 +1947,12 @@ this page: edit the CSV and run `make claims`.
 - **outcome**: removal does not move person-level correctness detectably
 - **cohort**: 347 grouped-test subjects, 22,672 held-out slices, five of sixteen sampled positions removed
 - **denominator**: 347 subjects
-- **estimate**: balanced accuracy 0.3219 with the middle five removed, 0.3272 with the lowest five removed, 0.3272 with none removed
-- **note**: Same design as N68 and the same exploratory status. The interval is withdrawn on 2026-12-15: its bootstrap resampled ordinary correctness indicators, which is the right resampling for accuracy and the wrong one for a mean of four per-class recalls, so the row states the point values only until macro recall is recomputed within each paired patient resample. The point values put the position effect on the score rather than on person-level correctness on this arm, whose classes are extremely imbalanced.
-- **source**: cnn_saliency_20261213, regenerated
+- **estimate**: balanced accuracy 0.3173 with the middle five removed, 0.3330 with the lowest five removed, 0.3312 with none removed
+- **interval**: -0.0358 to +0.0015 on the paired difference
+- **note**: Same design and exploratory status as N68. The interval is the corrected one: patients are resampled inside their own class in both arms within each draw and macro recall is recomputed per draw, 2,000 draws, seed 20261215. The withdrawn interval resampled ordinary correctness indicators over all patients, which weights each class by its frequency; the regression fixture research/n69_resample_20261215/selftest.py pins the difference, since 8 majority and 2 minority patients all predicted majority give accuracy 0.80, macro recall 0.50 and 0.80 from the withdrawn statistic. The corrected interval includes zero, so the position effect sits on the score rather than on person-level correctness.
+- **source**: n69_resample_20261215, regenerated
 - **checkable here**: yes
-- **provenance**: path:research/cnn_saliency_20261213/outputs/slice_removal.json
+- **provenance**: path:research/n69_resample_20261215/outputs/n69_resample.json
 - **paper**: section 7
 
 ### N70

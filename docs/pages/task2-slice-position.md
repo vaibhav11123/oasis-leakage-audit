@@ -102,11 +102,14 @@ with the split.
 
 A removal test settles whether the occlusion peak is load-bearing, and it is, for the score if
 not for correctness. Dropping the five central sampled positions leaves a true-class score of
-0.5811 against 0.5848 with nothing removed and 0.5996 with the five lowest removed: the paired
-difference is -0.0185 [-0.0253, -0.0111], so the middle costs more, and balanced accuracy does
-not move detectably, -0.0058 [-0.0288, +0.0173]. The result is exploratory, because the panel is
-the one that revealed the peak, and the windows were frozen before it scored them but not before
-the peak was seen. Removing the lowest five raises the score above the full model, which says the
+0.6245 against 0.6281 with nothing removed and 0.6392 with the five lowest removed: the paired
+difference is -0.0216 [-0.0216, -0.0084], so the middle costs more, and balanced accuracy does not
+move detectably, -0.0158 [-0.0358, +0.0015]. Removing the five highest positions costs 0.6223,
+which is at least as much as the middle, so the middle is not uniquely important. The test is
+scored on the retained reconstruction in `research/cnn_arm_rerun_20261214`, because the fit the
+attribution above comes from is not retained, and it is exploratory: the panel is the one that
+revealed the peak, and the windows were frozen before the script scored them but not before the
+peak was seen. Removing the lowest five raises the score above the full model, which says the
 bottom of the sampled range was mildly working against the model's own class.
 
 That also reconciles the two attribution profiles. Along the straight path from a slice to a

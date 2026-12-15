@@ -74,6 +74,7 @@ claims-page:
 # No data needed: arithmetic on hand-computed rows.
 test:
 	$(PYTHON) experiments/01_four_cells/selftest.py
+	$(PYTHON) research/n69_resample_20261215/selftest.py
 
 # Research probes. A probe is a folder under research/ that carries a spec written before
 # its run, its parameters, a regeneration entry point and a verifier that fails on drift.
