@@ -1,6 +1,6 @@
 # Claim table, one row per anchor
 
-Generated from `claims/claim_table.csv` by `scripts/render_claims.py`; 267 rows.
+Generated from `claims/claim_table.csv` by `scripts/render_claims.py`; 285 rows.
 Every row is a heading, so `#l01` and `#v05` are stable links to that row. Do not edit
 this page: edit the CSV and run `make claims`.
 
@@ -434,6 +434,222 @@ this page: edit the CSV and run `make claims`.
 - **checkable here**: yes
 - **provenance**: path:research/linear_settings_sweep_20261214/results/sweep_cells.json
 - **paper**: section 2
+
+### C20
+
+- **outcome**: accuracy, slice-random split, subject level, from-scratch CNN, 14 December host (cpu)
+- **cohort**: Kaggle 2D slice export: 86,437 slices, 347 subjects, four CDR classes
+- **denominator**: 347 subjects
+- **estimate**: 0.8703
+- **note**: one run's own value from the table; the paper quotes it with the host and device named, and the range across runs is what it claims
+- **source**: dec14-host, run-table
+- **checkable here**: yes
+- **provenance**: path:research/cnn_refit_20261215/run_table.json
+- **paper**: section 1
+
+### C21
+
+- **outcome**: balanced_accuracy, slice-random split, subject level, from-scratch CNN, 14 December host (cpu)
+- **cohort**: Kaggle 2D slice export: 86,437 slices, 347 subjects, four CDR classes
+- **denominator**: 347 subjects
+- **estimate**: 0.5140
+- **note**: one run's own value from the table; the paper quotes it with the host and device named, and the range across runs is what it claims
+- **source**: dec14-host, run-table
+- **checkable here**: yes
+- **provenance**: path:research/cnn_refit_20261215/run_table.json
+- **paper**: section 1
+
+### C22
+
+- **outcome**: accuracy, patient-grouped split, subject level, from-scratch CNN, 14 December host (cpu)
+- **cohort**: Kaggle 2D slice export: 86,437 slices, 347 subjects, four CDR classes
+- **denominator**: 347 subjects
+- **estimate**: 0.6744
+- **note**: one run's own value from the table; the paper quotes it with the host and device named, and the range across runs is what it claims
+- **source**: dec14-host, run-table
+- **checkable here**: yes
+- **provenance**: path:research/cnn_refit_20261215/run_table.json
+- **paper**: section 1
+
+### C23
+
+- **outcome**: balanced_accuracy, patient-grouped split, subject level, from-scratch CNN, 14 December host (cpu)
+- **cohort**: Kaggle 2D slice export: 86,437 slices, 347 subjects, four CDR classes
+- **denominator**: 347 subjects
+- **estimate**: 0.3312
+- **note**: one run's own value from the table; the paper quotes it with the host and device named, and the range across runs is what it claims
+- **source**: dec14-host, run-table
+- **checkable here**: yes
+- **provenance**: path:research/cnn_refit_20261215/run_table.json
+- **paper**: section 1
+
+### C24
+
+- **outcome**: accuracy and balanced-accuracy inflation, 14 December host (cpu)
+- **cohort**: Kaggle 2D slice export: 86,437 slices, 347 subjects, four CDR classes
+- **denominator**: 347 subjects
+- **estimate**: 19.59 / 18.28 points
+- **note**: one run's own gaps from the table
+- **source**: dec14-host, run-table
+- **checkable here**: yes
+- **provenance**: path:research/cnn_refit_20261215/run_table.json
+- **paper**: section 1
+
+### C25
+
+- **outcome**: McNemar counts, 14 December host (cpu)
+- **cohort**: Kaggle 2D slice export: 86,437 slices, 347 subjects, four CDR classes
+- **denominator**: 347 subjects
+- **estimate**: 84 vs 16
+- **note**: one run's own paired counts from the table
+- **source**: dec14-host, run-table
+- **checkable here**: yes
+- **provenance**: path:research/cnn_refit_20261215/run_table.json
+- **paper**: section 1
+
+### C26
+
+- **outcome**: accuracy, slice-random split, subject level, from-scratch CNN, Kaggle, iitd28 account, CPU (cpu)
+- **cohort**: Kaggle 2D slice export: 86,437 slices, 347 subjects, four CDR classes
+- **denominator**: 347 subjects
+- **estimate**: 0.8703
+- **note**: one run's own value from the table; the paper quotes it with the host and device named, and the range across runs is what it claims
+- **source**: kaggle-cpu-20261215, run-table
+- **checkable here**: yes
+- **provenance**: path:research/cnn_refit_20261215/run_table.json
+- **paper**: section 1
+
+### C27
+
+- **outcome**: balanced_accuracy, slice-random split, subject level, from-scratch CNN, Kaggle, iitd28 account, CPU (cpu)
+- **cohort**: Kaggle 2D slice export: 86,437 slices, 347 subjects, four CDR classes
+- **denominator**: 347 subjects
+- **estimate**: 0.5140
+- **note**: one run's own value from the table; the paper quotes it with the host and device named, and the range across runs is what it claims
+- **source**: kaggle-cpu-20261215, run-table
+- **checkable here**: yes
+- **provenance**: path:research/cnn_refit_20261215/run_table.json
+- **paper**: section 1
+
+### C28
+
+- **outcome**: accuracy, patient-grouped split, subject level, from-scratch CNN, Kaggle, iitd28 account, CPU (cpu)
+- **cohort**: Kaggle 2D slice export: 86,437 slices, 347 subjects, four CDR classes
+- **denominator**: 347 subjects
+- **estimate**: 0.6744
+- **note**: one run's own value from the table; the paper quotes it with the host and device named, and the range across runs is what it claims
+- **source**: kaggle-cpu-20261215, run-table
+- **checkable here**: yes
+- **provenance**: path:research/cnn_refit_20261215/run_table.json
+- **paper**: section 1
+
+### C29
+
+- **outcome**: balanced_accuracy, patient-grouped split, subject level, from-scratch CNN, Kaggle, iitd28 account, CPU (cpu)
+- **cohort**: Kaggle 2D slice export: 86,437 slices, 347 subjects, four CDR classes
+- **denominator**: 347 subjects
+- **estimate**: 0.3312
+- **note**: one run's own value from the table; the paper quotes it with the host and device named, and the range across runs is what it claims
+- **source**: kaggle-cpu-20261215, run-table
+- **checkable here**: yes
+- **provenance**: path:research/cnn_refit_20261215/run_table.json
+- **paper**: section 1
+
+### C30
+
+- **outcome**: accuracy and balanced-accuracy inflation, Kaggle, iitd28 account, CPU (cpu)
+- **cohort**: Kaggle 2D slice export: 86,437 slices, 347 subjects, four CDR classes
+- **denominator**: 347 subjects
+- **estimate**: 19.59 / 18.28 points
+- **note**: one run's own gaps from the table
+- **source**: kaggle-cpu-20261215, run-table
+- **checkable here**: yes
+- **provenance**: path:research/cnn_refit_20261215/run_table.json
+- **paper**: section 1
+
+### C31
+
+- **outcome**: McNemar counts, Kaggle, iitd28 account, CPU (cpu)
+- **cohort**: Kaggle 2D slice export: 86,437 slices, 347 subjects, four CDR classes
+- **denominator**: 347 subjects
+- **estimate**: 84 vs 16
+- **note**: one run's own paired counts from the table
+- **source**: kaggle-cpu-20261215, run-table
+- **checkable here**: yes
+- **provenance**: path:research/cnn_refit_20261215/run_table.json
+- **paper**: section 1
+
+### C32
+
+- **outcome**: accuracy, slice-random split, subject level, from-scratch CNN, Kaggle, iitd28 account, T4 x2 (cuda)
+- **cohort**: Kaggle 2D slice export: 86,437 slices, 347 subjects, four CDR classes
+- **denominator**: 347 subjects
+- **estimate**: 0.8876
+- **note**: one run's own value from the table; the paper quotes it with the host and device named, and the range across runs is what it claims
+- **source**: kaggle-cuda-20261215, run-table
+- **checkable here**: yes
+- **provenance**: path:research/cnn_refit_20261215/run_table.json
+- **paper**: section 1
+
+### C33
+
+- **outcome**: balanced_accuracy, slice-random split, subject level, from-scratch CNN, Kaggle, iitd28 account, T4 x2 (cuda)
+- **cohort**: Kaggle 2D slice export: 86,437 slices, 347 subjects, four CDR classes
+- **denominator**: 347 subjects
+- **estimate**: 0.5997
+- **note**: one run's own value from the table; the paper quotes it with the host and device named, and the range across runs is what it claims
+- **source**: kaggle-cuda-20261215, run-table
+- **checkable here**: yes
+- **provenance**: path:research/cnn_refit_20261215/run_table.json
+- **paper**: section 1
+
+### C34
+
+- **outcome**: accuracy, patient-grouped split, subject level, from-scratch CNN, Kaggle, iitd28 account, T4 x2 (cuda)
+- **cohort**: Kaggle 2D slice export: 86,437 slices, 347 subjects, four CDR classes
+- **denominator**: 347 subjects
+- **estimate**: 0.6715
+- **note**: one run's own value from the table; the paper quotes it with the host and device named, and the range across runs is what it claims
+- **source**: kaggle-cuda-20261215, run-table
+- **checkable here**: yes
+- **provenance**: path:research/cnn_refit_20261215/run_table.json
+- **paper**: section 1
+
+### C35
+
+- **outcome**: balanced_accuracy, patient-grouped split, subject level, from-scratch CNN, Kaggle, iitd28 account, T4 x2 (cuda)
+- **cohort**: Kaggle 2D slice export: 86,437 slices, 347 subjects, four CDR classes
+- **denominator**: 347 subjects
+- **estimate**: 0.3336
+- **note**: one run's own value from the table; the paper quotes it with the host and device named, and the range across runs is what it claims
+- **source**: kaggle-cuda-20261215, run-table
+- **checkable here**: yes
+- **provenance**: path:research/cnn_refit_20261215/run_table.json
+- **paper**: section 1
+
+### C36
+
+- **outcome**: accuracy and balanced-accuracy inflation, Kaggle, iitd28 account, T4 x2 (cuda)
+- **cohort**: Kaggle 2D slice export: 86,437 slices, 347 subjects, four CDR classes
+- **denominator**: 347 subjects
+- **estimate**: 21.61 / 26.61 points
+- **note**: one run's own gaps from the table
+- **source**: kaggle-cuda-20261215, run-table
+- **checkable here**: yes
+- **provenance**: path:research/cnn_refit_20261215/run_table.json
+- **paper**: section 1
+
+### C37
+
+- **outcome**: McNemar counts, Kaggle, iitd28 account, T4 x2 (cuda)
+- **cohort**: Kaggle 2D slice export: 86,437 slices, 347 subjects, four CDR classes
+- **denominator**: 347 subjects
+- **estimate**: 89 vs 14
+- **note**: one run's own paired counts from the table
+- **source**: kaggle-cuda-20261215, run-table
+- **checkable here**: yes
+- **provenance**: path:research/cnn_refit_20261215/run_table.json
+- **paper**: section 1
 
 ### P01
 
