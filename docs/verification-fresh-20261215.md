@@ -39,13 +39,19 @@ Three probes cannot verify in a fresh worktree, and this is the required failure
 
 ## Ticket state at this head
 
+W00 to W07 were closed at the heads named in each receipt. W08 to W11 were opened on 2026-12-15 at head 89b29ed and are the remaining work on the deliverable.
+
 | ticket | state |
 | --- | --- |
 | W00 | closed |
 | W01 | closed |
 | W02 | closed, replay reproduced with 0 differences |
-| W03 | closed for replay; cold refit blocked and recorded |
-| W04 | closed for seven bound claims; routed attribution, border, wrong-label replay and exposure endpoints still unbound |
+| W03 | closed, replay and cold refit: the refit reproduces all ten fitted arrays bit-identically, receipt at `research/linear_converged_20261215/results/refit_receipt.json` |
+| W04 | closed, fifteen claims bound with fourteen fixtures, four endpoint-group mutations, plan at `docs/w04-bindings-plan.md` |
 | W05 | closed, experiment run: identity carries the dose-8 gain |
 | W06 | closed, replay verified: bundle, manifest, clean-directory receipt |
-| W07 | this document |
+| W07 | closed: the three probes that failed here each have a bundle that verifies, recorded in `docs/recovery-20261215.md`; this document is the record of that pass |
+| W08 | open: Kaggle version 5 of `notebookab8fa0cf` runs end to end and its bundle is retrieved and hash-verified against the local refit. Closes when the version's own `/kaggle/working/bundle` comes back, every hash verifies against its `manifest.json`, and its ten arrays are compared with `~/oasis-audit-data/probe_bundles_20261215/cnn_refit_20261215`. Owned by this task; it waits on Kaggle's queue, not on him |
+| W09 | open: the number-set decision, which set the claim rows C01 to C07 and the write-up carry, and the reconciliation of the other set to it so the repository holds one answer. Closes when the rows and `docs/writeup.pdf` carry one set and the other is recorded as a stated disagreement with its cause. Owned by this task; **it waits on him**, because choosing between two deterministic sets from two machines is his call |
+| W10 | open: the 2 to 3 page write-up, including the AI-use note that names a real case where the tool was wrong. Closes when the pages carry the chosen numbers, the note, and Dr Bhat's sentence on page 1. Owned by this task; **it waits on him** for the W09 decision before the numbers go in |
+| W11 | open: the reply to Dr Bhat and the repository visibility question. Closes when he gives the words of the reply and the visibility he wants; nothing is sent and nothing is made public before that. **It waits on him** on both counts |
