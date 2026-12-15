@@ -1,18 +1,18 @@
-acceptance pass, 2026-12-15 12:30:04 IST
-candidate commit: b56611cc45f0ef975d366222e8d31ba7cc24b734
+acceptance pass, 2026-12-15 12:30:38 IST
+candidate commit: e70a9e34cb08c20e3f950eab4e54a2450def12e7
 working tree: clean
 environment: Linux-7.3.4-x86_64-with-glibc2.35, python 3.10.12, 1 cpu
 
-1. fresh checkout: git clone of HEAD into /tmp/acceptance-x2q2f7vt/fresh
-   make check  exit 0 in 3.0s
+1. fresh checkout: git clone of HEAD into /tmp/acceptance-yqrbrais/fresh
+   make check  exit 0 in 2.9s
    make test   exit 0 in 0.5s
    make paper  exit 0 in 4.6s
-   docs/build/submission-rebuilt.pdf c93adab6fbc0a32c  pages 3 vs 3, text layer identical, bytes differ (build metadata)
-   docs/build/writeup-rebuilt.pdf 4c25ef954c28f1a0  pages 22 vs 22, text layer identical, bytes differ (build metadata)
-   docs/build/writeup-short-rebuilt.pdf 2803d10598a9ea82  pages 14 vs 14, text layer identical, bytes differ (build metadata)
+   docs/build/submission-rebuilt.pdf 1b83761e1d331651  pages 3 vs 3, text layer identical, bytes differ (build metadata)
+   docs/build/writeup-rebuilt.pdf bdd668bcfe3b7173  pages 22 vs 22, text layer identical, bytes differ (build metadata)
+   docs/build/writeup-short-rebuilt.pdf b2898915488e0da9  pages 14 vs 14, text layer identical, bytes differ (build metadata)
 
 2. the corrected Task 2 scorer against the authorised data root
-   routed.py exit 0 in 4.9s
+   routed.py exit 0 in 5.0s
    output 14ba4bfd11287b17  identical to the committed routed.json
 
 3. deliberate failures, each on its own copy of the fresh checkout
@@ -23,10 +23,11 @@ environment: Linux-7.3.4-x86_64-with-glibc2.35, python 3.10.12, 1 cpu
    wrong denominator    scripts/check_provenance.py                          exit 0
    wrong denominator    scripts/check_provenance_values.py                   exit 0
    wrong denominator    scripts/check_stated_counts.py                       exit 0
-   wrong denominator    NOT CAUGHT
+   wrong denominator    scripts/check_numerators.py                          exit 1
+   wrong denominator    caught by: scripts/check_numerators.py
    stale score source   scripts/build_ledger.py --check                      exit 1
    stale score source   scripts/check_coverage.py --writeup docs/submission.md exit 1
    stale score source   scripts/render_claims.py --check                     exit 1
    stale score source   caught by: scripts/build_ledger.py --check, scripts/check_coverage.py --writeup docs/submission.md, scripts/render_claims.py --check
 
-result: FAILED: nothing caught the wrong denominator drill
+result: every expectation held
