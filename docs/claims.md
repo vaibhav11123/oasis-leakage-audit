@@ -231,7 +231,7 @@ this page: edit the CSV and run `make claims`.
 - **cohort**: Kaggle 2D slice export: 86,437 slices, 347 subjects, four CDR classes
 - **denominator**: 347 subjects
 - **estimate**: 0.6744
-- **interval**: 0.6282-0.7205
+- **interval**: 0.6282-0.7205; written in the report as 67.44 per cent
 - **note**: Re-run 2026-12-14 on the documented method, every artefact retained; moved from 0.775 [0.732, 0.818]. The delivered export holds that earlier grouped value, 0.775 accuracy and 0.285 balanced accuracy, in runs/delivered/table1_four_cells.csv; it is kept there and here as the delivered reading, and the row now carries the run a reviewer can recompute. The arm is reported from one run, so its grouped cell comes from the same fits as its slice-random cell. Interval replaced with the seed-20261212 rerun; the earlier interval differed by up to 0.005. Recomputed on 2026-12-15 by cnn_fresh_20261215, a clean refit of the same recipe whose ten out-of-fold arrays hash identically to the 14 December run's; the intervals are this run's patient resample, seed 20261215.
 - **source**: cnn_fresh_20261215, regenerated
 - **checkable here**: yes
@@ -244,7 +244,7 @@ this page: edit the CSV and run `make claims`.
 - **cohort**: Kaggle 2D slice export: 86,437 slices, 347 subjects, four CDR classes
 - **denominator**: 347 subjects
 - **estimate**: 0.3312
-- **interval**: 0.2955-0.3643
+- **interval**: 0.2955-0.3643; written in the report as 33.12 per cent
 - **note**: Re-run 2026-12-14 on the documented method, every artefact retained; moved from 0.285 [0.255, 0.323]. The delivered export holds that earlier grouped value in runs/delivered/table1_four_cells.csv, kept as the delivered reading; this row carries the run a reviewer can recompute, from the same fits as C03. Chance line 0.25. Interval replaced with the seed-20261212 rerun; the earlier interval differed by up to 0.005. Interval corrected on 2026-12-12 from 0.255-0.406. The shipped bootstrap drew subjects unstratified and 280 of 2,000 draws contained no Moderate subject, so balanced accuracy averaged over three classes and dropped a zero-recall class from the mean. The resample is now stratified by class and a guard raises if a draw is ever missing a class. The point estimate never moved. Recomputed on 2026-12-15 by cnn_fresh_20261215, a clean refit of the same recipe whose ten out-of-fold arrays hash identically to the 14 December run's; the intervals are this run's patient resample, seed 20261215.
 - **source**: cnn_fresh_20261215, regenerated
 - **checkable here**: yes
