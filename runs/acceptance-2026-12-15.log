@@ -31,3 +31,9 @@ environment: Linux-7.3.4-x86_64-with-glibc2.35, python 3.10.12, 1 cpu
    stale score source   caught by: scripts/build_ledger.py --check, scripts/check_coverage.py --writeup docs/submission.md, scripts/render_claims.py --check
 
 result: every expectation held
+
+replay-verified drill (W06, 2026-12-15 15:14): docs/RUNS.md's exposure_curve_20261215 row relabelled
+`replay verified` while it names no clean-directory receipt. check_runs.py rejected it with
+"labelled replay verified but names no replay receipt carrying per_patient_differences,
+hashes_verified and bundle_dir", exit 1. Register restored, exit 0. The rule is therefore live: the
+label needs both a retrievable bundle and a receipt from a run outside the checkout.
