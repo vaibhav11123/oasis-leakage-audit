@@ -186,18 +186,13 @@ in another subject's border moved the same score by 0.1943, and by 0.299 on a cl
 The obvious design gave a far smaller answer than the swap, and erred in the reassuring direction.
 Every claim here that was properly checked came out smaller or weaker than its first reading.
 
-**Where this is still limited.** The two attribution methods still disagree on the full axis, so
-what the model reads is bounded by the removal test, not settled by it. The scanner-margin estimate
-needs a larger cohort with paired scans within and across scanners; transfer in both directions needs
-documented repeat scans with upward and downward flips matched to controls.
-
-**What I would change in the notebook.** Keep the image-level split only as the comparison arm, never
-as the headline; make the subject-level split the default; aggregate slices to a person before
-scoring; and report balanced accuracy beside accuracy, because the accuracy number survives a
-collapse in the minority classes and the balanced number does not. I kept all four export classes so
-both strategies were compared on one cohort, and recommend three for follow-up because two Moderate
-cases cannot support a class-specific estimate. Treat the border and the scaling as part of the input
-pipeline, since both move the score by more than the effect being studied.
+**Where this is still limited, and what I would change.** The two attribution methods still disagree
+on the full axis, so what the model reads is bounded by the removal test, not settled by it; the
+scanner-margin estimate needs a larger cohort with paired scans within and across scanners, and transfer
+in both directions needs documented repeat scans with upward and downward flips matched to controls. In
+the notebook I would keep the image-level split only as the comparison arm, make the subject-level split
+the default, aggregate slices to a person before scoring, report balanced accuracy beside accuracy, and
+treat the border and the scaling as part of the input pipeline rather than as details.
 
 **How it was run.** Everything starts from the Kaggle 2D slice export: 86,437 slices, 347 subjects,
 1,417 series of 61 slices, four CDR classes. Splits are five folds generated once at a fixed seed,
