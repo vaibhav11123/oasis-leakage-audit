@@ -23,7 +23,7 @@ if "--single" in sys.argv:
     SINGLE = sys.argv[sys.argv.index("--single") + 1]
 if "--out" in sys.argv:
     OUT = sys.argv[sys.argv.index("--out") + 1]
-COMMIT = "a79cc93"
+COMMIT = "159f795"
 
 FILES = [
     ("repo/research/cnn_arm_rerun_20261214/run.py", "research/cnn_arm_rerun_20261214/run.py"),
