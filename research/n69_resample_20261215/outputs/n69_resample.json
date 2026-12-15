@@ -1,0 +1,236 @@
+{
+ "probe": "n69_resample_20261215",
+ "input": {
+  "slices": 22672,
+  "sha256": "a7d799f3da35e4b9a4c086466ac989fdf3df42fa9a9b7cd9bd304607bb15f2fd",
+  "split": "patient_grouped",
+  "patients": 347,
+  "positions": [
+   100,
+   104,
+   108,
+   112,
+   116,
+   120,
+   124,
+   128,
+   132,
+   136,
+   140,
+   144,
+   148,
+   152,
+   156,
+   160
+  ]
+ },
+ "params": {
+  "conditions": {
+   "none": [],
+   "MIDDLE5": [
+    120,
+    124,
+    128,
+    132,
+    136
+   ],
+   "LOW5": [
+    100,
+    104,
+    108,
+    112,
+    116
+   ],
+   "HIGH5": [
+    144,
+    148,
+    152,
+    156,
+    160
+   ]
+  },
+  "draws": 2000,
+  "seed": 20261215,
+  "aggregation": "mean softmax within patient, then argmax"
+ },
+ "conditions": {
+  "none": {
+   "accuracy": 0.6743515850144092,
+   "balanced_accuracy": 0.33115115374643506,
+   "true_class_score": 0.6281076630043227,
+   "recall": {
+    "non_demented": 0.7556390977443609,
+    "very_mild": 0.5689655172413793,
+    "mild": 0.0,
+    "moderate": 0.0
+   },
+   "n_patients": 347,
+   "class_support": {
+    "non_demented": 266,
+    "very_mild": 58,
+    "mild": 21,
+    "moderate": 2
+   }
+  },
+  "MIDDLE5": {
+   "accuracy": 0.6628242074927954,
+   "balanced_accuracy": 0.3172802696396163,
+   "true_class_score": 0.6244968381364073,
+   "recall": {
+    "non_demented": 0.7518796992481203,
+    "very_mild": 0.5172413793103449,
+    "mild": 0.0,
+    "moderate": 0.0
+   },
+   "n_patients": 347,
+   "class_support": {
+    "non_demented": 266,
+    "very_mild": 58,
+    "mild": 21,
+    "moderate": 2
+   }
+  },
+  "LOW5": {
+   "accuracy": 0.6801152737752162,
+   "balanced_accuracy": 0.33303085299455537,
+   "true_class_score": 0.6392410788795738,
+   "recall": {
+    "non_demented": 0.7631578947368421,
+    "very_mild": 0.5689655172413793,
+    "mild": 0.0,
+    "moderate": 0.0
+   },
+   "n_patients": 347,
+   "class_support": {
+    "non_demented": 266,
+    "very_mild": 58,
+    "mild": 21,
+    "moderate": 2
+   }
+  },
+  "HIGH5": {
+   "accuracy": 0.6714697406340058,
+   "balanced_accuracy": 0.31672932330827064,
+   "true_class_score": 0.6222864768360841,
+   "recall": {
+    "non_demented": 0.7669172932330827,
+    "very_mild": 0.5,
+    "mild": 0.0,
+    "moderate": 0.0
+   },
+   "n_patients": 347,
+   "class_support": {
+    "non_demented": 266,
+    "very_mild": 58,
+    "mild": 21,
+    "moderate": 2
+   }
+  }
+ },
+ "paired": {
+  "MIDDLE5_minus_LOW5_balanced_accuracy": {
+   "mean": -0.015750583354939063,
+   "ci": [
+    -0.03581151153746431,
+    0.0014907959554057992
+   ],
+   "draws": 2000,
+   "seed": 20261215,
+   "resample": "patients within class, both arms in the same draw"
+  },
+  "MIDDLE5_minus_LOW5_true_class_score": {
+   "mean": -0.014744240743166543,
+   "ci": [
+    -0.021643040567144795,
+    -0.008407619077755231
+   ],
+   "draws": 2000,
+   "seed": 20261215
+  },
+  "MIDDLE5_minus_LOW5_accuracy": {
+   "mean": -0.01729106628242075,
+   "ci": [
+    -0.040345821325648415,
+    0.005763688760806916
+   ],
+   "draws": 2000,
+   "seed": 20261215
+  },
+  "MIDDLE5_minus_none_balanced_accuracy": {
+   "mean": -0.013870884106818748,
+   "ci": [
+    -0.030172413793103425,
+    -0.0005371726730619949
+   ],
+   "draws": 2000,
+   "seed": 20261215,
+   "resample": "patients within class, both arms in the same draw"
+  },
+  "MIDDLE5_minus_none_true_class_score": {
+   "mean": -0.003610824867915467,
+   "ci": [
+    -0.00715197629195186,
+    -0.0003027043587043519
+   ],
+   "draws": 2000,
+   "seed": 20261215
+  },
+  "MIDDLE5_minus_none_accuracy": {
+   "mean": -0.011527377521613832,
+   "ci": [
+    -0.02881844380403458,
+    0.005763688760806916
+   ],
+   "draws": 2000,
+   "seed": 20261215
+  },
+  "LOW5_minus_none_balanced_accuracy": {
+   "mean": 0.0018796992481203145,
+   "ci": [
+    -0.010111485610578175,
+    0.014259787399533319
+   ],
+   "draws": 2000,
+   "seed": 20261215,
+   "resample": "patients within class, both arms in the same draw"
+  },
+  "LOW5_minus_none_true_class_score": {
+   "mean": 0.011133415875251075,
+   "ci": [
+    0.006369543713328804,
+    0.016004017144364443
+   ],
+   "draws": 2000,
+   "seed": 20261215
+  },
+  "LOW5_minus_none_accuracy": {
+   "mean": 0.005763688760806916,
+   "ci": [
+    -0.008645533141210375,
+    0.020172910662824207
+   ],
+   "draws": 2000,
+   "seed": 20261215
+  }
+ },
+ "withdrawn": {
+  "MIDDLE5_minus_LOW5_balanced_accuracy": {
+   "statistic": "mean over patients of the within-class correctness indicator, resampled over all patients",
+   "arm_a": 0.6628242074927954,
+   "arm_b": 0.6801152737752162,
+   "mean": -0.01729106628242075,
+   "ci": [
+    -0.040345821325648415,
+    0.005763688760806916
+   ],
+   "note": "not macro recall: weighted by class frequency (266 / 58 / 21 / 2)"
+  }
+ },
+ "asserts": {
+  "patients_347": true,
+  "same_patients_same_order_every_condition": true,
+  "same_labels_every_condition": true,
+  "every_patient_keeps_a_slice": true,
+  "balanced_accuracy_is_mean_of_four_recalls": true
+ }
+}

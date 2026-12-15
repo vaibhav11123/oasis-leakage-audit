@@ -1,0 +1,26 @@
+{
+ "probe": "n69_resample_20261215",
+ "spec_status": "pre-registered",
+ "spec_written": "2026-12-15",
+ "run_date": "2026-12-15",
+ "spec_note": "Design, conditions, statistic and resampling scheme written before the run; the run reads only per-slice probabilities that were already retained by cnn_arm_rerun_20261214.",
+ "inputs": {
+  "per_slice_predictions": "research/cnn_arm_rerun_20261214/results/run1_slice_predictions.csv.gz",
+  "split": "patient_grouped",
+  "slices": 22672,
+  "patients": 347,
+  "positions": [100, 104, 108, 112, 116, 120, 124, 128, 132, 136, 140, 144, 148, 152, 156, 160],
+  "model": "the documented from-scratch CNN recipe, five patient-grouped folds, as retained by cnn_arm_rerun_20261214",
+  "not_retained": "the fit research/cnn_saliency_20261213 scored its removal test on: no checkpoints and no per-slice probabilities survive, so its removal numbers stay in its own record and are not re-quoted"
+ },
+ "params": {
+  "conditions": {"none": [], "MIDDLE5": [120, 124, 128, 132, 136], "LOW5": [100, 104, 108, 112, 116], "HIGH5": [144, 148, 152, 156, 160]},
+  "aggregation": "mean softmax within patient, then argmax",
+  "balanced_accuracy": "mean of the four per-class recalls, over the classes the panel has",
+  "paired_interval": "patients resampled within class, both arms in the same draw, 2000 draws, seed 20261215, percentile 2.5 and 97.5",
+  "accuracy_and_score_interval": "patients resampled, both arms in the same draw, same draws and seed",
+  "command": "OASIS_AUDIT_DATA_ROOT=$HOME/oasis-audit-data python3 research/n69_resample_20261215/run.py"
+ },
+ "outputs": ["outputs/n69_resample.json"],
+ "private_outputs": ["$OASIS_AUDIT_DATA_ROOT/results/n69_resample_20261215/subject_conditions.csv"]
+}
