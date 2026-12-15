@@ -4,7 +4,7 @@
  "code": {
   "commit": "1aa231d",
   "files_sha256": {
-   "run1_fit.py": "43b7f5538c925cbe13a72345b87d72643de56ff2f1aac1779d3d1225ec666af5",
+   "run1_fit.py": "7ec91c72151623a49329aa019c2719f9a755998bf87cc6d2f0be829196353b30",
    "run1_prep.py": "b51904f4b358429ad5653e061c6e58b0ffc52e15c39c1f2856224d883964c9e8",
    "run1_folds.py": "c2f2a7d706681d39ed5801b6a9349ac08f644a886716b08d58860abb6097c3b4",
    "make_splits.py": "65203e9c5ae44d983bd998a368c4814374ddabc1034736cc393146beece36c3a",
@@ -152,10 +152,10 @@
  ],
  "later_changes": {
   "run1_fit.py": {
-   "commit": "df10cc6",
-   "what": "the fit stage now refuses to start from an existing checkpoint without --resume, and records started_from in each meta file",
-   "arithmetic": "unchanged: the guard sits before the checkpoint load and adds one meta field, so the training loop is the same code",
-   "evidence": "the patched file re-produced probs_random_0.npz a6243b321eecee8deae55b413988d58aa2eab6ca776ac8e309e3aa4efe93a24f in a fresh state directory, the same array as the run recorded here"
+   "commit": "9bdc283",
+   "what": "the fit stage takes --device (default cpu) and records the device in each meta file; it refuses --device cuda when cuda is unavailable. Earlier at df10cc6 the same file gained the --resume guard and started_from",
+   "arithmetic": "unchanged on the default path: .to('cpu') on the net, the batches and the probabilities is a no-op, the training loop, the seeds and set_num_threads(1) are untouched",
+   "evidence": "the patched file re-produced probs_random_0.npz a6243b321eecee8deae55b413988d58aa2eab6ca776ac8e309e3aa4efe93a24f in a fresh state directory, the same array as the run recorded here; sha256 of the patched file 7ec91c72151623a49329aa019c2719f9a755998bf87cc6d2f0be829196353b30"
   }
  }
 }
