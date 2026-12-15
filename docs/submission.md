@@ -5,29 +5,34 @@ in the accompanying repository, pinned at the revision these numbers were checke
 
 [https://github.com/vaibhav11123/oasis-leakage-audit/tree/70ea5653fce4a51f5c681c10e1cbd64607d1bca2](https://github.com/vaibhav11123/oasis-leakage-audit/tree/70ea5653fce4a51f5c681c10e1cbd64607d1bca2)
 
-**The finding.** Held-out slices aggregated and scored by patient: a model trained on a random split
-of *slices* scores 0.859 accuracy and 0.606 balanced accuracy on held-out people. The same model, same features, same
-folds, with the split drawn over *people*, scores 0.755 and 0.277. Splitting over images
-inflates accuracy by 10.4 points and balanced accuracy by 32.9 points. The accuracy gap is the
-smaller half of the story: the balanced-accuracy collapse is what says the model has stopped
-recognising the minority classes at all, and it is the number to quote.
+**The finding.** A model trained and tested on a random split of *slices* scores 0.830 accuracy
+and 0.528 balanced accuracy on held-out people. The same model, same features, same folds, with the
+split drawn over *people*, scores 0.767 and 0.274. Splitting over images inflates accuracy by 6.3
+points [4.0, 8.9] and balanced accuracy by 25.4 points [9.2, 41.6]. The accuracy gap is the smaller
+half of the story. Under grouping the model's accuracy, 0.767, is the do-nothing line exactly, 266
+of 347 patients, and its balanced accuracy falls to 0.274 with zero recall on the mild and moderate
+patients: the collapse of the minority classes is what says it has stopped recognising them, and it
+is the number to quote.
 
 | | slice-random split | patient-grouped split |
 | --- | --- | --- |
-| accuracy | 0.859 (0.821 to 0.896) | 0.755 (0.712 to 0.801) |
-| balanced accuracy | 0.606 (0.441 to 0.771) | 0.277 (0.254 to 0.303) |
+| accuracy | 0.830 (0.804 to 0.856) | 0.767 (0.746 to 0.787) |
+| balanced accuracy | 0.528 (0.365 to 0.693) | 0.274 (0.254 to 0.297) |
 
-*Table 1. Linear 16x16 arm, subject level, 347 subjects, four CDR classes.*
+*Table 1. Linear 16x16 arm, patient level, 347 patients, four CDR classes, five folds at seed
+20261212. Fresh run `research/linear_converged_20261215`, every fit converged; intervals resample
+patients.*
 
-The same gap appears at the image level, where the unit is the slice rather than the person,
-and the paired test on subject-level correctness is 36 against 0 with p = 2.9e-11.
+The same gap appears at the image level, where the unit is the slice rather than the person, and
+the paired test on patient-level correctness is 22 against 0 with p = 4.8e-07.
 
 | image level | slice-random split | patient-grouped split |
 | --- | --- | --- |
-| accuracy | 0.846 (0.818 to 0.875) | 0.746 (0.708 to 0.785) |
-| balanced accuracy | 0.645 (0.573 to 0.717) | 0.306 (0.287 to 0.327) |
+| accuracy | 0.833 (0.816 to 0.851) | 0.755 (0.736 to 0.773) |
+| balanced accuracy | 0.542 (0.436 to 0.650) | 0.300 (0.281 to 0.320) |
 
-*Table 2. Linear 16x16 arm, image level, 86,437 slices.*
+*Table 2. Linear 16x16 arm, image level, 86,437 slices, five folds at seed 20261212, intervals
+resampling patients.*
 
 **The count that needs no model.** 0.9565 of slices have their nearest neighbour in pixel
 space in the same person, and at five neighbours the same-person rate is 0.9918. A random
@@ -43,7 +48,7 @@ CDR classes, supports 266 non-demented, 58 very mild, 21 mild and 2 moderate.
 | what is reported | accuracy | balanced accuracy |
 | --- | --- | --- |
 | always predict non-demented | 76.66% | 25.00% |
-| patient-grouped linear baseline, 16x16 | 75.50% (0.712 to 0.801) | 27.70% (0.254 to 0.303) |
+| patient-grouped linear baseline, 16x16 | 76.66% (0.746 to 0.787) | 27.36% (0.254 to 0.297) |
 | documented CNN, pooled patient-grouped out-of-fold run | 77.23% | 29.57% |
 
 *Table 4. Each row is one model's own patient-level score, not a paired comparison, and the rows are not
@@ -55,7 +60,9 @@ moderate patients in separate folds, recomputed from one out-of-fold prediction 
 The CNN's pooled recalls are 0.9925 for non-demented, 0.1905 for mild, and zero for very mild and
 for moderate, which is the number to read beside its headline: it calls no very-mild patient and no
 moderate patient correctly, so what separates it from the do-nothing line is balanced accuracy and
-not accuracy. What to report for a number that means unseen patients: split by patient, aggregate
+not accuracy. The patient-grouped linear baseline is the clean case of the same point: its accuracy
+is the do-nothing line to four decimals, 266 of 347 patients, while its balanced accuracy is 0.274
+because it reaches seven very-mild patients by giving up seven non-demented ones. What to report for a number that means unseen patients: split by patient, aggregate
 slice probabilities to one prediction per patient, pool the out-of-fold confusion counts rather than
 averaging fold scores, and report balanced accuracy, accuracy and recall by class. The run is
 `research/pooled_oof_20261213` in the repository, with the per-class recalls and confusion counts in
@@ -80,8 +87,12 @@ rather than of one patient's own scans alone. Curve, per-dose CSV and command:
 **What is reproducible.** Every number in this document resolves to a row of
 `claims/claim_table.csv`, and each row names the file behind it. The research registry links each probe to its specification and available
 verification artifacts; `make check` runs them all, and `make test` runs the pipeline's own
-assertions. The linear arm's own settings were never recorded, so the long copy reports a sweep of
-sixteen settings fixed before the fits; none reproduces the published cell within 0.005.
+assertions. The published linear cells are no longer quoted here: Tables 1 and 2 are a fresh run of the
+documented recipe under both split policies, recorded as `research/linear_converged_20261215`,
+whose ten per-fold probability arrays are retained and whose every fold converged to the specified solver tolerance. The
+published arm's settings were never recorded, so the long copy still reports a sweep of them
+against the published cells: sixteen settings fixed before the fits, none reproducing the published
+cell within 0.005.
 
 **What each probe found.**
 

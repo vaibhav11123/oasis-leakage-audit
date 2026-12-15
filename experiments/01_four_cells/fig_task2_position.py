@@ -139,7 +139,7 @@ def main() -> int:
     ax.text(4.2, 7.0, "the CNN sweep's 16-position curve: its aggregate table is in the run "
             "archive", fontsize=SCALE["footer"], color=MUTED, va="center", zorder=4)
 
-    ax.text(52.0, 9.6, "The split moves 10.4 accuracy points and 32.9", fontsize=SCALE["label"],
+    ax.text(52.0, 9.6, "The split moves 6.3 accuracy points and 25.4", fontsize=SCALE["label"],
             color=INK, va="center")
     ax.text(52.0, 7.8, "balanced-accuracy points on this export.", fontsize=SCALE["label"],
             color=INK, va="center")

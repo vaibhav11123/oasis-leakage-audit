@@ -63,10 +63,10 @@ def cells(rows):
     gap_acc = float(re.search(r"([\d.]+) points", rows["L10"]["estimate"]).group(1))
     gap_bal = float(re.search(r"([\d.]+) points", rows["L11"]["estimate"]).group(1))
     assert (acc_sr_slice, acc_sr_person, acc_pg_slice, acc_pg_person) == (
-        0.846, 0.859, 0.746, 0.755), (acc_sr_slice, acc_sr_person, acc_pg_slice, acc_pg_person)
+        0.8329, 0.83, 0.7546, 0.7666), (acc_sr_slice, acc_sr_person, acc_pg_slice, acc_pg_person)
     assert (bal_sr_slice, bal_sr_person, bal_pg_slice, bal_pg_person) == (
-        0.645, 0.606, 0.306, 0.277), (bal_sr_slice, bal_sr_person, bal_pg_slice, bal_pg_person)
-    assert (gap_acc, gap_bal) == (10.4, 32.9), (gap_acc, gap_bal)
+        0.5417, 0.5279, 0.2997, 0.2736), (bal_sr_slice, bal_sr_person, bal_pg_slice, bal_pg_person)
+    assert (gap_acc, gap_bal) == (6.34, 25.43), (gap_acc, gap_bal)
     return dict(
         slice_row=(acc_sr_slice, acc_pg_slice, bal_sr_slice, bal_pg_slice),
         person_row=(acc_sr_person, acc_pg_person, bal_sr_person, bal_pg_person),

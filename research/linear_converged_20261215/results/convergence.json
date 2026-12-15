@@ -1,0 +1,110 @@
+{
+ "cap": 1000,
+ "tol": 0.0001,
+ "folds": 10,
+ "all_converged": true,
+ "max_n_iter": 294,
+ "min_n_iter": 219,
+ "per_fold": [
+  {
+   "arm": "slice_random",
+   "fold": 0,
+   "n_iter": 270,
+   "max_iter": 1000,
+   "tol": 0.0001,
+   "converged": true,
+   "convergence_warnings": [],
+   "stopped_below_cap": true
+  },
+  {
+   "arm": "slice_random",
+   "fold": 1,
+   "n_iter": 247,
+   "max_iter": 1000,
+   "tol": 0.0001,
+   "converged": true,
+   "convergence_warnings": [],
+   "stopped_below_cap": true
+  },
+  {
+   "arm": "slice_random",
+   "fold": 2,
+   "n_iter": 278,
+   "max_iter": 1000,
+   "tol": 0.0001,
+   "converged": true,
+   "convergence_warnings": [],
+   "stopped_below_cap": true
+  },
+  {
+   "arm": "slice_random",
+   "fold": 3,
+   "n_iter": 219,
+   "max_iter": 1000,
+   "tol": 0.0001,
+   "converged": true,
+   "convergence_warnings": [],
+   "stopped_below_cap": true
+  },
+  {
+   "arm": "slice_random",
+   "fold": 4,
+   "n_iter": 294,
+   "max_iter": 1000,
+   "tol": 0.0001,
+   "converged": true,
+   "convergence_warnings": [],
+   "stopped_below_cap": true
+  },
+  {
+   "arm": "patient_grouped",
+   "fold": 0,
+   "n_iter": 263,
+   "max_iter": 1000,
+   "tol": 0.0001,
+   "converged": true,
+   "convergence_warnings": [],
+   "stopped_below_cap": true
+  },
+  {
+   "arm": "patient_grouped",
+   "fold": 1,
+   "n_iter": 286,
+   "max_iter": 1000,
+   "tol": 0.0001,
+   "converged": true,
+   "convergence_warnings": [],
+   "stopped_below_cap": true
+  },
+  {
+   "arm": "patient_grouped",
+   "fold": 2,
+   "n_iter": 267,
+   "max_iter": 1000,
+   "tol": 0.0001,
+   "converged": true,
+   "convergence_warnings": [],
+   "stopped_below_cap": true
+  },
+  {
+   "arm": "patient_grouped",
+   "fold": 3,
+   "n_iter": 276,
+   "max_iter": 1000,
+   "tol": 0.0001,
+   "converged": true,
+   "convergence_warnings": [],
+   "stopped_below_cap": true
+  },
+  {
+   "arm": "patient_grouped",
+   "fold": 4,
+   "n_iter": 266,
+   "max_iter": 1000,
+   "tol": 0.0001,
+   "converged": true,
+   "convergence_warnings": [],
+   "stopped_below_cap": true
+  }
+ ]
+}

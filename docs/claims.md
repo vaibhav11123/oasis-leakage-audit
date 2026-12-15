@@ -6,145 +6,145 @@ this page: edit the CSV and run `make claims`.
 
 ### L01
 
-- **outcome**: accuracy, slice-random split, subject level
-- **cohort**: Kaggle 2D slice export: 86,437 slices, 347 subjects, four CDR classes
-- **denominator**: 347 subjects
-- **estimate**: 0.859
-- **interval**: 0.821-0.896; a re-seeded bootstrap moves an endpoint by up to 0.005
-- **note**: Exact out-of-fold value 0.858790 over 172,874 rows. Interval replaced with the seed-20261212 rerun; the earlier interval differed by up to 0.005.
-- **source**: kaggle_four_cell_2026-12-12, regenerated
+- **outcome**: accuracy, slice-random split, patient level
+- **cohort**: Kaggle 2D slice export: 86,437 slices, 347 patients, four CDR classes
+- **denominator**: 347 patients
+- **estimate**: 0.8300
+- **interval**: 0.8040-0.8559, written in the report as 0.804 to 0.856
+- **note**: Fresh fit 2026-12-15 in research/linear_converged_20261215: 16x16 grayscale /255, multinomial logistic regression lbfgs C=1.0 tol=1e-4 max_iter=1000, five folds at seed 20261212, mean probability within patient then argmax. All ten folds stopped below the cap with no ConvergenceWarning (n_iter 219 to 294). Supersedes the 200-iteration run linear_fresh_20261215, which truncated every fold: this cell moved 0.8329 to 0.8300.
+- **source**: linear_converged_20261215, fresh run
 - **checkable here**: yes
-- **provenance**: path:runs/delivered/table1_four_cells.csv
+- **provenance**: path:research/linear_converged_20261215/results/cells.json
 - **paper**: section 1
 
 ### L02
 
-- **outcome**: balanced accuracy, slice-random split, subject level
-- **cohort**: Kaggle 2D slice export: 86,437 slices, 347 subjects, four CDR classes
-- **denominator**: 347 subjects
-- **estimate**: 0.606
-- **interval**: 0.441-0.771
-- **note**: Four-class convention; the 2-subject class enters at recall 0. Interval replaced with the seed-20261212 rerun; the earlier interval differed by up to 0.005. Unchanged by the bootstrap correction: the stratified interval is 0.4406-0.7708, a difference of 0.0006 from the published bounds.
-- **source**: kaggle_four_cell_2026-12-12, regenerated
+- **outcome**: balanced accuracy, slice-random split, patient level
+- **cohort**: Kaggle 2D slice export: 86,437 slices, 347 patients, four CDR classes
+- **denominator**: 347 patients
+- **estimate**: 0.5279
+- **interval**: 0.3649-0.6930, written in the report as 0.528 and as 0.365 to 0.693
+- **note**: Four-class convention, so the 2-patient Moderate class enters at recall 0.5. Interval is wide because that class has two members. Bootstrap 2,000 draws, seed 20261212, patients resampled within class. Moved from 0.5398 at the 200-iteration cap.
+- **source**: linear_converged_20261215, fresh run
 - **checkable here**: yes
-- **provenance**: path:runs/delivered/table1_four_cells.csv
+- **provenance**: path:research/linear_converged_20261215/results/cells.json
 - **paper**: section 1
 
 ### L03
 
-- **outcome**: accuracy, patient-grouped split, subject level; stated in the submission's benchmark table as 75.50 per cent
-- **cohort**: Kaggle 2D slice export: 86,437 slices, 347 subjects, four CDR classes
-- **denominator**: 347 subjects
-- **estimate**: 0.755
-- **interval**: 0.712-0.801
-- **note**: Exact out-of-fold value 0.755043. Interval replaced with the seed-20261212 rerun; the earlier interval differed by up to 0.005.
-- **source**: kaggle_four_cell_2026-12-12, regenerated
+- **outcome**: accuracy, patient-grouped split, patient level; stated in the submission's benchmark table as 76.66 per cent
+- **cohort**: Kaggle 2D slice export: 86,437 slices, 347 patients, four CDR classes
+- **denominator**: 347 patients
+- **estimate**: 0.7666
+- **interval**: 0.7464-0.7867, written in the report as 0.746 to 0.787 and as 76.66% accuracy
+- **note**: Exactly 266 of 347 correct, which is the always-non-demented line to four decimals: 259 of 266 non-demented patients and 7 of 58 very-mild ones, zero mild and zero moderate. Unchanged by the cap.
+- **source**: linear_converged_20261215, fresh run
 - **checkable here**: yes
-- **provenance**: path:runs/delivered/table1_four_cells.csv
+- **provenance**: path:research/linear_converged_20261215/results/cells.json
 - **paper**: section 1
 
 ### L04
 
-- **outcome**: balanced accuracy, patient-grouped split, subject level; stated in the submission's benchmark table as 27.70 per cent
-- **cohort**: Kaggle 2D slice export: 86,437 slices, 347 subjects, four CDR classes
-- **denominator**: 347 subjects
-- **estimate**: 0.277
-- **interval**: 0.254-0.303
-- **note**: Recalls 0.951/0.155/0.000/0-of-2. Interval replaced with the seed-20261212 rerun; the earlier interval differed by up to 0.005. Interval corrected on 2026-12-12 from 0.254-0.385. The shipped bootstrap drew subjects unstratified and 280 of 2,000 draws contained no Moderate subject, so balanced accuracy averaged over three classes and dropped a zero-recall class from the mean. The resample is now stratified by class and a guard raises if a draw is ever missing a class. The point estimate never moved.
-- **source**: kaggle_four_cell_2026-12-12, regenerated
+- **outcome**: balanced accuracy, patient-grouped split, patient level; stated in the submission's benchmark table as 27.36 per cent
+- **cohort**: Kaggle 2D slice export: 86,437 slices, 347 patients, four CDR classes
+- **denominator**: 347 patients
+- **estimate**: 0.2736
+- **interval**: 0.2545-0.2970, written in the report as 0.254 to 0.297 and as 27.36% balanced accuracy
+- **note**: Recalls 0.9737 / 0.1207 / 0.0000 / 0.0000 on supports 266 / 58 / 21 / 2. Unchanged by the cap.
+- **source**: linear_converged_20261215, fresh run
 - **checkable here**: yes
-- **provenance**: path:runs/delivered/table1_four_cells.csv
+- **provenance**: path:research/linear_converged_20261215/results/cells.json
 - **paper**: section 1
 
 ### L05
 
 - **outcome**: accuracy, slice-random split, image level
-- **cohort**: Kaggle 2D slice export: 86,437 slices, 347 subjects, four CDR classes
+- **cohort**: Kaggle 2D slice export: 86,437 slices, 347 patients, four CDR classes
 - **denominator**: 86,437 slices
-- **estimate**: 0.846
-- **interval**: 0.818-0.875
-- **note**: Exact out-of-fold value 0.845714. Interval replaced with the seed-20261212 rerun; the earlier interval differed by up to 0.005.
-- **source**: kaggle_four_cell_2026-12-12, regenerated
+- **estimate**: 0.8329
+- **interval**: 0.8163-0.8506, written in the report as 0.833 and as 0.816 to 0.851
+- **note**: Out-of-fold over all 86,437 slices, one prediction per slice per split. Intervals resample patients, not slices.
+- **source**: linear_converged_20261215, fresh run
 - **checkable here**: yes
-- **provenance**: path:runs/delivered/table1_four_cells.csv
+- **provenance**: path:research/linear_converged_20261215/results/cells.json
 - **paper**: section 1
 
 ### L06
 
 - **outcome**: balanced accuracy, slice-random split, image level
-- **cohort**: Kaggle 2D slice export: 86,437 slices, 347 subjects, four CDR classes
+- **cohort**: Kaggle 2D slice export: 86,437 slices, 347 patients, four CDR classes
 - **denominator**: 86,437 slices
-- **estimate**: 0.645
-- **interval**: 0.573-0.717
-- **note**: Intervals resample subjects, not slices. Interval replaced with the seed-20261212 rerun; the earlier interval differed by up to 0.005. Moved by 0.001 from 0.572-0.716 when the class-averaged resample became stratified. No draw in this cell ever lost a class, so this is the change of estimator and not the defect.
-- **source**: kaggle_four_cell_2026-12-12, regenerated
+- **estimate**: 0.5417
+- **interval**: 0.4358-0.6502, written in the report as 0.542 and as 0.436 to 0.650
+- **note**: Recalls 0.9636 / 0.3824 / 0.3473 / 0.4734 on supports 67,222 / 13,725 / 5,002 / 488. Interval resamples patients.
+- **source**: linear_converged_20261215, fresh run
 - **checkable here**: yes
-- **provenance**: path:runs/delivered/table1_four_cells.csv
+- **provenance**: path:research/linear_converged_20261215/results/cells.json
 - **paper**: section 1
 
 ### L07
 
 - **outcome**: accuracy, patient-grouped split, image level
-- **cohort**: Kaggle 2D slice export: 86,437 slices, 347 subjects, four CDR classes
+- **cohort**: Kaggle 2D slice export: 86,437 slices, 347 patients, four CDR classes
 - **denominator**: 86,437 slices
-- **estimate**: 0.746
-- **interval**: 0.708-0.785
-- **note**: Exact out-of-fold value 0.746127. Interval replaced with the seed-20261212 rerun; the earlier interval differed by up to 0.005.
-- **source**: kaggle_four_cell_2026-12-12, regenerated
+- **estimate**: 0.7546
+- **interval**: 0.7357-0.7726, written in the report as 0.736 to 0.773
+- **note**: Replaces the delivered aggregate 0.746.
+- **source**: linear_converged_20261215, fresh run
 - **checkable here**: yes
-- **provenance**: path:runs/delivered/table1_four_cells.csv
+- **provenance**: path:research/linear_converged_20261215/results/cells.json
 - **paper**: section 1
 
 ### L08
 
 - **outcome**: balanced accuracy, patient-grouped split, image level
-- **cohort**: Kaggle 2D slice export: 86,437 slices, 347 subjects, four CDR classes
+- **cohort**: Kaggle 2D slice export: 86,437 slices, 347 patients, four CDR classes
 - **denominator**: 86,437 slices
-- **estimate**: 0.306
-- **interval**: 0.287-0.327
-- **note**: Interval replaced with the seed-20261212 rerun; the earlier interval differed by up to 0.005. Interval corrected on 2026-12-12 from 0.286-0.421. The shipped bootstrap drew subjects unstratified and 268 of 2,000 draws contained no Moderate subject, so balanced accuracy averaged over three classes and dropped a zero-recall class from the mean. The resample is now stratified by class and a guard raises if a draw is ever missing a class. The point estimate never moved.
-- **source**: kaggle_four_cell_2026-12-12, regenerated
+- **estimate**: 0.2997
+- **interval**: 0.2813-0.3196, written in the report as 0.300 and as 0.281 to 0.320
+- **note**: Recalls 0.9256 / 0.1878 / 0.0856 / 0.0000. Replaces the delivered aggregate 0.306.
+- **source**: linear_converged_20261215, fresh run
 - **checkable here**: yes
-- **provenance**: path:runs/delivered/table1_four_cells.csv
+- **provenance**: path:research/linear_converged_20261215/results/cells.json
 - **paper**: section 1
 
 ### L09
 
-- **outcome**: McNemar, subject-level correctness, slice-random vs patient-grouped
-- **cohort**: Kaggle 2D slice export: 86,437 slices, 347 subjects, four CDR classes
-- **denominator**: 347 paired subjects
-- **estimate**: 36 vs 0
-- **interval**: p = 2.9e-11
-- **note**: 36 subjects right only under the leaky split, 0 right only under grouping.
-- **source**: kaggle_four_cell_2026-12-12, regenerated
+- **outcome**: McNemar, patient-level correctness, slice-random vs patient-grouped
+- **cohort**: Kaggle 2D slice export: 86,437 slices, 347 patients, four CDR classes
+- **denominator**: 347 paired patients
+- **estimate**: 22 vs 0
+- **interval**: p = 4.8e-07
+- **note**: 22 patients right only under the leaky split, 0 right only under grouping, exact two-sided binomial. Was 23 vs 0 at the 200-iteration cap.
+- **source**: linear_converged_20261215, fresh run
 - **checkable here**: no
-- **provenance**: path:runs/delivered/table1_four_cells.csv
+- **provenance**: path:research/linear_converged_20261215/results/cells.json
 - **paper**: section 1
 
 ### L10
 
-- **outcome**: accuracy inflation, slice-random minus patient-grouped
-- **cohort**: Kaggle 2D slice export: 86,437 slices, 347 subjects, four CDR classes
-- **denominator**: 347 subjects
-- **estimate**: 10.4 points
-- **interval**: n/a (difference of two estimates)
-- **note**: L01 - L03.
-- **source**: kaggle_four_cell_2026-12-12, regenerated
+- **outcome**: accuracy inflation, slice-random minus patient-grouped, patient level
+- **cohort**: Kaggle 2D slice export: 86,437 slices, 347 patients, four CDR classes
+- **denominator**: 347 patients
+- **estimate**: 6.34 points, written in the report as 6.3 points
+- **interval**: 4.03-8.93 points (paired bootstrap), written as 4.0 to 8.9
+- **note**: L01 - L03, 0.8300 - 0.7666. Paired bootstrap resamples the same patients in both arms. Was 6.63 points at the 200-iteration cap.
+- **source**: linear_converged_20261215, fresh run
 - **checkable here**: no
-- **provenance**: path:runs/delivered/table1_four_cells.csv
+- **provenance**: path:research/linear_converged_20261215/results/cells.json
 - **paper**: section 1
 
 ### L11
 
-- **outcome**: balanced-accuracy inflation, slice-random minus patient-grouped
-- **cohort**: Kaggle 2D slice export: 86,437 slices, 347 subjects, four CDR classes
-- **denominator**: 347 subjects
-- **estimate**: 32.9 points
-- **interval**: n/a (difference of two estimates)
-- **note**: L02 - L04. Paired interval 16.5-49.1 after the class-averaged resample was stratified, against 16.6-49.6 before: the dropped class hits both arms in the same draw, so the bias cancels inside the pair.
-- **source**: kaggle_four_cell_2026-12-12, regenerated
+- **outcome**: balanced-accuracy inflation, slice-random minus patient-grouped, patient level
+- **cohort**: Kaggle 2D slice export: 86,437 slices, 347 patients, four CDR classes
+- **denominator**: 347 patients
+- **estimate**: 25.43 points, written in the report as 25.4 points
+- **interval**: 9.17-41.60 points (paired bootstrap), written as 9.2 to 41.6
+- **note**: L02 - L04, 0.5279 - 0.2736. No draw of 2,000 puts either inflation at or below zero. Was 26.62 points at the 200-iteration cap.
+- **source**: linear_converged_20261215, fresh run
 - **checkable here**: no
-- **provenance**: path:runs/delivered/table1_four_cells.csv
+- **provenance**: path:research/linear_converged_20261215/results/cells.json
 - **paper**: section 1
 
 ### T01
@@ -284,7 +284,7 @@ this page: edit the CSV and run `make claims`.
 - **denominator**: 347 subjects
 - **estimate**: 18.28 points
 - **interval**: n/a (difference of two estimates)
-- **note**: Re-run 2026-12-14, C02 minus C04, both arms from the same run; moved from 28.2 points, which came from cnn_cancellation_2026-12-12 and was never backed. C02 - C04, against the linear model's 32.9. Derived from C01 and C03, so it inherits the unretained arm. Rerun and verdict, 2026-12-13: Balanced-accuracy inflation, CNN. Original +28.2 points, rerun +16.20 points, difference -12.00. This is the one of the two inflations where the rerun is smaller than the published figure rather than larger. Rerun on 2026-12-13 in research/cnn_rerun_20261213: ten fits, 2 arms x 5 folds, 3 epochs, torch seed 1234, the documented recipe, per-slice probabilities held and hashed in the probe. It does not agree with the row, so the row is not reproduced. The tree's own rebuild at the same recipe differs from the row too (0.8703 / 0.5140, grouped 0.6744 / 0.3312, McNemar 84 vs 16), so the disagreement is not the quoted run alone, and the 51-construction sweep in experiments/16_cnn_reconstruction_sweep never reproduced the published pair either. The original arm's own code, seed, widths, epoch count and fold population were never recorded, so no rerun can be the original run. Determinism, measured rather than assumed: the same fit (patient-grouped fold 2, 4,400 eval slices) was run twice more with everything identical, and both repeats are byte-identical to the run this probe shipped - max absolute difference 0.0, per-slice probability sha256 8da84b0186ee1d5a in all three, identical predicted counts. So the gap between the row and this run is not run-to-run noise on this machine; it is a difference between machines, and what this box does is reproducible to the bit.
+- **note**: Re-run 2026-12-14, C02 minus C04, both arms from the same run; moved from 28.2 points, which came from cnn_cancellation_2026-12-12 and was never backed. C02 - C04, against the linear model's 25.4. Derived from C01 and C03, so it inherits the unretained arm. Rerun and verdict, 2026-12-13: Balanced-accuracy inflation, CNN. Original +28.2 points, rerun +16.20 points, difference -12.00. This is the one of the two inflations where the rerun is smaller than the published figure rather than larger. Rerun on 2026-12-13 in research/cnn_rerun_20261213: ten fits, 2 arms x 5 folds, 3 epochs, torch seed 1234, the documented recipe, per-slice probabilities held and hashed in the probe. It does not agree with the row, so the row is not reproduced. The tree's own rebuild at the same recipe differs from the row too (0.8703 / 0.5140, grouped 0.6744 / 0.3312, McNemar 84 vs 16), so the disagreement is not the quoted run alone, and the 51-construction sweep in experiments/16_cnn_reconstruction_sweep never reproduced the published pair either. The original arm's own code, seed, widths, epoch count and fold population were never recorded, so no rerun can be the original run. Determinism, measured rather than assumed: the same fit (patient-grouped fold 2, 4,400 eval slices) was run twice more with everything identical, and both repeats are byte-identical to the run this probe shipped - max absolute difference 0.0, per-slice probability sha256 8da84b0186ee1d5a in all three, identical predicted counts. So the gap between the row and this run is not run-to-run noise on this machine; it is a difference between machines, and what this box does is reproducible to the bit.
 - **source**: cnn_arm_rerun_20261214, regenerated
 - **checkable here**: no
 - **provenance**: path:research/cnn_arm_rerun_20261214/results/inflation_points.json

@@ -1,0 +1,12 @@
+{
+ "slice_random_one_prediction_per_slice": true,
+ "slice_random_prob_rows_sum_to_one": true,
+ "slice_random_max_patients_shared_fold_and_train": 347,
+ "slice_random_max_images_shared_fold_and_train": 0,
+ "patient_grouped_one_prediction_per_slice": true,
+ "patient_grouped_prob_rows_sum_to_one": true,
+ "patient_grouped_max_patients_shared_fold_and_train": 0,
+ "patient_grouped_max_images_shared_fold_and_train": 0,
+ "same_slice_coverage_across_arms": true,
+ "patient_grouped_zero_patient_overlap": true
+}

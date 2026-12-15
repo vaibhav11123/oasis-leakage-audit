@@ -43,16 +43,16 @@ level, 347 subjects, four CDR classes. Trace this result: {{anchor:split}}.
 
 | | Accuracy | Balanced accuracy | McNemar, subject level |
 | --- | --- | --- | --- |
-| Linear, slice-random | 0.859 [0.821, 0.896] | 0.606 [0.441, 0.771] | 36 vs 0 |
-| Linear, patient-grouped | 0.755 [0.712, 0.801] | 0.277 [0.254, 0.303] | p = 2.9e-11 |
+| Linear, slice-random | 0.830 [0.804, 0.856] | 0.528 [0.365, 0.693] | 22 vs 0 |
+| Linear, patient-grouped | 0.767 [0.746, 0.787] | 0.274 [0.254, 0.297] | p = 4.8e-07 |
 | CNN, slice-random | 0.8703 [0.8357, 0.9049] | 0.5140 [0.4542, 0.7243] | 84 vs 16 |
 | CNN, patient-grouped | 0.6744 [0.6254, 0.7233] | 0.3312 [0.2974, 0.4623] | p = 2.6e-12 |
 
 The two CNN rows print four decimals where the rest print three: the run that produced them reports to four,
 and rounding it to fit the column would change the number the claim table carries. Two rows sit under that
 table and belong beside it. At image level, pooling slices rather than
-averaging within subject, the linear arm reads 0.846 [0.818, 0.875] accuracy and 0.645 [0.573,
-0.717] balanced under the leaky split, and 0.746 [0.708, 0.785] and 0.306 [0.287, 0.327] under
+averaging within subject, the linear arm reads 0.833 [0.816, 0.851] accuracy and 0.542 [0.436,
+0.650] balanced under the leaky split, and 0.755 [0.736, 0.773] and 0.300 [0.281, 0.320] under
 grouping. And the constant baselines are 0.778 at image level and 0.767 at subject level, so the
 CNN's grouped 0.6744 sits nine points below always predicting the majority class, which is the honest
 reading of that cell. The map prints wider upper bounds on the two grouped balanced-accuracy
@@ -64,8 +64,8 @@ Intervals resample subjects, not slices. Every row but the CNN's slice-random on
 re-run with seed 20261212: a re-seeded bootstrap moves an endpoint by up to 0.005 and
 leaves the point estimates unchanged, and the CNN's slice-random row is quoted from the
 earlier run because it does not regenerate from the delivered files. Two things in that
-table are worth more than the point estimates. The McNemar is 36 against zero: every subject the grouped split
-gets right the leaky split also gets right, and the leak adds thirty-six subjects
+table are worth more than the point estimates. The McNemar is 22 against zero: every patient the grouped split
+gets right the leaky split also gets right, and the leak adds twenty-two patients
 while losing none. And under grouping neither model gets a mild subject right: the linear arm predicts
 mild seven times and is correct on none of the 21, the CNN predicts it five times and is
 correct on two. Neither predicts moderate at all, on a support of 2. So two of four
@@ -80,7 +80,7 @@ I ran a from-scratch CNN on the same export, the same folds, the same aggregatio
 the same bootstrap. Its accuracy inflation is **19.59 points** ({{anchor:cnn-cells}}): 0.8703 slice-random
 against 0.6744 patient-grouped, and its McNemar runs the same way the linear arm's does, 84 against 16
 at p = 2.6e-12. Its balanced-accuracy inflation is **18.28 points** ({{anchor:cnn-cells}}), against the linear
-model's 32.9. So on the run this document reports the leak shows in accuracy as well as in balanced
+model's 25.4. So on the run this document reports the leak shows in accuracy as well as in balanced
 accuracy, and the two models agree in direction on the same contamination. The claim this section
 tests is the published arm's, whose accuracy gap was near zero and whose McNemar had no direction;
 that arm's outputs were never retained, so it is named here and not tabulated. The 51-construction
@@ -104,8 +104,8 @@ never written down: its regularisation, its solver and its iteration budget are 
 at one setting cannot separate a bad reconstruction from a lost record. I fixed a grid before fitting
 anything, sixteen settings across those three choices, and report every point on it. None reproduces the
 published cells. The closest, C = 10 with lbfgs at 200 iterations, gives 0.8473 and 0.5766 on the leaky
-arm against 0.859 and 0.606, 0.7637 and 0.2760 under grouping against 0.755 and 0.277, and a McNemar of
-29 against 0 where the row says 36. At C = 10 with a longer budget the accuracy alone comes inside the
+arm against the published cells, 0.7637 and 0.2760 under grouping against them, and a McNemar of
+29 against 0 where the published row says 36. At C = 10 with a longer budget the accuracy alone comes inside the
 0.005 tolerance, at 0.8559, while balanced accuracy overshoots to 0.7178 against 0.606: the accuracy
 figure is nearly reachable and the pair is not, which is what says the published cell is not a point on
 this family. What the grid does settle is the direction. Accuracy inflation is exactly 0.00 at the two

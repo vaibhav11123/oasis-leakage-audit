@@ -1,0 +1,143 @@
+{
+ "runs": {
+  "a_200_iterations": "/home/sandbox/oasis-audit-data/linear_fresh_20261215/results",
+  "b_converged": "/home/sandbox/oasis-audit-data/linear_fresh_20261215/results_converged"
+ },
+ "arms": {
+  "slice_random": {
+   "accuracy_200": 0.8329,
+   "accuracy_converged": 0.83,
+   "patients_correct_converged": 288,
+   "confusion_200": {
+    "non_demented": {
+     "non_demented": 261,
+     "very_mild": 5,
+     "mild": 0,
+     "moderate": 0
+    },
+    "very_mild": {
+     "non_demented": 38,
+     "very_mild": 20,
+     "mild": 0,
+     "moderate": 0
+    },
+    "mild": {
+     "non_demented": 12,
+     "very_mild": 2,
+     "mild": 7,
+     "moderate": 0
+    },
+    "moderate": {
+     "non_demented": 1,
+     "very_mild": 0,
+     "mild": 0,
+     "moderate": 1
+    }
+   },
+   "confusion_converged": {
+    "non_demented": {
+     "non_demented": 261,
+     "very_mild": 5,
+     "mild": 0,
+     "moderate": 0
+    },
+    "very_mild": {
+     "non_demented": 38,
+     "very_mild": 20,
+     "mild": 0,
+     "moderate": 0
+    },
+    "mild": {
+     "non_demented": 13,
+     "very_mild": 2,
+     "mild": 6,
+     "moderate": 0
+    },
+    "moderate": {
+     "non_demented": 1,
+     "very_mild": 0,
+     "mild": 0,
+     "moderate": 1
+    }
+   },
+   "patients_with_changed_prediction": 1,
+   "per_class_correct_converged": {
+    "non_demented": 261,
+    "very_mild": 20,
+    "mild": 6,
+    "moderate": 1
+   }
+  },
+  "patient_grouped": {
+   "accuracy_200": 0.7666,
+   "accuracy_converged": 0.7666,
+   "patients_correct_converged": 266,
+   "confusion_200": {
+    "non_demented": {
+     "non_demented": 259,
+     "very_mild": 7,
+     "mild": 0,
+     "moderate": 0
+    },
+    "very_mild": {
+     "non_demented": 50,
+     "very_mild": 7,
+     "mild": 1,
+     "moderate": 0
+    },
+    "mild": {
+     "non_demented": 19,
+     "very_mild": 2,
+     "mild": 0,
+     "moderate": 0
+    },
+    "moderate": {
+     "non_demented": 1,
+     "very_mild": 1,
+     "mild": 0,
+     "moderate": 0
+    }
+   },
+   "confusion_converged": {
+    "non_demented": {
+     "non_demented": 259,
+     "very_mild": 7,
+     "mild": 0,
+     "moderate": 0
+    },
+    "very_mild": {
+     "non_demented": 50,
+     "very_mild": 7,
+     "mild": 1,
+     "moderate": 0
+    },
+    "mild": {
+     "non_demented": 19,
+     "very_mild": 2,
+     "mild": 0,
+     "moderate": 0
+    },
+    "moderate": {
+     "non_demented": 2,
+     "very_mild": 0,
+     "mild": 0,
+     "moderate": 0
+    }
+   },
+   "patients_with_changed_prediction": 1,
+   "per_class_correct_converged": {
+    "non_demented": 259,
+    "very_mild": 7,
+    "mild": 0,
+    "moderate": 0
+   }
+  }
+ },
+ "checks": {
+  "grouped_accuracy_is_266_of_347": true,
+  "grouped_accuracy_equals_majority_line": true,
+  "grouped_seven_for_seven_trade": true,
+  "grouped_very_mild_correct": 7,
+  "grouped_non_demented_correct": 259
+ }
+}

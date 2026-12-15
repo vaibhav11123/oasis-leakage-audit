@@ -1,0 +1,135 @@
+{
+ "probe": "linear_converged_20261215",
+ "run": "linear_converged_20261215",
+ "run_id": "linear_converged_20261215",
+ "supersedes_for_the_report": "linear_fresh_20261215 (same recipe at max_iter 200, which truncated every fold)",
+ "spec_status": "pre-registered",
+ "spec_written": "2026-12-15",
+ "code_revision": "c26e4ee5b5dbf43f45e8eb6446fe963051e6be22 (vaibhav11123/oasis-leakage-audit, main, read-only; nothing pushed)",
+ "change_from_parent_run": "max_iter only: 200 to 1000. Everything else identical, including tol, C, solver, folds, features and software.",
+ "inputs": {
+  "dataset": "ninadaithal/imagesoasis version 1",
+  "bytes": 1322017985,
+  "sha256": "441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1ecec5c9b3d0",
+  "manifest_builder": "experiments/16_cnn_reconstruction_sweep/code/manifest_from_zip.py (unmodified)",
+  "fold_builder": "experiments/01_four_cells/make_splits.py (unmodified)",
+  "folds": "5, seed 20261212, slice_random and patient_grouped"
+ },
+ "params": {
+  "input": "16x16 grayscale, PIL convert('L') + bilinear resize, /255 float32",
+  "classifier": "sklearn.linear_model.LogisticRegression",
+  "multi_class": "multinomial",
+  "solver": "lbfgs",
+  "C": 1.0,
+  "tol": 0.0001,
+  "max_iter": 1000,
+  "n_jobs": 1,
+  "preprocessing": "none beyond /255, so no learned transform is fitted on training rows",
+  "aggregation": "mean of the four probabilities within patient, then argmax",
+  "bootstrap_draws": 2000,
+  "bootstrap_seed": 20261212
+ },
+ "convergence": {
+  "condition": "every fold in both arms stops below the cap with no ConvergenceWarning",
+  "all_converged": true,
+  "n_iter_min": 219,
+  "n_iter_max": 294,
+  "cap": 1000,
+  "tol": 0.0001,
+  "convergence_warnings": 0,
+  "evidence": "state1000/meta_<arm>_<fold>.json per fold; summary in results/convergence.json"
+ },
+ "prior_run_checked_first": {
+  "probe": "research/linear_settings_sweep_20261214",
+  "has_c_1_lbfgs_1000_point": true,
+  "convergence_evidence_available": false,
+  "why": "its fit call (run.py line 113) records only idx and probs (line 116): no n_iter_, no tol, no captured warning; its per-point cells file results/sweep_cells.json is not in the tree at this revision and the per-fit arrays are outside the repository",
+  "action": "all ten folds cold-fitted in a fresh state directory"
+ },
+ "observed": {
+  "cells": {
+   "slice_random": {
+    "patient_level": {
+     "accuracy": 0.83,
+     "balanced_accuracy": 0.5279,
+     "recall_non_demented": 0.9812,
+     "recall_very_mild": 0.3448,
+     "recall_mild": 0.2857,
+     "recall_moderate": 0.5
+    },
+    "image_level": {
+     "accuracy": 0.8329,
+     "balanced_accuracy": 0.5417
+    }
+   },
+   "patient_grouped": {
+    "patient_level": {
+     "accuracy": 0.7666,
+     "balanced_accuracy": 0.2736,
+     "recall_non_demented": 0.9737,
+     "recall_very_mild": 0.1207,
+     "recall_mild": 0.0,
+     "recall_moderate": 0.0
+    },
+    "image_level": {
+     "accuracy": 0.7546,
+     "balanced_accuracy": 0.2997
+    }
+   }
+  },
+  "mcnemar": {
+   "slice_random_only_right": 22,
+   "patient_grouped_only_right": 0,
+   "p_exact": 4.76837158203125e-07
+  },
+  "inflation": {
+   "patient_accuracy_points": 6.34,
+   "patient_balanced_points": 25.43,
+   "image_accuracy_points": 7.83,
+   "image_balanced_points": 24.2
+  },
+  "against_200_iteration_run": {
+   "slice_random_accuracy": [
+    0.8329,
+    0.83
+   ],
+   "slice_random_balanced": [
+    0.5398,
+    0.5279
+   ],
+   "patient_grouped_accuracy": [
+    0.7666,
+    0.7666
+   ],
+   "patient_grouped_balanced": [
+    0.2736,
+    0.2736
+   ],
+   "mcnemar": [
+    "23 vs 0",
+    "22 vs 0"
+   ],
+   "patients_with_changed_prediction": {
+    "slice_random": 1,
+    "patient_grouped": 1
+   }
+  },
+  "grouped_confusion_checks": {
+   "correct_patients": 266,
+   "non_demented_correct": 259,
+   "very_mild_correct": 7,
+   "mild_correct": 0,
+   "moderate_correct": 0,
+   "accuracy_equals_do_nothing_line": true
+  }
+ },
+ "spec_note": "Recipe, folds and convergence condition pinned before fitting. max_iter is the only change from research/linear_fresh_20261215, which stopped every fold at 200 iterations.",
+ "outputs": [
+  "results/cells.json",
+  "results/bootstrap.json",
+  "results/convergence.json",
+  "results/coverage.json",
+  "results/compare_200_vs_converged.json"
+ ],
+ "run_date": "2026-12-15"
+}

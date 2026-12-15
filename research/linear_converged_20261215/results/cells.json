@@ -1,0 +1,205 @@
+{
+ "run": "linear_converged_20261215",
+ "checks": {
+  "slice_random_one_prediction_per_slice": true,
+  "slice_random_prob_rows_sum_to_one": true,
+  "slice_random_max_patients_shared_fold_and_train": 347,
+  "slice_random_max_images_shared_fold_and_train": 0,
+  "patient_grouped_one_prediction_per_slice": true,
+  "patient_grouped_prob_rows_sum_to_one": true,
+  "patient_grouped_max_patients_shared_fold_and_train": 0,
+  "patient_grouped_max_images_shared_fold_and_train": 0,
+  "same_slice_coverage_across_arms": true,
+  "patient_grouped_zero_patient_overlap": true
+ },
+ "cells": {
+  "slice_random": {
+   "slice_level": {
+    "n_slices": 86437,
+    "accuracy": 0.8329,
+    "balanced_accuracy": 0.5417,
+    "support": {
+     "non_demented": 67222,
+     "very_mild": 13725,
+     "mild": 5002,
+     "moderate": 488
+    },
+    "recall": {
+     "non_demented": 0.9636,
+     "very_mild": 0.3824,
+     "mild": 0.3473,
+     "moderate": 0.4734
+    }
+   },
+   "patient_level": {
+    "n_patients": 347,
+    "accuracy": 0.83,
+    "balanced_accuracy": 0.5279,
+    "support": {
+     "non_demented": 266,
+     "very_mild": 58,
+     "mild": 21,
+     "moderate": 2
+    },
+    "recall": {
+     "non_demented": 0.9812,
+     "very_mild": 0.3448,
+     "mild": 0.2857,
+     "moderate": 0.5
+    },
+    "n_slices_per_patient": {
+     "min": 122,
+     "max": 488,
+     "median": 244.0
+    }
+   }
+  },
+  "patient_grouped": {
+   "slice_level": {
+    "n_slices": 86437,
+    "accuracy": 0.7546,
+    "balanced_accuracy": 0.2997,
+    "support": {
+     "non_demented": 67222,
+     "very_mild": 13725,
+     "mild": 5002,
+     "moderate": 488
+    },
+    "recall": {
+     "non_demented": 0.9256,
+     "very_mild": 0.1878,
+     "mild": 0.0856,
+     "moderate": 0.0
+    }
+   },
+   "patient_level": {
+    "n_patients": 347,
+    "accuracy": 0.7666,
+    "balanced_accuracy": 0.2736,
+    "support": {
+     "non_demented": 266,
+     "very_mild": 58,
+     "mild": 21,
+     "moderate": 2
+    },
+    "recall": {
+     "non_demented": 0.9737,
+     "very_mild": 0.1207,
+     "mild": 0.0,
+     "moderate": 0.0
+    },
+    "n_slices_per_patient": {
+     "min": 122,
+     "max": 488,
+     "median": 244.0
+    }
+   }
+  }
+ },
+ "mcnemar": {
+  "slice_random_only_right": 22,
+  "patient_grouped_only_right": 0,
+  "paired_patients": 347,
+  "p_exact_two_sided": 4.76837158203125e-07
+ },
+ "inflation": {
+  "patient_level_accuracy_points": 6.34,
+  "patient_level_balanced_points": 25.43,
+  "slice_level_accuracy_points": 7.83,
+  "slice_level_balanced_points": 24.2
+ },
+ "bootstrap": {
+  "acc_random": {
+   "mean": 0.8307,
+   "lo2.5": 0.804,
+   "hi97.5": 0.8559
+  },
+  "acc_grouped": {
+   "mean": 0.767,
+   "lo2.5": 0.7464,
+   "hi97.5": 0.7867
+  },
+  "bal_random": {
+   "mean": 0.5293,
+   "lo2.5": 0.3649,
+   "hi97.5": 0.693
+  },
+  "bal_grouped": {
+   "mean": 0.2742,
+   "lo2.5": 0.2545,
+   "hi97.5": 0.297
+  },
+  "acc_gap": {
+   "mean": 0.0636,
+   "lo2.5": 0.0403,
+   "hi97.5": 0.0893,
+   "share_le_zero": 0.0
+  },
+  "bal_gap": {
+   "mean": 0.2551,
+   "lo2.5": 0.0917,
+   "hi97.5": 0.416,
+   "share_le_zero": 0.0
+  },
+  "sl_acc_random": {
+   "mean": 0.8333,
+   "lo2.5": 0.8163,
+   "hi97.5": 0.8506
+  },
+  "sl_acc_grouped": {
+   "mean": 0.755,
+   "lo2.5": 0.7357,
+   "hi97.5": 0.7726
+  },
+  "sl_bal_random": {
+   "mean": 0.5424,
+   "lo2.5": 0.4358,
+   "hi97.5": 0.6502
+  },
+  "sl_bal_grouped": {
+   "mean": 0.3002,
+   "lo2.5": 0.2813,
+   "hi97.5": 0.3196
+  },
+  "sl_acc_gap": {
+   "mean": 0.0783,
+   "lo2.5": 0.067,
+   "hi97.5": 0.0902,
+   "share_le_zero": 0.0
+  },
+  "sl_bal_gap": {
+   "mean": 0.2421,
+   "lo2.5": 0.141,
+   "hi97.5": 0.3426,
+   "share_le_zero": 0.0
+  },
+  "note": "patients resampled with replacement within class, the same patients in both arms in every draw; balanced accuracy averages recall over classes present in the draw; slice-level cells pool the resampled patients' slices; the interval is conditional on the two fitted runs"
+ },
+ "majority": {
+  "always_non_demented": {
+   "n_patients": 347,
+   "accuracy": 0.7666,
+   "balanced_accuracy": 0.25
+  }
+ },
+ "recipe": {
+  "input": "16x16 grayscale /255",
+  "classifier": "multinomial logistic, lbfgs",
+  "C": 1.0,
+  "max_iter": 200,
+  "aggregation": "mean probability within patient, then argmax",
+  "folds": "5, seed 20261212, experiments/01_four_cells/make_splits.py"
+ },
+ "probs_sha256": {
+  "probs_patient_grouped_0.npz": "fe59efb399041d8b26e86ceaca8126f9d8a7e91b079f3aae142dc12552d7f2f9",
+  "probs_patient_grouped_1.npz": "1f575f2f0ea04a5e6093ad18264e14ff2033f98804ec367963164e79660da806",
+  "probs_patient_grouped_2.npz": "3b803153b9dbcfd9c9764bdcbfd078df157c87f9630b927a50f0bbba220f41bd",
+  "probs_patient_grouped_3.npz": "74d7353c6270c8afe7a71f805383a2b1c98be3a5a1d4b53e4364cee719a13b27",
+  "probs_patient_grouped_4.npz": "8a373a66300fea4af4702e18b8bb56ae9c7cf0b17962937d832a57fdfb6f6e1f",
+  "probs_slice_random_0.npz": "bd35276881a8155a65b1c72969b0f46c24e0c6873fbdf7d0a8a13a42608e38d3",
+  "probs_slice_random_1.npz": "8ba5d4ada0bbd2eb9917fc856d0bd5090789de82f55ed678b2b5a4f7c2aacbb9",
+  "probs_slice_random_2.npz": "46230304d55e5a0da58a1a641d40edcb74f257b69b4c9177ea48e23e7d41eeb2",
+  "probs_slice_random_3.npz": "711ab2c477780f4c14521eab11274de6914b5f6b347be59d584dc58b59e2bc95",
+  "probs_slice_random_4.npz": "a4a25574a7877087c9a249808aaf387f999e86569625e2597da10246c888ad20"
+ }
+}

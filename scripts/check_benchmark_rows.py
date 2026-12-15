@@ -53,14 +53,19 @@ check(base["subject_counts"] == {"non_demented": 266, "very_mild": 58, "mild": 2
       "the class supports are not 266 / 58 / 21 / 2")
 
 # 2. the patient-grouped linear row, from its retained aggregate
-cells = {r["claim_row"]: r for r in csv.DictReader(
-    open(os.path.join(ROOT, "runs/delivered/table1_four_cells.csv"), encoding="utf-8"))}
-check(cells["L03"]["split"] == "patient_grouped" and cells["L03"]["metric"] == "accuracy",
-      "L03 is not the patient-grouped accuracy")
-check(pct(float(cells["L03"]["estimate"])) == 75.50, "the linear grouped accuracy is not 75.50 per cent")
-check(pct(float(cells["L04"]["estimate"])) == 27.70, "the linear grouped balanced accuracy is not 27.70 per cent")
-check(cells["L03"]["interval"] == "0.712-0.801" and cells["L04"]["interval"] == "0.254-0.303",
-      "the linear intervals differ from the saved ones")
+# The linear row is a fresh run, not the delivered aggregate: its cells come from
+# research/linear_converged_20261215, whose per-fold probability arrays are retained.
+cells = {r["claim_id"]: r for r in csv.DictReader(
+    open(os.path.join(ROOT, "claims/claim_table.csv"), encoding="utf-8"))}
+lin = json.load(open(os.path.join(ROOT, "research/linear_converged_20261215/results/cells.json"),
+                     encoding="utf-8"))["cells"]["patient_grouped"]["patient_level"]
+check(abs(pct(lin["accuracy"]) - 76.66) < 0.005, "the linear grouped accuracy is not 76.66 per cent")
+check(abs(pct(lin["balanced_accuracy"]) - 27.36) < 0.005,
+      "the linear grouped balanced accuracy is not 27.36 per cent")
+check(abs(lin["accuracy"] - float(cells["L03"]["estimate"])) < 1e-9,
+      "L03 is not the fresh run's patient-grouped accuracy")
+check(abs(lin["balanced_accuracy"] - float(cells["L04"]["estimate"])) < 1e-9,
+      "L04 is not the fresh run's patient-grouped balanced accuracy")
 
 # 3. the pooled CNN row, recomputed from per-patient out-of-fold predictions
 conf = np.zeros((4, 4), dtype=int)
@@ -98,8 +103,8 @@ rows = {r["claim_id"]: r for r in csv.DictReader(
     open(os.path.join(ROOT, "claims/claim_table.csv"), encoding="utf-8"))}
 check("76.66" in rows["C15"]["outcome"] and "25.00" in rows["C15"]["outcome"],
       "C15 does not state the benchmark percentages")
-check("75.50" in rows["L03"]["outcome"], "L03 does not state 75.50")
-check("27.70" in rows["L04"]["outcome"], "L04 does not state 27.70")
+check("76.66" in rows["L03"]["outcome"] or "76.66" in rows["L03"]["estimate"], "L03 does not state 76.66")
+check("27.36" in rows["L04"]["outcome"] or "27.36" in rows["L04"]["interval"], "L04 does not state 27.36")
 check("77.23" in rows["N74"]["outcome"] and "29.57" in rows["N74"]["outcome"],
       "N74 does not state the pooled percentages")
 

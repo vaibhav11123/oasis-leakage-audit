@@ -16,6 +16,12 @@ results/
 # file the tree did not have
 !research/mask_control_sealed_20261213/results/
 !research/mask_control_sealed_20261213/results/**
+# the converged linear baseline's cells, intervals and convergence evidence are what L01-L11 cite
+!research/linear_converged_20261215/results/
+!research/linear_converged_20261215/results/**
+# the fresh CNN run's table will be cited the same way once it exists
+!research/cnn_fresh_20261215/results/
+!research/cnn_fresh_20261215/results/**
 *.pyc
 __pycache__/
 .venv/

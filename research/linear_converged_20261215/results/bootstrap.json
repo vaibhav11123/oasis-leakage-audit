@@ -1,0 +1,67 @@
+{
+ "acc_random": {
+  "mean": 0.8307,
+  "lo2.5": 0.804,
+  "hi97.5": 0.8559
+ },
+ "acc_grouped": {
+  "mean": 0.767,
+  "lo2.5": 0.7464,
+  "hi97.5": 0.7867
+ },
+ "bal_random": {
+  "mean": 0.5293,
+  "lo2.5": 0.3649,
+  "hi97.5": 0.693
+ },
+ "bal_grouped": {
+  "mean": 0.2742,
+  "lo2.5": 0.2545,
+  "hi97.5": 0.297
+ },
+ "acc_gap": {
+  "mean": 0.0636,
+  "lo2.5": 0.0403,
+  "hi97.5": 0.0893,
+  "share_le_zero": 0.0
+ },
+ "bal_gap": {
+  "mean": 0.2551,
+  "lo2.5": 0.0917,
+  "hi97.5": 0.416,
+  "share_le_zero": 0.0
+ },
+ "sl_acc_random": {
+  "mean": 0.8333,
+  "lo2.5": 0.8163,
+  "hi97.5": 0.8506
+ },
+ "sl_acc_grouped": {
+  "mean": 0.755,
+  "lo2.5": 0.7357,
+  "hi97.5": 0.7726
+ },
+ "sl_bal_random": {
+  "mean": 0.5424,
+  "lo2.5": 0.4358,
+  "hi97.5": 0.6502
+ },
+ "sl_bal_grouped": {
+  "mean": 0.3002,
+  "lo2.5": 0.2813,
+  "hi97.5": 0.3196
+ },
+ "sl_acc_gap": {
+  "mean": 0.0783,
+  "lo2.5": 0.067,
+  "hi97.5": 0.0902,
+  "share_le_zero": 0.0
+ },
+ "sl_bal_gap": {
+  "mean": 0.2421,
+  "lo2.5": 0.141,
+  "hi97.5": 0.3426,
+  "share_le_zero": 0.0
+ },
+ "note": "patients resampled with replacement within class, the same patients in both arms in every draw; balanced accuracy averages recall over classes present in the draw; slice-level cells pool the resampled patients' slices; the interval is conditional on the two fitted runs"
+}
