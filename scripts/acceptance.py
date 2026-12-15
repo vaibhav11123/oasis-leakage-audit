@@ -189,7 +189,7 @@ def main() -> int:
              # happens to match a second estimate printed in the same row, which is why the drill
              # uses a drift no printed number can explain
              lambda d: patch(os.path.join(d, "claims", "claim_table.csv"),
-                             "217 of 347", "240 of 347"),
+                             ",266 of 347,", ",300 of 347,"),
              [[sys.executable, "scripts/check_provenance.py"],
               [sys.executable, "scripts/check_provenance_values.py"],
               [sys.executable, "scripts/check_stated_counts.py"],
