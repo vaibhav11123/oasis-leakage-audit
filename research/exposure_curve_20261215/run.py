@@ -383,7 +383,7 @@ def stage_curve():
         ax.set_xlabel("exposure slices per evaluated patient in the gallery")
         ax.set_ylabel("patient-level score")
         ax.set_xticks(x)
-        ax.set_ylim(0.15, 0.85)
+        ax.set_ylim(0.15, 0.95)
         ax.legend(frameon=False, fontsize=8)
         ax.set_title("Fixed panel, fixed budget: score against same-patient exposure", fontsize=9)
         fig.tight_layout()
