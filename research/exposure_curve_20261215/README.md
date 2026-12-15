@@ -4,7 +4,13 @@
 at every dose, how does the patient-level score change as the gallery gains other acquisitions of
 the evaluated patients?
 
-**Claim rows:** W01 to W06. **Design and eligibility are frozen in `spec.md`**, written and committed
+**Claim rows:** W01 to W06. **One graphic:** `docs/figures/fig_exposure_curve.pdf`, drawn by
+`fig.py` in this directory; the long-form page is `docs/pages/exposure.md`.
+
+**The sham is not run.** The same-budget control, unrelated acquisitions matched by class and
+position in the same slots, needs the slices: the retained outputs here are per-patient predictions
+at each dose, and a new assignment of gallery rows cannot be computed from them. Checked 2026-12-15,
+the verified export `441c7790` and the 42,334 decoded images are not on this machine. **Design and eligibility are frozen in `spec.md`**, written and committed
 before any image was decoded or any score computed.
 
 ## The design in one paragraph

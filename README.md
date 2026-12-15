@@ -140,6 +140,20 @@ masking numbers, and the intensity maxima come from the research map the write-u
 from (M04 to M08, D22), which is not in this tree, so they are quoted here rather than
 recomputed here.
 
+## Exposure, and whose slices are in the gallery
+
+![The exposure curve](docs/figures/fig_exposure_curve.png)
+
+On the fixed 347-patient panel and a fixed gallery, each exposure slice replaces one gallery row
+matched on class and stored position, so the gallery's size and its class composition never move:
+what changes is whose rows they are. Eight slices per patient take the score from 0.7522 accuracy
+and 0.2731 balanced accuracy to 0.8646 and 0.5476, 11.2 and 27.5 points against the same patients at
+zero. No model is fitted anywhere in the probe. The sham that would separate identity exposure from
+the replacement itself was designed and not run: the slices it needs are not on this machine, and the
+page says so beside the result rather than in a footnote.
+
+How it was measured: [the design, the nine checks, and the sham's status](docs/pages/exposure.md)
+
 ## 4 · What reproduced, and where the trail stops
 
 [Section 1](#how-far-that-answer-can-be-verified) draws the trace of one number back to its run,
