@@ -1,0 +1,63 @@
+{
+ "run": "cnn_fresh_20261215",
+ "check": "second clean fit",
+ "first": "/home/sandbox/cnn-cpu-20261215",
+ "second": "/home/sandbox/cnn-cpu-20261215b",
+ "per_fold": {
+  "random_0": {
+   "first_sha256": "65ce56ec2848d459587cb1898b8f1131b4efe0bac95227c771294774097d5c72",
+   "second_sha256": "65ce56ec2848d459587cb1898b8f1131b4efe0bac95227c771294774097d5c72",
+   "identical": true
+  },
+  "random_1": {
+   "first_sha256": "3b4a8cc9f10f22642f1dcc9c3ec1221f14d02f4e5df70601323faa1f959db47b",
+   "second_sha256": "3b4a8cc9f10f22642f1dcc9c3ec1221f14d02f4e5df70601323faa1f959db47b",
+   "identical": true
+  },
+  "random_2": {
+   "first_sha256": "7f713af270ded279db7fb76d78791a0fb2c14e14012aee3bbe719bc3c4e2ab67",
+   "second_sha256": "7f713af270ded279db7fb76d78791a0fb2c14e14012aee3bbe719bc3c4e2ab67",
+   "identical": true
+  },
+  "random_3": {
+   "first_sha256": "cef4a1a59f3b005c6dc7588ee0aa995eb4a7fca229fdbfaf384360298a6b4d49",
+   "second_sha256": "cef4a1a59f3b005c6dc7588ee0aa995eb4a7fca229fdbfaf384360298a6b4d49",
+   "identical": true
+  },
+  "random_4": {
+   "first_sha256": "d4695728546357c9ed6dba7b30820910270273499d0939af411c9f0b7b1535c9",
+   "second_sha256": "d4695728546357c9ed6dba7b30820910270273499d0939af411c9f0b7b1535c9",
+   "identical": true
+  },
+  "grouped_0": {
+   "first_sha256": "120b2d45ae693d3aa94e4aa7d1e656185f96d9ee071208c20e579a63888f2cf5",
+   "second_sha256": "120b2d45ae693d3aa94e4aa7d1e656185f96d9ee071208c20e579a63888f2cf5",
+   "identical": true
+  },
+  "grouped_1": {
+   "first_sha256": "04c552c3286fff8cb6dae1bf6fd23202a646ebb5d4ae8bd3dedb3877f19bac66",
+   "second_sha256": "04c552c3286fff8cb6dae1bf6fd23202a646ebb5d4ae8bd3dedb3877f19bac66",
+   "identical": true
+  },
+  "grouped_2": {
+   "first_sha256": "d5c0a6f1ddabad7d01fcd5574e62291c5975264ee01256dbfece43a6d6c1211a",
+   "second_sha256": "d5c0a6f1ddabad7d01fcd5574e62291c5975264ee01256dbfece43a6d6c1211a",
+   "identical": true
+  },
+  "grouped_3": {
+   "first_sha256": "0099b73fa7b998bd5a7760d76729cbe5974e9761eb90fde10fe98d5fd123023c",
+   "second_sha256": "0099b73fa7b998bd5a7760d76729cbe5974e9761eb90fde10fe98d5fd123023c",
+   "identical": true
+  },
+  "grouped_4": {
+   "first_sha256": "492f66083042fcde6ad7e7668a1a1c5ecd3dbf5921c6b9516d9bf96e9660fee7",
+   "second_sha256": "492f66083042fcde6ad7e7668a1a1c5ecd3dbf5921c6b9516d9bf96e9660fee7",
+   "identical": true
+  }
+ },
+ "identical": 10,
+ "compared": 10,
+ "note": "two independent run directories, each prepared from the verified export and each fitting all ten folds; the comparison is over saved out-of-fold predictions, not over the table, and the table is then regenerated from each by SCORE",
+ "table_identical": true,
+ "mcnemar_identical": true
+}
