@@ -8,6 +8,34 @@ them as empty rather than borrowing a result.
 That is the finding, not a gap in the write-up: a reader who is told a shortcut was tested
 three ways should be able to see which of the three was actually run.
 
+## The evidence table
+
+Two questions, kept apart because they have different answers and different evidence. The first is
+whether a region carries class information at all, measured by fitting on that region alone. The
+second is whether the model this report already fitted uses it, measured by perturbing a frozen
+model. A region can fail the first and still be used by the second, and the reverse.
+
+| claim | question | arm | outcome | comparator | interval | tier |
+| --- | --- | --- | --- | --- | --- | --- |
+| N45 | can this region predict class | full frame, class-weighted readout | balanced accuracy 0.2827 | chance 0.25 on 266 / 58 / 21 / 2 | 0.255 to 0.319 | aggregate check, quoted |
+| N46 | same | border plus full | 0.2755 | chance 0.25 | 0.256 to 0.299 | aggregate check, quoted |
+| N47 | same | the ring | 0.2727 | chance 0.25 | 0.254 to 0.296 | aggregate check, quoted |
+| N48 | same | the interior | 0.2640 | chance 0.25 | 0.248 to 0.285 | aggregate check, quoted |
+| N49 | same | the silhouette | 0.2588 | chance 0.25 | 0.243 to 0.278 | aggregate check, quoted |
+| N50 | same | outside the head | 0.2462 | chance 0.25 | 0.242 to 0.249 | aggregate check, quoted |
+| N52 | does the fitted model use it | blackout of the border, frozen model | own-class score change -0.028 | the same model before the edit | -0.045 to -0.006 | aggregate check, quoted |
+| N51 | same | donor border swap, frozen model | -0.1943 original model, -0.299 class-weighted | the same model before the edit | -0.318 to -0.276 for the class-weighted arm | aggregate check, quoted |
+| V05, V06 | same, intensity | Gaussian blur at sigma 6 | transfer 0.950 to 0.495 on the interior | the unblurred representation | paired, see below | verified from scores |
+| mask and crop | does the fitted model use it | none | not run | none | none | not run |
+
+Three things the table settles. N45's 0.2827 is the full-frame baseline and not a crop or a mask
+result; the six region-only readouts sit between 0.2462 and 0.2827, so no region predicts class far
+from chance and none of them is a shortcut that carries the label. N51 and N52 are both frozen-model
+perturbations of the own-class score, they are aggregate checks rather than re-derivable runs, and
+their controls differ, so the two changes are given in probability points and no ratio between them
+is reported. And a mask or crop intervention against the fitted model has not been run, so the
+report does not claim one.
+
 ## The sheet
 
 `docs/figures/fig_shortcut_sheet.png`.
