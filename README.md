@@ -150,6 +150,13 @@ beside the earlier CNN's pair, which stops where the delivered material stops.
 and two of the 51 reach the published balanced-accuracy inflation. What that costs to
 reconstruct is the honest limit of section 2 of the report.
 
+Training reproduces on this box, separately from scoring. A clean fit of fold 0 in both arms,
+from the verified export through `research/cnn_fresh_20261215/run.py --stage fit`, saves
+out-of-fold predictions that hash identically to the arrays the 14 December run retained
+(`probs_random_0.npz` 65ce56ec..., `probs_grouped_0.npz` 120b2d45...). That is a statement about
+training, and it is checked apart from the scoring replay, which regenerates the table from saved
+predictions in a fresh directory with no fit at all.
+
 How it was measured: [the sweep's own table](experiments/16_cnn_reconstruction_sweep/results/all_combinations.csv) ·
 Trace the result: [the row-by-row map](RESULTS_TO_CODE.md)
 
