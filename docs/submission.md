@@ -6,8 +6,8 @@ in the accompanying repository, pinned at the revision these numbers were checke
 [https://github.com/vaibhav11123/oasis-leakage-audit/tree/ba16b85c80a1cfa03786254b7de8d89245ea5a03](https://github.com/vaibhav11123/oasis-leakage-audit/tree/ba16b85c80a1cfa03786254b7de8d89245ea5a03)
 
 **The finding.** A model trained and tested on a random split of *slices* scores 0.830 accuracy
-and 0.528 balanced accuracy on held-out people. The same model, same features, same folds, with the
-split drawn over *people*, scores 0.767 and 0.274. Splitting over images inflates accuracy by 6.3
+and 0.528 balanced accuracy on the same 347 people, scored at patient level. The same model, same
+features, same folds, with the split drawn over *people*, scores 0.767 and 0.274. Splitting over images inflates accuracy by 6.3
 points [4.0, 8.9] and balanced accuracy by 25.4 points [9.2, 41.6]. The accuracy gap is the smaller
 half of the story. Under grouping the model's accuracy, 0.767, is the do-nothing line exactly, 266
 of 347 patients, and its balanced accuracy falls to 0.274 with zero recall on the mild and moderate
@@ -48,7 +48,8 @@ The same audit on the from-scratch CNN, fitted twice from the verified export:
 | balanced accuracy | 0.5140 (0.4509 to 0.5706) | 0.3312 (0.2955 to 0.3643) |
 
 *Table 3. From-scratch CNN, patient level, 347 patients, five folds at seed 20261212,
-`research/cnn_fresh_20261215`, intervals resampling patients.*
+`research/cnn_fresh_20261215`, every fourth slice, 22,672 of 86,437, intervals resampling
+patients.*
 
 The grouped CNN is nine points *worse* than the do-nothing line: 0.6744 against 0.7666 on the same
 347 patients, with zero recall on the mild and the moderate patients. Its 0.8703 on the leaky split
@@ -59,11 +60,11 @@ directory of its own. And all ten saved probability arrays hash identically to t
 run retained, fold by fold, so a clean full refit reproduces that run rather than a re-score
 agreeing with itself.
 
-**The count that needs no model.** 0.9565 of slices have their nearest neighbour in pixel
-space in the same person, and at five neighbours the same-person rate is 0.9918. A random
-slice split therefore puts a person's other slices on both sides of the fence almost every
-time. That is the mechanism, it is arithmetic on the export, and it does not depend on any
-model being right. The split itself is replayed in `research/split_replay_20261213`: under the
+**The count that needs no model.** 0.9565 of the 21,167 slices in the one-series-per-subject dump
+have their nearest neighbour in pixel space in the same person, and at five neighbours the
+same-person rate is 0.9918. That is a count on the dump and not on the export, and it is quoted
+rather than recomputed here. A random slice split therefore puts a person's other slices on both
+sides of the fence almost every time, and no model has to be right for that. The split itself is replayed in `research/split_replay_20261213`: under the
 slice-random split all 347 subjects share at least one slice with their own fold's training set, and
 under grouping none do (claim row N89).
 
@@ -77,10 +78,12 @@ CDR classes, supports 266 non-demented, 58 very mild, 21 mild and 2 moderate.
 | documented CNN, pooled patient-grouped out-of-fold run | 77.23% | 29.57% |
 
 *Table 4. Each row is one model's own patient-level score, not a paired comparison, and the rows are not
-on the same folds. Linear: `runs/delivered/table1_four_cells.csv`, rows L03 and L04, over all 86,437
-slices. CNN: `research/pooled_oof_20261213`, every-fourth-slice sample, its own five folds with the two
+on the same folds. Linear: claim rows L03 and L04, `research/linear_converged_20261215/results/cells.json`,
+over all 86,437 slices. CNN: `research/pooled_oof_20261213`, every-fourth-slice sample, its own five folds with the two
 moderate patients in separate folds, recomputed from one out-of-fold prediction per patient. Majority:
-`research/cnn_instr_20261213/artifacts/baseline.json`.*
+`research/cnn_instr_20261213/artifacts/baseline.json`. The third row is a different run of the same
+recipe on its own folds: 0.7723 where Table 3's refit gives 0.6744, so the grouped cell is not stable
+across runs and the nine-point deficit belongs to this run, not to the recipe.
 
 The CNN's pooled recalls are 0.9925 for non-demented, 0.1905 for mild, and zero for very mild and
 for moderate, which is the number to read beside its headline: it calls no very-mild patient and no
@@ -101,7 +104,7 @@ the window chosen on training-side slices before any held-out score was read, th
 load-bearing for the score: the gradient-selected window costs 0.0059 [-0.0086, -0.0032] and the
 occlusion-selected one 0.0049 [-0.0075, -0.0022], against 0.0017 for the average of a thousand
 random windows of the same width. That is not a claim that the middle is uniquely important. The
-gradient window sits at the minimum of the random distribution rather than outside it, balanced
+gradient window sits inside the lower tail of the random distribution rather than outside it, balanced
 accuracy moves under neither window, and the five-position result from the sampled axis does not
 carry over to this one. The profiles, the moving peak and both removal tests are on
 `docs/pages/attribution.md` and in the evidence appendix.
@@ -110,7 +113,7 @@ carry over to this one. The profiles, the moving peak and both removal tests are
 acquisitions of the evaluated patients moves the score from 0.7522 accuracy and 0.2731 balanced
 accuracy at zero to 0.8646 and 0.5476 at eight slices per patient: 11.2 accuracy points
 [7.8, 14.4] and 27.5 balanced-accuracy points [11.4, 43.1] against the same patients at zero.
-Every fit exposes the whole panel, so this is the effect of exposing the panel.
+No model is fitted here, the readout is 5-NN, so this is the effect of exposing the panel.
 `research/exposure_curve_20261215/`.
 
 **What is reproducible.** Every number in this document resolves to a row of
@@ -121,26 +124,26 @@ are `research/linear_converged_20261215`, whose ten per-fold arrays are retained
 arm's settings were never recorded, so the long copy still reports a sweep of sixteen settings
 against them, none reproducing the published cell within 0.005.
 
-**What each probe found.** Starter notebook, N01: its split is 70/15/15 over images at its own
-seed. Wrong-label adoption, N16: relabelling a person's own training scans moves the MLP's score
-toward the wrong label by +0.935 [0.901, 0.963]. Gate sweep, N19: 5-NN adoption 0.754, control-
-adjusted movement +0.391, the same effect on a readout with no parameters. Interventions, N45: a
-per-slice crop and a head mask leave balanced accuracy at 0.2827 [0.255, 0.319], so neither removes
-the transfer. Path 3: 0.200 [0.105, 0.297] against an unrelated comparator. Border probe, N53:
-blacking the border out moves the own-class score by 0.028 where swapping in another subject's
-border moves it by 0.1943. Cross-session identity, I01: 1-NN recovers the person at 1.000, 20 of 20.
+**What each probe found.** The starter notebook, N01, splits 70/15/15 over images. Wrong-label
+adoption, N16: relabelling a person's own training scans moves the MLP's score
+toward the wrong label by +0.935 [0.901, 0.963]. Interventions, N45: a per-slice crop and a head mask
+leave balanced accuracy at 0.2827 [0.255, 0.319], so neither removes the transfer. Path 3: 0.200
+[0.105, 0.297] against an unrelated comparator. Border probe, N52 and N51: blacking the border out
+moves the own-class score by 0.028 where swapping in another subject's border moves it by 0.1943;
+the pair is quoted, both being the delivery's arm means, which the probe reconciles against its
+summary's d-values. Cross-session identity, I01: 1-NN recovers the person at 1.000, 20 of 20.
 Smoothing, V01: control-subtracted transfer falls from 0.946 to 0.411 by sigma 8. Split-half, N55:
-movement under one fit correlates 0.773 [0.576, 0.876] with movement under a fit that never saw
-those scans. ON-Harmony identity, N76: paired similarity margin +12.84 [5.64, 19.81], leave-one-
-person-out +11.10 to +15.41, resolved in direction and not in magnitude at nine people.
+movement under one fit correlates 0.773 [0.576, 0.876] with a fit that never saw those scans.
+ON-Harmony identity, N76: paired similarity margin +12.84 [5.64, 19.81], resolved in direction and
+not in magnitude at nine people.
 
-**How this maps to the brief.** The leakage and evaluation audit is sections 1 and 2 of the
-long copy and the four-cell table above; the slice-position analysis is the attribution section
-and its own page, with the caveat that the published model's weights are not available and the
-attribution is from our reconstruction; the confound work is the wrong-label, donor, gate and
-intervention probes; the repository carries a written spec, a verifier and a registry row for every
-probe; and the AI-use note records five cases where the tool gave a confident answer that turned out
-to be false, each with the row that corrects it.
+**How this maps to the brief.** The leakage and evaluation audit is sections 1 and 2 of the long
+copy and the four-cell table above; the slice-position analysis is the attribution section and its
+own page, on a reconstruction because the published weights are unavailable; the confound work is
+the wrong-label, donor, gate and intervention probes; every probe under `research/` carries a spec, a
+verifier and a registry row, while the ON-Harmony run, N76, is external and carries none; and the
+AI-use note records five cases where the tool was confidently wrong, with the row that corrects
+each.
 
 **The effect is not an artefact of one readout.** Five rules, from a parameter-free nearest
 neighbour to a fitted network, are given the same corrupted training set and the same held-out
@@ -155,7 +158,7 @@ movement is the paired contrast against the same people under correct labels.
 | 5-NN | 0.754 | +0.391 |
 | nearest centroid | 0.738 | +0.417 |
 
-*Table 3. Wrong-label adoption on the targeted subjects, five readouts.*
+*Table 5. Wrong-label adoption on the targeted subjects, five readouts.*
 
 A parameter-free rule adopts the wrong label completely, which is the point: this is a property
 of the representation and the split, not of a model that was over-fitted or badly tuned. Any
@@ -169,42 +172,40 @@ to isolate the effect of changing whose scans the model saw. Balanced accuracy c
 and 0.507, and the score moves toward the donor's class by 0.334 to 0.464. In the
 direction-matched comparator, a targeted person's label is flipped and the movement is compared
 against an unrelated person whose label was flipped the same way: the effect is 0.200 [0.105,
-0.297] on the 33 subjects the comparator can match, against 0.391 pooled. The pooled figure is
-larger because it mixes two populations, not because the effect is larger, which is the kind of
-arithmetic this audit exists to catch.
+0.297] on the 33 subjects the comparator can match, against 0.391 pooled. The pooled figure is larger
+because it mixes two populations, not because the effect is larger.
 
 **Where the tool was wrong.** The AI-use note records five cases, and one is worth repeating
 because it is the shape of the whole exercise. The obvious way to test whether a model reads the
 image border is to black it out. Blacking it out moved the model's own-class score by 0.028,
 which reads as the model barely using the border. Swapping in another subject's border moved the
-same score by 0.1943, and by 0.299 on a class-weighted refit. The obvious design gave an answer far
-smaller than the swap, and it erred in the reassuring direction. Every claim in this audit that
+same score by 0.1943, and by 0.299 on a class-weighted refit. The obvious design gave an answer far smaller
+than the swap, and erred in the reassuring direction. Every claim in this audit that
 was properly checked came out smaller or weaker than the first reading of it.
 
 **Where this is still limited.** The two attribution methods still disagree on the full axis, so
-what the model reads is bounded by the removal test and not settled by it. To narrow the
-scanner-margin estimate, use a larger cohort with paired scans within and across scanners. To
-estimate wrong-label transfer in both directions, use documented repeat scans with upward and
-downward flips matched separately to controls.
+what the model reads is bounded by the removal test, not settled by it. The scanner-margin estimate
+needs a larger cohort with paired scans within and across scanners; transfer in both directions needs
+documented repeat scans with upward and downward flips matched to controls.
 
 **What I would change in the notebook.** Keep the image-level split, but only as the comparison
 arm, and never as the headline. Make the subject-level split the default, aggregate slices to a
 person before scoring, and report balanced accuracy beside accuracy, because the accuracy number
 survives a collapse in the minority classes and the balanced number does not. I kept all four
-export classes so both split strategies were compared on the same assigned cohort. I recommend
-three for follow-up because two Moderate cases give too little support for a stable class-specific
-estimate. And treat the border and the scaling as part of the input pipeline, not as
+export classes so both split strategies were compared on one cohort, and recommend three for
+follow-up because two Moderate cases give too little support for a class-specific estimate. And treat the border and the scaling as part of the input pipeline, not as
 details, because both move the score by more than the effect being studied.
 
 **How it was run.** Everything starts from the Kaggle 2D slice export: 86,437 slices, 347
 subjects, 1,417 series of 61 slices, four CDR classes. Splits are five folds generated once at a
-fixed seed, drawn twice from the same generator, once over images and once over subjects, so the
-only thing that differs between the two arms is the unit of the split. Every linear fit in the
+fixed seed, drawn twice from the same generator, once over images and once over subjects. The two
+arms differ in the unit of the split and in one thing besides: the subject arm is stratified by
+class and the image arm is drawn unstratified. Every linear fit in the
 converged run reached the solver's tolerance rather than stopping at the iteration cap. Slice scores are averaged
-within a subject and the subject is then scored once, because a slice-level metric rewards a
-model for the number of slices a person happens to have. Intervals are percentile bootstraps,
+within a subject and the subject is scored once, because a slice-level metric rewards a model for how
+many slices a person has. Intervals are percentile bootstraps,
 resampling subjects, and every paired comparison resamples the same unit the pairing uses. 
 
 **What would change my mind.** The removal test bounds where the score lives, not where the model
-looks: it cannot separate a window the model reads from a window it needs. The interventions bound
-what a simple crop or mask does, not what a determined removal would.
+looks: it cannot separate a window the model reads from one it needs. The interventions bound what a
+simple crop or mask does, not what a determined removal would.

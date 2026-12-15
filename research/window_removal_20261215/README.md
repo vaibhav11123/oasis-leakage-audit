@@ -29,6 +29,12 @@ The selected windows sit in the middle of the axis and cost more score than the 
 window, with both intervals clear of zero. The middle is load-bearing for the score on the full
 axis. Balanced accuracy does not move detectably under any window.
 
+What that does not establish, as spec.md states in full: the gradient window's -0.0059 sits inside
+the random distribution's lower tail rather than below it, one of the 200 fold-averaged random draws
+costs more at -0.0060, and the occlusion window's -0.0049 sits just inside the 2.5th percentile. So
+neither selected window is distinguished from the most costly random one, and nothing here says the
+middle is uniquely important.
+
 The earlier five-position windows do not carry over: at five of sixty-one positions their score
 changes are +0.0027, +0.0034 and -0.0006. A five-slice edit is small on this axis; the
 seventeen-position window is the one that moves the score.
