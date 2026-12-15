@@ -122,7 +122,11 @@ and its run record under `runs/provenance/`, both under the data root.
 make check
 ```
 
-This passes before any gated input is supplied. It checks coverage and provenance for 181
+`make check` passes in a fresh checkout. Three probes verify per-subject or per-slice
+arrays that stay in the private data root; a clone without them prints those three under
+`NOT HERE`, and `make check` with the data root present runs them and fails on any mismatch.
+
+This passes before any gated input is supplied. It checks coverage and provenance for 266
 claims, the census in both write-ups, 35 result-map rows, run specs and the checksum manifest.
 The checksum line reflects the current manifest.
 A structural check does not rerun a model or verify that a quoted outcome can be regenerated.

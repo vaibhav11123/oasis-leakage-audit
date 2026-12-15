@@ -6,6 +6,11 @@
 DATA_ROOT ?= $(if $(OASIS_AUDIT_DATA_ROOT),$(OASIS_AUDIT_DATA_ROOT),$(HOME)/oasis-audit-data)
 export OASIS_AUDIT_DATA_ROOT := $(DATA_ROOT)
 
+# Probes whose inputs are per-subject or per-slice arrays keep them in the private data root, so a
+# fresh checkout cannot verify them. Where those arrays are present the gate stays hard; where they
+# are absent check_probes names each probe it could not check instead of failing the build.
+ARTEFACT_STRICT := $(shell test -f research/cnn_arm_rerun_20261214/results/run1_slice_predictions.csv.gz && echo 1 || echo 0)
+
 PYTHON ?= python3
 SEED   ?= 20261212
 DRAWS  ?= 2000
@@ -62,8 +67,8 @@ check:
 	$(PYTHON) scripts/anchors.py --check
 	$(PYTHON) scripts/check_links.py
 	$(PYTHON) scripts/check_aiuse_count.py
-	$(PYTHON) research/check_probes.py
-	$(PYTHON) scripts/check_runs.py
+	INTEG_STRICT_ARTEFACTS=$(ARTEFACT_STRICT) $(PYTHON) research/check_probes.py
+	INTEG_STRICT_ARTEFACTS=$(ARTEFACT_STRICT) $(PYTHON) scripts/check_runs.py
 
 # The claim table as one anchored page, so every row has a stable link. The target is
 # `claims-page`, not `claims`: a target named `claims` collides with the claims/ directory

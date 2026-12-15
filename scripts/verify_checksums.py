@@ -45,7 +45,29 @@ def sha256(path):
 
 
 def shipped():
+    """The files that ship, as git defines that.
+
+    Walking the tree counted files the repository deliberately does not carry, such as a run's
+    outputs/ folder in the private data root, so the manifest named files a fresh checkout cannot
+    have and every clone failed its own check. When git is present the manifest is exactly the
+    tracked set plus the reviewed aggregates; without git it falls back to the walk below.
+    """
     out = list(REQUIRED_AGGREGATES)
+    if os.path.isdir(os.path.join(ROOT, ".git")):
+        import subprocess
+        proc = subprocess.run(["git", "-C", ROOT, "ls-files", "-z"],
+                              capture_output=True, text=True)
+        if proc.returncode == 0:
+            for rel in proc.stdout.split("\0"):
+                if not rel:
+                    continue
+                name = os.path.basename(rel)
+                if name in SKIP_FILES or name.endswith((".pyc", ".npy", ".npz")):
+                    continue
+                if rel.startswith(SKIP_PREFIXES):
+                    continue
+                out.append(rel)
+            return sorted(set(out))
     for base, dirs, files in os.walk(ROOT):
         dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS)
         for name in sorted(files):

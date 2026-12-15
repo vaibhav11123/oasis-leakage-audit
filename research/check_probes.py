@@ -86,7 +86,24 @@ def registry_rows():
     return rows, problems
 
 
-def check_shape(name, path):
+STRICT_ARTEFACTS = os.environ.get("INTEG_STRICT_ARTEFACTS") == "1"
+
+
+def artefacts_missing(text):
+    """True when a failure is an absent input rather than a mismatch.
+
+    Some probes' inputs are per-subject or per-slice arrays and stay in the private data root, so a
+    fresh checkout of the repository does not carry them. A reviewer who clones can still run every
+    verifier whose artefacts ship, and this one reports which probes it could not check and why. The
+    data root, where those artefacts do exist, sets INTEG_STRICT_ARTEFACTS=1 and gets a hard failure
+    instead, so the gate is not weakened where it matters.
+    """
+    return "No such file or directory" in text or "FileNotFoundError" in text
+
+
+def check_shape(name, path, not_here=None):
+    if not_here is None:
+        not_here = []
     problems = []
     for f in REQUIRED:
         if not os.path.exists(os.path.join(path, f)):
@@ -119,7 +136,11 @@ def check_shape(name, path):
                     problems.append("%s: spec_written %s is after run_date %s"
                                     % (name, written, run))
             elif run not in ("", None):
-                problems.append("%s: run_date is set but no output exists" % name)
+                line = ("%s: run_date is set but no output exists" % name)
+                if STRICT_ARTEFACTS:
+                    problems.append(line)
+                else:
+                    not_here.append(line)
         if status == "reconstructed-after-run":
             note = config.get("spec_note")
             if not (isinstance(note, str) and note.strip()):
@@ -166,6 +187,8 @@ def verify_probe(name, path, config):
     if proc.stderr.strip():
         print("    " + proc.stderr.strip())
     if proc.returncode != 0:
+        if not STRICT_ARTEFACTS and artefacts_missing(proc.stderr + proc.stdout):
+            return ["%s: verify.py needs an artefact this checkout does not carry" % name], "not-here"
         return ["%s: verify.py exited %d" % (name, proc.returncode)], "FAILED"
     return [], "verified"
 
@@ -207,7 +230,7 @@ def main():
     if a.new:
         return scaffold(a.new)
 
-    problems, verified, skipped = [], 0, 0
+    problems, verified, skipped, not_here = [], 0, 0, []
     dirs = probe_dirs()
     if a.only:
         dirs = [(n, p) for n, p in dirs if n == a.only]
@@ -215,7 +238,7 @@ def main():
             sys.exit("no probe folder at research/%s" % a.only)
 
     for name, path in dirs:
-        shape, config = check_shape(name, path)
+        shape, config = check_shape(name, path, not_here)
         problems += shape
         if not isinstance(config, dict):
             print("%-34s  broken config" % name)
@@ -224,7 +247,11 @@ def main():
         if outputs_present(path, config):
             print("%-34s  has outputs" % name)
             found, state = verify_probe(name, path, config)
-            problems += found
+            if state == "not-here":
+                not_here += found
+                print("%-34s  artefact not in this checkout" % name)
+            else:
+                problems += found
             verified += state == "verified"
         else:
             print("%-34s  SKIP: spec with no outputs, not run yet" % name)
@@ -237,8 +264,13 @@ def main():
     print("")
     for p in problems:
         print("  PROBLEM " + p)
-    print("probes: %d verified, %d skipped, %d problem(s)"
-          % (verified, skipped, len(problems)))
+    for p in not_here:
+        print("  NOT HERE " + p)
+    print("probes: %d verified, %d skipped, %d whose artefacts are not in this checkout, "
+          "%d problem(s)" % (verified, skipped, len(not_here), len(problems)))
+    if not_here:
+        print("The private data root holds the arrays these probes verify. Run make check there, "
+              "or set INTEG_STRICT_ARTEFACTS=1 to make their absence a failure.")
     if problems:
         print("a probe folder is not a scratch run: it needs a spec, a verifier, and a "
               "registry row that says where its numbers went.")

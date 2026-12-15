@@ -115,7 +115,7 @@ Every fit exposes the whole panel, so this is the effect of exposing the panel.
 
 **What is reproducible.** Every number in this document resolves to a row of
 `claims/claim_table.csv`, and each row names the file behind it. The research registry links each
-probe to its specification and verification artifacts; `make check` runs them all, and `make test`
+probe to its specification and verification artifacts; `make check` runs every verifier whose artefacts ship, names the three whose arrays stay in the private data root, and `make test`
 runs the pipeline's own assertions. The published linear cells are no longer quoted: Tables 1 and 2
 are `research/linear_converged_20261215`, whose ten per-fold arrays are retained. The published
 arm's settings were never recorded, so the long copy still reports a sweep of sixteen settings
