@@ -26,7 +26,7 @@ if "--device" in sys.argv:
     DEVICE_DEFAULT = sys.argv[sys.argv.index("--device") + 1]
 if "--out" in sys.argv:
     OUT = sys.argv[sys.argv.index("--out") + 1]
-COMMIT = "159f795"
+COMMIT = "7ede4c7"
 
 FILES = [
     ("repo/research/cnn_arm_rerun_20261214/run.py", "research/cnn_arm_rerun_20261214/run.py"),
