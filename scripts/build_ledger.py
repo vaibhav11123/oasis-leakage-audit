@@ -132,12 +132,11 @@ COUNT = re.compile(r"(?<![\d.])(\d{1,4})\s*(?:of|/)\s*(\d{1,4})(?![\d.])")
 
 
 def numerator(row):
-    """The count the row states, when it states one.
-
-    Only whole numbers count: a decimal such as 0.8703 must not read as 8703 of 0, which is
-    what a loose pattern did on the first pass. Where a row carries no explicit count the
-    ledger says so rather than inventing one.
-    """
+    """The row's numerator: its own column when filled, else what its text states."""
+    if (row.get("numerator") or "").strip():
+        return row["numerator"].strip()
+    # Only whole numbers count: a decimal such as 0.8703 must not read as 8703 of 0, which is
+    # what a loose pattern did on the first pass.
     for text in (row.get("note") or "", row.get("estimate") or "", row.get("interval") or ""):
         for m in COUNT.finditer(text):
             a, b = int(m.group(1)), int(m.group(2))
@@ -193,6 +192,18 @@ def render():
     for r in rows:
         counts[r["source_kind"]] = counts.get(r["source_kind"], 0) + 1
     tier_line = ", ".join("%d %s" % (n, k) for k, n in sorted(counts.items()))
+    no_count = [r for r in rows if (r.get("numerator") or "").startswith("none:")]
+    if no_count:
+        reasons = {}
+        for r in no_count:
+            reasons.setdefault(r["numerator"].split("none:", 1)[1].strip(), []).append(r["claim_id"])
+        lines = ["%d of the %d headline rows carry no numerator, because no count exists in any artefact "
+                 "the repository holds. Each row says which reason applies:" % (len(no_count), len(rows)), ""]
+        for reason, ids in sorted(reasons.items(), key=lambda kv: -len(kv[1])):
+            lines.append("- %s (%d rows): %s" % (reason, len(ids), ", ".join(ids)))
+        missing = "\n".join(lines)
+    else:
+        missing = "Every headline row carries a numerator."
     findings = "\n".join(
         "| %s | %s | %s | %s |" % (f[0], f[1], f[2], f[3]) for f in FINDINGS)
     authorised = "\n".join("| %s | %s | %s |" % a for a in AUTHORISED)
@@ -250,6 +261,10 @@ Every number in `docs/submission.md`, with the row that carries it. `%d` rows: %
 
 %s
 
+## Missing evidence
+
+%s
+
 ## Earlier results, kept as research history
 
 Nothing was deleted to make the report true. Results superseded by a later run stay in the tree
@@ -275,7 +290,7 @@ It is a map, not a proof. A row saying a number came from a file means the file 
 verifiers under `research/` are what check the arithmetic. Verifiers whose inputs are
 participant-keyed cannot run in a fresh checkout, because those inputs stay in the private data root;
 `make check` names each one under `NOT HERE` with its reason instead of passing it silently.
-""" % (CANDIDATE, EXPORT_SHA, authorised, findings, len(rows), tier_line, table_block(rows))
+""" % (CANDIDATE, EXPORT_SHA, authorised, findings, len(rows), tier_line, table_block(rows), missing)
 
 
 def main():
