@@ -17,7 +17,7 @@ import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 OUT = os.path.join(ROOT, "deploy", "kaggle", "cnn_refit_20261215", "notebook.ipynb")
-COMMIT = "3331214"
+COMMIT = "a79cc93"
 
 FILES = [
     ("repo/research/cnn_arm_rerun_20261214/run.py", "research/cnn_arm_rerun_20261214/run.py"),
@@ -25,6 +25,8 @@ FILES = [
      "experiments/16_cnn_reconstruction_sweep/code/manifest_from_zip.py"),
     ("repo/experiments/16_cnn_reconstruction_sweep/code/run1_folds.py",
      "experiments/16_cnn_reconstruction_sweep/code/run1_folds.py"),
+    ("repo/experiments/16_cnn_reconstruction_sweep/code/make_splits.py",
+     "experiments/16_cnn_reconstruction_sweep/code/make_splits.py"),
     ("repo/experiments/16_cnn_reconstruction_sweep/code/run1_prep.py",
      "experiments/16_cnn_reconstruction_sweep/code/run1_prep.py"),
     ("repo/experiments/16_cnn_reconstruction_sweep/code/run1_fit.py",
@@ -33,6 +35,8 @@ FILES = [
      "experiments/16_cnn_reconstruction_sweep/code/run1_collect.py"),
     ("repo/experiments/16_cnn_reconstruction_sweep/code/metrics.py",
      "experiments/16_cnn_reconstruction_sweep/code/metrics.py"),
+    ("repo/experiments/16_cnn_reconstruction_sweep/code/frame_check.py",
+     "experiments/16_cnn_reconstruction_sweep/code/frame_check.py"),
 ]
 
 
