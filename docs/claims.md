@@ -206,7 +206,7 @@ this page: edit the CSV and run `make claims`.
 - **denominator**: 347 subjects
 - **estimate**: 0.8588
 - **interval**: 0.8242-0.8963
-- **note**: portable claim: slice-random accuracy is large and survives every host and device tried (14 December host (cpu); Kaggle, iitd28 account, T4 x2 (cuda); local Linux box (one core, this repository) (cpu)), observed 0.8588 to 0.8876 across 3 runs. The value in this row is this box's own run, one row of the table, not a result on its own; the table is the source.
+- **note**: portable claim: slice-random accuracy stays well above the patient-grouped number on every host and device tried, so the leak is not a property of one machine (14 December host (cpu); Kaggle, iitd28 account, T4 x2 (cuda); local Linux box (one core, this repository) (cpu)); observed 0.8588 to 0.8876 across 3 runs. The value in this row is this box's own run, one row of the table, not a result on its own; the table is the source.
 - **source**: cnn_refit_20261215, regenerated
 - **checkable here**: yes
 - **provenance**: path:research/cnn_refit_20261215/run_table.json
@@ -219,7 +219,7 @@ this page: edit the CSV and run `make claims`.
 - **denominator**: 347 subjects
 - **estimate**: 0.4892
 - **interval**: 0.4324-0.6942
-- **note**: portable claim: slice-random balanced accuracy is large and survives every host and device tried (14 December host (cpu); Kaggle, iitd28 account, T4 x2 (cuda); local Linux box (one core, this repository) (cpu)), observed 0.4892 to 0.5997 across 3 runs. The value in this row is this box's own run, one row of the table, not a result on its own; the table is the source.
+- **note**: portable claim: slice-random balanced accuracy stays well above the patient-grouped number on every host and device tried, so the leak is not a property of one machine (14 December host (cpu); Kaggle, iitd28 account, T4 x2 (cuda); local Linux box (one core, this repository) (cpu)); observed 0.4892 to 0.5997 across 3 runs. The value in this row is this box's own run, one row of the table, not a result on its own; the table is the source.
 - **source**: cnn_refit_20261215, regenerated
 - **checkable here**: yes
 - **provenance**: path:research/cnn_refit_20261215/run_table.json
@@ -232,7 +232,7 @@ this page: edit the CSV and run `make claims`.
 - **denominator**: 347 subjects
 - **estimate**: 0.6311
 - **interval**: 0.5793-0.6830; written in the report as 63.11 per cent
-- **note**: portable claim: patient-grouped accuracy is large and survives every host and device tried (14 December host (cpu); Kaggle, iitd28 account, T4 x2 (cuda); local Linux box (one core, this repository) (cpu)), observed 0.6311 to 0.6744 across 3 runs. The value in this row is this box's own run, one row of the table, not a result on its own; the table is the source.
+- **note**: portable claim: patient-grouped accuracy stays far below the slice-random number on every host and device tried, so the drop is not a property of one machine (14 December host (cpu); Kaggle, iitd28 account, T4 x2 (cuda); local Linux box (one core, this repository) (cpu)); observed 0.6311 to 0.6744 across 3 runs. The value in this row is this box's own run, one row of the table, not a result on its own; the table is the source.
 - **source**: cnn_refit_20261215, regenerated
 - **checkable here**: yes
 - **provenance**: path:research/cnn_refit_20261215/run_table.json
@@ -245,7 +245,7 @@ this page: edit the CSV and run `make claims`.
 - **denominator**: 347 subjects
 - **estimate**: 0.3272
 - **interval**: 0.2944-0.4584; written in the report as 32.72 per cent
-- **note**: portable claim: patient-grouped balanced accuracy is large and survives every host and device tried (14 December host (cpu); Kaggle, iitd28 account, T4 x2 (cuda); local Linux box (one core, this repository) (cpu)), observed 0.3272 to 0.3336 across 3 runs. The value in this row is this box's own run, one row of the table, not a result on its own; the table is the source.
+- **note**: portable claim: patient-grouped balanced accuracy stays far below the slice-random number on every host and device tried, so the drop is not a property of one machine (14 December host (cpu); Kaggle, iitd28 account, T4 x2 (cuda); local Linux box (one core, this repository) (cpu)); observed 0.3272 to 0.3336 across 3 runs. The value in this row is this box's own run, one row of the table, not a result on its own; the table is the source.
 - **source**: cnn_refit_20261215, regenerated
 - **checkable here**: yes
 - **provenance**: path:research/cnn_refit_20261215/run_table.json
@@ -258,7 +258,7 @@ this page: edit the CSV and run `make claims`.
 - **denominator**: 347 paired subjects
 - **estimate**: 105 vs 26
 - **interval**: p = 1.9e-12
-- **note**: portable claim: McNemar, slice-random-only right against patient-grouped-only right is large and survives every host and device tried (14 December host (cpu); Kaggle, iitd28 account, T4 x2 (cuda); local Linux box (one core, this repository) (cpu)), observed every run: 84 vs 16; 89 vs 14; 105 vs 26 across 3 runs. The value in this row is this box's own run, one row of the table, not a result on its own; the table is the source.
+- **note**: portable claim: the McNemar asymmetry holds on every host and device tried, with slice-random-only-right far exceeding grouped-only-right (14 December host (cpu); Kaggle, iitd28 account, T4 x2 (cuda); local Linux box (one core, this repository) (cpu)); observed every run: 84 vs 16; 89 vs 14; 105 vs 26 across 3 runs. The value in this row is this box's own run, one row of the table, not a result on its own; the table is the source.
 - **source**: cnn_refit_20261215, regenerated
 - **checkable here**: no
 - **provenance**: path:research/cnn_refit_20261215/run_table.json
@@ -271,7 +271,7 @@ this page: edit the CSV and run `make claims`.
 - **denominator**: 347 subjects
 - **estimate**: 22.77 points
 - **interval**: n/a (difference of the two cells to four decimals)
-- **note**: portable claim: accuracy inflation is large and survives every host and device tried (14 December host (cpu); Kaggle, iitd28 account, T4 x2 (cuda); local Linux box (one core, this repository) (cpu)), observed 19.59 to 22.77 points across 3 runs. The value in this row is this box's own run, one row of the table, not a result on its own; the table is the source.
+- **note**: portable claim: accuracy inflation is large and survives every host and device tried (14 December host (cpu); Kaggle, iitd28 account, T4 x2 (cuda); local Linux box (one core, this repository) (cpu)); observed 19.59 to 22.77 points across 3 runs. The value in this row is this box's own run, one row of the table, not a result on its own; the table is the source.
 - **source**: cnn_refit_20261215, regenerated
 - **checkable here**: no
 - **provenance**: path:research/cnn_refit_20261215/run_table.json
@@ -284,7 +284,7 @@ this page: edit the CSV and run `make claims`.
 - **denominator**: 347 subjects
 - **estimate**: 16.20 points
 - **interval**: n/a (difference of the two cells to four decimals)
-- **note**: portable claim: balanced-accuracy inflation is large and survives every host and device tried (14 December host (cpu); Kaggle, iitd28 account, T4 x2 (cuda); local Linux box (one core, this repository) (cpu)), observed 16.20 to 26.61 points across 3 runs. The value in this row is this box's own run, one row of the table, not a result on its own; the table is the source.
+- **note**: portable claim: balanced-accuracy inflation is large and survives every host and device tried (14 December host (cpu); Kaggle, iitd28 account, T4 x2 (cuda); local Linux box (one core, this repository) (cpu)); observed 16.20 to 26.61 points across 3 runs. The value in this row is this box's own run, one row of the table, not a result on its own; the table is the source.
 - **source**: cnn_refit_20261215, regenerated
 - **checkable here**: no
 - **provenance**: path:research/cnn_refit_20261215/run_table.json
