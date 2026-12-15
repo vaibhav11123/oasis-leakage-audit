@@ -53,13 +53,14 @@ while i < len(md):
         html.append(f'<h1>{inline(line[2:])}</h1>'); i+=1; continue
     if line.startswith('### '):
         html.append(f'<h3>{inline(line[4:])}</h3>'); i+=1; continue
-    m_img = re.match(r'!\[([^\]]*)\]\(([^)]+)\)\s*$', line)
+    m_img = re.match(r'!\[([^\]]*)\]\(([^)]+)\)(?:\{w=(\d+)\})?\s*$', line)
     if m_img:
-        alt, src = m_img.group(1), m_img.group(2)
+        alt, src, width = m_img.group(1), m_img.group(2), m_img.group(3)
         # A figure is placed by the document that names it, at the width the stylesheet sets,
         # so every canvas in a document is the same width and none of them is scaled by hand.
-        html.append('<figure><img class="fig" src="%s" alt="%s"><figcaption>%s</figcaption></figure>'
-                    % (src, html_lib.escape(alt), inline(alt)))
+        style = ' style="width:%s%%"' % width if width else ""
+        html.append('<figure><img class="fig" src="%s" alt="%s"%s><figcaption>%s</figcaption></figure>'
+                    % (src, html_lib.escape(alt), style, inline(alt)))
         i += 1
         continue
     if line.startswith('- '):
