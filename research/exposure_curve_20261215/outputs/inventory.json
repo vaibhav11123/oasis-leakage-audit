@@ -1,0 +1,37 @@
+{
+ "zip_sha256": "441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1c3ecec5c9b3d0",
+ "members": 86437,
+ "acquisitions": 1417,
+ "slice_counts": {
+  "61": 1417
+ },
+ "patients": 347,
+ "sessions": 366,
+ "class_supports": {
+  "Non Demented": 266,
+  "Very mild Dementia": 58,
+  "Mild Dementia": 21,
+  "Moderate Dementia": 2
+ },
+ "eligible_patients": 347,
+ "eligible_class_supports": {
+  "Non Demented": 266,
+  "Very mild Dementia": 58,
+  "Mild Dementia": 21,
+  "Moderate Dementia": 2
+ },
+ "sessions_per_patient": {
+  "1": 328,
+  "2": 19
+ },
+ "complete_acquisitions_per_session": {
+  "4": 318,
+  "3": 45,
+  "2": 2,
+  "6": 1
+ },
+ "positions": [
+  100,
+  160
+ ]
+}

@@ -70,6 +70,16 @@ profiles disagree and the occlusion peak moves between splits, so no position cl
 it. The profiles, the moving peak and the slice-removal test are on `docs/pages/attribution.md` in
 the repository and in the long document's evidence appendix.
 
+**What exposure buys.** On a fixed panel of 347 patients, a fixed gallery of 16,775 to 17,019 rows and the same
+13 evaluation slices at every dose, adding other acquisitions of the evaluated patients to the gallery
+moves the score: 0.7522 accuracy and 0.2731 balanced accuracy with none, 0.7752 and 0.2907 at four slices
+per patient, and 0.8646 and 0.5476 at eight, which is 11.2 accuracy points [7.8, 14.4] and 27.5
+balanced-accuracy points [11.4, 43.1] against the same patients at zero. Nothing else moves between doses:
+the gallery size, its class composition and the evaluation rows are identical, and every replacement
+matches its donor on class and stored position. Every fit exposes the whole evaluated panel, so this is
+the effect of exposing the panel rather than of one patient's own scans alone. The curve, its per-dose CSV
+and the command are in `research/exposure_curve_20261215/`.
+
 **What is reproducible.** Every number in this document resolves to a row of
 `claims/claim_table.csv`, and each row names the file behind it. The research registry links each probe to its specification and available
 verification artifacts; `make check` runs them all, and `make test` runs the pipeline's own
