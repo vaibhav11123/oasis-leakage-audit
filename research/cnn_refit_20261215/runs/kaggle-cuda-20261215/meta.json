@@ -1,0 +1,8 @@
+{
+ "run": "kaggle-cuda-20261215",
+ "host": "Kaggle, iitd28 account, T4 x2",
+ "device": "cuda",
+ "ms_per_batch": 13.2,
+ "probs_random_0_sha256": "b4f2032c110bdce5",
+ "note": "all ten fits in one version on the frame shape; the version errored in its last bookkeeping cell after the arrays and the cells JSON were written, so the artefacts are the evidence"
+}
