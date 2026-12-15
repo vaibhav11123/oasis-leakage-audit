@@ -1,6 +1,6 @@
 # Claim table, one row per anchor
 
-Generated from `claims/claim_table.csv` by `scripts/render_claims.py`; 260 rows.
+Generated from `claims/claim_table.csv` by `scripts/render_claims.py`; 266 rows.
 Every row is a heading, so `#l01` and `#v05` are stable links to that row. Do not edit
 this page: edit the CSV and run `make claims`.
 
@@ -1607,9 +1607,9 @@ this page: edit the CSV and run `make claims`.
 
 - **outcome**: provenance split of the table's rows
 - **cohort**: the claim table itself, all of it
-- **denominator**: 260 rows
-- **estimate**: 147 path, 72 archive, 5 quoted, 35 no artefact in repo, 1 unsupported
-- **note**: The census the paper's production note quotes, counted with this row included, so a reader who counts the table finds these numbers and not one fewer. The field is machine-checked by scripts/check_provenance.py, and the counts by scripts/check_census.py, so a row that points nowhere stops the build and a census that drifts from its own table stops it too. History, each move dated: 183 rows on 2026-12-13 when N19 was re-provenanced to the delivered archive and N43 and N44 were added from it; 193 rows when the border and shell rows N45 to N54 were added from a reported run with no folder in the tree; 212 rows when the task 2 anatomy rows were merged in. The closure of 2026-12-13 then moved 27 rows off unverified and left every number in the table untouched. The AFIDs anatomy delivery was migrated into research/anatomy_afids_20261213 and seven of its eighteen rows now name the file that carries each number. The border, mask and widened-panel delivery was migrated into research/border_auroc_20261213 and nine more rows name it, six border readouts, the ring composition, and V05 and V06, which reproduce to every digit. N16, N17 and N18 now name the gate sweep's results, which carry their adoption and pull values exactly. Five rows that quote a publication are counted as quoted, each with its citation and locator. N51 and N52 were reconciled from the run's own arm means, which give the rows' numbers and show the delivery's summary d-values to be the transcription, and P37's sentence was corrected against the placement file that contradicted it. The 55 rows still unverified each carry a sentence saying what is missing and whether an artefact could exist at all. P27 then closed from the public AFIDs-OASIS release, committed with a sha256 manifest, which reproduces its 26.4 and 1.4 exactly over all 30 subjects and shows its old denominator of 27 to have been the export subset. N01 then closed from the starter notebook itself, pulled from the email that delivered it and quoted at its one split function, which returns 70.00 / 15.00 / 15.00 at its own seed. So of the 212 rows at that point, 81 named a path in the repository, 72 a run package listed in provenance/archives.txt, 5 a published source, 53 a run no one has re-run here and 1 nothing at all; that last one is N24. Later closures moved rows onto files in the tree and left every number untouched. 243 rows on 2026-12-13 when three were added for numbers a committed canvas printed with no row behind them: N84, the 140-swap vote fraction, N85, the k = 4 adoption share, and P39, the mean position difference, all three path-provenanced. 244 rows on 2026-12-13 when N86 was added for the second committed Kaggle run, path-provenanced like the three before it; 246 rows when N87 and N88 were added for the two cohorts that would settle what section 5 leaves open, one quoted from a public release and one path-provenanced to the pre-registration that cites it. 249 rows when C14, C15 and C16 were added for the pinned CNN's device comparison, its do-nothing line and its collapsed random arm, all three path-provenanced. 250 rows when N89 was added for the realised split overlap, path-provenanced to the replay that prints it. 253 rows when N90, N91 and N92 were added after a survey of prose-only numbers: N90 is the CNN rerun's grouped cells and its McNemar pair, path-provenanced like the rows around it, and N91 and N92 are two sets of numbers that stood in prose with nothing behind them, the gradient-attribution readouts in README.md and the worked example in docs/evaluation.md, both of which now say so in the sentence that carries the numbers. Of the 256 rows, 142 name a path in the repository, 72 a run package listed in provenance/archives.txt, 5 a published source, 36 a row whose number exists and was run where this repository does not hold what a reviewer would need to regenerate it, and 1 nothing at all, N24. 37 rows in all name nothing a reviewer can open: these 36 and N24. On 2026-12-14 the six CNN rows C01, C02, C05, C06, C07 and N10 moved from path to no artefact: the only file they named was a rerun that contradicts them, and the arm they came from, run cnn_cancellation_2026-12-12, kept no outputs, so 133 path and 42 no artefact. On 2026-12-14 the six CNN rows C01, C02, C05, C06, C07 and N10, and N09 with them, moved from no artefact to path: research/cnn_arm_rerun_20261214 re-ran the arm with every artefact retained and the arrays hash identically to the committed rebuild, so 139 path and 36 no artefact. 256 rows on 2026-12-14 when C17, C18 and C19 were added for the linear settings sweep, all three path-provenanced to research/linear_settings_sweep_20261214/results/sweep_cells.json, so 142 path. 255 rows on 2026-12-15 when N88 was removed, a quoted cohort size for a cohort we do not hold, because access to it will not be available before the deliverable is due and no document names it any more, so 141 path. 254 rows on 2026-12-15 when N87 was removed, a quoted cohort size for a cohort we do not hold, because the documents no longer name it and it is not used by any number here, so 35 no artefact. 260 rows on 2026-12-15 when W01 to W06 were added for the exposure curve, all six path-provenanced to research/exposure_curve_20261215/outputs, so 147 path.
+- **denominator**: 266 rows
+- **estimate**: 153 path, 72 archive, 5 quoted, 35 no artefact in repo, 1 unsupported
+- **note**: The census the paper's production note quotes, counted with this row included, so a reader who counts the table finds these numbers and not one fewer. The field is machine-checked by scripts/check_provenance.py, and the counts by scripts/check_census.py, so a row that points nowhere stops the build and a census that drifts from its own table stops it too. History, each move dated: 183 rows on 2026-12-13 when N19 was re-provenanced to the delivered archive and N43 and N44 were added from it; 193 rows when the border and shell rows N45 to N54 were added from a reported run with no folder in the tree; 212 rows when the task 2 anatomy rows were merged in. The closure of 2026-12-13 then moved 27 rows off unverified and left every number in the table untouched. The AFIDs anatomy delivery was migrated into research/anatomy_afids_20261213 and seven of its eighteen rows now name the file that carries each number. The border, mask and widened-panel delivery was migrated into research/border_auroc_20261213 and nine more rows name it, six border readouts, the ring composition, and V05 and V06, which reproduce to every digit. N16, N17 and N18 now name the gate sweep's results, which carry their adoption and pull values exactly. Five rows that quote a publication are counted as quoted, each with its citation and locator. N51 and N52 were reconciled from the run's own arm means, which give the rows' numbers and show the delivery's summary d-values to be the transcription, and P37's sentence was corrected against the placement file that contradicted it. The 55 rows still unverified each carry a sentence saying what is missing and whether an artefact could exist at all. P27 then closed from the public AFIDs-OASIS release, committed with a sha256 manifest, which reproduces its 26.4 and 1.4 exactly over all 30 subjects and shows its old denominator of 27 to have been the export subset. N01 then closed from the starter notebook itself, pulled from the email that delivered it and quoted at its one split function, which returns 70.00 / 15.00 / 15.00 at its own seed. So of the 212 rows at that point, 81 named a path in the repository, 72 a run package listed in provenance/archives.txt, 5 a published source, 53 a run no one has re-run here and 1 nothing at all; that last one is N24. Later closures moved rows onto files in the tree and left every number untouched. 243 rows on 2026-12-13 when three were added for numbers a committed canvas printed with no row behind them: N84, the 140-swap vote fraction, N85, the k = 4 adoption share, and P39, the mean position difference, all three path-provenanced. 244 rows on 2026-12-13 when N86 was added for the second committed Kaggle run, path-provenanced like the three before it; 246 rows when N87 and N88 were added for the two cohorts that would settle what section 5 leaves open, one quoted from a public release and one path-provenanced to the pre-registration that cites it. 249 rows when C14, C15 and C16 were added for the pinned CNN's device comparison, its do-nothing line and its collapsed random arm, all three path-provenanced. 250 rows when N89 was added for the realised split overlap, path-provenanced to the replay that prints it. 253 rows when N90, N91 and N92 were added after a survey of prose-only numbers: N90 is the CNN rerun's grouped cells and its McNemar pair, path-provenanced like the rows around it, and N91 and N92 are two sets of numbers that stood in prose with nothing behind them, the gradient-attribution readouts in README.md and the worked example in docs/evaluation.md, both of which now say so in the sentence that carries the numbers. Of the 256 rows, 142 name a path in the repository, 72 a run package listed in provenance/archives.txt, 5 a published source, 36 a row whose number exists and was run where this repository does not hold what a reviewer would need to regenerate it, and 1 nothing at all, N24. 37 rows in all name nothing a reviewer can open: these 36 and N24. On 2026-12-14 the six CNN rows C01, C02, C05, C06, C07 and N10 moved from path to no artefact: the only file they named was a rerun that contradicts them, and the arm they came from, run cnn_cancellation_2026-12-12, kept no outputs, so 133 path and 42 no artefact. On 2026-12-14 the six CNN rows C01, C02, C05, C06, C07 and N10, and N09 with them, moved from no artefact to path: research/cnn_arm_rerun_20261214 re-ran the arm with every artefact retained and the arrays hash identically to the committed rebuild, so 139 path and 36 no artefact. 256 rows on 2026-12-14 when C17, C18 and C19 were added for the linear settings sweep, all three path-provenanced to research/linear_settings_sweep_20261214/results/sweep_cells.json, so 142 path. 255 rows on 2026-12-15 when N88 was removed, a quoted cohort size for a cohort we do not hold, because access to it will not be available before the deliverable is due and no document names it any more, so 141 path. 254 rows on 2026-12-15 when N87 was removed, a quoted cohort size for a cohort we do not hold, because the documents no longer name it and it is not used by any number here, so 35 no artefact. 266 rows on 2026-12-15 when W01 to W06 were added for the exposure curve, all six path-provenanced to research/exposure_curve_20261215/outputs, so 147 path.
 - **source**: count over this table, summary
 - **checkable here**: no
 - **provenance**: path:claims/claim_table.csv
@@ -3004,6 +3004,19 @@ this page: edit the CSV and run `make claims`.
 - **provenance**: path:research/exposure_curve_20261215/outputs/panel.json
 - **paper**: section 2
 
+### R01
+
+- **outcome**: true-class score change, the gradient-selected window removed
+- **cohort**: 347 patients, 86,437 slices, the 61 stored positions 100 to 160, 17 positions removed
+- **denominator**: 347 patients
+- **estimate**: -0.0059
+- **interval**: -0.0086 to -0.0032, paired patient bootstrap 2,000 draws seed 20261215
+- **note**: Five frozen patient-grouped checkpoints, each scoring only the slices of the patients it holds out. The window is chosen on 4,000 training-side slices per fold at seed 20261215 and the held-out slices are not opened until the windows are fixed, so this is a matched-budget comparison and not a selection on the outcome. Every compared window removes the same 17 of 61 positions. Score 0.6252 against 0.6290 with nothing removed. The selected window is 117 to 133 on four of five folds.
+- **source**: window_removal_20261215, regenerated
+- **checkable here**: yes
+- **provenance**: path:research/window_removal_20261215/outputs/windows.json
+- **paper**: section 7
+
 ### H02
 
 - **outcome**: cross-scanner rank-1 identity recovery, 1-NN
@@ -3028,6 +3041,19 @@ this page: edit the CSV and run `make claims`.
 - **checkable here**: yes
 - **provenance**: path:research/exposure_curve_20261215/outputs/curve_cells.json
 - **paper**: section 2
+
+### R02
+
+- **outcome**: true-class score change, the occlusion-selected window removed
+- **cohort**: 347 patients, 86,437 slices, the 61 stored positions 100 to 160, 17 positions removed
+- **denominator**: 347 patients
+- **estimate**: -0.0049
+- **interval**: -0.0075 to -0.0022, paired patient bootstrap 2,000 draws seed 20261215
+- **note**: Five frozen patient-grouped checkpoints, each scoring only the slices of the patients it holds out. The window is chosen on 4,000 training-side slices per fold at seed 20261215 and the held-out slices are not opened until the windows are fixed, so this is a matched-budget comparison and not a selection on the outcome. Every compared window removes the same 17 of 61 positions. Score 0.6252 against 0.6290 with nothing removed. The selected windows run 114 to 146 across the five folds.
+- **source**: window_removal_20261215, regenerated
+- **checkable here**: yes
+- **provenance**: path:research/window_removal_20261215/outputs/windows.json
+- **paper**: section 7
 
 ### H03
 
@@ -3054,6 +3080,19 @@ this page: edit the CSV and run `make claims`.
 - **provenance**: path:research/exposure_curve_20261215/outputs/curve.csv
 - **paper**: section 2
 
+### R03
+
+- **outcome**: true-class score change under random windows of the same width
+- **cohort**: 347 patients, 86,437 slices, the 61 stored positions 100 to 160, 17 positions removed
+- **denominator**: 347 patients
+- **estimate**: -0.0017
+- **interval**: -0.0053 to +0.0030 at the 2.5th and 97.5th percentile of 200 fold-averaged draws; the minimum is -0.0060 and the maximum +0.0045
+- **note**: 200 contiguous random windows per fold at the same width, 1,000 in all, each scored the same way. The gradient window sits at this distribution's minimum and the occlusion window just inside its 2.5th percentile, so both cost more than the average random window but neither is outside the random spread.
+- **source**: window_removal_20261215, regenerated
+- **checkable here**: yes
+- **provenance**: path:research/window_removal_20261215/outputs/windows.json
+- **paper**: section 7
+
 ### H04
 
 - **outcome**: where the degradation happens
@@ -3078,6 +3117,19 @@ this page: edit the CSV and run `make claims`.
 - **provenance**: path:research/exposure_curve_20261215/outputs/curve.csv
 - **paper**: section 2
 
+### R04
+
+- **outcome**: balanced accuracy change under the selected windows
+- **cohort**: 347 patients, 86,437 slices, the 61 stored positions 100 to 160, 17 positions removed
+- **denominator**: 347 patients
+- **estimate**: no detectable change
+- **interval**: -0.0096 to +0.0009 for the gradient window and -0.0077 to +0.0028 for the occlusion window, paired patient bootstrap 2,000 draws
+- **note**: Both intervals include zero, so the position effect sits on the true-class score and not on correctness.
+- **source**: window_removal_20261215, regenerated
+- **checkable here**: yes
+- **provenance**: path:research/window_removal_20261215/outputs/windows.json
+- **paper**: section 7
+
 ### H05
 
 - **outcome**: vendor against institution
@@ -3101,6 +3153,19 @@ this page: edit the CSV and run `make claims`.
 - **checkable here**: yes
 - **provenance**: path:research/exposure_curve_20261215/outputs/curve.csv
 - **paper**: section 2
+
+### R05
+
+- **outcome**: true-class score change under the five-position windows carried over from the sampled axis
+- **cohort**: 347 patients, the 61 stored positions, five positions removed
+- **denominator**: 347 patients
+- **estimate**: +0.0027, +0.0034 and -0.0006
+- **interval**: single values, no interval: the middle five, the lowest five and the highest five
+- **note**: MIDDLE5 gives 0.6317, LOW5 0.6324 and HIGH5 0.6284 against 0.6290 with nothing removed. Five of 61 positions is a small edit, so the earlier sampled-axis result does not carry over to this axis.
+- **source**: window_removal_20261215, regenerated
+- **checkable here**: yes
+- **provenance**: path:research/window_removal_20261215/outputs/windows.json
+- **paper**: section 7
 
 ### H06
 
@@ -3127,6 +3192,19 @@ this page: edit the CSV and run `make claims`.
 - **checkable here**: yes
 - **provenance**: path:research/exposure_curve_20261215/outputs/curve.csv
 - **paper**: section 2
+
+### R06
+
+- **outcome**: the removal design: axis, budget and where selection reads
+- **cohort**: 347 patients, 86,437 slices, the 61 stored positions 100 to 160, 17 positions removed
+- **denominator**: 5 folds, 61 positions, 4,000 training-side slices per fold
+- **estimate**: width 17
+- **interval**: 4,000 slices per fold at seed 20261215, selection before the held-out scores are opened
+- **note**: The width matches the span of the earlier 120 to 136 window so that every compared window removes the same number of positions.
+- **source**: window_removal_20261215, regenerated
+- **checkable here**: yes
+- **provenance**: path:research/window_removal_20261215/outputs/windows.json
+- **paper**: section 7
 
 ### H07
 
