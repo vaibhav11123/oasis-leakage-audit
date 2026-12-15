@@ -1,0 +1,3435 @@
+{
+ "windows": {
+  "fold_0": {
+   "gradient": [
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142,
+    143,
+    144,
+    145
+   ],
+   "occlusion": [
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142
+   ]
+  },
+  "fold_1": {
+   "gradient": [
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138
+   ],
+   "occlusion": [
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142,
+    143,
+    144,
+    145,
+    146
+   ]
+  },
+  "fold_2": {
+   "gradient": [
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137
+   ],
+   "occlusion": [
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142,
+    143
+   ]
+  },
+  "fold_3": {
+   "gradient": [
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133
+   ],
+   "occlusion": [
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133
+   ]
+  },
+  "fold_4": {
+   "gradient": [
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138
+   ],
+   "occlusion": [
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130
+   ]
+  }
+ },
+ "results": {
+  "none": {
+   "accuracy": 0.6714697406340058,
+   "balanced_accuracy": 0.33021130412237487,
+   "true_class_score": 0.6289791787863974
+  },
+  "paired": {
+   "gradient": {
+    "balanced_accuracy": {
+     "mean": -0.009560539279232505,
+     "ci": [
+      -0.023982369717396923,
+      0.000939849624060185
+     ],
+     "draws": 2000,
+     "seed": 20261215,
+     "resample": "patients within class, both arms in the same draw"
+    },
+    "true_class_score": {
+     "mean": -0.005920623081991159,
+     "ci": [
+      -0.008635356293128373,
+      -0.0032329020113937503
+     ],
+     "draws": 2000,
+     "seed": 20261215
+    }
+   },
+   "occlusion": {
+    "balanced_accuracy": {
+     "mean": -0.007680840031112246,
+     "ci": [
+      -0.02210834197562875,
+      0.0028195488721804995
+     ],
+     "draws": 2000,
+     "seed": 20261215,
+     "resample": "patients within class, both arms in the same draw"
+    },
+    "true_class_score": {
+     "mean": -0.004883910148893394,
+     "ci": [
+      -0.007522503099205519,
+      -0.0021833140123192502
+     ],
+     "draws": 2000,
+     "seed": 20261215
+    }
+   },
+   "random_000": {
+    "balanced_accuracy_mean": -0.004342753435312374,
+    "true_class_score_mean": 0.0034808603268855045,
+    "balanced_accuracy_span": [
+     -0.011991184858698434,
+     0.0027255639097744865
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_001": {
+    "balanced_accuracy_mean": -0.0062548612911588865,
+    "true_class_score_mean": 0.00040634949920081986,
+    "balanced_accuracy_span": [
+     -0.011991184858698434,
+     0.001542649727767764
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_002": {
+    "balanced_accuracy_mean": -0.010377236193933081,
+    "true_class_score_mean": -0.0050755753808974235,
+    "balanced_accuracy_span": [
+     -0.014930645579465874,
+     -0.007680840031112246
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_003": {
+    "balanced_accuracy_mean": -0.008465128338086558,
+    "true_class_score_mean": -0.0030746704267048176,
+    "balanced_accuracy_span": [
+     -0.012649079595540519,
+     -0.002955665024630511
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_004": {
+    "balanced_accuracy_mean": -0.010565206118745108,
+    "true_class_score_mean": -0.004551081543980495,
+    "balanced_accuracy_span": [
+     -0.011991184858698434,
+     -0.007923904589058834
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_005": {
+    "balanced_accuracy_mean": -0.005768732175265712,
+    "true_class_score_mean": 0.0007064173919022254,
+    "balanced_accuracy_span": [
+     -0.011842105263157859,
+     0.001542649727767764
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_006": {
+    "balanced_accuracy_mean": -0.011317085817993223,
+    "true_class_score_mean": -0.00528995796287719,
+    "balanced_accuracy_span": [
+     -0.01283704952035255,
+     -0.010150375939849576
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_007": {
+    "balanced_accuracy_mean": -0.007791029297381358,
+    "true_class_score_mean": 0.0021673362530804765,
+    "balanced_accuracy_span": [
+     -0.011897199896292421,
+     0.0010176302826031206
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_008": {
+    "balanced_accuracy_mean": -0.008354939071817424,
+    "true_class_score_mean": -0.0004025783971984831,
+    "balanced_accuracy_span": [
+     -0.015306585429089931,
+     0.001542649727767764
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_009": {
+    "balanced_accuracy_mean": -0.007116930256676135,
+    "true_class_score_mean": -0.0027876592869217733,
+    "balanced_accuracy_span": [
+     -0.011803214933886402,
+     0.001769509981851224
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_010": {
+    "balanced_accuracy_mean": -0.008465128338086547,
+    "true_class_score_mean": -0.002813310375060807,
+    "balanced_accuracy_span": [
+     -0.01568252527871397,
+     0.0009236453201971076
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_011": {
+    "balanced_accuracy_mean": -0.012289344049779594,
+    "true_class_score_mean": -0.0026047721290075377,
+    "balanced_accuracy_span": [
+     -0.015361680062224492,
+     -0.007266009852216749
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_012": {
+    "balanced_accuracy_mean": -0.007039149598133232,
+    "true_class_score_mean": -0.002065506551457608,
+    "balanced_accuracy_span": [
+     -0.014836660617059854,
+     0.005648820326678792
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_013": {
+    "balanced_accuracy_mean": -0.007415089447757284,
+    "true_class_score_mean": -0.0007333433943162992,
+    "balanced_accuracy_span": [
+     -0.011803214933886402,
+     0.0010176302826031206
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_014": {
+    "balanced_accuracy_mean": -0.008841068187710622,
+    "true_class_score_mean": -0.0004918286917167558,
+    "balanced_accuracy_span": [
+     -0.015024630541871887,
+     0.0009236453201971076
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_015": {
+    "balanced_accuracy_mean": -0.012963443090484795,
+    "true_class_score_mean": -0.0045173252381421666,
+    "balanced_accuracy_span": [
+     -0.015212600466683912,
+     -0.010299455535390151
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_016": {
+    "balanced_accuracy_mean": -0.010941145968369159,
+    "true_class_score_mean": -0.0042122089598646715,
+    "balanced_accuracy_span": [
+     -0.01283704952035255,
+     -0.007923904589058834
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_017": {
+    "balanced_accuracy_mean": -0.007946590614467152,
+    "true_class_score_mean": -0.0028089965086951275,
+    "balanced_accuracy_span": [
+     -0.01428571428571424,
+     0.0009236453201971076
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_018": {
+    "balanced_accuracy_mean": -0.012101374124967567,
+    "true_class_score_mean": -0.0033632855066271896,
+    "balanced_accuracy_span": [
+     -0.015024630541871887,
+     -0.011051335234638304
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_019": {
+    "balanced_accuracy_mean": -0.011693025667617285,
+    "true_class_score_mean": -0.004286680074323401,
+    "balanced_accuracy_span": [
+     -0.014528778843660833,
+     -0.008863754213118968
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_020": {
+    "balanced_accuracy_mean": -0.010675395385014242,
+    "true_class_score_mean": -0.004146233009827216,
+    "balanced_accuracy_span": [
+     -0.015173710137412467,
+     -0.006834975369458129
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_021": {
+    "balanced_accuracy_mean": -0.008653098262898585,
+    "true_class_score_mean": -0.0018440394155444962,
+    "balanced_accuracy_span": [
+     -0.015024630541871887,
+     0.0009236453201971076
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_022": {
+    "balanced_accuracy_mean": -0.010753176043557133,
+    "true_class_score_mean": -0.0029708260136366072,
+    "balanced_accuracy_span": [
+     -0.012931034482758563,
+     -0.007078039927404717
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_023": {
+    "balanced_accuracy_mean": -0.0060668913663468604,
+    "true_class_score_mean": 0.002978323113117032,
+    "balanced_accuracy_span": [
+     -0.01577651024111999,
+     0.00187969924812037
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_024": {
+    "balanced_accuracy_mean": -0.007415089447757284,
+    "true_class_score_mean": -0.0007658585820397912,
+    "balanced_accuracy_span": [
+     -0.011803214933886402,
+     0.0010176302826031206
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_025": {
+    "balanced_accuracy_mean": -0.0067409904070520835,
+    "true_class_score_mean": -0.0005788694637811398,
+    "balanced_accuracy_span": [
+     -0.011803214933886402,
+     0.0010176302826031206
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_026": {
+    "balanced_accuracy_mean": -0.01277547316567278,
+    "true_class_score_mean": -0.0037181198862698216,
+    "balanced_accuracy_span": [
+     -0.015306585429089931,
+     -0.009359605911330022
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_027": {
+    "balanced_accuracy_mean": -0.003966813585688322,
+    "true_class_score_mean": -0.0003259338727572558,
+    "balanced_accuracy_span": [
+     -0.009868421052631532,
+     0.0027255639097744865
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_028": {
+    "balanced_accuracy_mean": -0.011991184858698434,
+    "true_class_score_mean": -0.004144289730986151,
+    "balanced_accuracy_span": [
+     -0.015870495203526003,
+     -0.00930451127819546
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_029": {
+    "balanced_accuracy_mean": -0.011051335234638282,
+    "true_class_score_mean": -0.002442408296467513,
+    "balanced_accuracy_span": [
+     -0.01443479388125482,
+     -0.009265620948924002
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_030": {
+    "balanced_accuracy_mean": -0.011427275084262334,
+    "true_class_score_mean": -0.0035844640064676137,
+    "balanced_accuracy_span": [
+     -0.014622763806066846,
+     -0.009265620948924002
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_031": {
+    "balanced_accuracy_mean": -0.006442831215970934,
+    "true_class_score_mean": -0.0025687886713832596,
+    "balanced_accuracy_span": [
+     -0.011654135338345828,
+     0.0018634949442572371
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_032": {
+    "balanced_accuracy_mean": -0.0056909515167228196,
+    "true_class_score_mean": 0.0005784194518842156,
+    "balanced_accuracy_span": [
+     -0.010957350272232286,
+     0.005742805289084806
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_033": {
+    "balanced_accuracy_mean": -0.010675395385014242,
+    "true_class_score_mean": -0.002004619212377823,
+    "balanced_accuracy_span": [
+     -0.01323891625615764,
+     -0.007923904589058834
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_034": {
+    "balanced_accuracy_mean": -0.007304900181488172,
+    "true_class_score_mean": -0.002950343743263617,
+    "balanced_accuracy_span": [
+     -0.010996240601503744,
+     0.0010176302826031206
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_035": {
+    "balanced_accuracy_mean": -0.010753176043557133,
+    "true_class_score_mean": -0.00517518607259253,
+    "balanced_accuracy_span": [
+     -0.014528778843660833,
+     -0.007829919626652821
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_036": {
+    "balanced_accuracy_mean": -0.009891107078039885,
+    "true_class_score_mean": -0.0008934187239933334,
+    "balanced_accuracy_span": [
+     -0.013682914182006668,
+     -0.0031987295825770985
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_037": {
+    "balanced_accuracy_mean": -0.006365050557428009,
+    "true_class_score_mean": -0.002636573542818299,
+    "balanced_accuracy_span": [
+     -0.01011148561057812,
+     0.005499740731138218
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_038": {
+    "balanced_accuracy_mean": -0.008354939071817447,
+    "true_class_score_mean": -0.0014203428972878961,
+    "balanced_accuracy_span": [
+     -0.014930645579465874,
+     0.0010176302826031206
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_039": {
+    "balanced_accuracy_mean": -0.002242675654653847,
+    "true_class_score_mean": 0.004511797117630145,
+    "balanced_accuracy_span": [
+     -0.0067409904070521165,
+     0.0027255639097744865
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_040": {
+    "balanced_accuracy_mean": -0.008354939071817436,
+    "true_class_score_mean": -0.001381033533840914,
+    "balanced_accuracy_span": [
+     -0.01443479388125482,
+     0.0009236453201971076
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_041": {
+    "balanced_accuracy_mean": -0.005878921441534823,
+    "true_class_score_mean": 0.0014832007372154398,
+    "balanced_accuracy_span": [
+     -0.013990795955405737,
+     0.00187969924812037
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_042": {
+    "balanced_accuracy_mean": -0.00846512833808657,
+    "true_class_score_mean": -0.0018228604765342382,
+    "balanced_accuracy_span": [
+     -0.013332901218563653,
+     0.001769509981851224
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_043": {
+    "balanced_accuracy_mean": -0.005690951516722798,
+    "true_class_score_mean": 0.002480782014526306,
+    "balanced_accuracy_span": [
+     -0.01577651024111999,
+     0.006604874254602055
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_044": {
+    "balanced_accuracy_mean": -0.007978999222193361,
+    "true_class_score_mean": 0.0006451935711931922,
+    "balanced_accuracy_span": [
+     -0.015964480165932014,
+     0.0014486647653617454
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_045": {
+    "balanced_accuracy_mean": -0.004828882551205571,
+    "true_class_score_mean": 5.3851343034239106e-05,
+    "balanced_accuracy_span": [
+     -0.010957350272232286,
+     0.006173839771843431
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_046": {
+    "balanced_accuracy_mean": -0.012289344049779594,
+    "true_class_score_mean": -0.005055310173937189,
+    "balanced_accuracy_span": [
+     -0.013831993777547246,
+     -0.008957739175524981
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_047": {
+    "balanced_accuracy_mean": -0.00539279232564166,
+    "true_class_score_mean": 0.0019487838203023466,
+    "balanced_accuracy_span": [
+     -0.011051335234638304,
+     0.0028195488721804995
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_048": {
+    "balanced_accuracy_mean": -0.009813326419496993,
+    "true_class_score_mean": -0.0025333813080353094,
+    "balanced_accuracy_span": [
+     -0.013481980814104233,
+     0.0005865957998445015
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_049": {
+    "balanced_accuracy_mean": -0.0062548612911588865,
+    "true_class_score_mean": 0.0002838997101228369,
+    "balanced_accuracy_span": [
+     -0.013332901218563653,
+     0.00187969924812037
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_050": {
+    "balanced_accuracy_mean": -0.006442831215970923,
+    "true_class_score_mean": 0.001431753252336554,
+    "balanced_accuracy_span": [
+     -0.015533445683173396,
+     0.0014486647653617454
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_051": {
+    "balanced_accuracy_mean": -0.00970313715322787,
+    "true_class_score_mean": -0.0005969948487341669,
+    "balanced_accuracy_span": [
+     -0.013332901218563653,
+     -0.003143634949442537
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_052": {
+    "balanced_accuracy_mean": -0.010267046927663948,
+    "true_class_score_mean": -0.0016844182746182045,
+    "balanced_accuracy_span": [
+     -0.015306585429089931,
+     0.0005865957998445015
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_053": {
+    "balanced_accuracy_mean": -0.009327197303603795,
+    "true_class_score_mean": -0.0013629899662495725,
+    "balanced_accuracy_span": [
+     -0.015118615504277899,
+     0.0015264454239046366
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_054": {
+    "balanced_accuracy_mean": -0.00636505055742802,
+    "true_class_score_mean": 0.001088535582846517,
+    "balanced_accuracy_span": [
+     -0.011897199896292421,
+     0.002294529427015862
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_055": {
+    "balanced_accuracy_mean": -0.005690951516722808,
+    "true_class_score_mean": 0.0017996692058885432,
+    "balanced_accuracy_span": [
+     -0.010957350272232286,
+     0.0014486647653617454
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_056": {
+    "balanced_accuracy_mean": -0.005878921441534834,
+    "true_class_score_mean": 0.0012055668164763222,
+    "balanced_accuracy_span": [
+     -0.012555094633134506,
+     0.0014486647653617454
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_057": {
+    "balanced_accuracy_mean": -0.0076030593725693206,
+    "true_class_score_mean": 0.0011195339458256904,
+    "balanced_accuracy_span": [
+     -0.011897199896292421,
+     0.0010176302826031206
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_058": {
+    "balanced_accuracy_mean": -0.006818771065594986,
+    "true_class_score_mean": -0.0006484479435572288,
+    "balanced_accuracy_span": [
+     -0.013682914182006668,
+     0.005742805289084806
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_059": {
+    "balanced_accuracy_mean": -0.006740990407052072,
+    "true_class_score_mean": 0.002533947565190586,
+    "balanced_accuracy_span": [
+     -0.010957350272232286,
+     -0.0015847809178117069
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_060": {
+    "balanced_accuracy_mean": -0.012963443090484795,
+    "true_class_score_mean": -0.004853781084497921,
+    "balanced_accuracy_span": [
+     -0.016207544723878607,
+     -0.009615633912367066
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_061": {
+    "balanced_accuracy_mean": -0.011427275084262344,
+    "true_class_score_mean": -0.005803763531399109,
+    "balanced_accuracy_span": [
+     -0.013426886180969665,
+     -0.01011148561057812
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_062": {
+    "balanced_accuracy_mean": -0.006740990407052072,
+    "true_class_score_mean": -0.0008179962320824741,
+    "balanced_accuracy_span": [
+     -0.013426886180969665,
+     0.001542649727767764
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_063": {
+    "balanced_accuracy_mean": -0.009139227378791758,
+    "true_class_score_mean": -0.0019524356589768256,
+    "balanced_accuracy_span": [
+     -0.015024630541871887,
+     0.0006805807622505199
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_064": {
+    "balanced_accuracy_mean": -0.01221156339123668,
+    "true_class_score_mean": -0.005585188655380491,
+    "balanced_accuracy_span": [
+     -0.014366735805029795,
+     -0.009265620948924002
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_065": {
+    "balanced_accuracy_mean": -0.012587503240860753,
+    "true_class_score_mean": -0.004935726761051473,
+    "balanced_accuracy_span": [
+     -0.01432784547575835,
+     -0.009803603837179098
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_066": {
+    "balanced_accuracy_mean": -0.0050946331345605,
+    "true_class_score_mean": 0.0016485882601762203,
+    "balanced_accuracy_span": [
+     -0.011842105263157859,
+     0.00187969924812037
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_067": {
+    "balanced_accuracy_mean": -0.010189266269121044,
+    "true_class_score_mean": 0.0009637063118813182,
+    "balanced_accuracy_span": [
+     -0.016113559761472596,
+     0.0005865957998445015
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_068": {
+    "balanced_accuracy_mean": -0.010941145968369159,
+    "true_class_score_mean": -0.0042969404917352575,
+    "balanced_accuracy_span": [
+     -0.014366735805029795,
+     -0.007022945294270156
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_069": {
+    "balanced_accuracy_mean": -0.011427275084262344,
+    "true_class_score_mean": -0.0014039298977900794,
+    "balanced_accuracy_span": [
+     -0.015870495203526003,
+     -0.007078039927404717
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_070": {
+    "balanced_accuracy_mean": -0.007304900181488172,
+    "true_class_score_mean": -0.0014678950780140586,
+    "balanced_accuracy_span": [
+     -0.012743064557946538,
+     0.0010176302826031206
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_071": {
+    "balanced_accuracy_mean": -0.011349494425719465,
+    "true_class_score_mean": -0.0025068840985168483,
+    "balanced_accuracy_span": [
+     -0.013481980814104233,
+     -0.0071720248898107354
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_072": {
+    "balanced_accuracy_mean": -0.009592947886958724,
+    "true_class_score_mean": -0.0017825814279740283,
+    "balanced_accuracy_span": [
+     -0.015212600466683912,
+     0.0009236453201971076
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_073": {
+    "balanced_accuracy_mean": -0.005502981591910783,
+    "true_class_score_mean": 0.0016272765044107241,
+    "balanced_accuracy_span": [
+     -0.010957350272232286,
+     0.002294529427015862
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_074": {
+    "balanced_accuracy_mean": -0.01067539538501423,
+    "true_class_score_mean": -0.004840724240477878,
+    "balanced_accuracy_span": [
+     -0.013332901218563653,
+     -0.008675784288306936
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_075": {
+    "balanced_accuracy_mean": -0.011317085817993223,
+    "true_class_score_mean": -0.0018652251840175049,
+    "balanced_accuracy_span": [
+     -0.01377689914441268,
+     -0.0071720248898107354
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_076": {
+    "balanced_accuracy_mean": -0.005768732175265712,
+    "true_class_score_mean": -0.000737079019751441,
+    "balanced_accuracy_span": [
+     -0.010461498574021233,
+     0.0014486647653617454
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_077": {
+    "balanced_accuracy_mean": -0.004342753435312363,
+    "true_class_score_mean": 0.0025423937209289706,
+    "balanced_accuracy_span": [
+     -0.015439460720767384,
+     0.00187969924812037
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_078": {
+    "balanced_accuracy_mean": -0.007304900181488172,
+    "true_class_score_mean": 0.00034813263208999246,
+    "balanced_accuracy_span": [
+     -0.011842105263157859,
+     0.0018634949442572371
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_079": {
+    "balanced_accuracy_mean": -0.007039149598133232,
+    "true_class_score_mean": -0.0008879734606095369,
+    "balanced_accuracy_span": [
+     -0.014836660617059854,
+     0.005742805289084806
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_080": {
+    "balanced_accuracy_mean": -0.00913922737879177,
+    "true_class_score_mean": -0.0027940359648574997,
+    "balanced_accuracy_span": [
+     -0.013426886180969665,
+     0.0006805807622505199
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_081": {
+    "balanced_accuracy_mean": -0.005878921441534846,
+    "true_class_score_mean": 0.0014254638928167251,
+    "balanced_accuracy_span": [
+     -0.011803214933886402,
+     0.005742805289084806
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_082": {
+    "balanced_accuracy_mean": -0.012289344049779594,
+    "true_class_score_mean": -0.0033548829219399055,
+    "balanced_accuracy_span": [
+     -0.016113559761472596,
+     -0.007266009852216749
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_083": {
+    "balanced_accuracy_mean": -0.00636505055742802,
+    "true_class_score_mean": 0.001112198806678255,
+    "balanced_accuracy_span": [
+     -0.013332901218563653,
+     0.001542649727767764
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_084": {
+    "balanced_accuracy_mean": -0.007116930256676146,
+    "true_class_score_mean": 0.0001114230345167444,
+    "balanced_accuracy_span": [
+     -0.011897199896292421,
+     0.0010176302826031206
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_085": {
+    "balanced_accuracy_mean": -0.012665283899403645,
+    "true_class_score_mean": -0.0033071852502795764,
+    "balanced_accuracy_span": [
+     -0.016019574799066582,
+     -0.009803603837179098
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_086": {
+    "balanced_accuracy_mean": -0.00913922737879177,
+    "true_class_score_mean": -0.0018003811027966776,
+    "balanced_accuracy_span": [
+     -0.013426886180969665,
+     0.000774565724656533
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_087": {
+    "balanced_accuracy_mean": -0.010455016852475973,
+    "true_class_score_mean": -0.0027461392012888774,
+    "balanced_accuracy_span": [
+     -0.01377689914441268,
+     -0.003292714544983117
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_088": {
+    "balanced_accuracy_mean": -0.01191340420015553,
+    "true_class_score_mean": -0.004675570071729873,
+    "balanced_accuracy_span": [
+     -0.015870495203526003,
+     -0.009359605911330022
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_089": {
+    "balanced_accuracy_mean": -0.007227119522945258,
+    "true_class_score_mean": -0.0004554336545133486,
+    "balanced_accuracy_span": [
+     -0.013332901218563653,
+     -0.0014907959554056882
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_090": {
+    "balanced_accuracy_mean": -0.008354939071817447,
+    "true_class_score_mean": -0.0017566669177395244,
+    "balanced_accuracy_span": [
+     -0.015361680062224492,
+     0.005648820326678792
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_091": {
+    "balanced_accuracy_mean": -0.0055029815919107605,
+    "true_class_score_mean": -0.0012231281309192932,
+    "balanced_accuracy_span": [
+     -0.012649079595540519,
+     0.0027255639097744865
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_092": {
+    "balanced_accuracy_mean": -0.006630801140782949,
+    "true_class_score_mean": -0.00351554546633599,
+    "balanced_accuracy_span": [
+     -0.009560539279232505,
+     0.001769509981851224
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_093": {
+    "balanced_accuracy_mean": -0.007415089447757284,
+    "true_class_score_mean": 0.0012906598540197711,
+    "balanced_accuracy_span": [
+     -0.014930645579465874,
+     0.0014486647653617454
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_094": {
+    "balanced_accuracy_mean": -0.009327197303603795,
+    "true_class_score_mean": 0.0013409234411102088,
+    "balanced_accuracy_span": [
+     -0.014272750842623782,
+     0.0006805807622505199
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_095": {
+    "balanced_accuracy_mean": -0.008918848846253524,
+    "true_class_score_mean": -0.0016400402092585642,
+    "balanced_accuracy_span": [
+     -0.013588929219600653,
+     -0.002955665024630511
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_096": {
+    "balanced_accuracy_mean": -0.010941145968369181,
+    "true_class_score_mean": -0.0038317462862125897,
+    "balanced_accuracy_span": [
+     -0.014677858439201413,
+     -0.007680840031112246
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_097": {
+    "balanced_accuracy_mean": -0.0074150894477572945,
+    "true_class_score_mean": -0.0017887135021279698,
+    "balanced_accuracy_span": [
+     -0.013990795955405737,
+     0.0010176302826031206
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_098": {
+    "balanced_accuracy_mean": -0.008951257453979743,
+    "true_class_score_mean": 0.0007472766528736185,
+    "balanced_accuracy_span": [
+     -0.011051335234638304,
+     -0.002352864920922932
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_099": {
+    "balanced_accuracy_mean": -0.00636505055742802,
+    "true_class_score_mean": 0.0012047679183677883,
+    "balanced_accuracy_span": [
+     -0.01323891625615764,
+     0.00187969924812037
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_100": {
+    "balanced_accuracy_mean": -0.006066891366346849,
+    "true_class_score_mean": 0.00013174913935405376,
+    "balanced_accuracy_span": [
+     -0.013682914182006668,
+     0.0027255639097744865
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_101": {
+    "balanced_accuracy_mean": -0.011051335234638304,
+    "true_class_score_mean": -0.002933437614295831,
+    "balanced_accuracy_span": [
+     -0.016019574799066582,
+     -0.006834975369458129
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_102": {
+    "balanced_accuracy_mean": -0.0073049001814881834,
+    "true_class_score_mean": -0.0018019548591254654,
+    "balanced_accuracy_span": [
+     -0.011560150375939816,
+     -0.002861680062224498
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_103": {
+    "balanced_accuracy_mean": -0.01007907700285191,
+    "true_class_score_mean": -0.0032609035470420487,
+    "balanced_accuracy_span": [
+     -0.014622763806066846,
+     -0.002352864920922932
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_104": {
+    "balanced_accuracy_mean": -0.005392792325641649,
+    "true_class_score_mean": 0.00156429090277157,
+    "balanced_accuracy_span": [
+     -0.015870495203526003,
+     0.006604874254602055
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_105": {
+    "balanced_accuracy_mean": -0.007227119522945258,
+    "true_class_score_mean": -0.0011360439216014707,
+    "balanced_accuracy_span": [
+     -0.011991184858698434,
+     0.005499740731138218
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_106": {
+    "balanced_accuracy_mean": -0.008089188488462507,
+    "true_class_score_mean": -0.001475294537629468,
+    "balanced_accuracy_span": [
+     -0.013332901218563653,
+     0.005405755768732205
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_107": {
+    "balanced_accuracy_mean": -0.007791029297381358,
+    "true_class_score_mean": -0.0016806950928925258,
+    "balanced_accuracy_span": [
+     -0.013332901218563653,
+     0.005405755768732205
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_108": {
+    "balanced_accuracy_mean": -0.01123930515945033,
+    "true_class_score_mean": -0.0020433583521866083,
+    "balanced_accuracy_span": [
+     -0.015361680062224492,
+     -0.0067409904070521165
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_109": {
+    "balanced_accuracy_mean": -0.009217008037334684,
+    "true_class_score_mean": -0.0033909293158367326,
+    "balanced_accuracy_span": [
+     -0.011803214933886402,
+     -0.006834975369458129
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_110": {
+    "balanced_accuracy_mean": -0.005392792325641671,
+    "true_class_score_mean": -0.0011216072457202798,
+    "balanced_accuracy_span": [
+     -0.011560150375939816,
+     0.005742805289084806
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_111": {
+    "balanced_accuracy_mean": -0.012399533316048695,
+    "true_class_score_mean": -0.004949247736485018,
+    "balanced_accuracy_span": [
+     -0.016207544723878607,
+     -0.01011148561057812
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_112": {
+    "balanced_accuracy_mean": -0.010377236193933081,
+    "true_class_score_mean": -0.0052653967788939045,
+    "balanced_accuracy_span": [
+     -0.011897199896292421,
+     -0.00917163598651799
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_113": {
+    "balanced_accuracy_mean": -0.003966813585688312,
+    "true_class_score_mean": 0.003821617909974595,
+    "balanced_accuracy_span": [
+     -0.011051335234638304,
+     0.00187969924812037
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_114": {
+    "balanced_accuracy_mean": -0.012853253824215672,
+    "true_class_score_mean": -0.003221148617383074,
+    "balanced_accuracy_span": [
+     -0.016207544723878607,
+     -0.0073599948146227615
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_115": {
+    "balanced_accuracy_mean": -0.005768732175265701,
+    "true_class_score_mean": -0.00012562637664377264,
+    "balanced_accuracy_span": [
+     -0.014781565983925294,
+     0.00187969924812037
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_116": {
+    "balanced_accuracy_mean": -0.011317085817993223,
+    "true_class_score_mean": -0.005793097499473343,
+    "balanced_accuracy_span": [
+     -0.013426886180969665,
+     -0.009615633912367066
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_117": {
+    "balanced_accuracy_mean": -0.008763287529167708,
+    "true_class_score_mean": -0.00018822397389142153,
+    "balanced_accuracy_span": [
+     -0.015361680062224492,
+     0.005405755768732205
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_118": {
+    "balanced_accuracy_mean": -0.011693025667617273,
+    "true_class_score_mean": -0.0035176057741199474,
+    "balanced_accuracy_span": [
+     -0.01283704952035255,
+     -0.009803603837179098
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_119": {
+    "balanced_accuracy_mean": -0.006818771065594986,
+    "true_class_score_mean": -0.0004484817014168474,
+    "balanced_accuracy_span": [
+     -0.014771843401607426,
+     0.006267824734249449
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_120": {
+    "balanced_accuracy_mean": -0.006177080632615994,
+    "true_class_score_mean": -0.0005167340698302381,
+    "balanced_accuracy_span": [
+     -0.010017500648172107,
+     0.0018634949442572371
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_121": {
+    "balanced_accuracy_mean": -0.010753176043557123,
+    "true_class_score_mean": -0.0049771622606670455,
+    "balanced_accuracy_span": [
+     -0.013682914182006668,
+     -0.007923904589058834
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_122": {
+    "balanced_accuracy_mean": -0.012101374124967557,
+    "true_class_score_mean": -0.004549254337945574,
+    "balanced_accuracy_span": [
+     -0.016019574799066582,
+     -0.007923904589058834
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_123": {
+    "balanced_accuracy_mean": -0.010565206118745119,
+    "true_class_score_mean": -0.0004787557360548256,
+    "balanced_accuracy_span": [
+     -0.012743064557946538,
+     -0.0071720248898107354
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_124": {
+    "balanced_accuracy_mean": -0.011803214933886409,
+    "true_class_score_mean": -0.0031812487717276295,
+    "balanced_accuracy_span": [
+     -0.015870495203526003,
+     -0.00930451127819546
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_125": {
+    "balanced_accuracy_mean": -0.00940497796214671,
+    "true_class_score_mean": -0.002528568253177421,
+    "balanced_accuracy_span": [
+     -0.014622763806066846,
+     -0.002861680062224498
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_126": {
+    "balanced_accuracy_mean": -0.010156857661394837,
+    "true_class_score_mean": -0.005977782910133822,
+    "balanced_accuracy_span": [
+     -0.010996240601503744,
+     -0.00876976925071295
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_127": {
+    "balanced_accuracy_mean": -0.008277158413274532,
+    "true_class_score_mean": -0.0017434532063230535,
+    "balanced_accuracy_span": [
+     -0.01417876588021777,
+     0.0009236453201971076
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_128": {
+    "balanced_accuracy_mean": -0.01247731397459162,
+    "true_class_score_mean": -0.0045295370592752125,
+    "balanced_accuracy_span": [
+     -0.01432784547575835,
+     -0.009803603837179098
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_129": {
+    "balanced_accuracy_mean": -0.008277158413274543,
+    "true_class_score_mean": -0.002832600890764758,
+    "balanced_accuracy_span": [
+     -0.013144931293751622,
+     -0.002955665024630511
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_130": {
+    "balanced_accuracy_mean": -0.01131708581799321,
+    "true_class_score_mean": -0.0014133883116135948,
+    "balanced_accuracy_span": [
+     -0.016207544723878607,
+     0.0004926108374384884
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_131": {
+    "balanced_accuracy_mean": -0.010487425460202204,
+    "true_class_score_mean": -0.0031773130417189098,
+    "balanced_accuracy_span": [
+     -0.013332901218563653,
+     -0.007078039927404717
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_132": {
+    "balanced_accuracy_mean": -0.012399533316048716,
+    "true_class_score_mean": -0.0027805676077254926,
+    "balanced_accuracy_span": [
+     -0.015173710137412467,
+     -0.010205470572984137
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_133": {
+    "balanced_accuracy_mean": -0.005282603059372515,
+    "true_class_score_mean": 0.0009005208892758354,
+    "balanced_accuracy_span": [
+     -0.010902255639097724,
+     0.00187969924812037
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_134": {
+    "balanced_accuracy_mean": -0.009592947886958724,
+    "true_class_score_mean": -0.0014733210662438712,
+    "balanced_accuracy_span": [
+     -0.01377689914441268,
+     0.001432460461498618
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_135": {
+    "balanced_accuracy_mean": -0.009327197303603795,
+    "true_class_score_mean": -0.003190201431041273,
+    "balanced_accuracy_span": [
+     -0.013332901218563653,
+     -0.0022977702877883706
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_136": {
+    "balanced_accuracy_mean": -0.011693025667617285,
+    "true_class_score_mean": -0.0034818947095053066,
+    "balanced_accuracy_span": [
+     -0.01471674876847286,
+     -0.0071720248898107354
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_137": {
+    "balanced_accuracy_mean": -0.012289344049779582,
+    "true_class_score_mean": -0.0033635508346049115,
+    "balanced_accuracy_span": [
+     -0.015118615504277899,
+     -0.009453590873736034
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_138": {
+    "balanced_accuracy_mean": -0.01097355457609538,
+    "true_class_score_mean": -0.005189253679175954,
+    "balanced_accuracy_span": [
+     -0.013332901218563653,
+     -0.009265620948924002
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_139": {
+    "balanced_accuracy_mean": -0.0032927145449831,
+    "true_class_score_mean": 0.0035846085370321744,
+    "balanced_accuracy_span": [
+     -0.015870495203526003,
+     0.006698859217008068
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_140": {
+    "balanced_accuracy_mean": -0.00913922737879178,
+    "true_class_score_mean": -0.0009506323414573581,
+    "balanced_accuracy_span": [
+     -0.015024630541871887,
+     -0.002861680062224498
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_141": {
+    "balanced_accuracy_mean": -0.00846512833808657,
+    "true_class_score_mean": -0.001135592297603605,
+    "balanced_accuracy_span": [
+     -0.015024630541871887,
+     0.0018634949442572371
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_142": {
+    "balanced_accuracy_mean": -0.011459683691988576,
+    "true_class_score_mean": -0.004196982515782999,
+    "balanced_accuracy_span": [
+     -0.013481980814104233,
+     -0.009265620948924002
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_143": {
+    "balanced_accuracy_mean": -0.0034029038112522226,
+    "true_class_score_mean": 0.0021813328578276225,
+    "balanced_accuracy_span": [
+     -0.008928571428571402,
+     0.001542649727767764
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_144": {
+    "balanced_accuracy_mean": -0.006740990407052072,
+    "true_class_score_mean": -0.00024943743360945626,
+    "balanced_accuracy_span": [
+     -0.011897199896292421,
+     0.0014486647653617454
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_145": {
+    "balanced_accuracy_mean": -0.00940497796214671,
+    "true_class_score_mean": -0.0017371430789906218,
+    "balanced_accuracy_span": [
+     -0.01417876588021777,
+     0.0006416904329790629
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_146": {
+    "balanced_accuracy_mean": -0.008653098262898607,
+    "true_class_score_mean": -0.0018040071416831837,
+    "balanced_accuracy_span": [
+     -0.015173710137412467,
+     0.0018634949442572371
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_147": {
+    "balanced_accuracy_mean": -0.002320456313196739,
+    "true_class_score_mean": 0.0022721980021848777,
+    "balanced_accuracy_span": [
+     -0.014097744360902215,
+     0.006604874254602055
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_148": {
+    "balanced_accuracy_mean": -0.009813326419496993,
+    "true_class_score_mean": -0.005045066983998847,
+    "balanced_accuracy_span": [
+     -0.014742675654653842,
+     -0.007680840031112246
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_149": {
+    "balanced_accuracy_mean": -0.010565206118745108,
+    "true_class_score_mean": -0.004314810049933215,
+    "balanced_accuracy_span": [
+     -0.015870495203526003,
+     -0.006834975369458129
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_150": {
+    "balanced_accuracy_mean": -0.003480684469795159,
+    "true_class_score_mean": 0.001488791492443009,
+    "balanced_accuracy_span": [
+     -0.007680840031112246,
+     0.006173839771843431
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_151": {
+    "balanced_accuracy_mean": -0.009217008037334684,
+    "true_class_score_mean": -0.0021377622073347037,
+    "balanced_accuracy_span": [
+     -0.014528778843660833,
+     -0.0020158154005703315
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_152": {
+    "balanced_accuracy_mean": -0.006928960331864109,
+    "true_class_score_mean": -0.0004717005855545686,
+    "balanced_accuracy_span": [
+     -0.011897199896292421,
+     0.00555483536427278
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_153": {
+    "balanced_accuracy_mean": -0.00816696914700541,
+    "true_class_score_mean": 0.00028266918576109746,
+    "balanced_accuracy_span": [
+     -0.012931034482758563,
+     0.005311770806326187
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_154": {
+    "balanced_accuracy_mean": -0.008841068187710622,
+    "true_class_score_mean": -0.000441446463684847,
+    "balanced_accuracy_span": [
+     -0.015306585429089931,
+     0.0014486647653617454
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_155": {
+    "balanced_accuracy_mean": -0.0076808400311122235,
+    "true_class_score_mean": -0.0012200594384216945,
+    "balanced_accuracy_span": [
+     -0.011897199896292421,
+     0.0009236453201971076
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_156": {
+    "balanced_accuracy_mean": -0.0070067409904070125,
+    "true_class_score_mean": -0.002407376145516249,
+    "balanced_accuracy_span": [
+     -0.010461498574021233,
+     0.0010176302826031206
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_157": {
+    "balanced_accuracy_mean": -0.013449572206377991,
+    "true_class_score_mean": -0.0047045900466093915,
+    "balanced_accuracy_span": [
+     -0.015173710137412467,
+     -0.012085169821104446
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_158": {
+    "balanced_accuracy_mean": -0.010299455535390167,
+    "true_class_score_mean": -0.0034882007186584517,
+    "balanced_accuracy_span": [
+     -0.011897199896292421,
+     -0.00917163598651799
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_159": {
+    "balanced_accuracy_mean": -0.009404977962146687,
+    "true_class_score_mean": -0.0014380987685880698,
+    "balanced_accuracy_span": [
+     -0.013682914182006668,
+     -0.0022977702877883706
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_160": {
+    "balanced_accuracy_mean": -0.007492870106300209,
+    "true_class_score_mean": -0.0009595190210522908,
+    "balanced_accuracy_span": [
+     -0.010902255639097724,
+     -0.002861680062224498
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_161": {
+    "balanced_accuracy_mean": -0.010830956702100025,
+    "true_class_score_mean": -0.00430495252331291,
+    "balanced_accuracy_span": [
+     -0.013588929219600653,
+     -0.009560539279232505
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_162": {
+    "balanced_accuracy_mean": -0.00636505055742802,
+    "true_class_score_mean": -0.0006282861825259722,
+    "balanced_accuracy_span": [
+     -0.010017500648172107,
+     -0.0024306455794658732
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_163": {
+    "balanced_accuracy_mean": -0.00970313715322788,
+    "true_class_score_mean": -0.002228405659918242,
+    "balanced_accuracy_span": [
+     -0.011897199896292421,
+     -0.006834975369458129
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_164": {
+    "balanced_accuracy_mean": -0.012101374124967557,
+    "true_class_score_mean": -0.004190634382228687,
+    "balanced_accuracy_span": [
+     -0.016207544723878607,
+     -0.007078039927404717
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_165": {
+    "balanced_accuracy_mean": -0.01123930515945033,
+    "true_class_score_mean": -0.003917617041865618,
+    "balanced_accuracy_span": [
+     -0.013426886180969665,
+     -0.0071720248898107354
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_166": {
+    "balanced_accuracy_mean": -0.005690951516722808,
+    "true_class_score_mean": 0.00015487587798879154,
+    "balanced_accuracy_span": [
+     -0.01323891625615764,
+     0.00187969924812037
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_167": {
+    "balanced_accuracy_mean": -0.0099688877365828,
+    "true_class_score_mean": -0.005583716548570173,
+    "balanced_accuracy_span": [
+     -0.012687969924811976,
+     -0.007774824993518259
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_168": {
+    "balanced_accuracy_mean": -0.009515167228415822,
+    "true_class_score_mean": -0.0007277674441351411,
+    "balanced_accuracy_span": [
+     -0.015118615504277899,
+     0.0006805807622505199
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_169": {
+    "balanced_accuracy_mean": -0.012587503240860743,
+    "true_class_score_mean": -0.004718723853040419,
+    "balanced_accuracy_span": [
+     -0.015361680062224492,
+     -0.008675784288306936
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_170": {
+    "balanced_accuracy_mean": -0.010753176043557133,
+    "true_class_score_mean": -0.003759522103664503,
+    "balanced_accuracy_span": [
+     -0.013588929219600653,
+     -0.007923904589058834
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_171": {
+    "balanced_accuracy_mean": -0.011615245009074382,
+    "true_class_score_mean": -0.005150140751640819,
+    "balanced_accuracy_span": [
+     -0.01417876588021777,
+     -0.010150375939849576
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_172": {
+    "balanced_accuracy_mean": -0.009139227378791793,
+    "true_class_score_mean": -0.0012443885811700196,
+    "balanced_accuracy_span": [
+     -0.011897199896292421,
+     -0.0067409904070521165
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_173": {
+    "balanced_accuracy_mean": -0.008277158413274522,
+    "true_class_score_mean": -0.001121881855855844,
+    "balanced_accuracy_span": [
+     -0.011991184858698434,
+     0.000774565724656533
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_174": {
+    "balanced_accuracy_mean": -0.011427275084262344,
+    "true_class_score_mean": -0.003433664144219839,
+    "balanced_accuracy_span": [
+     -0.013682914182006668,
+     -0.009359605911330022
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_175": {
+    "balanced_accuracy_mean": -0.005127041742286708,
+    "true_class_score_mean": -0.000938978501772958,
+    "balanced_accuracy_span": [
+     -0.010957350272232286,
+     0.0027255639097744865
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_176": {
+    "balanced_accuracy_mean": -0.010079077002851922,
+    "true_class_score_mean": -0.004451539958583406,
+    "balanced_accuracy_span": [
+     -0.01283704952035255,
+     -0.007680840031112246
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_177": {
+    "balanced_accuracy_mean": -0.011803214933886409,
+    "true_class_score_mean": -0.0028059032290851825,
+    "balanced_accuracy_span": [
+     -0.015964480165932014,
+     -0.0071720248898107354
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_178": {
+    "balanced_accuracy_mean": -0.0037788436608762743,
+    "true_class_score_mean": 0.0038315231756965275,
+    "balanced_accuracy_span": [
+     -0.010957350272232286,
+     0.00187969924812037
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_179": {
+    "balanced_accuracy_mean": -0.008542908996629461,
+    "true_class_score_mean": -0.0005291816725049303,
+    "balanced_accuracy_span": [
+     -0.013682914182006668,
+     0.0009236453201971076
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_180": {
+    "balanced_accuracy_mean": -0.009217008037334672,
+    "true_class_score_mean": -0.003821439915097291,
+    "balanced_accuracy_span": [
+     -0.01437969924812026,
+     -0.002258879958516919
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_181": {
+    "balanced_accuracy_mean": -0.008277158413274543,
+    "true_class_score_mean": -0.0005597072008391324,
+    "balanced_accuracy_span": [
+     -0.013426886180969665,
+     0.005311770806326187
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_182": {
+    "balanced_accuracy_mean": -0.005690951516722808,
+    "true_class_score_mean": 0.0004818890444378221,
+    "balanced_accuracy_span": [
+     -0.011051335234638304,
+     0.001542649727767764
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_183": {
+    "balanced_accuracy_mean": -0.008089188488462507,
+    "true_class_score_mean": 0.0009317671736620347,
+    "balanced_accuracy_span": [
+     -0.014930645579465874,
+     0.0010176302826031206
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_184": {
+    "balanced_accuracy_mean": -0.010079077002851922,
+    "true_class_score_mean": -0.00462122043239086,
+    "balanced_accuracy_span": [
+     -0.013533834586466092,
+     -0.006984054964998704
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_185": {
+    "balanced_accuracy_mean": -0.006928960331864098,
+    "true_class_score_mean": 0.0010694711717961658,
+    "balanced_accuracy_span": [
+     -0.014677858439201413,
+     0.00187969924812037
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_186": {
+    "balanced_accuracy_mean": -0.01094114596836917,
+    "true_class_score_mean": -0.002882958979564365,
+    "balanced_accuracy_span": [
+     -0.015870495203526003,
+     -0.006834975369458129
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_187": {
+    "balanced_accuracy_mean": -0.007603059372569309,
+    "true_class_score_mean": -0.0022013709977318774,
+    "balanced_accuracy_span": [
+     -0.013494944257194635,
+     0.0010176302826031206
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_188": {
+    "balanced_accuracy_mean": -0.009515167228415822,
+    "true_class_score_mean": -0.0036357259685393384,
+    "balanced_accuracy_span": [
+     -0.013831993777547246,
+     -0.0022037853253823575
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_189": {
+    "balanced_accuracy_mean": -0.009515167228415843,
+    "true_class_score_mean": -0.002149847142830441,
+    "balanced_accuracy_span": [
+     -0.011897199896292421,
+     -0.006834975369458129
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_190": {
+    "balanced_accuracy_mean": -0.005392792325641649,
+    "true_class_score_mean": 0.0015871053946378,
+    "balanced_accuracy_span": [
+     -0.011991184858698434,
+     0.00187969924812037
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_191": {
+    "balanced_accuracy_mean": -0.010753176043557133,
+    "true_class_score_mean": -0.0033904781931018537,
+    "balanced_accuracy_span": [
+     -0.013682914182006668,
+     -0.007829919626652821
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_192": {
+    "balanced_accuracy_mean": -0.007978999222193361,
+    "true_class_score_mean": -0.0004163590184317334,
+    "balanced_accuracy_span": [
+     -0.011803214933886402,
+     0.0007356753953850815
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_193": {
+    "balanced_accuracy_mean": -0.006928960331864098,
+    "true_class_score_mean": 0.0020899275230015224,
+    "balanced_accuracy_span": [
+     -0.016207544723878607,
+     0.00187969924812037
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_194": {
+    "balanced_accuracy_mean": -0.00970313715322787,
+    "true_class_score_mean": -0.0014745496783858502,
+    "balanced_accuracy_span": [
+     -0.013426886180969665,
+     -0.002955665024630511
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_195": {
+    "balanced_accuracy_mean": -0.01029945553539019,
+    "true_class_score_mean": -0.0030308265858141727,
+    "balanced_accuracy_span": [
+     -0.01323891625615764,
+     -0.006984054964998704
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_196": {
+    "balanced_accuracy_mean": -0.007978999222193372,
+    "true_class_score_mean": -0.0025030067976201664,
+    "balanced_accuracy_span": [
+     -0.014781565983925294,
+     0.0009236453201971076
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_197": {
+    "balanced_accuracy_mean": -0.0076030593725693206,
+    "true_class_score_mean": -0.0016279299289145178,
+    "balanced_accuracy_span": [
+     -0.011709229971480389,
+     -0.0020158154005703315
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_198": {
+    "balanced_accuracy_mean": -0.010455016852475985,
+    "true_class_score_mean": -0.004680071306080657,
+    "balanced_accuracy_span": [
+     -0.011991184858698434,
+     -0.007868809955924271
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "random_199": {
+    "balanced_accuracy_mean": -0.009625356494684966,
+    "true_class_score_mean": -0.0014673647345377905,
+    "balanced_accuracy_span": [
+     -0.01526769509981848,
+     -0.002861680062224498
+    ],
+    "note": "200 windows per fold, 1,000 in all; the span is the 2.5th to 97.5th percentile across windows"
+   },
+   "MIDDLE5": {
+    "balanced_accuracy": {
+     "mean": -0.0033704952035260582,
+     "ci": [
+      -0.012931034482758674,
+      0.0037593984962405735
+     ],
+     "draws": 2000,
+     "seed": 20261215,
+     "resample": "patients within class, both arms in the same draw"
+    },
+    "true_class_score": {
+     "mean": 0.00273406670210031,
+     "ci": [
+      0.0015287329588260263,
+      0.0039760334839134045
+     ],
+     "draws": 2000,
+     "seed": 20261215
+    }
+   },
+   "LOW5": {
+    "balanced_accuracy": {
+     "mean": -0.0033704952035260582,
+     "ci": [
+      -0.012931034482758674,
+      0.0037593984962405735
+     ],
+     "draws": 2000,
+     "seed": 20261215,
+     "resample": "patients within class, both arms in the same draw"
+    },
+    "true_class_score": {
+     "mean": 0.003415270384163284,
+     "ci": [
+      0.0020541614083195315,
+      0.004799158719595854
+     ],
+     "draws": 2000,
+     "seed": 20261215
+    }
+   },
+   "HIGH5": {
+    "balanced_accuracy": {
+     "mean": -0.0033704952035260582,
+     "ci": [
+      -0.01967202488981068,
+      0.010500388903292746
+     ],
+     "draws": 2000,
+     "seed": 20261215,
+     "resample": "patients within class, both arms in the same draw"
+    },
+    "true_class_score": {
+     "mean": -0.0006120316232855246,
+     "ci": [
+      -0.001914532236785096,
+      0.0006835309494076543
+     ],
+     "draws": 2000,
+     "seed": 20261215
+    }
+   },
+   "random_all": {
+    "balanced_accuracy_mean": -0.00873259657765099,
+    "balanced_accuracy_span": [
+     -0.01630152968628462,
+     0.0028195488721804995
+    ],
+    "true_class_score_mean": -0.0016697949162265682,
+    "true_class_score_span": [
+     -0.006108625375668697,
+     0.00951507625267245
+    ],
+    "note": "all random windows over all folds; the span is the 2.5th to 97.5th percentile across windows"
+   }
+  },
+  "gradient": {
+   "accuracy": 0.6645533141210375,
+   "balanced_accuracy": 0.31649598133264195,
+   "true_class_score": 0.6251602548759102,
+   "draws": 5
+  },
+  "occlusion": {
+   "accuracy": 0.6668587896253603,
+   "balanced_accuracy": 0.3212924552761213,
+   "true_class_score": 0.6252348332484277,
+   "draws": 5
+  },
+  "random_000": {
+   "accuracy": 0.6726224783861671,
+   "balanced_accuracy": 0.3258685506870625,
+   "true_class_score": 0.632460039113283,
+   "draws": 5
+  },
+  "random_001": {
+   "accuracy": 0.6708933717579251,
+   "balanced_accuracy": 0.32395644283121594,
+   "true_class_score": 0.6293855282855982,
+   "draws": 5
+  },
+  "random_002": {
+   "accuracy": 0.6685878962536023,
+   "balanced_accuracy": 0.31983406792844177,
+   "true_class_score": 0.6239036034055,
+   "draws": 5
+  },
+  "random_003": {
+   "accuracy": 0.6703170028818443,
+   "balanced_accuracy": 0.3217461757842883,
+   "true_class_score": 0.6259045083596926,
+   "draws": 5
+  },
+  "random_004": {
+   "accuracy": 0.6680115273775216,
+   "balanced_accuracy": 0.31964609800362975,
+   "true_class_score": 0.624428097242417,
+   "draws": 5
+  },
+  "random_005": {
+   "accuracy": 0.6703170028818445,
+   "balanced_accuracy": 0.3244425719471092,
+   "true_class_score": 0.6296855961782997,
+   "draws": 5
+  },
+  "random_006": {
+   "accuracy": 0.6657060518731989,
+   "balanced_accuracy": 0.31889421830438164,
+   "true_class_score": 0.6236892208235202,
+   "draws": 5
+  },
+  "random_007": {
+   "accuracy": 0.6703170028818445,
+   "balanced_accuracy": 0.32242027482499347,
+   "true_class_score": 0.6311465150394778,
+   "draws": 5
+  },
+  "random_008": {
+   "accuracy": 0.6685878962536023,
+   "balanced_accuracy": 0.3218563650505574,
+   "true_class_score": 0.6285766003891989,
+   "draws": 5
+  },
+  "random_009": {
+   "accuracy": 0.6703170028818443,
+   "balanced_accuracy": 0.3230943738656987,
+   "true_class_score": 0.6261915194994756,
+   "draws": 5
+  },
+  "random_010": {
+   "accuracy": 0.6703170028818444,
+   "balanced_accuracy": 0.32174617578428827,
+   "true_class_score": 0.6261658684113366,
+   "draws": 5
+  },
+  "random_011": {
+   "accuracy": 0.6668587896253603,
+   "balanced_accuracy": 0.31792196007259527,
+   "true_class_score": 0.62637440665739,
+   "draws": 5
+  },
+  "random_012": {
+   "accuracy": 0.6726224783861671,
+   "balanced_accuracy": 0.3231721545242417,
+   "true_class_score": 0.6269136722349398,
+   "draws": 5
+  },
+  "random_013": {
+   "accuracy": 0.6714697406340058,
+   "balanced_accuracy": 0.3227962146746176,
+   "true_class_score": 0.6282458353920811,
+   "draws": 5
+  },
+  "random_014": {
+   "accuracy": 0.6691642651296831,
+   "balanced_accuracy": 0.3213702359346643,
+   "true_class_score": 0.6284873500946807,
+   "draws": 5
+  },
+  "random_015": {
+   "accuracy": 0.6668587896253602,
+   "balanced_accuracy": 0.31724786103189007,
+   "true_class_score": 0.6244618535482552,
+   "draws": 5
+  },
+  "random_016": {
+   "accuracy": 0.6668587896253603,
+   "balanced_accuracy": 0.3192701581540057,
+   "true_class_score": 0.6247669698265328,
+   "draws": 5
+  },
+  "random_017": {
+   "accuracy": 0.6657060518731989,
+   "balanced_accuracy": 0.3222647135079077,
+   "true_class_score": 0.6261701822777024,
+   "draws": 5
+  },
+  "random_018": {
+   "accuracy": 0.667435158501441,
+   "balanced_accuracy": 0.3181099299974073,
+   "true_class_score": 0.6256158932797703,
+   "draws": 5
+  },
+  "random_019": {
+   "accuracy": 0.6645533141210375,
+   "balanced_accuracy": 0.3185182784547576,
+   "true_class_score": 0.6246924987120741,
+   "draws": 5
+  },
+  "random_020": {
+   "accuracy": 0.6697406340057637,
+   "balanced_accuracy": 0.3195359087373606,
+   "true_class_score": 0.6248329457765702,
+   "draws": 5
+  },
+  "random_021": {
+   "accuracy": 0.6697406340057637,
+   "balanced_accuracy": 0.3215582058594763,
+   "true_class_score": 0.6271351393708529,
+   "draws": 5
+  },
+  "random_022": {
+   "accuracy": 0.6674351585014409,
+   "balanced_accuracy": 0.31945812807881774,
+   "true_class_score": 0.6260083527727607,
+   "draws": 5
+  },
+  "random_023": {
+   "accuracy": 0.6714697406340058,
+   "balanced_accuracy": 0.324144412756028,
+   "true_class_score": 0.6319575018995145,
+   "draws": 5
+  },
+  "random_024": {
+   "accuracy": 0.6714697406340058,
+   "balanced_accuracy": 0.3227962146746176,
+   "true_class_score": 0.6282133202043576,
+   "draws": 5
+  },
+  "random_025": {
+   "accuracy": 0.6714697406340058,
+   "balanced_accuracy": 0.3234703137153228,
+   "true_class_score": 0.6284003093226163,
+   "draws": 5
+  },
+  "random_026": {
+   "accuracy": 0.6674351585014409,
+   "balanced_accuracy": 0.3174358309567021,
+   "true_class_score": 0.6252610589001276,
+   "draws": 5
+  },
+  "random_027": {
+   "accuracy": 0.6737752161383286,
+   "balanced_accuracy": 0.3262444905366866,
+   "true_class_score": 0.6286532449136402,
+   "draws": 5
+  },
+  "random_028": {
+   "accuracy": 0.6657060518731989,
+   "balanced_accuracy": 0.31822011926367644,
+   "true_class_score": 0.6248348890554112,
+   "draws": 5
+  },
+  "random_029": {
+   "accuracy": 0.6685878962536023,
+   "balanced_accuracy": 0.31915996888773657,
+   "true_class_score": 0.62653677048993,
+   "draws": 5
+  },
+  "random_030": {
+   "accuracy": 0.6674351585014409,
+   "balanced_accuracy": 0.3187840290381125,
+   "true_class_score": 0.6253947147799298,
+   "draws": 5
+  },
+  "random_031": {
+   "accuracy": 0.6703170028818444,
+   "balanced_accuracy": 0.323768472906404,
+   "true_class_score": 0.6264103901150142,
+   "draws": 5
+  },
+  "random_032": {
+   "accuracy": 0.6726224783861671,
+   "balanced_accuracy": 0.32452035260565204,
+   "true_class_score": 0.6295575982382816,
+   "draws": 5
+  },
+  "random_033": {
+   "accuracy": 0.6697406340057638,
+   "balanced_accuracy": 0.3195359087373606,
+   "true_class_score": 0.6269745595740195,
+   "draws": 5
+  },
+  "random_034": {
+   "accuracy": 0.6697406340057637,
+   "balanced_accuracy": 0.3229064039408867,
+   "true_class_score": 0.6260288350431338,
+   "draws": 5
+  },
+  "random_035": {
+   "accuracy": 0.6674351585014409,
+   "balanced_accuracy": 0.31945812807881774,
+   "true_class_score": 0.6238039927138048,
+   "draws": 5
+  },
+  "random_036": {
+   "accuracy": 0.6680115273775216,
+   "balanced_accuracy": 0.32032019704433495,
+   "true_class_score": 0.628085760062404,
+   "draws": 5
+  },
+  "random_037": {
+   "accuracy": 0.6726224783861671,
+   "balanced_accuracy": 0.32384625356494684,
+   "true_class_score": 0.6263426052435791,
+   "draws": 5
+  },
+  "random_038": {
+   "accuracy": 0.6685878962536023,
+   "balanced_accuracy": 0.3218563650505574,
+   "true_class_score": 0.6275588358891095,
+   "draws": 5
+  },
+  "random_039": {
+   "accuracy": 0.6749279538904899,
+   "balanced_accuracy": 0.32796862846772107,
+   "true_class_score": 0.6334909759040276,
+   "draws": 5
+  },
+  "random_040": {
+   "accuracy": 0.6685878962536023,
+   "balanced_accuracy": 0.3218563650505574,
+   "true_class_score": 0.6275981452525564,
+   "draws": 5
+  },
+  "random_041": {
+   "accuracy": 0.6720461095100865,
+   "balanced_accuracy": 0.32433238268084,
+   "true_class_score": 0.6304623795236128,
+   "draws": 5
+  },
+  "random_042": {
+   "accuracy": 0.6703170028818444,
+   "balanced_accuracy": 0.32174617578428827,
+   "true_class_score": 0.6271563183098632,
+   "draws": 5
+  },
+  "random_043": {
+   "accuracy": 0.6726224783861672,
+   "balanced_accuracy": 0.3245203526056521,
+   "true_class_score": 0.6314599608009238,
+   "draws": 5
+  },
+  "random_044": {
+   "accuracy": 0.6697406340057637,
+   "balanced_accuracy": 0.3222323049001815,
+   "true_class_score": 0.6296243723575907,
+   "draws": 5
+  },
+  "random_045": {
+   "accuracy": 0.6731988472622479,
+   "balanced_accuracy": 0.32538242157116937,
+   "true_class_score": 0.6290330301294317,
+   "draws": 5
+  },
+  "random_046": {
+   "accuracy": 0.6668587896253602,
+   "balanced_accuracy": 0.31792196007259527,
+   "true_class_score": 0.6239238686124602,
+   "draws": 5
+  },
+  "random_047": {
+   "accuracy": 0.6714697406340058,
+   "balanced_accuracy": 0.3248185117967332,
+   "true_class_score": 0.6309279626066997,
+   "draws": 5
+  },
+  "random_048": {
+   "accuracy": 0.6703170028818444,
+   "balanced_accuracy": 0.3203979777028779,
+   "true_class_score": 0.6264457974783622,
+   "draws": 5
+  },
+  "random_049": {
+   "accuracy": 0.6708933717579251,
+   "balanced_accuracy": 0.32395644283121594,
+   "true_class_score": 0.6292630784965203,
+   "draws": 5
+  },
+  "random_050": {
+   "accuracy": 0.6703170028818444,
+   "balanced_accuracy": 0.323768472906404,
+   "true_class_score": 0.630410932038734,
+   "draws": 5
+  },
+  "random_051": {
+   "accuracy": 0.6685878962536023,
+   "balanced_accuracy": 0.320508166969147,
+   "true_class_score": 0.6283821839376633,
+   "draws": 5
+  },
+  "random_052": {
+   "accuracy": 0.6668587896253603,
+   "balanced_accuracy": 0.31994425719471087,
+   "true_class_score": 0.6272947605117792,
+   "draws": 5
+  },
+  "random_053": {
+   "accuracy": 0.6697406340057637,
+   "balanced_accuracy": 0.32088410681877105,
+   "true_class_score": 0.6276161888201479,
+   "draws": 5
+  },
+  "random_054": {
+   "accuracy": 0.6726224783861672,
+   "balanced_accuracy": 0.32384625356494684,
+   "true_class_score": 0.6300677143692439,
+   "draws": 5
+  },
+  "random_055": {
+   "accuracy": 0.6726224783861671,
+   "balanced_accuracy": 0.32452035260565204,
+   "true_class_score": 0.6307788479922861,
+   "draws": 5
+  },
+  "random_056": {
+   "accuracy": 0.6720461095100865,
+   "balanced_accuracy": 0.32433238268084,
+   "true_class_score": 0.6301847456028739,
+   "draws": 5
+  },
+  "random_057": {
+   "accuracy": 0.6708933717579251,
+   "balanced_accuracy": 0.32260824474980554,
+   "true_class_score": 0.6300987127322231,
+   "draws": 5
+  },
+  "random_058": {
+   "accuracy": 0.6691642651296831,
+   "balanced_accuracy": 0.3233925330567799,
+   "true_class_score": 0.6283307308428402,
+   "draws": 5
+  },
+  "random_059": {
+   "accuracy": 0.6714697406340058,
+   "balanced_accuracy": 0.3234703137153228,
+   "true_class_score": 0.6315131263515881,
+   "draws": 5
+  },
+  "random_060": {
+   "accuracy": 0.6668587896253603,
+   "balanced_accuracy": 0.31724786103189,
+   "true_class_score": 0.6241253977018995,
+   "draws": 5
+  },
+  "random_061": {
+   "accuracy": 0.6674351585014409,
+   "balanced_accuracy": 0.3187840290381125,
+   "true_class_score": 0.6231754152549983,
+   "draws": 5
+  },
+  "random_062": {
+   "accuracy": 0.6714697406340059,
+   "balanced_accuracy": 0.3234703137153228,
+   "true_class_score": 0.6281611825543149,
+   "draws": 5
+  },
+  "random_063": {
+   "accuracy": 0.6703170028818444,
+   "balanced_accuracy": 0.3210720767435831,
+   "true_class_score": 0.6270267431274206,
+   "draws": 5
+  },
+  "random_064": {
+   "accuracy": 0.669164265129683,
+   "balanced_accuracy": 0.3179997407311382,
+   "true_class_score": 0.6233939901310169,
+   "draws": 5
+  },
+  "random_065": {
+   "accuracy": 0.6680115273775217,
+   "balanced_accuracy": 0.3176238008815141,
+   "true_class_score": 0.624043452025346,
+   "draws": 5
+  },
+  "random_066": {
+   "accuracy": 0.6703170028818445,
+   "balanced_accuracy": 0.3251166709878143,
+   "true_class_score": 0.6306277670465736,
+   "draws": 5
+  },
+  "random_067": {
+   "accuracy": 0.669164265129683,
+   "balanced_accuracy": 0.32002203785325384,
+   "true_class_score": 0.6299428850982787,
+   "draws": 5
+  },
+  "random_068": {
+   "accuracy": 0.6668587896253603,
+   "balanced_accuracy": 0.3192701581540057,
+   "true_class_score": 0.6246822382946622,
+   "draws": 5
+  },
+  "random_069": {
+   "accuracy": 0.6674351585014409,
+   "balanced_accuracy": 0.31878402903811254,
+   "true_class_score": 0.6275752488886074,
+   "draws": 5
+  },
+  "random_070": {
+   "accuracy": 0.6697406340057637,
+   "balanced_accuracy": 0.32290640394088677,
+   "true_class_score": 0.6275112837083834,
+   "draws": 5
+  },
+  "random_071": {
+   "accuracy": 0.6697406340057637,
+   "balanced_accuracy": 0.31886180969665545,
+   "true_class_score": 0.6264722946878806,
+   "draws": 5
+  },
+  "random_072": {
+   "accuracy": 0.6668587896253603,
+   "balanced_accuracy": 0.3206183562354162,
+   "true_class_score": 0.6271965973584234,
+   "draws": 5
+  },
+  "random_073": {
+   "accuracy": 0.6731988472622478,
+   "balanced_accuracy": 0.32470832253046406,
+   "true_class_score": 0.6306064552908082,
+   "draws": 5
+  },
+  "random_074": {
+   "accuracy": 0.6697406340057637,
+   "balanced_accuracy": 0.31953590873736065,
+   "true_class_score": 0.6241384545459195,
+   "draws": 5
+  },
+  "random_075": {
+   "accuracy": 0.6657060518731989,
+   "balanced_accuracy": 0.31889421830438164,
+   "true_class_score": 0.62711395360238,
+   "draws": 5
+  },
+  "random_076": {
+   "accuracy": 0.6703170028818444,
+   "balanced_accuracy": 0.3244425719471091,
+   "true_class_score": 0.628242099766646,
+   "draws": 5
+  },
+  "random_077": {
+   "accuracy": 0.6726224783861672,
+   "balanced_accuracy": 0.32586855068706255,
+   "true_class_score": 0.6315215725073264,
+   "draws": 5
+  },
+  "random_078": {
+   "accuracy": 0.6697406340057637,
+   "balanced_accuracy": 0.3229064039408867,
+   "true_class_score": 0.6293273114184874,
+   "draws": 5
+  },
+  "random_079": {
+   "accuracy": 0.6726224783861672,
+   "balanced_accuracy": 0.32317215452424164,
+   "true_class_score": 0.6280912053257879,
+   "draws": 5
+  },
+  "random_080": {
+   "accuracy": 0.6703170028818444,
+   "balanced_accuracy": 0.3210720767435831,
+   "true_class_score": 0.6261851428215399,
+   "draws": 5
+  },
+  "random_081": {
+   "accuracy": 0.6720461095100865,
+   "balanced_accuracy": 0.32433238268084,
+   "true_class_score": 0.630404642679214,
+   "draws": 5
+  },
+  "random_082": {
+   "accuracy": 0.6668587896253602,
+   "balanced_accuracy": 0.31792196007259527,
+   "true_class_score": 0.6256242958644576,
+   "draws": 5
+  },
+  "random_083": {
+   "accuracy": 0.6726224783861672,
+   "balanced_accuracy": 0.32384625356494684,
+   "true_class_score": 0.6300913775930757,
+   "draws": 5
+  },
+  "random_084": {
+   "accuracy": 0.6703170028818444,
+   "balanced_accuracy": 0.3230943738656987,
+   "true_class_score": 0.6290906018209141,
+   "draws": 5
+  },
+  "random_085": {
+   "accuracy": 0.6657060518731989,
+   "balanced_accuracy": 0.31754602022297124,
+   "true_class_score": 0.6256719935361178,
+   "draws": 5
+  },
+  "random_086": {
+   "accuracy": 0.6703170028818444,
+   "balanced_accuracy": 0.3210720767435831,
+   "true_class_score": 0.6271787976836007,
+   "draws": 5
+  },
+  "random_087": {
+   "accuracy": 0.6662824207492795,
+   "balanced_accuracy": 0.31975628726989885,
+   "true_class_score": 0.6262330395851086,
+   "draws": 5
+  },
+  "random_088": {
+   "accuracy": 0.6680115273775216,
+   "balanced_accuracy": 0.31829789992221935,
+   "true_class_score": 0.6243036087146676,
+   "draws": 5
+  },
+  "random_089": {
+   "accuracy": 0.6720461095100865,
+   "balanced_accuracy": 0.32298418459942957,
+   "true_class_score": 0.628523745131884,
+   "draws": 5
+  },
+  "random_090": {
+   "accuracy": 0.6685878962536023,
+   "balanced_accuracy": 0.3218563650505574,
+   "true_class_score": 0.6272225118686579,
+   "draws": 5
+  },
+  "random_091": {
+   "accuracy": 0.6731988472622479,
+   "balanced_accuracy": 0.32470832253046417,
+   "true_class_score": 0.6277560506554781,
+   "draws": 5
+  },
+  "random_092": {
+   "accuracy": 0.6697406340057637,
+   "balanced_accuracy": 0.32358050298159197,
+   "true_class_score": 0.6254636333200614,
+   "draws": 5
+  },
+  "random_093": {
+   "accuracy": 0.6714697406340058,
+   "balanced_accuracy": 0.3227962146746176,
+   "true_class_score": 0.6302698386404172,
+   "draws": 5
+  },
+  "random_094": {
+   "accuracy": 0.6697406340057637,
+   "balanced_accuracy": 0.3208841068187711,
+   "true_class_score": 0.6303201022275077,
+   "draws": 5
+  },
+  "random_095": {
+   "accuracy": 0.6668587896253602,
+   "balanced_accuracy": 0.3212924552761213,
+   "true_class_score": 0.6273391385771389,
+   "draws": 5
+  },
+  "random_096": {
+   "accuracy": 0.6668587896253602,
+   "balanced_accuracy": 0.3192701581540057,
+   "true_class_score": 0.6251474325001848,
+   "draws": 5
+  },
+  "random_097": {
+   "accuracy": 0.6714697406340058,
+   "balanced_accuracy": 0.3227962146746176,
+   "true_class_score": 0.6271904652842695,
+   "draws": 5
+  },
+  "random_098": {
+   "accuracy": 0.6708933717579251,
+   "balanced_accuracy": 0.32126004666839514,
+   "true_class_score": 0.6297264554392711,
+   "draws": 5
+  },
+  "random_099": {
+   "accuracy": 0.6726224783861671,
+   "balanced_accuracy": 0.32384625356494684,
+   "true_class_score": 0.6301839467047652,
+   "draws": 5
+  },
+  "random_100": {
+   "accuracy": 0.6714697406340058,
+   "balanced_accuracy": 0.324144412756028,
+   "true_class_score": 0.6291109279257515,
+   "draws": 5
+  },
+  "random_101": {
+   "accuracy": 0.6685878962536024,
+   "balanced_accuracy": 0.31915996888773657,
+   "true_class_score": 0.6260457411721017,
+   "draws": 5
+  },
+  "random_102": {
+   "accuracy": 0.6697406340057637,
+   "balanced_accuracy": 0.3229064039408867,
+   "true_class_score": 0.6271772239272719,
+   "draws": 5
+  },
+  "random_103": {
+   "accuracy": 0.667435158501441,
+   "balanced_accuracy": 0.32013222711952294,
+   "true_class_score": 0.6257182752393554,
+   "draws": 5
+  },
+  "random_104": {
+   "accuracy": 0.6714697406340058,
+   "balanced_accuracy": 0.3248185117967332,
+   "true_class_score": 0.630543469689169,
+   "draws": 5
+  },
+  "random_105": {
+   "accuracy": 0.6720461095100865,
+   "balanced_accuracy": 0.3229841845994296,
+   "true_class_score": 0.6278431348647959,
+   "draws": 5
+  },
+  "random_106": {
+   "accuracy": 0.6714697406340058,
+   "balanced_accuracy": 0.32212211563391235,
+   "true_class_score": 0.6275038842487679,
+   "draws": 5
+  },
+  "random_107": {
+   "accuracy": 0.6703170028818445,
+   "balanced_accuracy": 0.3224202748249935,
+   "true_class_score": 0.6272984836935049,
+   "draws": 5
+  },
+  "random_108": {
+   "accuracy": 0.6680115273775216,
+   "balanced_accuracy": 0.31897199896292455,
+   "true_class_score": 0.6269358204342108,
+   "draws": 5
+  },
+  "random_109": {
+   "accuracy": 0.6680115273775217,
+   "balanced_accuracy": 0.32099429608504015,
+   "true_class_score": 0.6255882494705608,
+   "draws": 5
+  },
+  "random_110": {
+   "accuracy": 0.6714697406340058,
+   "balanced_accuracy": 0.3248185117967332,
+   "true_class_score": 0.6278575715406771,
+   "draws": 5
+  },
+  "random_111": {
+   "accuracy": 0.6685878962536023,
+   "balanced_accuracy": 0.31781177080632617,
+   "true_class_score": 0.6240299310499123,
+   "draws": 5
+  },
+  "random_112": {
+   "accuracy": 0.6685878962536023,
+   "balanced_accuracy": 0.3198340679284418,
+   "true_class_score": 0.6237137820075035,
+   "draws": 5
+  },
+  "random_113": {
+   "accuracy": 0.6737752161383286,
+   "balanced_accuracy": 0.3262444905366865,
+   "true_class_score": 0.6328007966963719,
+   "draws": 5
+  },
+  "random_114": {
+   "accuracy": 0.6651296829971182,
+   "balanced_accuracy": 0.3173580502981592,
+   "true_class_score": 0.6257580301690144,
+   "draws": 5
+  },
+  "random_115": {
+   "accuracy": 0.6703170028818445,
+   "balanced_accuracy": 0.32444257194710924,
+   "true_class_score": 0.6288535524097536,
+   "draws": 5
+  },
+  "random_116": {
+   "accuracy": 0.6657060518731989,
+   "balanced_accuracy": 0.3188942183043816,
+   "true_class_score": 0.6231860812869241,
+   "draws": 5
+  },
+  "random_117": {
+   "accuracy": 0.6714697406340058,
+   "balanced_accuracy": 0.32144801659320715,
+   "true_class_score": 0.628790954812506,
+   "draws": 5
+  },
+  "random_118": {
+   "accuracy": 0.6645533141210375,
+   "balanced_accuracy": 0.3185182784547576,
+   "true_class_score": 0.6254615730122774,
+   "draws": 5
+  },
+  "random_119": {
+   "accuracy": 0.669164265129683,
+   "balanced_accuracy": 0.32339253305677984,
+   "true_class_score": 0.6285306970849807,
+   "draws": 5
+  },
+  "random_120": {
+   "accuracy": 0.6731988472622479,
+   "balanced_accuracy": 0.32403422348975885,
+   "true_class_score": 0.6284624447165672,
+   "draws": 5
+  },
+  "random_121": {
+   "accuracy": 0.6674351585014409,
+   "balanced_accuracy": 0.3194581280788177,
+   "true_class_score": 0.6240020165257304,
+   "draws": 5
+  },
+  "random_122": {
+   "accuracy": 0.6674351585014409,
+   "balanced_accuracy": 0.3181099299974073,
+   "true_class_score": 0.6244299244484518,
+   "draws": 5
+  },
+  "random_123": {
+   "accuracy": 0.6680115273775217,
+   "balanced_accuracy": 0.31964609800362975,
+   "true_class_score": 0.6285004230503427,
+   "draws": 5
+  },
+  "random_124": {
+   "accuracy": 0.6662824207492795,
+   "balanced_accuracy": 0.3184080891884885,
+   "true_class_score": 0.6257979300146699,
+   "draws": 5
+  },
+  "random_125": {
+   "accuracy": 0.6674351585014409,
+   "balanced_accuracy": 0.3208063261602282,
+   "true_class_score": 0.6264506105332199,
+   "draws": 5
+  },
+  "random_126": {
+   "accuracy": 0.6651296829971182,
+   "balanced_accuracy": 0.32005444646098,
+   "true_class_score": 0.6230013958762636,
+   "draws": 5
+  },
+  "random_127": {
+   "accuracy": 0.6708933717579251,
+   "balanced_accuracy": 0.32193414570910034,
+   "true_class_score": 0.6272357255800743,
+   "draws": 5
+  },
+  "random_128": {
+   "accuracy": 0.6662824207492796,
+   "balanced_accuracy": 0.31773399014778325,
+   "true_class_score": 0.6244496417271221,
+   "draws": 5
+  },
+  "random_129": {
+   "accuracy": 0.6708933717579251,
+   "balanced_accuracy": 0.32193414570910034,
+   "true_class_score": 0.6261465778956327,
+   "draws": 5
+  },
+  "random_130": {
+   "accuracy": 0.6657060518731989,
+   "balanced_accuracy": 0.31889421830438164,
+   "true_class_score": 0.6275657904747838,
+   "draws": 5
+  },
+  "random_131": {
+   "accuracy": 0.6703170028818444,
+   "balanced_accuracy": 0.31972387866217267,
+   "true_class_score": 0.6258018657446784,
+   "draws": 5
+  },
+  "random_132": {
+   "accuracy": 0.6685878962536023,
+   "balanced_accuracy": 0.3178117708063261,
+   "true_class_score": 0.6261986111786719,
+   "draws": 5
+  },
+  "random_133": {
+   "accuracy": 0.6697406340057637,
+   "balanced_accuracy": 0.32492870106300237,
+   "true_class_score": 0.6298796996756733,
+   "draws": 5
+  },
+  "random_134": {
+   "accuracy": 0.6668587896253602,
+   "balanced_accuracy": 0.3206183562354161,
+   "true_class_score": 0.6275058577201535,
+   "draws": 5
+  },
+  "random_135": {
+   "accuracy": 0.6697406340057637,
+   "balanced_accuracy": 0.32088410681877105,
+   "true_class_score": 0.6257889773553561,
+   "draws": 5
+  },
+  "random_136": {
+   "accuracy": 0.6645533141210375,
+   "balanced_accuracy": 0.3185182784547576,
+   "true_class_score": 0.6254972840768922,
+   "draws": 5
+  },
+  "random_137": {
+   "accuracy": 0.6668587896253602,
+   "balanced_accuracy": 0.31792196007259527,
+   "true_class_score": 0.6256156279517925,
+   "draws": 5
+  },
+  "random_138": {
+   "accuracy": 0.6708933717579251,
+   "balanced_accuracy": 0.3192377495462795,
+   "true_class_score": 0.6237899251072214,
+   "draws": 5
+  },
+  "random_139": {
+   "accuracy": 0.6737752161383285,
+   "balanced_accuracy": 0.3269185895773917,
+   "true_class_score": 0.6325637873234295,
+   "draws": 5
+  },
+  "random_140": {
+   "accuracy": 0.6703170028818444,
+   "balanced_accuracy": 0.3210720767435831,
+   "true_class_score": 0.62802854644494,
+   "draws": 5
+  },
+  "random_141": {
+   "accuracy": 0.6703170028818444,
+   "balanced_accuracy": 0.3217461757842883,
+   "true_class_score": 0.6278435864887939,
+   "draws": 5
+  },
+  "random_142": {
+   "accuracy": 0.6714697406340058,
+   "balanced_accuracy": 0.3187516204303863,
+   "true_class_score": 0.6247821962706144,
+   "draws": 5
+  },
+  "random_143": {
+   "accuracy": 0.6755043227665707,
+   "balanced_accuracy": 0.3268084003111227,
+   "true_class_score": 0.6311605116442249,
+   "draws": 5
+  },
+  "random_144": {
+   "accuracy": 0.6714697406340058,
+   "balanced_accuracy": 0.3234703137153228,
+   "true_class_score": 0.6287297413527879,
+   "draws": 5
+  },
+  "random_145": {
+   "accuracy": 0.6674351585014409,
+   "balanced_accuracy": 0.3208063261602282,
+   "true_class_score": 0.6272420357074069,
+   "draws": 5
+  },
+  "random_146": {
+   "accuracy": 0.6697406340057637,
+   "balanced_accuracy": 0.32155820585947625,
+   "true_class_score": 0.6271751716447143,
+   "draws": 5
+  },
+  "random_147": {
+   "accuracy": 0.6726224783861672,
+   "balanced_accuracy": 0.32789084780917815,
+   "true_class_score": 0.6312513767885823,
+   "draws": 5
+  },
+  "random_148": {
+   "accuracy": 0.6703170028818444,
+   "balanced_accuracy": 0.3203979777028779,
+   "true_class_score": 0.6239341118023985,
+   "draws": 5
+  },
+  "random_149": {
+   "accuracy": 0.6680115273775216,
+   "balanced_accuracy": 0.31964609800362975,
+   "true_class_score": 0.6246643687364642,
+   "draws": 5
+  },
+  "random_150": {
+   "accuracy": 0.6731988472622479,
+   "balanced_accuracy": 0.3267306196525797,
+   "true_class_score": 0.6304679702788404,
+   "draws": 5
+  },
+  "random_151": {
+   "accuracy": 0.6680115273775216,
+   "balanced_accuracy": 0.32099429608504015,
+   "true_class_score": 0.6268414165790628,
+   "draws": 5
+  },
+  "random_152": {
+   "accuracy": 0.6708933717579251,
+   "balanced_accuracy": 0.32328234379051074,
+   "true_class_score": 0.6285074782008427,
+   "draws": 5
+  },
+  "random_153": {
+   "accuracy": 0.669164265129683,
+   "balanced_accuracy": 0.3220443349753695,
+   "true_class_score": 0.6292618479721585,
+   "draws": 5
+  },
+  "random_154": {
+   "accuracy": 0.669164265129683,
+   "balanced_accuracy": 0.3213702359346643,
+   "true_class_score": 0.6285377323227126,
+   "draws": 5
+  },
+  "random_155": {
+   "accuracy": 0.6685878962536023,
+   "balanced_accuracy": 0.3225304640912626,
+   "true_class_score": 0.6277591193479758,
+   "draws": 5
+  },
+  "random_156": {
+   "accuracy": 0.6685878962536024,
+   "balanced_accuracy": 0.3232045631319679,
+   "true_class_score": 0.6265718026408812,
+   "draws": 5
+  },
+  "random_157": {
+   "accuracy": 0.6674351585014409,
+   "balanced_accuracy": 0.3167617319159969,
+   "true_class_score": 0.624274588739788,
+   "draws": 5
+  },
+  "random_158": {
+   "accuracy": 0.670893371757925,
+   "balanced_accuracy": 0.31991184858698474,
+   "true_class_score": 0.6254909780677389,
+   "draws": 5
+  },
+  "random_159": {
+   "accuracy": 0.6674351585014409,
+   "balanced_accuracy": 0.32080632616022814,
+   "true_class_score": 0.6275410800178094,
+   "draws": 5
+  },
+  "random_160": {
+   "accuracy": 0.669164265129683,
+   "balanced_accuracy": 0.3227184340160747,
+   "true_class_score": 0.628019659765345,
+   "draws": 5
+  },
+  "random_161": {
+   "accuracy": 0.665129682997118,
+   "balanced_accuracy": 0.3193803474202748,
+   "true_class_score": 0.6246742262630846,
+   "draws": 5
+  },
+  "random_162": {
+   "accuracy": 0.6726224783861671,
+   "balanced_accuracy": 0.32384625356494684,
+   "true_class_score": 0.6283508926038716,
+   "draws": 5
+  },
+  "random_163": {
+   "accuracy": 0.6685878962536023,
+   "balanced_accuracy": 0.320508166969147,
+   "true_class_score": 0.6267507731264792,
+   "draws": 5
+  },
+  "random_164": {
+   "accuracy": 0.6674351585014409,
+   "balanced_accuracy": 0.3181099299974073,
+   "true_class_score": 0.6247885444041688,
+   "draws": 5
+  },
+  "random_165": {
+   "accuracy": 0.6680115273775216,
+   "balanced_accuracy": 0.31897199896292455,
+   "true_class_score": 0.6250615617445318,
+   "draws": 5
+  },
+  "random_166": {
+   "accuracy": 0.6726224783861672,
+   "balanced_accuracy": 0.32452035260565204,
+   "true_class_score": 0.6291340546643862,
+   "draws": 5
+  },
+  "random_167": {
+   "accuracy": 0.6657060518731988,
+   "balanced_accuracy": 0.3202424163857921,
+   "true_class_score": 0.6233954622378273,
+   "draws": 5
+  },
+  "random_168": {
+   "accuracy": 0.669164265129683,
+   "balanced_accuracy": 0.32069613689395904,
+   "true_class_score": 0.6282514113422623,
+   "draws": 5
+  },
+  "random_169": {
+   "accuracy": 0.6680115273775216,
+   "balanced_accuracy": 0.31762380088151415,
+   "true_class_score": 0.624260454933357,
+   "draws": 5
+  },
+  "random_170": {
+   "accuracy": 0.667435158501441,
+   "balanced_accuracy": 0.3194581280788177,
+   "true_class_score": 0.6252196566827328,
+   "draws": 5
+  },
+  "random_171": {
+   "accuracy": 0.6668587896253602,
+   "balanced_accuracy": 0.31859605911330047,
+   "true_class_score": 0.6238290380347566,
+   "draws": 5
+  },
+  "random_172": {
+   "accuracy": 0.6703170028818443,
+   "balanced_accuracy": 0.3210720767435831,
+   "true_class_score": 0.6277347902052274,
+   "draws": 5
+  },
+  "random_173": {
+   "accuracy": 0.6708933717579251,
+   "balanced_accuracy": 0.32193414570910034,
+   "true_class_score": 0.6278572969305415,
+   "draws": 5
+  },
+  "random_174": {
+   "accuracy": 0.6674351585014409,
+   "balanced_accuracy": 0.31878402903811254,
+   "true_class_score": 0.6255455146421776,
+   "draws": 5
+  },
+  "random_175": {
+   "accuracy": 0.6743515850144093,
+   "balanced_accuracy": 0.32508426238008814,
+   "true_class_score": 0.6280402002846245,
+   "draws": 5
+  },
+  "random_176": {
+   "accuracy": 0.6674351585014409,
+   "balanced_accuracy": 0.32013222711952294,
+   "true_class_score": 0.624527638827814,
+   "draws": 5
+  },
+  "random_177": {
+   "accuracy": 0.6662824207492795,
+   "balanced_accuracy": 0.3184080891884885,
+   "true_class_score": 0.6261732755573123,
+   "draws": 5
+  },
+  "random_178": {
+   "accuracy": 0.6743515850144093,
+   "balanced_accuracy": 0.3264324604614986,
+   "true_class_score": 0.632810701962094,
+   "draws": 5
+  },
+  "random_179": {
+   "accuracy": 0.6680115273775215,
+   "balanced_accuracy": 0.3216683951257454,
+   "true_class_score": 0.6284499971138924,
+   "draws": 5
+  },
+  "random_180": {
+   "accuracy": 0.6680115273775216,
+   "balanced_accuracy": 0.32099429608504015,
+   "true_class_score": 0.6251577388713001,
+   "draws": 5
+  },
+  "random_181": {
+   "accuracy": 0.6708933717579251,
+   "balanced_accuracy": 0.32193414570910034,
+   "true_class_score": 0.6284194715855582,
+   "draws": 5
+  },
+  "random_182": {
+   "accuracy": 0.6726224783861671,
+   "balanced_accuracy": 0.3245203526056521,
+   "true_class_score": 0.6294610678308352,
+   "draws": 5
+  },
+  "random_183": {
+   "accuracy": 0.6714697406340057,
+   "balanced_accuracy": 0.32212211563391235,
+   "true_class_score": 0.6299109459600595,
+   "draws": 5
+  },
+  "random_184": {
+   "accuracy": 0.667435158501441,
+   "balanced_accuracy": 0.32013222711952294,
+   "true_class_score": 0.6243579583540065,
+   "draws": 5
+  },
+  "random_185": {
+   "accuracy": 0.6708933717579251,
+   "balanced_accuracy": 0.32328234379051074,
+   "true_class_score": 0.6300486499581937,
+   "draws": 5
+  },
+  "random_186": {
+   "accuracy": 0.6668587896253603,
+   "balanced_accuracy": 0.31927015815400567,
+   "true_class_score": 0.626096219806833,
+   "draws": 5
+  },
+  "random_187": {
+   "accuracy": 0.6708933717579251,
+   "balanced_accuracy": 0.3226082447498056,
+   "true_class_score": 0.6267778077886655,
+   "draws": 5
+  },
+  "random_188": {
+   "accuracy": 0.669164265129683,
+   "balanced_accuracy": 0.32069613689395904,
+   "true_class_score": 0.6253434528178581,
+   "draws": 5
+  },
+  "random_189": {
+   "accuracy": 0.669164265129683,
+   "balanced_accuracy": 0.32069613689395904,
+   "true_class_score": 0.6268293316435669,
+   "draws": 5
+  },
+  "random_190": {
+   "accuracy": 0.6714697406340058,
+   "balanced_accuracy": 0.3248185117967332,
+   "true_class_score": 0.6305662841810353,
+   "draws": 5
+  },
+  "random_191": {
+   "accuracy": 0.6674351585014409,
+   "balanced_accuracy": 0.3194581280788177,
+   "true_class_score": 0.6255887005932956,
+   "draws": 5
+  },
+  "random_192": {
+   "accuracy": 0.6697406340057637,
+   "balanced_accuracy": 0.3222323049001815,
+   "true_class_score": 0.6285628197679657,
+   "draws": 5
+  },
+  "random_193": {
+   "accuracy": 0.6708933717579251,
+   "balanced_accuracy": 0.32328234379051074,
+   "true_class_score": 0.6310691063093989,
+   "draws": 5
+  },
+  "random_194": {
+   "accuracy": 0.6685878962536023,
+   "balanced_accuracy": 0.32050816696914697,
+   "true_class_score": 0.6275046291080115,
+   "draws": 5
+  },
+  "random_195": {
+   "accuracy": 0.6708933717579251,
+   "balanced_accuracy": 0.3199118485869846,
+   "true_class_score": 0.6259483522005832,
+   "draws": 5
+  },
+  "random_196": {
+   "accuracy": 0.6697406340057637,
+   "balanced_accuracy": 0.3222323049001815,
+   "true_class_score": 0.6264761719887774,
+   "draws": 5
+  },
+  "random_197": {
+   "accuracy": 0.6708933717579251,
+   "balanced_accuracy": 0.32260824474980554,
+   "true_class_score": 0.6273512488574828,
+   "draws": 5
+  },
+  "random_198": {
+   "accuracy": 0.6662824207492795,
+   "balanced_accuracy": 0.3197562872698989,
+   "true_class_score": 0.6242991074803168,
+   "draws": 5
+  },
+  "random_199": {
+   "accuracy": 0.6708933717579251,
+   "balanced_accuracy": 0.3205859476276899,
+   "true_class_score": 0.6275118140518596,
+   "draws": 5
+  },
+  "MIDDLE5": {
+   "accuracy": 0.6714697406340058,
+   "balanced_accuracy": 0.3268408089188488,
+   "true_class_score": 0.6317132454884976,
+   "draws": 1
+  },
+  "LOW5": {
+   "accuracy": 0.6714697406340058,
+   "balanced_accuracy": 0.3268408089188488,
+   "true_class_score": 0.6323944491705606,
+   "draws": 1
+  },
+  "HIGH5": {
+   "accuracy": 0.6714697406340058,
+   "balanced_accuracy": 0.3268408089188488,
+   "true_class_score": 0.6283671471631119,
+   "draws": 1
+  },
+  "random_all": {
+   "accuracy": 0.669507204610951,
+   "balanced_accuracy": 0.32147870754472385,
+   "true_class_score": 0.6273093838701708,
+   "draws": 1000
+  }
+ },
+ "params": {
+  "width": 17,
+  "seed": 20261215,
+  "draws": 2000,
+  "positions": [
+   100,
+   101,
+   102,
+   103,
+   104,
+   105,
+   106,
+   107,
+   108,
+   109,
+   110,
+   111,
+   112,
+   113,
+   114,
+   115,
+   116,
+   117,
+   118,
+   119,
+   120,
+   121,
+   122,
+   123,
+   124,
+   125,
+   126,
+   127,
+   128,
+   129,
+   130,
+   131,
+   132,
+   133,
+   134,
+   135,
+   136,
+   137,
+   138,
+   139,
+   140,
+   141,
+   142,
+   143,
+   144,
+   145,
+   146,
+   147,
+   148,
+   149,
+   150,
+   151,
+   152,
+   153,
+   154,
+   155,
+   156,
+   157,
+   158,
+   159,
+   160
+  ]
+ }
+}
