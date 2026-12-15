@@ -3396,7 +3396,7 @@ z
 " clip-path="url(#p86c0c5e87e)" style="fill: #f6f7f9"/>
    </g>
    <g id="text_37">
-    <!-- from-scratch CNN, the same ten fits:  accuracy 0.870 → 0.674 (−19.59 points)   balanced accuracy 0.514 → 0.331 (−18.28 points) -->
+    <!-- from-scratch CNN, the same ten fits:  accuracy 0.870 → 0.674 (−22.77 points)   balanced accuracy 0.514 → 0.331 (−16.20 points) -->
     <g style="fill: #16181d" transform="translate(34.713 429.410793) scale(0.074 -0.074)">
      <defs>
       <path id="DejaVuSans-Bold-66" d="M 2841 4863 
