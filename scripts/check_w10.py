@@ -27,7 +27,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SUB = ROOT / "docs/submission.md"
 RECEIPT = ROOT / "research/cnn_refit_20261215/refit_receipt.json"
-CELLS = ROOT / "research/cnn_refit_20261215/results/run1_cells.json"
+CELLS = ROOT / "research/cnn_refit_20261215/cells.json"  # the committed copy; results/ is not in git
 TABLE = ROOT / "claims/claim_table.csv"
 FIT = ROOT / "experiments/16_cnn_reconstruction_sweep/code/run1_fit.py"
 results = []
