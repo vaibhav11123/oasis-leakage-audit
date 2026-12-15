@@ -1,0 +1,77 @@
+/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.
+  _validate(nbdict, ref, version, version_minor, relax_add_props)
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+python 3.13.16 | platform Linux-6.18.55+-x86_64-with-glibc2.39
+torch 2.11.0+cu130 | cuda build 13.0 | cuda available True | devices 2
+fit device: cuda | cuda
+mounted frame files: {'X.npy': '/kaggle/input/oasis-cnn-frame-20261215/X.npy', 'idx.npz': '/kaggle/input/oasis-cnn-frame-20261215/idx.npz'}
+frame X.npy 92864640 bytes sha256 a6b2013ad0d02305b81bd63797165b9417ef28d915f9d24ce0ec0bead9b25695
+frame idx.npz 2000549 bytes sha256 77012f08d965c2d53287665a69b8a73720c2e30fc63d666c29811cc2c8019268
+frame placed in /kaggle/working/repo/experiments/16_cnn_reconstruction_sweep/work at 2 s
+wrote /kaggle/working/repo/research/cnn_arm_rerun_20261214/run.py 6219 bytes, sha256 529fd2f9348260f6
+wrote /kaggle/working/repo/experiments/16_cnn_reconstruction_sweep/code/manifest_from_zip.py 2577 bytes, sha256 e00d65ff5e1a2e32
+wrote /kaggle/working/repo/experiments/16_cnn_reconstruction_sweep/code/run1_folds.py 3638 bytes, sha256 c2f2a7d706681d39
+wrote /kaggle/working/repo/experiments/16_cnn_reconstruction_sweep/code/make_splits.py 2889 bytes, sha256 65203e9c5ae44d98
+wrote /kaggle/working/repo/experiments/16_cnn_reconstruction_sweep/code/run1_prep.py 2326 bytes, sha256 b51904f4b358429a
+wrote /kaggle/working/repo/experiments/16_cnn_reconstruction_sweep/code/run1_fit.py 5927 bytes, sha256 7ec91c72151623a4
+wrote /kaggle/working/repo/experiments/16_cnn_reconstruction_sweep/code/run1_collect.py 6725 bytes, sha256 9d45800c918100ea
+wrote /kaggle/working/repo/experiments/16_cnn_reconstruction_sweep/code/metrics.py 6789 bytes, sha256 2f54cf5a9440c145
+wrote /kaggle/working/repo/experiments/16_cnn_reconstruction_sweep/code/frame_check.py 2491 bytes, sha256 4686fa9547608d3d
+all 9 files verified byte-identical to the repository
+frame_check: rows=22672 cols=8 shape=22672x64x64 dtype=uint8 subjects=347 frame_sha256=dcbaab19d29ee586e6c7d17984e013822ddeac7152ba5e3debe666c04acfb743
+frame_check exit 0 in 1 s
+random fold 0 device=cuda pos=54656/54651 (100%) 11s 854 batches 13.2 ms/batch done=True
+DONE random fold 0: 4455 eval slices scored
+/usr/bin/python3 /kaggle/working/repo/experiments/16_cnn_reconstruction_sweep/code/run1_fit.py --fold 0 --arm random --budget 3000 --device cuda exit 0 in 23 s
+step artefact probs_random_0.npz sha256 b9c932a9017f508c2093f12a650d669be6d55c293e5ace7e50c4f87e9fe78cb8
+step artefact meta_random_0.json sha256 83f132e897dc4c5b4d63c6f0f450bd9055299fb46daed8ac869465a2991e3f0f
+TIMING arm=random fold=0 device=cuda fit=23.2 s total=25.9 s
+STEP random fold 0 done on cuda
+{
+ "run_id": "cnn_refit_20261215",
+ "step": {
+  "arm": "random",
+  "fold": 0,
+  "device": "cuda"
+ },
+ "repo_commit": "7ede4c7",
+ "frame_dataset": "vaibhavsinghismysir/oasis-cnn-frame-20261215",
+ "frame_sha256": {
+  "X.npy": "a6b2013ad0d02305b81bd63797165b9417ef28d915f9d24ce0ec0bead9b25695",
+  "idx.npz": "77012f08d965c2d53287665a69b8a73720c2e30fc63d666c29811cc2c8019268"
+ },
+ "code_inlined": {
+  "repo/research/cnn_arm_rerun_20261214/run.py": "529fd2f9348260f68d49f328cad2a0e138f2272878beb83d8fa225e8c703edb7",
+  "repo/experiments/16_cnn_reconstruction_sweep/code/manifest_from_zip.py": "e00d65ff5e1a2e32a71493a283d11845bdb6269d2d3706ce8746b98b9ab24d25",
+  "repo/experiments/16_cnn_reconstruction_sweep/code/run1_folds.py": "c2f2a7d706681d39ed5801b6a9349ac08f644a886716b08d58860abb6097c3b4",
+  "repo/experiments/16_cnn_reconstruction_sweep/code/make_splits.py": "65203e9c5ae44d983bd998a368c4814374ddabc1034736cc393146beece36c3a",
+  "repo/experiments/16_cnn_reconstruction_sweep/code/run1_prep.py": "b51904f4b358429ad5653e061c6e58b0ffc52e15c39c1f2856224d883964c9e8",
+  "repo/experiments/16_cnn_reconstruction_sweep/code/run1_fit.py": "7ec91c72151623a49329aa019c2719f9a755998bf87cc6d2f0be829196353b30",
+  "repo/experiments/16_cnn_reconstruction_sweep/code/run1_collect.py": "9d45800c918100ea2feb62e9e56592c432b98ca62695ad7c4d1fc0c8c6ce137d",
+  "repo/experiments/16_cnn_reconstruction_sweep/code/metrics.py": "2f54cf5a9440c1454a4d4f52c4ff6b622c4b48795e6c72b0de34194724aef826",
+  "repo/experiments/16_cnn_reconstruction_sweep/code/frame_check.py": "4686fa9547608d3d9cc5c0b106ac669a67cf2e83da8be44c0b95e8c33c977495"
+ },
+ "versions": {
+  "python": "3.13.16",
+  "torch": "2.11.0+cu130",
+  "numpy": "2.1.3"
+ },
+ "cuda_available": true,
+ "fit_seconds": 23.2,
+ "total_seconds": 25.9
+}
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 91508 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 408953 bytes to __results__.html
