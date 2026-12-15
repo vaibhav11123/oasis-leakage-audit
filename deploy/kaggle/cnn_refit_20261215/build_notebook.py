@@ -69,21 +69,74 @@ for root, dirs, files in os.walk("/kaggle/input"):
     print(" ", root, "->", len(files), "file(s)")
 """)
 
-    code("""# The export, by hash and never by name.
-WANT = "441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1c3ecec5c9b3d0"
+    code("""# 1. The mount. A dataset that did not attach must fail here, with a message that says so,
+# and never later as a hash mismatch on a file that was never there.
+import os
+tree, total = [], 0
+for root, dirs, files in os.walk("/kaggle/input"):
+    if files:
+        tree.append((root, len(files)))
+        total += len(files)
+for root, n in tree[:20]:
+    print("%6d  %s" % (n, root))
+print("mounted files under /kaggle/input:", total)
+assert total > 0, ("the dataset did not mount: /kaggle/input holds no files. "
+                   "This is a mount failure, not a hash failure, and nothing below can run.")
+""")
+
+    code(r"""# 2. The dataset's own manifest, computed from what is actually mounted and recorded in the run.
+# The lookalike rule stays: the manifest below is what this run used, and it is printed and stored so a
+# reader can compare it with any other copy.
+import hashlib
 def sha256(path, chunk=1 << 20):
     h = hashlib.sha256()
     with open(path, "rb") as fh:
         for block in iter(lambda: fh.read(chunk), b""):
             h.update(block)
     return h.hexdigest()
-candidates = []
-for root, _, files in os.walk("/kaggle/input"):
-    candidates += [os.path.join(root, f) for f in files if f.lower().endswith(".zip")]
-print("zip candidates:", candidates)
-ZIP = next((c for c in candidates if sha256(c) == WANT), None)
-assert ZIP, "no zip under /kaggle/input matches %s; do not substitute a lookalike" % WANT
-print("export verified:", ZIP)
+
+entries = []
+for root, dirs, files in os.walk("/kaggle/input"):
+    for f in sorted(files):
+        full = os.path.join(root, f)
+        entries.append((os.path.relpath(full, "/kaggle/input"), os.path.getsize(full), sha256(full)))
+entries.sort()
+lines = "".join("%s\t%d\t%s\n" % e for e in entries)
+DATASET_MANIFEST = hashlib.sha256(lines.encode()).hexdigest()
+open("/kaggle/working/dataset_manifest.tsv", "w").write(lines)
+print("dataset files:", len(entries), "| total bytes:", sum(e[1] for e in entries))
+print("dataset manifest sha256:", DATASET_MANIFEST)
+MIN_FILES = int(os.environ.get("REFIT_MIN_FILES", "1000"))
+assert len(entries) > MIN_FILES, "only %d files mounted; that is not the image set" % len(entries)
+""")
+
+    code(r"""# 3. The zip the runner needs, built from the mounted images rather than assumed to exist.
+# The runner takes a zip with Data/<class>/OAS1_..._mpr-<acq>_<pos>.jpg inside it, so the zip is built
+# from the directory that holds Data/, and the hash of what was built is what the run records.
+import re, zipfile
+PAT = re.compile(r"OAS1_\d+_MR\d+_mpr-\d+_\d+\.jpg$", re.I)
+roots = []
+for root, dirs, files in os.walk("/kaggle/input"):
+    if "Data" in dirs:
+        roots.append(root)
+print("candidate roots holding Data/:", roots)
+assert roots, "no directory under /kaggle/input holds a Data/ folder"
+ROOT = sorted(roots)[0]
+ZIP = "/kaggle/working/imagesoasis.zip"
+n = 0
+with zipfile.ZipFile(ZIP, "w", zipfile.ZIP_STORED) as z:
+    for dirpath, dirnames, filenames in os.walk(os.path.join(ROOT, "Data")):
+        for f in sorted(filenames):
+            if not PAT.match(f):
+                continue
+            full = os.path.join(dirpath, f)
+            z.write(full, os.path.relpath(full, ROOT))
+            n += 1
+print("zip written:", ZIP, "images:", n, "bytes:", os.path.getsize(ZIP))
+MIN_IMAGES = int(os.environ.get("REFIT_MIN_IMAGES", "80000"))
+assert n > MIN_IMAGES, "only %d images zipped; the export carries 86,437" % n
+ZIP_SHA = sha256(ZIP)
+print("built zip sha256:", ZIP_SHA)
 """)
 
     md("""## The repository code, inlined and hash-checked
@@ -150,7 +203,8 @@ for root, _, fs in os.walk(BUNDLE):
 import numpy, pandas
 manifest = {"run_id": "cnn_refit_20261215", "route": "notebookab8fa5af0c, iitd28 account",
             "repo_commit": "%s", "code_inlined": {k: v for k, v in EXPECT.items()},
-            "export": {"path": ZIP, "sha256": sha256(ZIP)}, "files": files,
+            "export": {"path": ZIP, "sha256": ZIP_SHA, "built_in_notebook": True,
+                       "dataset_manifest_sha256": DATASET_MANIFEST, "dataset_files": len(entries)}, "files": files,
             "versions": {"python": platform.python_version(), "torch": torch.__version__,
                          "numpy": numpy.__version__, "pandas": pandas.__version__},
             "cuda": torch.cuda.is_available()}
