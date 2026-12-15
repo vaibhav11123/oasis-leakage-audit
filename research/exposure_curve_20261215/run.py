@@ -32,6 +32,25 @@ SHORT = ["non_demented", "very_mild", "mild", "moderate"]
 PAT = re.compile(r"^(?:.*/)?Data/([^/]+)/OAS1_(\d{4})_MR(\d+)_mpr-(\d+)_(\d+)\.jpg$")
 
 
+def resolve_zip(cli_path=None):
+    """Where the verified export is, and whether it is the verified export.
+
+    The path used to be a machine-local constant in config.json. It is now the `--zip` option, or
+    `OASIS_AUDIT_EXPORT`, or the recorded path in that order, and the sha256 is checked before any
+    image is decoded: an export that merely has the right file and subject counts is not the export.
+    """
+    import os as _os
+    path = cli_path or _os.environ.get("OASIS_AUDIT_EXPORT") or CFG["inputs"]["hashes"]["zip_path"]
+    if not path or not _os.path.exists(path):
+        raise SystemExit("exposure: the export is not at %r; pass --zip or set OASIS_AUDIT_EXPORT"
+                         % path)
+    got = zip_sha256(path)
+    want = CFG["inputs"]["hashes"]["zip_sha256"]
+    if got != want:
+        raise SystemExit("exposure: %s hashes to %s, not the verified export %s" % (path, got, want))
+    return path
+
+
 def zip_sha256(path):
     h = hashlib.sha256()
     with open(path, "rb") as fh:
@@ -396,8 +415,11 @@ def stage_curve():
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
+    ap.add_argument("--zip", default=None, help="path to the verified export")
     ap.add_argument("stage", choices=["inventory", "panel", "score", "curve", "all"])
     a = ap.parse_args()
+    if getattr(a, "zip", None) or os.environ.get("OASIS_AUDIT_EXPORT"):
+        CFG["inputs"]["hashes"]["zip_path"] = resolve_zip(getattr(a, "zip", None))
     if a.stage in ("inventory", "all"):
         stage_inventory()
     if a.stage in ("panel", "all"):

@@ -64,6 +64,7 @@ check:
 	$(PYTHON) scripts/check_provenance_values.py
 	$(PYTHON) scripts/check_numerators.py
 	$(PYTHON) scripts/check_source_identity.py
+	$(PYTHON) research/exposure_curve_20261215/test_inputs.py
 	$(PYTHON) scripts/check_census.py
 	$(PYTHON) scripts/check_stated_counts.py
 	$(PYTHON) scripts/check_benchmark_rows.py
