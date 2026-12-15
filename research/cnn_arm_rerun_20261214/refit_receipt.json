@@ -104,7 +104,8 @@
  "fixed_forward": {
   "checkpoint_guard": "run1_fit.py refuses to start from an existing checkpoint without --resume (df10cc6), and every meta file records started_from as the checkpoint's sha256 or the string seed",
   "bundle_record": "RECORD.json states the commit, the run-time code hashes, the frame and export hashes, the invocation with its command and budget, each fit's elapsed seconds, and all ten array hashes",
-  "verifier": "research/cnn_arm_rerun_20261214/verify_refit.py, one command, passes from a fresh clone"
+  "verifier": "research/cnn_arm_rerun_20261214/verify_refit.py, one command, passes from a fresh clone",
+  "verifier_full_refit": "run from a fresh clone into /tmp/refit_verify on 2026-12-15, verify_refit.py --refit recomputed all ten arrays from the export and reported 0 problems, 'PASS every recorded hash matches: manifest, arrays, code, inputs, and a fresh refit reproduces all ten arrays'"
  },
  "claims": {
   "this_receipt": "the CNN arm's numbers regenerate from the verified export, and the fitted arrays are compared byte for byte",
