@@ -51,6 +51,7 @@ def main():
     }
     mcn = "; ".join("%d vs %d" % (r["mcnemar_slice_only"], r["mcnemar_grouped_only"]) for r in rows)
 
+    anchor = next((r for r in rows if r["run"] == "local-cpu-20261215"), rows[0])
     claim_rows = list(csv.DictReader(CLAIMS.open(newline="")))
     fieldnames = list(claim_rows[0].keys())
     changed = []
@@ -60,17 +61,17 @@ def main():
             continue
         col, label = ROWS[key]
         if col is None:
-            row["estimate"] = "%d vs %d" % (rows[0]["mcnemar_slice_only"], rows[0]["mcnemar_grouped_only"])
+            row["estimate"] = "%d vs %d" % (anchor["mcnemar_slice_only"], anchor["mcnemar_grouped_only"])
             span = "every run: " + mcn
         elif col.endswith("_points"):
-            row["estimate"] = "%.2f points" % rows[0][col]
+            row["estimate"] = "%.2f points" % anchor[col]
             span = spans[col]
         else:
-            row["estimate"] = "%.4f" % rows[0][col]
+            row["estimate"] = "%.4f" % anchor[col]
             span = spans[col]
         row["provenance"] = "path:research/cnn_refit_20261215/run_table.json"
         row["note"] = ("portable claim: %s is large and survives every host and device tried (%s), "
-                       "observed %s across %d runs. The value in this row is the first table row, not a "
+                       "observed %s across %d runs. The value in this row is this box's own run, one row of the table, not a "
                        "result on its own; the table is the source." % (label, hosts, span, n))
         changed.append(key)
 
