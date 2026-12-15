@@ -42,6 +42,23 @@ Both folds' saved predictions hash identically to the arrays the 14 December run
 both arms reproduces that run on this box. That is a check on the runner and on training
 reproducibility; it is not a result and it is not in the report.
 
+## The run, 15 December
+
+Ten fits, both arms, on this box, from the verified export:
+
+| arm | accuracy | balanced accuracy | per-class recall |
+| --- | --- | --- | --- |
+| slice-random | 0.8703 | 0.5140 | 0.9887 / 0.4483 / 0.6190 / 0.0000 |
+| patient-grouped | 0.6744 | 0.3312 | 0.7556 / 0.5690 / 0.0000 / 0.0000 |
+
+Gap on 347 paired patients: +19.60 points of accuracy [14.12, 24.50] and +18.29 of balanced
+accuracy [11.63, 24.49], patients resampled in both arms in each draw.
+
+All ten saved out-of-fold probability arrays hash identically to the ones the 14 December run
+retained, so this is a clean full refit that reproduces that run fold by fold. The table itself is
+SCORE's output on the saved predictions, run from a different directory with no torch and no
+images: the same predictions scored twice, once by the fitting run and once from a clean directory.
+
 ## Files
 
 | path | what it is |

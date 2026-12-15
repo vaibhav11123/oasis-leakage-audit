@@ -1,0 +1,180 @@
+{
+ "run": "cnn_fresh_20261215",
+ "cohort": {
+  "slices": 22672,
+  "subjects": 347,
+  "slice_support": {
+   "non_demented": 17632,
+   "very_mild": 3600,
+   "mild": 1312,
+   "moderate": 128
+  },
+  "support": {
+   "non_demented": 266,
+   "very_mild": 58,
+   "mild": 21,
+   "moderate": 2
+  }
+ },
+ "inputs": {
+  "zip_sha256": "441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1c3ecec5c9b3d0",
+  "config_sha256": "f59d9d1a9345242f921f6f2f8bfdac2b3ba97a2813f372eacba219dab3e8cb83",
+  "predictions_sha256": "0c491e635c71268fa6222b864ead5c09f1cd5ea7be0598e8f2ae07f34a1d971e"
+ },
+ "arms": {
+  "random": {
+   "slice_level": {
+    "slices": 22672,
+    "accuracy": 0.7694071983062809,
+    "balanced_accuracy": 0.43490251157048776,
+    "recall": {
+     "non_demented": 0.8721642468239564,
+     "very_mild": 0.40555555555555556,
+     "mild": 0.46189024390243905,
+     "moderate": 0.0
+    }
+   },
+   "patient_level": {
+    "subjects": 347,
+    "accuracy": 0.8703170028818443,
+    "balanced_accuracy": 0.5140113214069657,
+    "recall": {
+     "non_demented": 0.9887218045112782,
+     "very_mild": 0.4482758620689655,
+     "mild": 0.6190476190476191,
+     "moderate": 0.0
+    },
+    "support": {
+     "non_demented": 266,
+     "very_mild": 58,
+     "mild": 21,
+     "moderate": 2
+    },
+    "confusion": [
+     [
+      263,
+      2,
+      1,
+      0
+     ],
+     [
+      29,
+      26,
+      3,
+      0
+     ],
+     [
+      5,
+      3,
+      13,
+      0
+     ],
+     [
+      1,
+      0,
+      1,
+      0
+     ]
+    ]
+   },
+   "folds": {
+    "0": 4455,
+    "1": 4549,
+    "2": 4515,
+    "3": 4601,
+    "4": 4552
+   }
+  },
+  "grouped": {
+   "slice_level": {
+    "slices": 22672,
+    "accuracy": 0.6757233592095977,
+    "balanced_accuracy": 0.3323202962462927,
+    "recall": {
+     "non_demented": 0.7551043557168784,
+     "very_mild": 0.5475,
+     "mild": 0.026676829268292682,
+     "moderate": 0.0
+    }
+   },
+   "patient_level": {
+    "subjects": 347,
+    "accuracy": 0.6743515850144092,
+    "balanced_accuracy": 0.33115115374643506,
+    "recall": {
+     "non_demented": 0.7556390977443609,
+     "very_mild": 0.5689655172413793,
+     "mild": 0.0,
+     "moderate": 0.0
+    },
+    "support": {
+     "non_demented": 266,
+     "very_mild": 58,
+     "mild": 21,
+     "moderate": 2
+    },
+    "confusion": [
+     [
+      201,
+      64,
+      1,
+      0
+     ],
+     [
+      24,
+      33,
+      1,
+      0
+     ],
+     [
+      8,
+      13,
+      0,
+      0
+     ],
+     [
+      1,
+      1,
+      0,
+      0
+     ]
+    ]
+   },
+   "folds": {
+    "0": 4736,
+    "1": 4688,
+    "2": 4400,
+    "3": 4208,
+    "4": 4640
+   }
+  }
+ },
+ "asserts": {
+  "every_slice_scored_once_per_arm": true,
+  "same_patients_in_both_arms": true,
+  "patient_support_is_266_58_21_2": true,
+  "balanced_accuracy_is_the_mean_of_four_recalls": true
+ },
+ "gap": {
+  "slice_random_minus_patient_grouped": {
+   "accuracy": {
+    "mean": 0.19596541786743515,
+    "ci": [
+     0.1412103746397695,
+     0.24495677233429403
+    ]
+   },
+   "balanced_accuracy": {
+    "mean": 0.18286016766053065,
+    "ci": [
+     0.11629165580465761,
+     0.2449185390417723
+    ]
+   }
+  },
+  "paired_patients": 347,
+  "draws": 2000,
+  "seed": 20261215,
+  "note": "patients resampled, both arms in the same draw; conditional on the fitted runs"
+ }
+}
