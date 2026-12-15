@@ -13,19 +13,58 @@ what stops it going stale the way the handover note did:
 A run whose outputs are not in the tree says so in the outputs column and names the code that
 does exist, so "not in the tree" is a statement about artefacts and never a missing row.
 
+5. a row labelled `replay verified` carries both halves of the evidence: a receipt in the tree from a
+   clean-directory replay (zero per-patient differences, at least one hash verified, run outside this
+   checkout) and a retrievable bundle named in the row. A green run on the machine that made it is not
+   recovery, so a row with the label and no receipt fails here.
+
     python3 scripts/check_runs.py          # exit 1 on any problem
 """
 import csv
+import json
 import os
 import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RUNS = os.path.join("docs", "RUNS.md")
-STATUSES = {"in the tree", "not in the tree", "superseded", "failed"}
+STATUSES = {"in the tree", "not in the tree", "superseded", "failed", "replay verified"}
 CLAIM_ID = re.compile(r"\b([A-Z])(\d{2})\b")
 CLAIM_RANGE = re.compile(r"\b([A-Z])(\d{2})\s*-\s*(?:([A-Z])(\d{2}))\b")
 TICK = re.compile(r"`([^`]+)`")
+
+
+REPLAY_RECEIPT_KEYS = ("per_patient_differences", "hashes_verified", "bundle_dir")
+
+
+def replay_verified_problem(row, root=ROOT):
+    """The two-part rule: a retrievable bundle and a clean-directory receipt, or no label."""
+    outputs = row["outputs"] if isinstance(row, dict) else row
+    paths = TICK.findall(outputs)
+    if "manifest" not in outputs.lower() or "bundle" not in outputs.lower():
+        return "names no bundle and manifest location"
+    receipts = []
+    for rel in paths:
+        full = os.path.join(root, rel)
+        if not full.endswith(".json") or not os.path.exists(full):
+            continue
+        try:
+            with open(full, encoding="utf-8") as fh:
+                data = json.load(fh)
+        except (ValueError, OSError):
+            continue
+        if all(k in data for k in REPLAY_RECEIPT_KEYS):
+            receipts.append((rel, data))
+    if not receipts:
+        return "names no replay receipt carrying per_patient_differences, hashes_verified and bundle_dir"
+    for rel, data in receipts:
+        if int(data["hashes_verified"]) < 1:
+            return "%s verified no hashes" % rel
+        if int(data["per_patient_differences"]) != 0:
+            return "%s reports %s per-patient differences" % (rel, data["per_patient_differences"])
+        if os.path.abspath(data["bundle_dir"]).startswith(os.path.abspath(root) + os.sep):
+            return "%s replayed inside the checkout, which is not recovery" % rel
+    return None
 
 
 def tables(path):
@@ -122,6 +161,10 @@ def main():
                 else:
                     not_shipped.append(line)
         expand(r[i_land], ids, problems, run)
+        if status == "replay verified":
+            why = replay_verified_problem({"outputs": out})
+            if why:
+                problems.append("%s: labelled replay verified but %s" % (run, why))
     for sub in ("research", "experiments"):
         for name in dirs(sub):
             want = "%s/%s" % (sub, name)
