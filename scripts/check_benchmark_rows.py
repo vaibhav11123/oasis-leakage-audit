@@ -67,7 +67,17 @@ check(abs(lin["accuracy"] - float(cells["L03"]["estimate"])) < 1e-9,
 check(abs(lin["balanced_accuracy"] - float(cells["L04"]["estimate"])) < 1e-9,
       "L04 is not the fresh run's patient-grouped balanced accuracy")
 
-# 3. the pooled CNN row, recomputed from per-patient out-of-fold predictions
+# 3. the pooled CNN row, recomputed from per-patient out-of-fold predictions. Those arrays are
+# per-slice probabilities and stay in the private data root, so a fresh checkout reports what it
+# cannot check instead of failing, unless INTEG_STRICT_ARTEFACTS says the arrays should be here.
+POOLED = [os.path.join(ROOT, "research/pooled_oof_20261213/outputs/fold%d.npz" % f) for f in range(5)]
+if not all(os.path.exists(f) for f in POOLED):
+    if os.environ.get("INTEG_STRICT_ARTEFACTS") == "1":
+        raise SystemExit("the pooled out-of-fold arrays are missing and the strict flag is set")
+    print("benchmark rows: the pooled CNN row is not checked here, its arrays are not in this "
+          "checkout (research/pooled_oof_20261213/outputs/fold0..4.npz)")
+    print("benchmark rows: the linear rows and the claim table agree")
+    raise SystemExit(0)
 conf = np.zeros((4, 4), dtype=int)
 seen = {}
 for fold in range(5):
