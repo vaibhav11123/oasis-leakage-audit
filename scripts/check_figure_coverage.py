@@ -71,6 +71,17 @@ TICKS = {
     ("fig_task2_removal.pdf", "0.0025"): "y-axis tick",
     ("fig_task2_removal.pdf", "0.0050"): "y-axis tick",
     ("fig_task2_removal.pdf", "0.0075"): "y-axis tick",
+    ("fig_exposure_curve.pdf", "0"): "x-axis tick, exposure slices per evaluated patient",
+    ("fig_exposure_curve.pdf", "1"): "x-axis tick, exposure slices per evaluated patient",
+    ("fig_exposure_curve.pdf", "2"): "x-axis tick, exposure slices per evaluated patient",
+    ("fig_exposure_curve.pdf", "4"): "x-axis tick, exposure slices per evaluated patient",
+    ("fig_exposure_curve.pdf", "8"): "x-axis tick, exposure slices per evaluated patient",
+    ("fig_exposure_curve.pdf", "10"): "y-axis tick, probability points",
+    ("fig_exposure_curve.pdf", "20"): "y-axis tick, probability points",
+    ("fig_exposure_curve.pdf", "30"): "y-axis tick, probability points",
+    ("fig_exposure_curve.pdf", "0.0"): "y-axis tick, recall",
+    ("fig_exposure_curve.pdf", "0.5"): "y-axis tick, recall",
+    ("fig_exposure_curve.pdf", "1.0"): "y-axis tick, recall",
 }
 
 # A run package's name carries a date: cnn_cancellation_2026-12-12. The coverage check's

@@ -114,12 +114,12 @@ the five-position result from the sampled axis does not carry over. This correct
 exploratory: the cohort informed the hypothesis. The whole-panel reading it replaces, which removed
 each fold's window from every patient, is retained as history on `docs/pages/attribution.md`.
 
-**What exposure buys.** On a fixed panel of 347 patients and a fixed gallery, adding other
-acquisitions of the evaluated patients moves the score from 0.7522 accuracy and 0.2731 balanced
-accuracy at zero to 0.8646 and 0.5476 at eight slices per patient: 11.2 accuracy points
-[7.8, 14.4] and 27.5 balanced-accuracy points [11.4, 43.1] against the same patients at zero.
-No model is fitted here, the readout is 5-NN, so this is the effect of exposing the panel.
-`research/exposure_curve_20261215/`.
+**What exposure buys.** On a fixed panel of 347 patients and a fixed gallery, each exposure slice
+replaces one gallery row matched on class and stored position, so the gallery's size and class
+composition never move and only whose rows they are changes. The score goes from 0.7522 accuracy and
+0.2731 balanced accuracy at zero to 0.8646 and 0.5476 at eight slices per patient: 11.2 accuracy
+points [7.8, 14.4] and 27.5 balanced-accuracy points [11.4, 43.1] against the same patients at zero.
+No model is fitted; the readout is 5-NN. `research/exposure_curve_20261215/`.
 
 **What is reproducible.** Every number in this document resolves to a row of
 `claims/claim_table.csv`, and each row names the file behind it. The research registry links each
