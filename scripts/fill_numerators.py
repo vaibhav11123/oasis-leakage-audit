@@ -71,6 +71,65 @@ def stated(row):
     return None
 
 
+POINTS = ("inflation", "difference", "margin", "gap", "points")
+MACRO = ("balanced_accuracy", "balanced accuracy")
+OTHER = ("pearson", "auc", "auroc", "r_squared", "cosine", "rank-1", "contrast", "adoption",
+         "verdict", "design", "own minus donor", "true-class score", "true_class_score",
+         "softmax confidence", "per-subject score", "chance")
+
+
+def metric_kind(metric):
+    """Which kind of count a metric can carry.
+
+    A proportion of counted units (accuracy, recall, specificity) can carry `A of B`. A macro
+    average over classes cannot: it is a mean of rates, so its numerator is a vector, not a
+    count, and multiplying it by n invents a number that belongs to no patient. A difference in
+    percentage points cannot carry one either, because it is a subtraction of two proportions.
+    Anything else, from an AUROC to a correlation, is not a proportion of counted units at all.
+    """
+    m = (metric or "").strip().lower()
+    if any(k in m for k in ("subjects", "patients")) and "shared" in m:
+        return "proportion"
+    if "," in m or " and " in m:
+        return "composite"
+    if any(k in m for k in MACRO):
+        return "macro"
+    if any(k in m for k in POINTS):
+        return "points"
+    if any(k in m for k in OTHER):
+        return "other"
+    if "accuracy" in m or "recall" in m or "specificity" in m or "precision" in m:
+        return "proportion"
+    return "unknown"
+
+
+def per_class_counts(blob, estimate, n):
+    """The per-class correct/support vector behind a macro average, if the artefact carries it."""
+    found = []
+
+    def walk(node):
+        if isinstance(node, dict):
+            sup, rec = node.get("support"), node.get("recall")
+            if isinstance(sup, dict) and isinstance(rec, dict) and sup and set(sup) == set(rec):
+                try:
+                    supports = [int(sup[k]) for k in sup]
+                    recalls = [float(rec[k]) for k in rec]
+                except (TypeError, ValueError):
+                    supports, recalls = [], []
+                if supports and sum(supports) == n:
+                    mean = sum(recalls) / len(recalls)
+                    if abs(mean - estimate) <= 0.0015:
+                        found.append((supports, recalls, list(sup)))
+            for v in node.values():
+                walk(v)
+        elif isinstance(node, list):
+            for v in node:
+                walk(v)
+
+    walk(blob)
+    return found[0] if found else None
+
+
 def derived(row):
     """A numerator derived from the artefact's own stored estimate and denominator.
 
@@ -116,8 +175,34 @@ def derived(row):
     if len(dens) != 1:
         return None
     n = next(iter(dens))
-    correct = int(round(est * n))
-    return "%d of %d (derived: stored estimate x stored n)" % (correct, n)
+    kind = metric_kind(row.get("metric"))
+    if kind == "macro":
+        vec = per_class_counts(blob, est, n)
+        if vec:
+            supports, recalls, names = vec
+            parts = ["%d of %d" % (int(round(r * sup)), sup) for sup, r in zip(supports, recalls)]
+            return ("per class, %s: %s (a macro average has no single numerator; each class count is "
+                    "the artefact's recall x its support)" % (" / ".join(names), ", ".join(parts)))
+        return ("none: a balanced accuracy is a mean over classes and the artefact carries no "
+                "per-class support and recall to rebuild its numerator")
+    if kind == "composite":
+        # A count the row itself states next to a named metric is kept and labelled with that
+        # metric; a count that floats free of any metric is not carried.
+        prose = " ".join([row.get("estimate") or "", row.get("note") or ""])
+        for label in ("accuracy", "balanced accuracy", "recall", "specificity"):
+            m2 = re.search(r"%s[^.]{0,60}?(\d[\d,]*)\s+of\s+(\d[\d,]*)" % label, prose, re.I)
+            if m2:
+                return "%s: %s of %s (as the row states it)" % (label, m2.group(1), m2.group(2))
+        m = re.search(r"(\d[\d,]*)\s+of\s+(\d[\d,]*)", row.get("numerator") or "")
+        if m and abs(int(m.group(1).replace(",", "")) / int(m.group(2).replace(",", "")) - est) <= 0.0015:
+            return "accuracy: %s of %s (the sub-metric this count belongs to is named)" % (
+                m.group(1), m.group(2))
+        return ("none: this row reports several metrics at once and the count belongs to no single "
+                "one of them; the sub-metric must be named if a count is carried")
+    if kind == "proportion":
+        return ("none: the artefact stores a proportion rounded to four decimals, so the count is not "
+                "recoverable to the unit; a count needs the source count, not a multiplication")
+    return None
 
 
 def from_artefact(row):
@@ -166,7 +251,13 @@ def main():
         while len(r) < len(header):
             r.append("")
         row = dict(zip(header, r))
-        if row.get("numerator"):
+        previous = row.get("numerator") or ""
+        # a numerator this script derived from an estimate is recomputed under the metric rules;
+        # anything a source states is left alone
+        if previous and not previous.startswith(("per class", "none:", "not applicable:")) \
+                and "derived: stored estimate x stored n" not in previous:
+            continue
+        if previous.startswith("per class"):
             continue
         metric = (row.get("metric") or "").lower()
         if metric and any(k in metric for k in ("pearson", "auc", "auroc", "r_squared", "cosine",
@@ -175,12 +266,19 @@ def main():
             r[i_num] = ("not applicable: %s is not a proportion of counted units"
                         % (row.get("metric") or "").strip())
             continue
-        value = paired_count(row) or stated(row)
+        # A composite metric is not a proportion of counted units on its own, so a count lifted out
+        # of its prose by pattern is exactly the inference this script no longer makes; it goes to
+        # derived(), which either names the sub-metric the count belongs to or says why there is none.
+        kind = metric_kind(row.get("metric"))
+        value = None if kind == "composite" else (paired_count(row) or stated(row))
         if value:
             r[i_num] = value
             filled += 1
             continue
-        value, why = from_artefact(row)
+        if kind == "composite":
+            value, why = None, ""
+        else:
+            value, why = from_artefact(row)
         if not value:
             value = derived(row)
         if value:
