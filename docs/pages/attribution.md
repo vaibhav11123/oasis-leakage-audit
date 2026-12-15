@@ -24,6 +24,14 @@ The occlusion peak also moves between splits, 132 to 136 on the slice-random spl
 144 on the patient-grouped one, so a single position claim is not supported by this panel even
 before the two methods are compared.
 
+## One graphic
+
+`docs/figures/fig_task2_removal.png` carries the result: attribution mass by position for both methods,
+the fold-routed removal effect of the two selected windows against the spread of 200 routed random
+windows of the same width, and the support behind every position with the anatomy gap drawn rather than
+argued. A reader who looks at that figure alone should come away with the finding, which is that the
+selected windows do not beat matched random windows and that no anatomical level is claimed.
+
 ## The matched-budget removal test on the full axis, fold-routed
 
 `research/window_removal_20261215` removes the same number of positions from the same frozen
