@@ -1,0 +1,18 @@
+{
+ "probe": "linear_settings_sweep_20261214",
+ "outcome": "bundle found, recovered and verified from a separate checkout",
+ "bundle": {
+  "location": "/home/sandbox/oasis-audit-data/probe_bundles_20261215/linear_settings_sweep_20261214",
+  "manifest": "/home/sandbox/oasis-audit-data/probe_bundles_20261215/linear_settings_sweep_20261214/MANIFEST.sha256",
+  "manifest_sha256": "5c512585dc49ebfaef6ec2e04c56136dcea97bdb628e3c26127cf55551a66c0d",
+  "files": 4
+ },
+ "recovery": {
+  "checkout": "/tmp/recover-w07",
+  "checkout_head": "02c509b6568a8ab86a6d632839b76e01da0a287a",
+  "command": "cp -a <bundle>/results/. <checkout>/research/linear_settings_sweep_20261214/results/ && python3 research/linear_settings_sweep_20261214/verify.py",
+  "verifier_output": "sweep: 16 of 16 grid points scored, 0 problem(s)"
+ },
+ "differences": 0,
+ "note": "The bundle was never in the tree, which is why a fresh clone failed on it. It exists on this machine, hashes clean against its own manifest, and verifies after being copied into a clean checkout of the same head."
+}
