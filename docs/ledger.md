@@ -65,7 +65,7 @@ number added to the report without a row, or a row whose values change, shows up
 
 ## Headline numbers
 
-Every number in `docs/submission.md`, with the row that carries it. `216` rows: 1 citation, 6 cohort, 17 derived, 3 external, 11 fresh run, 39 quoted, 4 quoted with a recorded partial rerun, 131 regenerated, 1 score replay, 2 summary, 1 unsupported.
+Every number in `docs/submission.md`, with the row that carries it. `214` rows: 1 citation, 6 cohort, 16 derived, 3 external, 11 fresh run, 39 quoted, 4 quoted with a recorded partial rerun, 130 regenerated, 1 score replay, 2 summary, 1 unsupported.
 
 | claim | cohort | arm | unit | metric | numerator | denominator | estimate | interval | resampling | run | tier | output key | needs authorised data |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -251,8 +251,6 @@ Every number in `docs/submission.md`, with the row that carries it. `216` rows: 
 | P21 | the same six subjects |  |  |  | none: no artefact in the repository to carry a count |  | mpr-1 through mpr-4 each match the native series of the same name at 0.988 to 0.989 |  | not stated in the row | anatomy_afids_20261213 | quoted | no artefact in repo:AFIDs anatomy run 2026-12-13; needs the gated native OASIS-1 volumes the series tokens were matched against, which the delivery does not include [artefact exists, not reached: the native OASIS-1 volumes are gated] | no artefact |
 | P24 | the 138 released annotation files |  |  |  | none: no artefact in the repository to carry a count | 138 files | 23 files, 17 per cent; 1.1 to 1.9 mm once the rigid transform is applied |  | not stated in the row | anatomy_afids_20261213 | quoted | no artefact in repo:AFIDs anatomy run 2026-12-13; the 138 files were fetched and the frame split was attempted on 2026-12-13 with a stated comparability rule (case-insensitive labels, files under 8 matched labels excluded, proper-rotation Kabsch per file, out of frame meaning over 5 mm or 2 degrees with a residual under 3 mm). The transforms it finds match the row's description exactly in character, up to 6.3 degrees and 34.7 mm with 1.11 to 2.30 mm of residual, but the count is 14 of 96 comparable files rather than 23 of 138, so the split does not reproduce and the row stays unverified. The script and its output are in research/anatomy_afids_20261213/frame_split.py and outputs/frame_split.json [artefact reached, frame split does not reproduce] | no artefact |
 | P28 | 327 subjects with a complete 61-slice mpr-1 series |  |  |  | none: the named artefact carries no count this script can read | 327 subjects | SD 14.4 indices, full range 66; 58 per cent 9 or more indices from the cohort mean, 26 per cent 18 or more |  | not stated in the row | anatomy_afids_20261213 | quoted | path:research/anatomy_afids_20261213/delivered/head_placement_shift.csv | no |
-| P30 | the eight position bands of results/slice_position_bands.csv |  |  |  | none: the named artefact carries no count this script can read | 8 bands | 7 to 8 positions: 8, 7, 8, 7, 8, 8, 7, 8 |  | not stated in the row |  | regenerated | path:results/slice_position_bands.csv | no |
-| P31 | the placement spread against the two band widths |  |  |  | none: the row states no proportion over a countable denominator |  | 18 indices is 1.25 SD; 8 indices is 1.8 SD; 14.7 with the anatomical term added in quadrature |  | not stated in the row | anatomy_afids_20261213 | derived | path:research/anatomy_afids_20261213/outputs/anatomy_summary.json | no |
 | P32 | 327 subjects with a complete 61-slice mpr-1 series |  |  |  | none: no artefact in the repository to carry a count |  | standard error 0.8 indices; index 132 sits 3.5 indices above the mean head centre |  | not stated in the row | anatomy_afids_20261213 | derived | no artefact in repo:AFIDs anatomy run 2026-12-13; the standard error reproduces from the delivered placement file, but the 3.5-index offset needs the mean head centre, which no delivered file carries [artefact exists, not reached: the AFIDs release is public and was not fetched] | no artefact |
 | P33 | 22 of the 27 annotated subjects with a complete series, against the other 305 |  |  |  | 5 against 14, discordant pairs | 22 of 27 annotated, 305 others | SD 14.5 against 14.3; mean placement 5 indices lower |  | not stated in the row | anatomy_afids_20261213 | quoted | path:research/anatomy_afids_20261213/outputs/anatomy_summary.json | no |
 | P36 | P19's quoted spread against the placement spread |  |  |  | none: the named artefact carries no count this script can read |  | about two standard deviations of a 14.4-index spread |  | not stated in the row | anatomy_afids_20261213 | derived | path:research/anatomy_afids_20261213/delivered/head_placement_shift.csv | no |
@@ -288,11 +286,11 @@ Every number in `docs/submission.md`, with the row that carries it. `216` rows: 
 
 ## Missing evidence
 
-110 of the 216 headline rows carry no numerator, because no count exists in any artefact the repository holds. Each row says which reason applies:
+108 of the 214 headline rows carry no numerator, because no count exists in any artefact the repository holds. Each row says which reason applies:
 
 - no artefact in the repository to carry a count (52 rows): C09, C11, D01, D06, D07, D08, D12, D19, D20, E01, H01, M01, M02, M04, M05, M06, M07, M08, M09, M10, N02, N03, N04, N15, N19, N27, N28, N32, N43, N44, N54, N91, O01, O02, O03, O04, O05, O06, O07, O08, O09, O10, P20, P21, P24, P32, T01, T02, T03, V08, X02, X03
-- the named artefact carries no count this script can read (25 rows): N05, N11, N12, N13, N14, N22, N29, N31, N33, N42, P09, P10, P11, P12, P13, P14, P15, P16, P28, P30, P36, W03, W04, W05, W06
-- the row states no proportion over a countable denominator (22 rows): N01, N06, N08, N26, N38, N39, N45, N46, N47, N48, N49, N50, N51, N52, N53, N65, N70, P01, P31, P37, R04, V01
+- the named artefact carries no count this script can read (24 rows): N05, N11, N12, N13, N14, N22, N29, N31, N33, N42, P09, P10, P11, P12, P13, P14, P15, P16, P28, P36, W03, W04, W05, W06
+- the row states no proportion over a countable denominator (21 rows): N01, N06, N08, N26, N38, N39, N45, N46, N47, N48, N49, N50, N51, N52, N53, N65, N70, P01, P37, R04, V01
 - the artefact does not contain a count that reproduces the estimate (11 rows): C14, N07, N09, N25, N41, N84, P02, P03, P06, P07, R03
 
 ## Earlier results, kept as research history
