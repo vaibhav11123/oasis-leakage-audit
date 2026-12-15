@@ -42,10 +42,11 @@ same-label and an opposite-label donor moves the own-class score by **minus 0.29
 [-0.208, -0.179] on the original model. Decisions follow the donor's class, 0.784 against 0.354.
 
 The trap is the blackout. Blacking out the border moves the score by only **minus 0.028**
-[-0.045, -0.006], three times smaller than the donor swap on the balanced model and seven times
-smaller on the original. A blackout-only design would have concluded that the model barely uses
-the border. The gap between those two ratios is itself informative: a blackout removes the
-information without replacing it, so the model falls back on what is left, and the probe
+[-0.045, -0.006], far less than the donor swap moves it on either model. A blackout-only design
+would have concluded that the model barely uses the border. The two are different edits against
+different references, so the comparison is a direction and not a ratio, and the gap between them
+is itself informative: a blackout removes the information without replacing it, so the model falls
+back on what is left, and the probe
 understates how much the region is used.
 
 ## What the shell is

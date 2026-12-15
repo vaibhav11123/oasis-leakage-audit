@@ -356,7 +356,8 @@ All four are enforced in `experiments/01_four_cells/metrics.py` and stated in
 An AI assistant was used throughout: to run experiments, to write and refactor code, and to
 draft prose. Three cases where it was wrong, and how each was caught. Five more are set out with
 the claim row behind each number in [the AI-use note](docs/ai-use.md); the strongest is the border
-blackout, where the obvious probe gave an answer seven times too small in the reassuring direction.
+blackout, where the obvious probe gave an answer far smaller than the donor swap and erred in the
+reassuring direction.
 
 First, it reported a result as holding that did not. A similarity test gave 0.931 on 58 matched
 pairs, and the assistant reported that similarity explains part of the model's behaviour. A

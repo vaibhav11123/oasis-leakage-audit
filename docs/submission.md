@@ -35,42 +35,45 @@ slice split therefore puts a person's other slices on both sides of the fence al
 time. That is the mechanism, it is arithmetic on the export, and it does not depend on any
 model being right.
 
-**The cancellation is unverified, not refuted.** The published claim is that accuracy cancels
-between the two splits while balanced accuracy does not. Re-running that arm from the
-documented recipe on this machine, with every artefact kept, does not reproduce it: the re-run
-gives 0.8703 and 0.5140, and its own accuracy inflation is +19.59 points against a published
-figure near zero. Nothing here shows the original run is wrong; what is shown is that
-the recipe as documented does not regenerate it, so the cancellation stands as an unverified
-claim rather than a refuted one. The comparability run that would settle it has since finished. Three readings of the starter
-notebook's own configuration, two of them committed runs of the same kernel with the same code,
-settings, inputs and accelerator, put the inflation between 13.21 and 16.98 accuracy points, and the
-two committed runs differ from each other by 1.89 points, so the grouped arm is not reproducible run
-to run while the inflation stays positive in every reading and never approaches the published minus
-0.3. The settings nobody recorded were swept as well. Sixteen settings across regularisation, solver and
-iteration budget, fixed before the fits, and none reproduces the published linear cell within 0.005
-while none produces a cancellation: the accuracy figure alone is nearly reachable at C = 10 and the
-pair is not. That the settings were never recorded is why section 2 of the paper reports a sweep
-rather than a reproduction.
+**What to report for unseen patients.** Three numbers on the same 347 patients and the same four
+CDR classes, supports 266 non-demented, 58 very mild, 21 mild and 2 moderate.
+
+| what is reported | accuracy | balanced accuracy |
+| --- | --- | --- |
+| always predict non-demented | 76.66% | 25.00% |
+| patient-grouped linear baseline, 16x16 | 75.50% (0.712 to 0.801) | 27.70% (0.254 to 0.303) |
+| documented CNN, pooled patient-grouped out-of-fold run | 77.23% | 29.57% |
+
+The CNN's pooled recalls are 0.99 for non-demented, 0.19 for mild, and zero for very mild and for
+moderate, which is the number to read beside its headline: it calls no very-mild patient and no
+moderate patient correctly, so what separates it from the do-nothing line is balanced accuracy and
+not accuracy. What to report for a number that means unseen patients: split by patient, aggregate
+slice probabilities to one prediction per patient, pool the out-of-fold confusion counts rather than
+averaging fold scores, and report balanced accuracy, accuracy and recall by class. The run is
+`research/pooled_oof_20261213` in the repository, with the per-class recalls and confusion counts in
+`outputs/pooled.json`. This is a four-class benchmark and stays separate from the three-class
+follow-up recommended below.
+
+**The cancellation is unresolved, not refuted.** The archived CNN run reported a near-zero accuracy
+gap. None of the 51 tested reconstructions recovered it. The original configuration and random-split
+predictions are unavailable, so the archived result remains unresolved. The linear arm's settings
+were never recorded either, so section 2 of the paper reports a sweep of them rather than a
+reproduction: sixteen settings fixed before the fits, none reproducing the published cell within
+0.005 and none producing a cancellation.
 
 Nothing in this document depends on it: the leakage claim rests on the linear arm and on the
 nearest-neighbour count, not on any CNN run.
 
-**Where in the volume the model looks.** The leakage question has a second half: if the model
-is reading the person, it should also read a part of the volume that carries person identity
-rather than pathology. Gradient attribution from a CNN we trained ourselves is flat across slice
-position, band shares 0.119 to 0.128, while occlusion peaks in the middle of the sampled range,
-0.030 to 0.204, and the two methods correlate at -0.390. Taking every fourth slice reduced the CNN
-workload while preserving a regular grid across the stored range: 16 positions per series and
-22,672 slices in total. The disagreement is reported rather
-than resolved. I ran attribution on my reconstructed CNN because the original model weights were
-unavailable. The occlusion peak also
-moves between splits, 132 to 136 against 140 to 144, so a single position claim is not
-supported.
+**Where in the volume the model looks.** The attribution here is exploratory and uses a
+reconstructed CNN, because the original model weights were unavailable. The gradient and occlusion
+profiles disagree and the occlusion peak moves between splits, so no position claim is made from
+it. The profiles, the moving peak and the slice-removal test are on `docs/pages/attribution.md` in
+the repository and in the long document's evidence appendix.
 
 **What is reproducible.** Every number in this document resolves to a row of
-`claims/claim_table.csv`, and each row names the file behind it. Twenty-four probes in `research/`
-carry a written spec, a declared value per figure and a verifier that fails on drift;
-`make check` runs them all, and `make test` runs the pipeline's own assertions.
+`claims/claim_table.csv`, and each row names the file behind it. The research registry links each probe to its specification and available
+verification artifacts; `make check` runs them all, and `make test` runs the pipeline's own
+assertions.
 
 **What each probe found.**
 
@@ -84,8 +87,8 @@ carry a written spec, a declared value per figure and a verifier that fails on d
   0.2827 [0.255, 0.319], so neither removes the transfer.
 - Path 3, the direction-matched control: 0.200 [0.105, 0.297] against an unrelated comparator,
   which is the effect with the confound taken out.
-- Border probe, N53: the model reads the image border; blacking it out understates the effect
-  by a factor of seven.
+- Border probe, N53: the model reads the image border; blacking it out moves the own-class score
+  by 0.028 where swapping in another subject's border moves it by 0.1943.
 - Export maxima, D22: per-slice maxima run 221 to 255 with 11 to 13 of 61 slices pinned at 255,
   which is a scaling artefact in the export itself.
 - Cross-session identity, I01: 1-NN recovers the person from the other acquisition at 1.000,
@@ -150,8 +153,8 @@ arithmetic this audit exists to catch.
 because it is the shape of the whole exercise. The obvious way to test whether a model reads the
 image border is to black it out. Blacking it out moved the model's own-class score by 0.028,
 which reads as the model barely using the border. Swapping in another subject's border moved the
-same score by 0.1943, and by 0.299 on a class-weighted refit. The obvious design gave an answer
-seven times too small, and it erred in the reassuring direction. Every claim in this audit that
+same score by 0.1943, and by 0.299 on a class-weighted refit. The obvious design gave an answer far
+smaller than the swap, and it erred in the reassuring direction. Every claim in this audit that
 was properly checked came out smaller or weaker than the first reading of it.
 
 **Where this is still limited.** To test whether the attribution disagreement persists, compare
