@@ -1,0 +1,68 @@
+{
+ "run_id": "border_refit_20261215",
+ "bundle_dir": "/tmp/replay-w06-1797327775",
+ "hashes_verified": 10,
+ "per_patient_differences": 0,
+ "auroc": {
+  "unweighted": {
+   "original": 0.7876171911259631,
+   "self_paste": 0.7876171911259631,
+   "same_class_donor": 0.8807203193168105,
+   "opposite_class_donor": 0.5819177573563539
+  },
+  "classweighted": {
+   "original": 0.7895200965376404,
+   "self_paste": 0.7895200965376404,
+   "same_class_donor": 0.862758748723661,
+   "opposite_class_donor": 0.5685974194746125
+  }
+ },
+ "contrasts_vs_original": {
+  "unweighted": {
+   "self_paste": {
+    "d_auroc": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "same_class_donor": {
+    "d_auroc": 0.09310312819084743,
+    "interval": [
+     0.03855512965066195,
+     0.14941873407187806
+    ]
+   },
+   "opposite_class_donor": {
+    "d_auroc": -0.2056994337696092,
+    "interval": [
+     -0.27714555723229084,
+     -0.13600206096550868
+    ]
+   }
+  },
+  "classweighted": {
+   "self_paste": {
+    "d_auroc": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "same_class_donor": {
+    "d_auroc": 0.07323865218602055,
+    "interval": [
+     0.01629000863395907,
+     0.13474835652398526
+    ]
+   },
+   "opposite_class_donor": {
+    "d_auroc": -0.22092267706302793,
+    "interval": [
+     -0.28820052090755716,
+     -0.14803490206998976
+    ]
+   }
+  }
+ }
+}

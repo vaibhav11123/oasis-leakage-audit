@@ -1,0 +1,47 @@
+{
+ "run_id": "border_refit_20261215",
+ "panel": "/home/sandbox/work/integ/research/exposure_curve_20261215/outputs/panel.json",
+ "panel_patients": 347,
+ "panel_seed": 20260615,
+ "fold_scheme": "the five patient-disjoint folds of exposure_curve_20261215",
+ "positive_class": "CDR 0.5 or worse, i.e. class_index >= 1",
+ "features": "16x16 grayscale / 255, standardized inside each training fold",
+ "model": "LogisticRegression C=1.0, lbfgs, max_iter 1000, unweighted and class_weight=balanced",
+ "ring_width_px": 2,
+ "evaluation_positions": [
+  100,
+  105,
+  110,
+  115,
+  120,
+  125,
+  130,
+  135,
+  140,
+  145,
+  150,
+  155,
+  160
+ ],
+ "readout": "patient-level mean positive-class probability, AUROC against CDR 0.5 or worse",
+ "arms": [
+  "original",
+  "self_paste",
+  "same_class_donor",
+  "opposite_class_donor"
+ ],
+ "donor_rule": "a training-fold patient of the same class (or of a different class for the opposite arm), same stored position, drawn uniformly with a seeded rng",
+ "input": {
+  "zip": "/home/sandbox/oasis/imagesoasis.zip",
+  "sha256": "441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1c3ecec5c9b3d0"
+ },
+ "versions": {
+  "python": "3.10.12",
+  "numpy": "2.2.6",
+  "scikit-learn": "1.7.2"
+ },
+ "code_sha256": {
+  "protocol.py": "30a586dca091408538738fbe6ec114da223e31f4af1a90cd72e6d256e96a265f"
+ },
+ "arms_module_sha256": "1daf020f2f932ab147d35d8be5b2022678bb8bd7fab0f0740f657a113a82d533"
+}
