@@ -1,0 +1,30 @@
+{
+ "rows": 22672,
+ "cols": [
+  "subj",
+  "y",
+  "session",
+  "series",
+  "sl",
+  "path",
+  "fold_grouped",
+  "fold_random"
+ ],
+ "shape": [
+  22672,
+  64,
+  64
+ ],
+ "dtype": "uint8",
+ "subjects": 347,
+ "series": 1417,
+ "per_class": {
+  "non_demented": 17632,
+  "very_mild": 3600,
+  "mild": 1312,
+  "moderate": 128
+ },
+ "pixels_sha256": "6cb156e793a70c663f4cb1e0d6527f5a3195574045f5930c7b4930b9bc3643bd",
+ "index_sha256": "10f0a84691de885499c5036f4ab45f1621aed06896d86e250feeda8c628971ec",
+ "frame_sha256": "dcbaab19d29ee586e6c7d17984e013822ddeac7152ba5e3debe666c04acfb743"
+}
