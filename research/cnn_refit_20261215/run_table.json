@@ -16,7 +16,19 @@
    "mcnemar_slice_only": 84,
    "mcnemar_grouped_only": 16,
    "mcnemar_p": 2.6059358186561008e-12,
-   "probs_random_0_sha256": "65ce56ec2848d459587cb1898b8f1131b4efe0bac95227c771294774097d5c72"
+   "probs_random_0_sha256": "65ce56ec2848d459587cb1898b8f1131b4efe0bac95227c771294774097d5c72",
+   "recall_slice_random": [
+    0.9887,
+    0.4483,
+    0.619,
+    0.0
+   ],
+   "recall_patient_grouped": [
+    0.7556,
+    0.569,
+    0.0,
+    0.0
+   ]
   },
   {
    "run": "kaggle-cpu-20261215",
@@ -32,7 +44,19 @@
    "mcnemar_slice_only": 84,
    "mcnemar_grouped_only": 16,
    "mcnemar_p": 2.6059358186561008e-12,
-   "probs_random_0_sha256": "e09402c6b65f966800c3ca31fe3e1eabc9c62f85697b15f782baa7d5cb2cb516"
+   "probs_random_0_sha256": "e09402c6b65f966800c3ca31fe3e1eabc9c62f85697b15f782baa7d5cb2cb516",
+   "recall_slice_random": [
+    0.9887,
+    0.4483,
+    0.619,
+    0.0
+   ],
+   "recall_patient_grouped": [
+    0.7556,
+    0.569,
+    0.0,
+    0.0
+   ]
   },
   {
    "run": "kaggle-cuda-20261215",
@@ -48,7 +72,19 @@
    "mcnemar_slice_only": 89,
    "mcnemar_grouped_only": 14,
    "mcnemar_p": 1.6027765403567583e-14,
-   "probs_random_0_sha256": "b4f2032c110bdce5"
+   "probs_random_0_sha256": "b4f2032c110bdce5",
+   "recall_slice_random": [
+    0.9474,
+    0.6897,
+    0.7619,
+    0.0
+   ],
+   "recall_patient_grouped": [
+    0.7481,
+    0.5862,
+    0.0,
+    0.0
+   ]
   },
   {
    "run": "local-cpu-20261215",
@@ -64,7 +100,19 @@
    "mcnemar_slice_only": 105,
    "mcnemar_grouped_only": 26,
    "mcnemar_p": 1.8819103170396106e-12,
-   "probs_random_0_sha256": "a6243b321eecee8deae55b413988d58aa2eab6ca776ac8e309e3aa4efe93a24f"
+   "probs_random_0_sha256": "a6243b321eecee8deae55b413988d58aa2eab6ca776ac8e309e3aa4efe93a24f",
+   "recall_slice_random": [
+    0.9887,
+    0.3966,
+    0.5714,
+    0.0
+   ],
+   "recall_patient_grouped": [
+    0.688,
+    0.6207,
+    0.0,
+    0.0
+   ]
   }
  ],
  "range": {

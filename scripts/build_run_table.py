@@ -55,6 +55,10 @@ def load(run_dir: Path):
         "mcnemar_grouped_only": cells["mcnemar"]["patient_grouped_only_right"],
         "mcnemar_p": cells["mcnemar"]["p_exact"],
         "probs_random_0_sha256": meta["probs_random_0_sha256"],
+        "recall_slice_random": [sr.get("recall_" + c) for c in
+                                ("non_demented", "very_mild", "mild", "moderate")],
+        "recall_patient_grouped": [pg.get("recall_" + c) for c in
+                                   ("non_demented", "very_mild", "mild", "moderate")],
     }
 
 
@@ -90,16 +94,20 @@ def main():
              "range across runs and not one host's point estimate.", "",
              "| run | host | device | ms/batch | slice-random acc | slice-random bal | "
              "patient-grouped acc | patient-grouped bal | acc gap (pts) | bal gap (pts) | McNemar "
-             "slice-only vs grouped-only | p | `probs_random_0` sha256 |",
+             "slice-only vs grouped-only | p | recalls, slice-random ND/VM/Mi/Mo | recalls, grouped "
+             "ND/VM/Mi/Mo | `probs_random_0` sha256 |",
              "| " + " | ".join(["---"] * len(COLUMNS)) + " |"]
     for r in rows:
         ms = "not recorded" if r["ms_per_batch"] is None else "%.1f" % r["ms_per_batch"]
-        lines.append("| %s | %s | %s | %s | %.4f | %.4f | %.4f | %.4f | %+.2f | %+.2f | %d vs %d | %.3g | `%s` |" % (
+        lines.append("| %s | %s | %s | %s | %.4f | %.4f | %.4f | %.4f | %+.2f | %+.2f | %d vs %d | %.3g | "
+                     "%s | %s | `%s` |" % (
             r["run"], r["host"], r["device"], ms,
             r["slice_random_accuracy"], r["slice_random_balanced"],
             r["patient_grouped_accuracy"], r["patient_grouped_balanced"],
             r["accuracy_gap_points"], r["balanced_gap_points"],
             r["mcnemar_slice_only"], r["mcnemar_grouped_only"], r["mcnemar_p"],
+            "/".join("%.4f" % v for v in r["recall_slice_random"]),
+            "/".join("%.4f" % v for v in r["recall_patient_grouped"]),
             r["probs_random_0_sha256"][:16]))
     lines += ["",
               "Across these runs the slice-random minus patient-grouped accuracy gap is between "
