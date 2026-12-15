@@ -36,6 +36,33 @@ their controls differ, so the two changes are given in probability points and no
 is reported. And a mask or crop intervention against the fitted model has not been run, so the
 report does not claim one.
 
+## The control that was not run, and why
+
+The sheet asks for three rows: border edits, masks, intensity controls. Two of them carry a
+measurement and one does not, and the one that does not is stated rather than filled.
+
+**The mask and crop intervention was not run.** No mask artefact exists in this repository or in the
+private data root, and no compositing code exists either. A control built now would be a new input made
+for this report rather than an authorised one, and a control invented to strengthen a claim is the kind
+of artefact that invites exactly the question it was built to answer. So the row is empty and says so.
+
+**The frozen-model donor intervention was not run either**, for the same reason: it needs masks and a
+compositing pipeline with a self-paste sham, and neither exists here.
+
+What the report rests on instead, with the two questions kept apart as the evidence table above does:
+region-only fits say no region predicts class away from chance, from N45 to N50; frozen-model
+perturbations say the fitted model's own-class score moves when the border is blacked out (N52, -0.028)
+and moves further when another subject's border is pasted in (N51, -0.1943 original, -0.299
+class-weighted); and the score-level donor rerun in `research/donor_140swap_20261213`, verified at 46
+values, says replacing a targeted person's scans with an unpaired control's moves the score toward the
+donor's class, with balanced accuracy collapsing to 0.500 and 0.507.
+
+What a clean control would need, if it is ever built: an acquisition-local mask with its provenance
+recorded, a compositing routine with a self-paste sham, five arms at a matched stored position
+(original, sham, same-class donor, opposite-class donor, blackout), the opposite-class minus same-class
+contrast fixed before any output is read, and both the donor-class and original-class movements logged,
+so a sham that moves as much as the swap is reported as compositing rather than as a label effect.
+
 ## The sheet
 
 `docs/figures/fig_shortcut_sheet.png`.
