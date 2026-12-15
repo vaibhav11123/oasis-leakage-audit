@@ -29,7 +29,9 @@ before the two methods are compared.
 Removing five of the sixteen sampled positions, with the windows frozen before the script scored
 them but not before the peak was seen, so the test is exploratory. It is scored on the retained
 reconstruction, `research/cnn_arm_rerun_20261214`, and not on the fit the attribution numbers above
-come from, because that fit's checkpoints and per-slice scores are not retained:
+come from. That 2026-12-13 probe is not reproducible from retained artefacts: its aggregate JSON
+survives and its checkpoints and per-slice probabilities do not, so its removal numbers cannot be
+re-derived and the two rows now carry the retained fit's values:
 
 | condition | true-class score | balanced accuracy |
 | --- | --- | --- |

@@ -52,8 +52,8 @@ slices. CNN: `research/pooled_oof_20261213`, every-fourth-slice sample, its own 
 moderate patients in separate folds, recomputed from one out-of-fold prediction per patient. Majority:
 `research/cnn_instr_20261213/artifacts/baseline.json`.*
 
-The CNN's pooled recalls are 0.99 for non-demented, 0.19 for mild, and zero for very mild and for
-moderate, which is the number to read beside its headline: it calls no very-mild patient and no
+The CNN's pooled recalls are 0.9925 for non-demented, 0.1905 for mild, and zero for very mild and
+for moderate, which is the number to read beside its headline: it calls no very-mild patient and no
 moderate patient correctly, so what separates it from the do-nothing line is balanced accuracy and
 not accuracy. What to report for a number that means unseen patients: split by patient, aggregate
 slice probabilities to one prediction per patient, pool the out-of-fold confusion counts rather than
@@ -61,16 +61,6 @@ averaging fold scores, and report balanced accuracy, accuracy and recall by clas
 `research/pooled_oof_20261213` in the repository, with the per-class recalls and confusion counts in
 `outputs/pooled.json`. This is a four-class benchmark and stays separate from the three-class
 follow-up recommended below.
-
-**The cancellation is unresolved, not refuted.** The archived CNN run reported a near-zero accuracy
-gap. None of the 51 tested reconstructions recovered it. The original configuration and random-split
-predictions are unavailable, so the archived result remains unresolved. The linear arm's settings
-were never recorded either, so section 2 of the paper reports a sweep of them rather than a
-reproduction: sixteen settings fixed before the fits, none reproducing the published cell within
-0.005 and none producing a cancellation.
-
-Nothing in this document depends on it: the leakage claim rests on the linear arm and on the
-nearest-neighbour count, not on any CNN run.
 
 **Where in the volume the model looks.** The attribution here is exploratory and uses a
 reconstructed CNN, because the original model weights were unavailable. The gradient and occlusion
@@ -90,7 +80,8 @@ rather than of one patient's own scans alone. Curve, per-dose CSV and command:
 **What is reproducible.** Every number in this document resolves to a row of
 `claims/claim_table.csv`, and each row names the file behind it. The research registry links each probe to its specification and available
 verification artifacts; `make check` runs them all, and `make test` runs the pipeline's own
-assertions.
+assertions. The linear arm's own settings were never recorded, so the long copy reports a sweep of
+sixteen settings fixed before the fits; none reproduces the published cell within 0.005.
 
 **What each probe found.**
 
@@ -199,11 +190,8 @@ resampling subjects, and every paired comparison resamples the same unit the pai
 probe in the repository carries a written spec before its numbers exist, a declared value for
 every figure it reports, and a verifier that fails the build if a value drifts.
 
-**What would change my mind.** The claim most likely to fall is the cancellation's status: if
-the starter notebook's own configuration, run on a GPU with its own settings, does cancel, then
-the published cancellation reproduces under its own configuration and my rebuild's failure is
-about the recipe rather than the claim. Second, the split-half and attribution results rest on
-a 140-person panel and a 22,672-slice sample with sixteen sampled positions per series, so a
-position effect that moves between splits, as the occlusion peak does, should be treated as a
-weak claim until it is measured on the full slice range. Third, the interventions test bounds
-what a simple crop or mask does, not what a determined shortcut removal would do.
+**What would change my mind.** The split-half and attribution results rest on a 140-person panel
+and a 22,672-slice sample with sixteen sampled positions per series, so a position effect that
+moves between splits, as the occlusion peak does, should be treated as a weak claim until it is
+measured on the full slice range. Second, the interventions test bounds what a simple crop or
+mask does, not what a determined shortcut removal would do.
