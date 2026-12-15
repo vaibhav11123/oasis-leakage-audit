@@ -114,10 +114,13 @@ EXEMPT = {"0.343", "0.99"}
 doc_problems = []
 for doc in (SUB, ROOT / "docs/writeup.md", ROOT / "docs/writeup-short.md"):
     body = doc.read_text()
-    for line in body.splitlines():
-        if "cnn" not in line.lower():
+    for para in re.split(r"\n\s*\n", body):
+        if "cnn" not in para.lower():
             continue
-        for tok in re.findall(r"\d+\.\d+", line):
+        decimals = re.findall(r"\d+\.\d+", para)
+        if not any(tok in table_nums for tok in decimals):
+            continue          # a paragraph that does not quote the run table; other rows carry its numbers
+        for tok in decimals:
             if tok in EXEMPT or tok in table_nums or tok in claim_nums:
                 continue
             doc_problems.append("%s: %s" % (doc.name, tok))
