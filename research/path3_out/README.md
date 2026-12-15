@@ -41,10 +41,17 @@ rest of the disk, so two checks named in the ticket cannot run here and neither 
   archive's own `checksums.sha256`, and only when the archive is in hand
 - `run.py --archive`, the replay of the three effects from the retained scores
 
-What does run here: `make probe-verify NAME=path3_out`, 37 values, 0 problems, which covers the ten
-delivered files present in this tree and reconciles `results.json`'s intervals against
-`recomputed.json`. Restoring the archive at the data root completes both missing checks; nothing in
-the report depends on them changing.
+What does run here, and it closes both: `run.py --out` re-runs the delivered `path3.py` against the
+retained per-block features in the private data root and reproduces `scores_per_subject.csv` byte for
+byte. Its sha256 is `21cf5a8358a5290453c59fd66d9ceb330a83aad914aa2bcd8a098d92bb0c569a`, which is the
+hash the delivery recorded for that withheld file, so the check the absent archive blocked now
+passes without it. `recomputed.json` and `permutation_reference.json` come back identical to the
+delivered copies, all four reference distributions included. The whole run takes 25 seconds and
+needs `sessions.parquet` plus the 796 feature arrays, 29 MB, both already in the data root. This is
+a score replay of retained scores and features, not a fresh fit.
+
+`make probe-verify NAME=path3_out` also passes, 37 values, 0 problems, covering the ten delivered
+files present in this tree.
 
 ## Regenerate
 

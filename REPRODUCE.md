@@ -126,7 +126,7 @@ make check
 arrays that stay in the private data root; a clone without them prints those three under
 `NOT HERE`, and `make check` with the data root present runs them and fails on any mismatch.
 
-This passes before any gated input is supplied. It checks coverage and provenance for 266
+This passes before any gated input is supplied. It checks coverage and provenance for 267
 claims, the census in both write-ups, 35 result-map rows, run specs and the checksum manifest.
 The checksum line reflects the current manifest.
 A structural check does not rerun a model or verify that a quoted outcome can be regenerated.

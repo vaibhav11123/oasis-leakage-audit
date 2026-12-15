@@ -2,7 +2,7 @@
 
 The claim index. Each headline claim has a row in `claims/claim_table.csv` with its cohort,
 scoring unit, source and the precise scope of what stands behind it. This page adds the one
-thing a table of 266 rows cannot say at a glance: which of those numbers a reader can check
+thing a table of 267 rows cannot say at a glance: which of those numbers a reader can check
 here, and which they can only read.
 
 Line numbers are as of the reviewed snapshot `d7a3772`; paths are relative to the repository
@@ -106,7 +106,7 @@ check loses its mark in the document rather than keeping a word it no longer ear
 
 | what | where |
 | --- | --- |
-| the claim table, 266 rows | `claims/claim_table.csv` |
+| the claim table, 267 rows | `claims/claim_table.csv` |
 | the provenance check and its forms | `scripts/check_provenance.py`, `docs/spec-provenance.md` |
 | the sweep's own table | `experiments/16_cnn_reconstruction_sweep/results/all_combinations.csv` |
 | the sweep's limits | `experiments/16_cnn_reconstruction_sweep/README.md`, C13 |
