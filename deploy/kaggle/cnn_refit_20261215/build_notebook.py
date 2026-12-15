@@ -1,0 +1,185 @@
+#!/usr/bin/env python3
+"""Build the refit notebook with the repository's own code inlined as cells.
+
+    python3 deploy/kaggle/cnn_refit_20261215/build_notebook.py
+
+The notebook has to carry the code because the account's notebooks may not fetch anything mid-run and
+the code dataset could not be uploaded. Inlining is only honest if the bytes are the committed bytes, so
+each file is embedded base64 with the SHA-256 the repository holds, and the cell that writes it asserts
+that hash and stops the notebook if it differs. A stripped or edited copy would fail its own assertion.
+"""
+from __future__ import annotations
+
+import base64
+import hashlib
+import json
+import os
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+OUT = os.path.join(ROOT, "deploy", "kaggle", "cnn_refit_20261215", "notebook.ipynb")
+COMMIT = "3331214"
+
+FILES = [
+    ("repo/research/cnn_arm_rerun_20261214/run.py", "research/cnn_arm_rerun_20261214/run.py"),
+    ("repo/experiments/16_cnn_reconstruction_sweep/code/manifest_from_zip.py",
+     "experiments/16_cnn_reconstruction_sweep/code/manifest_from_zip.py"),
+    ("repo/experiments/16_cnn_reconstruction_sweep/code/run1_folds.py",
+     "experiments/16_cnn_reconstruction_sweep/code/run1_folds.py"),
+    ("repo/experiments/16_cnn_reconstruction_sweep/code/run1_prep.py",
+     "experiments/16_cnn_reconstruction_sweep/code/run1_prep.py"),
+    ("repo/experiments/16_cnn_reconstruction_sweep/code/run1_fit.py",
+     "experiments/16_cnn_reconstruction_sweep/code/run1_fit.py"),
+    ("repo/experiments/16_cnn_reconstruction_sweep/code/run1_collect.py",
+     "experiments/16_cnn_reconstruction_sweep/code/run1_collect.py"),
+    ("repo/experiments/16_cnn_reconstruction_sweep/code/metrics.py",
+     "experiments/16_cnn_reconstruction_sweep/code/metrics.py"),
+]
+
+
+def cells():
+    out = []
+
+    def md(src):
+        out.append({"cell_type": "markdown", "metadata": {}, "source": src.splitlines(True)})
+
+    def code(src):
+        out.append({"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [],
+                    "source": src.splitlines(True)})
+
+    md("""# cnn_refit_20261215: the CNN arm, refitted on the verified export
+
+Run id `cnn_refit_20261215`. Route: a new version of `notebookab8fa5af0c` on the iitd28 account, which
+already mounts the dataset "OASIS Alzheimer's Detection". Internet is off, and the repository code could
+not be uploaded as a dataset, so the code travels **inside these cells**: the next cells write it to disk
+and each one asserts the SHA-256 the repository holds for that file, so a single altered byte stops the
+notebook before it runs anything.
+
+The rule this run is held to: a completed notebook is not evidence. Nothing is labelled replay verified
+until the bundle written here is retrieved from outside the notebook and replayed from an empty directory.
+""")
+
+    code("""import base64, hashlib, json, os, platform, shutil, subprocess, sys, time
+print("python", platform.python_version(), "| platform", platform.platform())
+import torch
+print("torch", torch.__version__, "| cuda available", torch.cuda.is_available(),
+      "| devices", torch.cuda.device_count())
+for root, dirs, files in os.walk("/kaggle/input"):
+    if root.count("/") - 2 > 2:
+        continue
+    print(" ", root, "->", len(files), "file(s)")
+""")
+
+    code("""# The export, by hash and never by name.
+WANT = "441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1c3ecec5c9b3d0"
+def sha256(path, chunk=1 << 20):
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for block in iter(lambda: fh.read(chunk), b""):
+            h.update(block)
+    return h.hexdigest()
+candidates = []
+for root, _, files in os.walk("/kaggle/input"):
+    candidates += [os.path.join(root, f) for f in files if f.lower().endswith(".zip")]
+print("zip candidates:", candidates)
+ZIP = next((c for c in candidates if sha256(c) == WANT), None)
+assert ZIP, "no zip under /kaggle/input matches %s; do not substitute a lookalike" % WANT
+print("export verified:", ZIP)
+""")
+
+    md("""## The repository code, inlined and hash-checked
+
+Seven files, %d bytes in total, at commit `%s`. Each cell below writes one file and refuses to continue if
+its SHA-256 differs from the repository's.""" % (
+        sum(os.path.getsize(os.path.join(ROOT, rel)) for _, rel in FILES), COMMIT))
+
+    for target, rel in FILES:
+        raw = open(os.path.join(ROOT, rel), "rb").read()
+        digest = hashlib.sha256(raw).hexdigest()
+        blob = base64.b64encode(raw).decode()
+        chunks = [blob[i:i + 120] for i in range(0, len(blob), 120)]
+        body = "B64 = (\n" + "\n".join('    "%s"' % c for c in chunks) + "\n)\n"
+        code(body + """import base64, hashlib, os
+PATH = "/kaggle/working/%s"
+WANT = "%s"
+os.makedirs(os.path.dirname(PATH), exist_ok=True)
+data = base64.b64decode(B64)
+open(PATH, "wb").write(data)
+got = hashlib.sha256(data).hexdigest()
+assert got == WANT, "%%s: wrote %%s, the repository holds %%s" %% (PATH, got, WANT)
+print("wrote", PATH, len(data), "bytes, sha256", got[:16])
+""" % (target, digest))
+
+    code("""# Every file present and unchanged before anything runs.
+import hashlib, os
+EXPECT = %s
+bad = []
+for rel, want in EXPECT.items():
+    p = "/kaggle/working/" + rel
+    got = hashlib.sha256(open(p, "rb").read()).hexdigest() if os.path.exists(p) else None
+    if got != want:
+        bad.append((rel, got, want))
+assert not bad, bad
+print("all", len(EXPECT), "files verified byte-identical to the repository")
+""" % json.dumps({t: hashlib.sha256(open(os.path.join(ROOT, r), "rb").read()).hexdigest()
+                 for t, r in FILES}, indent=1))
+
+    code("""# The run: the repository's own runner, unmodified.
+WORK = "/kaggle/working/work"
+os.makedirs(WORK, exist_ok=True)
+t0 = time.time()
+cmd = [sys.executable, "/kaggle/working/repo/research/cnn_arm_rerun_20261214/run.py",
+       "--zip", ZIP, "--work", WORK, "--stage", "all", "--budget", "3000"]
+print(" ".join(cmd), flush=True)
+p = subprocess.run(cmd, cwd="/kaggle/working/repo")
+print("exit", p.returncode, "in %.0f s" % (time.time() - t0))
+assert p.returncode == 0, "the run failed; nothing below is evidence"
+""")
+
+    code("""# The bundle: every artefact hashed, with the versions and the input hash beside it.
+BUNDLE = "/kaggle/working/bundle"
+os.makedirs(BUNDLE, exist_ok=True)
+src = "/kaggle/working/repo/research/cnn_arm_rerun_20261214/results"
+if os.path.isdir(src):
+    shutil.copytree(src, os.path.join(BUNDLE, "results"), dirs_exist_ok=True)
+shutil.copytree(WORK, os.path.join(BUNDLE, "work"), dirs_exist_ok=True)
+files = {}
+for root, _, fs in os.walk(BUNDLE):
+    for f in fs:
+        full = os.path.join(root, f)
+        files[os.path.relpath(full, BUNDLE)] = sha256(full)
+import numpy, pandas
+manifest = {"run_id": "cnn_refit_20261215", "route": "notebookab8fa5af0c, iitd28 account",
+            "repo_commit": "%s", "code_inlined": {k: v for k, v in EXPECT.items()},
+            "export": {"path": ZIP, "sha256": sha256(ZIP)}, "files": files,
+            "versions": {"python": platform.python_version(), "torch": torch.__version__,
+                         "numpy": numpy.__version__, "pandas": pandas.__version__},
+            "cuda": torch.cuda.is_available()}
+json.dump(manifest, open(os.path.join(BUNDLE, "manifest.json"), "w"), indent=1)
+print(len(files), "files hashed; manifest at", os.path.join(BUNDLE, "manifest.json"))
+""" % COMMIT)
+
+    md("""## After this notebook
+
+1. Download `/kaggle/working/bundle` into the authorized data store beside its `manifest.json`.
+2. From an empty directory, outside the notebook, verify every hash and re-run the scorer on the
+   retrieved artefacts.
+3. Only then does the run carry a replay receipt, and only then may its numbers be quoted.
+
+A green run here proves a notebook finished. Nothing more.
+""")
+    return out
+
+
+def main():
+    nb = {"cells": cells(),
+          "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
+                       "language_info": {"name": "python"}},
+          "nbformat": 4, "nbformat_minor": 5}
+    json.dump(nb, open(OUT, "w"), indent=1)
+    size = os.path.getsize(OUT)
+    print("wrote", OUT, len(nb["cells"]), "cells,", size, "bytes")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

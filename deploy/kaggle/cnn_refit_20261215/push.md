@@ -43,3 +43,12 @@ The run takes roughly an hour on T4 x2, so it does not finish inside one session
 `GET /api/v1/kernels/status?userName=...&kernelSlug=...`. A completed notebook is not evidence: the
 bundle under `/kaggle/working/bundle` has to come back, hash-verify, and replay from an empty directory
 before any number from it is quoted.
+
+## What is left, 2026-12-15
+
+The notebook now carries the code inline, so no dataset upload is needed. The remaining step is a write
+credential: every write endpoint returns 401 with the read-only token, including `kernels/push`
+(`401 Client Error: Unauthorized for url: https://www.kaggle.com/api/v1/kernels/push`), so the version
+cannot be pushed until a key with write scope is available. A legacy key was generated on the account
+through the browser, but its `kaggle.json` download does not reach anywhere a task can read, so it has to
+be supplied through the vault.
