@@ -4,7 +4,7 @@ This page answers the question a reviewer asks of every number in this repositor
 result says 0.859, which people were held out, how many of them were there, and how many
 times does one person count.
 
-Line numbers are as of the reviewed snapshot `d7a3772`. Links are relative to the repository
+Line numbers are as of the reviewed snapshot `9c4f9ba`. Links are relative to the repository
 root, and each one lands on the function or record that does the thing the sentence says.
 
 ## The cohort

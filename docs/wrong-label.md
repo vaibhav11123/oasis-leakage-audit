@@ -9,7 +9,7 @@ the quantities by their own names, the results, the vote replay, and the crossov
 methods page the figures link to is `docs/pages/mechanism.md`, which carries the readout table
 and the canvases; this page carries the design and the limits.
 
-Line numbers are as of the reviewed snapshot `d7a3772`, and the paths are relative to the
+Line numbers are as of the reviewed snapshot `9c4f9ba`, and the paths are relative to the
 repository root.
 
 ## The panel

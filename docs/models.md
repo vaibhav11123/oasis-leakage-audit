@@ -4,7 +4,7 @@ Two questions a reviewer asks of any leakage result. How do 86,437 slice scores 
 predictions, and what is each readout actually doing to the input. This page answers both, and
 then says where the answers stop being checkable here.
 
-Line numbers are as of the reviewed snapshot `d7a3772`; paths are relative to the repository root.
+Line numbers are as of the reviewed snapshot `9c4f9ba`; paths are relative to the repository root.
 
 ## Aggregation: 86,437 scores, 347 predictions
 
