@@ -4,96 +4,77 @@ This Markdown mirror carries the same scientific numbers for claim coverage and
 the ledger. Keep tokens aligned with main.tex when either changes.
 -->
 
-# Patient-level leakage in the OASIS-1 Kaggle MRI slice export
+# Patient Overlap in the OASIS-1 MRI Slice Benchmark
 
-Vaibhav Singh · Indian Institute of Technology Delhi ·
-[vaibhavsinghiitd28@gmail.com](mailto:vaibhavsinghiitd28@gmail.com) ·
-[Personal website](https://vaibhav11123.github.io/)  
+Vaibhav Singh · Indian Institute of Technology Delhi  
 FAU Pattern Recognition Lab internship assignment · December 2026  
-Every number resolves to `claims/claim_table.csv` at frozen commit
-[`128907d`](https://github.com/vaibhav11123/oasis-leakage-audit/tree/128907d).
-[Project repository](https://github.com/vaibhav11123/oasis-leakage-audit) ·
-[Experiment index (pinned snapshot)](https://github.com/vaibhav11123/oasis-leakage-audit/blob/eefd5d4/docs/README.md)
+[Email](mailto:vaibhavsinghiitd28@gmail.com) ·
+[Personal website](https://vaibhav11123.github.io/) ·
+[Code and evidence](https://github.com/vaibhav11123/oasis-leakage-audit)
 
-**Abstract.** Slice-wise train–test splits on 2D brain MRI can place the same patient on both sides of a fold. We audited a Kaggle derivative of OASIS-1 (86,437 MRI slices from 347 patients; four Clinical Dementia Rating classes) under random-slice and patient-grouped five-fold protocols. Under random slicing, all 347 patients overlapped the training side of a fold; patient grouping removed that overlap. On a 16×16 linear baseline scored per patient, accuracy fell from 83.00% to 76.66% and balanced accuracy from 52.79% to 27.36%. Controls then changed one part of the evaluation at a time—slice position and window removal, frozen image borders, same-patient gallery exposure, and wrong training labels. The results show why patient-level splits, aggregate-then-score decisions, and balanced accuracy belong in reports on this benchmark.
+**Abstract.** We audited 86,437 MRI slices from 347 patients in the Kaggle OASIS-1 export. Random slice splitting put all 347 patients on both sides of a training–evaluation boundary. Grouping by patient removed the overlap. Grouped accuracy matched the majority baseline at 76.66%, while balanced accuracy fell from 52.79% to 27.36%. In a separate matched gallery experiment, same-patient replacements raised accuracy by 10.95 percentage points over unrelated replacements.
 
-*Index Terms—* data leakage, MRI, OASIS-1, patient-level evaluation, cross-validation.
+## 1. Patient overlap and scoring
 
-## 1. Split design and scoring
+Prior work documented slice-level leakage in brain MRI and measured patient overlap in this same Kaggle export. We compared random-slice and patient-grouped five-fold protocols using the export’s four folder labels. Within each protocol, we scored the same held-out predictions per slice and per patient. Patient predictions used mean slice probabilities. The grouped folds were class-stratified and the random-slice folds were unstratified.
 
-Prior work has documented slice-level leakage in brain MRI classification, including on OASIS. Complete patient overlap under slice-wise splits of this Kaggle export has already been reported. This audit adds three things: a split-by-scoring-unit comparison, a majority-baseline reading of grouped accuracy, and controls that change one part of the evaluation at a time.
-
-**Method.** We drew five folds at seed 20261212 under two assignment rules: random slices versus patient grouping. The grouped arm was class-stratified; the slice-random arm was not, so reported gaps compare those two protocols. For a multinomial logistic baseline on 16×16 grayscale patches, we scored the same out-of-fold predictions once per slice and once per patient after averaging slice probabilities within a person.
+All ten initial linear fits reached the 200-iteration cap. We raised the cap for both protocols and refitted. All ten met the convergence criterion, and the grouped patient-level scores stayed unchanged ([convergence record](https://github.com/vaibhav11123/oasis-leakage-audit/blob/1855fc1/research/linear_converged_20261215/README.md)).
 
 Measured patient overlap was 347/347 under random slice splitting and 0/347 under patient grouping (N89).
 
-**Result.** Table 1 reports accuracy / balanced accuracy for both splits and both scoring units. At patient level, random minus grouped was +6.34 percentage points accuracy (95% CI 4.03–8.93) and +25.43 points balanced accuracy (95% CI 9.17–41.60; paired patient resampling).
+**Table 1. Linear baseline by split policy and scoring unit.**
 
-**Table 1. Linear baseline by split policy and scoring unit (accuracy / balanced accuracy).**
+| | Random slice accuracy | Random slice bal. acc. | Patient-grouped accuracy | Patient-grouped bal. acc. |
+| --- | ---: | ---: | ---: | ---: |
+| Per slice · 86,437 | 83.29% | 54.17% | 75.46% | 29.97% |
+| Per patient · 347 | 83.00% | 52.79% | 76.66% | 27.36% |
 
-| | Random slice | Patient-grouped |
-| --- | ---: | ---: |
-| Per slice · 86,437 | 83.29% / 54.17% | 75.46% / 29.97% |
-| Per patient · 347 | 83.00% / 52.79% | 76.66% / 27.36% |
+Patient-level differences, random slice minus patient-grouped, were +6.34 percentage points in accuracy (95% CI 4.03 to 8.93) and +25.43 points in balanced accuracy (95% CI 9.17 to 41.60). Intervals use paired patient resampling. These gaps compare two protocols that also differ in stratification (grouped class-stratified; random-slice unstratified), so they are protocol contrasts, not a pure overlap effect. [Check the four scores](https://github.com/vaibhav11123/oasis-leakage-audit/tree/1855fc1/research/linear_converged_20261215/aggregate) · [bootstrap JSON](https://github.com/vaibhav11123/oasis-leakage-audit/blob/1855fc1/research/linear_converged_20261215/results/bootstrap.json).
 
-The grouped linear model correctly classified 266 of 347 patients—exactly the always–Non Demented line. Relative to that baseline it gained seven correct Very Mild predictions and lost seven correct Non Demented predictions, so balanced accuracy rose only from 25.00% to 27.36%. Convolutional neural network (CNN) refits also favoured the slice-random protocol (patient-level accuracy gaps 19.59–22.77 points across recorded runs).
+The grouped model and an always–Non Demented baseline both classified 266 of 347 patients correctly. On class supports 266 / 58 / 21 / 2, Mild and Moderate recalls were zero and the Very Mild share supplied the only gain over chance. The model gained seven correct Very Mild predictions and lost seven correct Non Demented predictions relative to the baseline. Balanced accuracy, the mean of the four class recalls, rose from 25.00% to 27.36%. Across the CNN refits, patient-level accuracy was 19.59–22.77 points higher under random slice splitting ([CNN runs](https://github.com/vaibhav11123/oasis-leakage-audit/blob/1855fc1/research/cnn_refit_20261215/run_table.json)).
 
-*Takeaway.* Accuracy alone can hide majority-class collapse; report patient-level splits, aggregate-then-score decisions, and balanced accuracy beside accuracy.
+## 2. Slice position and window removal
 
-## 2. Slice position and attribution
+In the linear model, grouped slice accuracy ranged from 71.4% to 77.3% across the 61 stored positions. The reconstructed CNN gave a different question: gradient attribution was nearly flat, while occlusion peaked in the middle of the sampled range. We selected a 17-position window per fold using training-side data, then excluded the corresponding slice predictions when aggregating that fold’s held-out patient scores. We repeated the comparison with 200 equal-width random-window evaluations.
 
-**Question.** Does performance vary with stored slice position, and do attribution-selected windows carry more model score than equal-width random windows?
+The gradient and occlusion windows changed mean true-class score by −0.0026 and −0.0044, respectively. Both point estimates fell within the random-window reference span. We also checked the export-to-native slice indices. The sampled indices matched, but the available registration did not establish a common anatomical plane across patients.
 
-**Method.** We plotted linear-model slice accuracy across the 61 stored positions (indices 100–160). Separately, on a reconstructed CNN, gradient-times-input and occlusion each selected a contiguous 17-position window from training-side data per fold; that window was removed from the fold's held-out patient predictions and compared with 200 matched-width random-window evaluations.
+[Position data](https://github.com/vaibhav11123/oasis-leakage-audit/blob/1855fc1/results/slice_position.csv) · [Removal results](https://github.com/vaibhav11123/oasis-leakage-audit/blob/1855fc1/research/window_removal_20261215/outputs/routed.json).
 
-**Result.** Grouped slice-level accuracy ranged from 71.4% to 77.3% across positions. Gradient removal changed mean true-class score by −0.0026 (95% CI −0.0056 to +0.0004); occlusion by −0.0044 (95% CI −0.0072 to −0.0018). Both lay within the random-window percentile span −0.0072 to +0.0055. Stored indices are not a shared anatomical plane.
+## 3. Border substitution in a frozen model
 
-*Takeaway.* Selected windows are not distinguishable from random same-width deletions on this panel, so we do not claim a privileged anatomical band.
+The earlier blackout and donor-swap probes changed the border in different ways. In the refit, we added a self-paste control to check the editing operation. We froze the logistic model within each patient-disjoint fold and changed only the outer two-pixel ring of its 16 × 16 inputs. Donor rings came from training-fold patients at the same stored position.
 
-## 3. Frozen-model border intervention
+Self-paste left AUROC unchanged. Same-class donor borders raised AUROC to 0.881. Different-class donor borders reduced it from 0.788 to 0.582 (paired change −0.206, 95% CI −0.277 to −0.136). The tested model was sensitive to the substituted ring. Which features in the ring account for the effect remains open.
 
-We next asked whether a thin border edit can move held-out scores when the model and image interior stay fixed.
+[Protocol](https://github.com/vaibhav11123/oasis-leakage-audit/blob/1855fc1/research/border_refit_20261215/outputs/protocol.json) · [Arm scores](https://github.com/vaibhav11123/oasis-leakage-audit/blob/1855fc1/research/border_refit_20261215/outputs/scores.json).
 
-**Question.** Can changing the outer ring alter patient-level scores while the fitted model and the image interior remain unchanged?
+## 4. Controlled exposure and wrong-label transfer
 
-**Method and result.** On the same 347 patients, a frozen logistic model per fold compared four arms at the same stored position: original, self-paste of the patient's own border, a same-class donor border, and an opposite-class donor border. Self-paste left area under the receiver operating characteristic curve (AUROC) unchanged at 0.788. The opposite-class donor reduced AUROC by 0.206 relative to original (95% CI −0.277 to −0.136). Same-class donor AUROC was 0.881.
-
-*Takeaway.* The substituted ring can move scores in this model; which ring features drive the effect remains open (shell/mask used separate protocols).
-
-## 4. Same-patient exposure and wrong-label transfer
-
-Separately, we tested two ways the evaluation can still see the same person.
-
-**Matched gallery exposure.** With a fixed five-nearest-neighbour (5-NN) rule on 347 patients and eight replacement slots, same-patient gallery slices raised accuracy by 10.95 pp versus class- and position-matched unrelated slices (95% CI 7.78–14.12).
+The exposure curve first compared same-patient replacement with zero exposure. To separate whose slices entered the gallery from the act of replacement, we filled the same eight slots with either same-patient slices or unrelated slices matched on class and stored position. With the same 5-nearest-neighbour rule and 347-patient panel, the same-patient condition was 10.95 percentage points more accurate (95% CI 7.78 to 14.12).
 
 **Table 2. Accuracy at the same eight replacement slots.**
 
 | Gallery replacement source | Patient accuracy |
 | --- | ---: |
-| Same patient | 86.46% |
-| Matched unrelated patients | 75.50% |
+| Same-patient slices | 86.46% |
+| Matched unrelated slices | 75.50% |
 
-Paired difference from unrounded estimates (ES01–ES02).
+The paired difference uses unrounded scores. [Matched comparison](https://github.com/vaibhav11123/oasis-leakage-audit/blob/1855fc1/research/exposure_curve_20261215/outputs/sham.json) · [Dose curve](https://github.com/vaibhav11123/oasis-leakage-audit/blob/1855fc1/docs/pages/exposure.md).
 
-**Wrong-label transfer.** Holding the evaluation acquisition fixed and changing training labels, 1-NN adopted the imposed label for 65 of 65 targeted subjects. In 33 upward flips with a direction-matched comparator, control-adjusted movement was +0.200 (95% CI +0.105 to +0.297).
+In a separate OASIS-1 volume experiment, we changed training labels while holding the evaluation acquisition fixed. A 1-nearest-neighbour rule adopted the imposed label for 65 of 65 targeted subjects. The unrelated comparator could match the flip direction for only 33 upward targets. In that post-hoc direction-matched subset (33 of 65), the 5-nearest-neighbour vote fraction shifted by +0.200 toward the imposed label relative to the unrelated comparator (95% CI +0.105 to +0.297). [Wrong-label design](https://github.com/vaibhav11123/oasis-leakage-audit/blob/1855fc1/docs/wrong-label.md) · [Matched estimate](https://github.com/vaibhav11123/oasis-leakage-audit/blob/1855fc1/research/path3_out/delivered/recomputed.json).
 
-*Takeaway.* Same-person exposure and own-label corruption both move decisions when the evaluation still shares the person's records.
+## 5. Limits and reproducibility
 
-**Full experiment and probe index.** This PDF reports the headline split, window, border, exposure, and wrong-label controls. The repository holds 22 numbered experiment directories and 31 research probes (CNN reconstruction sweep, wrong-label/crossover, intensity/mask, anatomy, scanner checks), each with a run or documented limitation ([full experiment index](https://github.com/vaibhav11123/oasis-leakage-audit/blob/128907d/docs/README.md)).
+For evaluation on unseen patients, split by patient, aggregate predictions before scoring, and report class recalls and balanced accuracy alongside accuracy. A matched-stratification control would isolate overlap from the protocol difference named beside Table 1. Verified anatomical registration would be needed to interpret stored slice indices as anatomical levels. The published CNN accuracy cancellation of −0.3 points does not reproduce on this export: patient-level accuracy inflation under random slice splitting runs from 19.59 to 22.77 points across retained refits ([CNN runs](https://github.com/vaibhav11123/oasis-leakage-audit/blob/1855fc1/research/cnn_refit_20261215/run_table.json)).
 
-## 5. Limits, reproducibility, and AI use
+**Reproducibility.** The aggregate checker recomputes the linear scores and paired correctness test from the supplied counts. Prediction replay and refitting have separate input requirements and receipts. The experiment index also covers the CNN reconstruction sweep, intensity and mask controls, acquisition crossover, and scanner analyses. [Check the four scores](https://github.com/vaibhav11123/oasis-leakage-audit/tree/1855fc1/research/linear_converged_20261215/aggregate) · [Replay or refit](https://github.com/vaibhav11123/oasis-leakage-audit/blob/1855fc1/REPRODUCE.md) · [Full experiment index](https://github.com/vaibhav11123/oasis-leakage-audit/blob/1855fc1/docs/README.md).
 
-*Overall.* Random slice splits leak patients into both sides of a fold; grouping removes that overlap and the optimistic score falls—especially balanced accuracy—so reports on this benchmark should split by patient, aggregate then score, and quote balanced accuracy beside accuracy.
-
-*Limits.* The split comparison also differs in stratification; slice-position analysis is exploratory; border sensitivity is for the tested model. Scores describe the benchmark and its evaluation protocols, not clinical performance.
-
-*Data and code availability.* Verified aggregates, configs, and replay instructions are in the repository at frozen commit `128907d` ([check the four cells](https://github.com/vaibhav11123/oasis-leakage-audit/tree/128907d/research/linear_converged_20261215/aggregate) · [REPRODUCE.md](https://github.com/vaibhav11123/oasis-leakage-audit/blob/128907d/REPRODUCE.md)).
-
-*AI use.* AI assisted with coding, analysis, and documentation. Two output keys were once bound to the wrong experimental arms; correcting the mapping removed the apparent disagreements. The AI-use note records six cases where the tool was wrong ([`docs/ai-use.md`](https://github.com/vaibhav11123/oasis-leakage-audit/blob/128907d/docs/ai-use.md)).
+**AI use.** AI suggested that a discrepancy in the 5-nearest-neighbour vote count came from a tie. A per-target trace found no tie at that rank and showed that the count had been assigned to the wrong swap arm. Correcting the arm label recovered the recorded contrasts. The AI-use note records six cases where the tool was wrong ([AI-use record](https://github.com/vaibhav11123/oasis-leakage-audit/blob/1855fc1/docs/ai-use.md)).
 
 ## Acknowledgment
 
-Data were provided in part by OASIS. Principal Investigators: D. Marcus, R. Buckner, J. Csernansky, J. Morris. Grant numbers: P50 AG05681, P01 AG03991, P01 AG026276, R01 AG021910, P20 MH071616, U24 RR021382.
+Data were provided in part by OASIS. Principal Investigators: D. Marcus, R. Buckner, J. Csernansky, J. Morris. Grant numbers: P50 AG05681, P01 AG03991, P01 AG026276, R01 AG021910, P20 MH071616, U24 RR021382. [CREDITS.md](https://github.com/vaibhav11123/oasis-leakage-audit/blob/1855fc1/CREDITS.md).
 
 ## References
 
@@ -101,5 +82,3 @@ Data were provided in part by OASIS. Principal Investigators: D. Marcus, R. Buck
 2. Aithal. *OASIS Alzheimer's Detection*. Kaggle dataset.
 3. Yagis et al. Data leakage in brain MRI classification with 2D CNNs. *Sci Rep*, 2021. DOI 10.1038/s41598-021-01681-w.
 4. Santhoshkumar and Lanitha. Patient-level and duplicate-image leakage in OASIS and KAAD. *Sci Rep*, 2026. DOI 10.1038/s41598-026-77108-1.
-
-Every number resolves to a row in `claims/claim_table.csv`. Frozen commit `128907d`.
