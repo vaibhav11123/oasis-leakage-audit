@@ -5,7 +5,7 @@
   "fold": 0,
   "device": "cuda"
  },
- "repo_commit": "7ede4c7",
+ "repo_commit": "ae7c91f",
  "frame_dataset": "vaibhavsinghismysir/oasis-cnn-frame-20261215",
  "frame_sha256": {
   "X.npy": "a6b2013ad0d02305b81bd63797165b9417ef28d915f9d24ce0ec0bead9b25695",
@@ -29,5 +29,15 @@
  },
  "cuda_available": true,
  "fit_seconds": 23.2,
- "total_seconds": 25.9
+ "total_seconds": 25.9,
+ "commit_rewrite_20261216": {
+  "what": "commit identities were rewritten to Vaibhav Singh <vaibhav11123@users.noreply.github.com> on 2026-12-16; only commit metadata changed",
+  "tree": "byte-identical: every commit tree hash is unchanged, so every file and every number in this record stands",
+  "citations_updated": {
+   "ae7c91f": {
+    "old": "7ede4c7e45e17f15d4d1b58abc3d98a5f999e2f9",
+    "new": "ae7c91fe28f243af6d7089ab8eb85a15be34c045"
+   }
+  }
+ }
 }

@@ -2,7 +2,7 @@
 
 **Paper:** section 5, the second cohort. **Claim rows:** D01-D21.
 
-One run, `dallas_rerun_2026-12-12`, made from this tree at commit `7ce7b25` against OpenNeuro
+One run, `dallas_rerun_2026-12-12`, made from this tree at commit `d939754` against OpenNeuro
 ds004856 v1.3.0 (Park et al., *Sci Data* 12, 846 (2025)): CC0, public, plain HTTPS, no
 account, no credential. `README_RUN.md` is the run's own account and comes first.
 

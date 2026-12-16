@@ -2,7 +2,7 @@
  "probe": "cnn_refit_20261215",
  "what": "the CNN arm refitted from the verified export by the repository's own runner, on this box, with every invocation recorded",
  "code": {
-  "commit": "1aa231d",
+  "commit": "92e5dbb",
   "files_sha256": {
    "run1_fit.py": "7ec91c72151623a49329aa019c2719f9a755998bf87cc6d2f0be829196353b30",
    "run1_prep.py": "b51904f4b358429ad5653e061c6e58b0ffc52e15c39c1f2856224d883964c9e8",
@@ -12,7 +12,7 @@
    "run1_collect.py": "9d45800c918100ea2feb62e9e56592c432b98ca62695ad7c4d1fc0c8c6ce137d",
    "frame_check.py": "4686fa9547608d3d9cc5c0b106ac669a67cf2e83da8be44c0b95e8c33c977495"
   },
-  "note": "run1_fit.py, run1_prep.py, run1_folds.py, make_splits.py, manifest_from_zip.py and run1_collect.py are unchanged since 6f2d436 (2026-12-12); git diff 1d206e7..1aa231d over experiments/16_cnn_reconstruction_sweep/code touches only frame_check.py, which this refit adds"
+  "note": "run1_fit.py, run1_prep.py, run1_folds.py, make_splits.py, manifest_from_zip.py and run1_collect.py are unchanged since 35008c5 (2026-12-12); git diff ed10ebc..92e5dbb over experiments/16_cnn_reconstruction_sweep/code touches only frame_check.py, which this refit adds"
  },
  "inputs": {
   "zip": "/home/sandbox/oasis/imagesoasis.zip",
@@ -152,10 +152,36 @@
  ],
  "later_changes": {
   "run1_fit.py": {
-   "commit": "9bdc283",
-   "what": "the fit stage takes --device (default cpu) and records the device in each meta file; it refuses --device cuda when cuda is unavailable. Earlier at df10cc6 the same file gained the --resume guard and started_from",
+   "commit": "738f255",
+   "what": "the fit stage takes --device (default cpu) and records the device in each meta file; it refuses --device cuda when cuda is unavailable. Earlier at 68035c7 the same file gained the --resume guard and started_from",
    "arithmetic": "unchanged on the default path: .to('cpu') on the net, the batches and the probabilities is a no-op, the training loop, the seeds and set_num_threads(1) are untouched",
    "evidence": "the patched file re-produced probs_random_0.npz a6243b321eecee8deae55b413988d58aa2eab6ca776ac8e309e3aa4efe93a24f in a fresh state directory, the same array as the run recorded here; sha256 of the patched file 7ec91c72151623a49329aa019c2719f9a755998bf87cc6d2f0be829196353b30"
+  }
+ },
+ "commit_rewrite_20261216": {
+  "what": "commit identities were rewritten to Vaibhav Singh <vaibhav11123@users.noreply.github.com> on 2026-12-16; only commit metadata changed",
+  "tree": "byte-identical: every commit tree hash is unchanged, so every file and every number in this record stands",
+  "citations_updated": {
+   "ed10ebc": {
+    "old": "1d206e7d303f9b7ec0afcd055f2306d87ce51e98",
+    "new": "ed10ebcaaf696171a1f8663c3d7f653e30dc505f"
+   },
+   "68035c7": {
+    "old": "df10cc6801ad3c3da9e8cb622557a65acf60fe82",
+    "new": "68035c75a8d5c42187b0abdd7ce792592ab301e7"
+   },
+   "35008c5": {
+    "old": "6f2d4368ca1c0012781c368251d6c64bc40bf994",
+    "new": "35008c5f9d01fd0c5899f7fd54754a62e062fc11"
+   },
+   "738f255": {
+    "old": "9bdc283a3403f301e3e38e2defda78b6933f8513",
+    "new": "738f2557d2c02ce6eed0d6d953ca82143ab8bae7"
+   },
+   "92e5dbb": {
+    "old": "1aa231d070204b412272888b6dd52b44472aa385",
+    "new": "92e5dbb9e4cdd3ea593e0211ec8cb289844755d3"
+   }
   }
  }
 }

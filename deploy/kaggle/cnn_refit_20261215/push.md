@@ -25,7 +25,7 @@ The credential is read inside the command from its 0600 vault file and never pri
          -F "file=@cnn_refit_code_3331214.tar.gz" \
          https://www.kaggle.com/api/v1/datasets/create
 
-Dataset id `vaibhavsinghismysir/oasis-leakage-audit-code-3331214`, sha256 of the tarball
+Dataset id `vaibhavsinghismysir/oasis-leakage-audit-code-496daec`, sha256 of the tarball
 `713a82ea6a4075ae8f3775c4...`, 991 files under `repo/`, `RUN_MANIFEST.sha256` at the root of `repo/`.
 
 ## 2. The notebook version
@@ -35,7 +35,7 @@ Dataset id `vaibhavsinghismysir/oasis-leakage-audit-code-3331214`, sha256 of the
 
 `push.json` carries: slug `vaibhavsinghismysir/notebookab8fa5af0c`, `newTitle` unchanged, the notebook
 source from `notebook.ipynb`, `isPrivate: true`, `enableGpu: true`, `enableInternet: false`, and two
-dataset sources: the existing OASIS export dataset and `oasis-leakage-audit-code-3331214`.
+dataset sources: the existing OASIS export dataset and `oasis-leakage-audit-code-496daec`.
 
 ## 3. Start and watch
 

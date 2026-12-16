@@ -5,7 +5,7 @@
  "supersedes_for_the_report": "linear_fresh_20261215 (same recipe at max_iter 200, which truncated every fold)",
  "spec_status": "pre-registered",
  "spec_written": "2026-12-15",
- "code_revision": "c26e4ee5b5dbf43f45e8eb6446fe963051e6be22 (vaibhav11123/oasis-leakage-audit, main, read-only; nothing pushed)",
+ "code_revision": "c2262fa2a26c06a11139401689756c8f63d3ed32 (vaibhav11123/oasis-leakage-audit, main, read-only; nothing pushed)",
  "change_from_parent_run": "max_iter only: 200 to 1000. Everything else identical, including tol, C, solver, folds, features and software.",
  "inputs": {
   "dataset": "ninadaithal/imagesoasis version 1",

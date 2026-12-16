@@ -542,7 +542,7 @@ The write-up agent labelled S01 and S02 `regenerated` against
 its copy of the tree has no `experiments/` directory. The label is correct, and here is the
 evidence rather than the assurance:
 
-    git show 5f74c48:experiments/05_magnitude/held_out_graded.py | sed -n '26,33p'
+    git show 4967ce2:experiments/05_magnitude/held_out_graded.py | sed -n '26,33p'
 
 shows the loop `for col in ['signed','gap']`, so one script fits and scores both models: the
 signed similarity difference (S01) and the magnitude of the gap (S02). Running it against a
@@ -670,7 +670,7 @@ Still a hold, still no verdict, still every C cell quoted and no number moved.
 ## 29. The Dallas re-run
 
 `experiments/13_dallas_rerun/` holds the re-run of the Dallas arm made from this tree at
-7ce7b25 against OpenNeuro ds004856 v1.3.0: 74 files, the run's own `README_RUN.md`, the code,
+d939754 against OpenNeuro ds004856 v1.3.0: 74 files, the run's own `README_RUN.md`, the code,
 the inputs and their hashes, the logs, the commands log, the seeds, the regenerate script, the
 per-seed control CSVs, the aggregate outputs, the run's checksums over all 89 files, and the
 regeneration check. All nineteen rows that were quoted reproduce exactly, and the

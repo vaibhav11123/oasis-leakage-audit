@@ -5,7 +5,7 @@ scoring unit, source and the precise scope of what stands behind it. This page a
 thing a table of 285 rows cannot say at a glance: which of those numbers a reader can check
 here, and which they can only read.
 
-Line numbers are as of the reviewed snapshot `d7a3772`; paths are relative to the repository
+Line numbers are as of the reviewed snapshot `9c4f9ba`; paths are relative to the repository
 root. The claim table's `provenance` column carries the machine-readable version of the same
 distinction, and `scripts/check_provenance.py` fails the build when a named path stops resolving.
 

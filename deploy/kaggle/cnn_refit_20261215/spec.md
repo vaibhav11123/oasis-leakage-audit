@@ -14,7 +14,7 @@ on T4 x2). `ch3-collectives` is TPU v5e-8 with no OASIS input, and `notebook22d3
 `notebook46f2751d06` are empty.
 
 **Inputs.** The export at sha256 `441c7790`, verified by hash inside the notebook and never by filename.
-The repository code travels **inside the notebook**: seven files, 32,202 bytes, at commit `3331214`, each
+The repository code travels **inside the notebook**: seven files, 32,202 bytes, at commit `496daec`, each
 written by its own cell and each asserting the SHA-256 the repository holds for it, with one more cell
 checking all seven before anything runs. The code dataset route was abandoned because a write-capable
 credential is not available; inlining removes the upload entirely and is verified locally, byte for byte,

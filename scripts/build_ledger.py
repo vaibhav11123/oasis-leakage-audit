@@ -29,7 +29,7 @@ import check_coverage as cc  # noqa: E402  - reuse the report's own tokeniser
 OUT = os.path.join(HERE, "docs", "ledger.md")
 TABLE = os.path.join(HERE, "claims", "claim_table.csv")
 REPORT = os.path.join(HERE, "docs", "submission.md")
-CANDIDATE = "7bc5b7c"
+CANDIDATE = "4a7aab3"
 EXPORT_SHA = "441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1c3ecec5c9b3d0"
 
 # The thirteen findings of the first independent review, with the location of the
@@ -41,7 +41,7 @@ FINDINGS = [
      "docs/submission.md, Table 4 caption: the row is named as a different run of the same recipe on "
      "its own folds, 0.7723 against this run's 0.6744, and the deficit is assigned to the run.",
      "Fixed. Second pass confirmed; its residual (one generic \"the CNN\" left in the recalls "
-     "sentence) was fixed in 517909c as \"the pooled run\" and \"that run\"."),
+     "sentence) was fixed in f934bee as \"the pooled run\" and \"that run\"."),
     ("F2", "The 0.9565 nearest-neighbour count stated over the 86,437-slice export with no artefact.",
      "docs/submission.md, the count paragraph: now 0.9565 of the 21,167 slices in the "
      "one-series-per-subject dump, and says it is a count on the dump and not on the export.",
@@ -50,7 +50,7 @@ FINDINGS = [
     ("F3", "The opening said the leaky arm was scored on held-out people, which no arm does.",
      "docs/submission.md, first sentence: \"on the same 347 people, scored at patient level\".",
      "Fixed. Second pass confirmed; its residual (\"same folds\" two lines later) was fixed in "
-     "517909c as \"on the same five-fold budget\"."),
+     "f934bee as \"on the same five-fold budget\"."),
     ("F4", "Table 4's caption pointed at a file whose L03 and L04 are 0.755 and 0.277.",
      "docs/submission.md, Table 4 caption: now claim rows L03 and L04 and "
      "research/linear_converged_20261215.",
@@ -83,7 +83,7 @@ FINDINGS = [
      "docs/submission.md, Table 3 caption: every fourth slice, 22,672 of 86,437.",
      "Fixed."),
     ("F12", "The pinned revision carried a PDF pointing one revision further back.",
-     "docs/submission.md, the pin. It now names b54ccd527794f7de3cc16a65b90b0f432b0711e8, the "
+     "docs/submission.md, the pin. It now names f009596cf16d69804321818021cd69948d1ed683, the "
      "revision that carries every fixed passage.",
      "Resolved by decision, not by rewriting history: the recursion persists by construction, because "
      "a commit cannot contain its own hash. Reviewer's verdict: fixed differently, acceptable."),
@@ -265,10 +265,10 @@ number added to the report without a row, or a row whose values change, shows up
 - **Candidate revision:** `%s`, the commit whose numbers the report and this ledger carry; the
   release commit that ships this file differs from it only in this line and in the rebuilt PDF that
   prints it, so the PDF's link names the revision the numbers were checked at.
-- **Pinned evidence revision:** `b54ccd527794f7de3cc16a65b90b0f432b0711e8`, the revision that
+- **Pinned evidence revision:** `f009596cf16d69804321818021cd69948d1ed683`, the revision that
   carries every fixed passage of the two review passes.
-- **Reviewed revisions, kept separate from the candidate:** `cd1ccd1e4ea4ec43a3e2b86642e0c08fcaf27685`
-  (first independent review, thirteen findings) and `543f28fab902b754065c0eb8542eb522005acfe3`
+- **Reviewed revisions, kept separate from the candidate:** `62dcd7bea97fa4899c21eabd4362d67f963dd5cb`
+  (first independent review, thirteen findings) and `2f14c5f20750a276a5a25db063c2f4563fb27eda`
   (second pass, three residues).
 - **Export:** Kaggle OASIS-1 2D slice export, 86,437 slices, 347 patients, 1,417 series of 61,
   four CDR classes, sha256 `%s`.

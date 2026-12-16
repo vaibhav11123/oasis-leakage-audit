@@ -1,6 +1,6 @@
 # Fresh-worktree verification, 2026-12-15
 
-Independent of the working checkout. A clean `git clone` of head `1027a17` into an empty directory,
+Independent of the working checkout. A clean `git clone` of head `d3a7a82` into an empty directory,
 then the gates and every probe's own verifier run there. Nothing was copied in from the working tree.
 
 ## Gates
@@ -39,7 +39,7 @@ Three probes cannot verify in a fresh worktree, and this is the required failure
 
 ## Ticket state at this head
 
-W00 to W07 were closed at the heads named in each receipt. W08 to W11 were opened on 2026-12-15 at head 89b29ed and are the remaining work on the deliverable.
+W00 to W07 were closed at the heads named in each receipt. W08 to W11 were opened on 2026-12-15 at head 5f20af1 and are the remaining work on the deliverable.
 
 | ticket | state |
 | --- | --- |
@@ -53,5 +53,5 @@ W00 to W07 were closed at the heads named in each receipt. W08 to W11 were opene
 | W07 | closed: the three probes that failed here each have a bundle that verifies, recorded in `docs/recovery-20261215.md`; this document is the record of that pass |
 | W08 | closed 2026-12-15 22:15 on the four-run basis, replacing the version-5 requirement: four refits of the same recipe on one frame (`dcbaab19d29ee586e6c7d17984e013822ddeac7152ba5e3debe666c04acfb743`) across two devices and three hosts, every array retrieved and hashed, slice-random accuracy 0.8588 to 0.8876, accuracy inflation 19.59 to 22.77 points and balanced-accuracy inflation 16.20 to 26.61, McNemar between 89 vs 14 and 105 vs 26, in `research/cnn_refit_20261215/run_table.json` with the per-run artefacts under `runs/`. What it proves is the portable claim, that the leak survives every host and device tried; it does not prove one reproducible set of digits, and the documents say so |
 | W09 | re-closed 2026-12-15 21:30 on the four-run basis, superseding the 19:00 close: no single set is presented as the result. The claim rows C01 to C07 state the portable claim, that the leak is large and survives every host and device tried, with the observed range - accuracy gap 19.59 to 22.77 points, balanced gap 16.20 to 26.61, slice-random accuracy 0.8588 to 0.8876 - and every per-run number the documents quote resolves to a row of `research/cnn_refit_20261215/run_table.json`, four runs, four distinct fold-0 arrays |
-| W10 | re-closed 2026-12-15 21:40 at head ca1feb4 on the same basis: the three documents carry the four-run framing with host and device named and are 3, 22 and 14 pages, the AI-use note has six cases and the sixth is the silently resumed fit, and `scripts/check_w10.py` asserts the numbers against the run table, the claim bindings, the length and the AI-use case inside `make check` |
+| W10 | re-closed 2026-12-15 21:40 at head a2bc2c3 on the same basis: the three documents carry the four-run framing with host and device named and are 3, 22 and 14 pages, the AI-use note has six cases and the sixth is the silently resumed fit, and `scripts/check_w10.py` asserts the numbers against the run table, the claim bindings, the length and the AI-use case inside `make check` |
 | W11 | parked on his instruction, 2026-12-15 19:00: no draft of the reply, no submission, no nudge. Nothing is sent and nothing is made public until he raises it himself |

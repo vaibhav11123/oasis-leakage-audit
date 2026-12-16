@@ -5,7 +5,7 @@
   "files": 39,
   "manifest_sha256": "15d6d81ae0dd6b1ea32ede60b286ec0c7c5feff512022a798ccdb4bcb297482e"
  },
- "checkout": "fresh clone of the repository at 1aa231d; the fit code is unchanged since 6f2d436 (2026-12-12)",
+ "checkout": "fresh clone of the repository at 92e5dbb; the fit code is unchanged since 35008c5 (2026-12-12)",
  "data_route": {
   "zip": "/home/sandbox/oasis/imagesoasis.zip",
   "zip_sha256": "441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1c3ecec5c9b3d0",
@@ -98,11 +98,11 @@
  },
  "2026_12_14_record_gap": {
   "what": "its run.log begins at 19:50:31 with random fold 2 already trained to the end, and random folds 0 and 1 were written at 19:46 and 19:49, so two of its ten fits have no invocation, command or timing in its record",
-  "code": "byte-identical to today's (one commit, 6f2d436); its frame was byte-identical too (X.npy a6b2013a, idx.npz 77012f08)",
+  "code": "byte-identical to today's (one commit, 35008c5); its frame was byte-identical too (X.npy a6b2013a, idx.npz 77012f08)",
   "conclusion": "the bundle cannot be reproduced from its own record, and the gap is the only place the difference can live"
  },
  "fixed_forward": {
-  "checkpoint_guard": "run1_fit.py refuses to start from an existing checkpoint without --resume (df10cc6), and every meta file records started_from as the checkpoint's sha256 or the string seed",
+  "checkpoint_guard": "run1_fit.py refuses to start from an existing checkpoint without --resume (68035c7), and every meta file records started_from as the checkpoint's sha256 or the string seed",
   "bundle_record": "RECORD.json states the commit, the run-time code hashes, the frame and export hashes, the invocation with its command and budget, each fit's elapsed seconds, and all ten array hashes",
   "verifier": "research/cnn_arm_rerun_20261214/verify_refit.py, one command, passes from a fresh clone",
   "verifier_full_refit": "run from a fresh clone into /tmp/refit_verify on 2026-12-15, verify_refit.py --refit recomputed all ten arrays from the export and reported 0 problems, 'PASS every recorded hash matches: manifest, arrays, code, inputs, and a fresh refit reproduces all ten arrays'"
@@ -129,5 +129,23 @@
   "cause": "host-level floating point in the training path, amplified over three epochs of Adam into different weights; the two hosts disagree while each is internally bit-exact",
   "recommendation": "carry set A, because it regenerates in one command from the bundle on this box and set B cannot be regenerated here at all; record set B as the other host's values with the disagreement stated",
   "what_would_overturn_it": "a third host landing on set B. Kaggle version 5 is that test and was still running at 18:59"
+ },
+ "commit_rewrite_20261216": {
+  "what": "commit identities were rewritten to Vaibhav Singh <vaibhav11123@users.noreply.github.com> on 2026-12-16; only commit metadata changed",
+  "tree": "byte-identical: every commit tree hash is unchanged, so every file and every number in this record stands",
+  "citations_updated": {
+   "68035c7": {
+    "old": "df10cc6801ad3c3da9e8cb622557a65acf60fe82",
+    "new": "68035c75a8d5c42187b0abdd7ce792592ab301e7"
+   },
+   "35008c5": {
+    "old": "6f2d4368ca1c0012781c368251d6c64bc40bf994",
+    "new": "35008c5f9d01fd0c5899f7fd54754a62e062fc11"
+   },
+   "92e5dbb": {
+    "old": "1aa231d070204b412272888b6dd52b44472aa385",
+    "new": "92e5dbb9e4cdd3ea593e0211ec8cb289844755d3"
+   }
+  }
  }
 }

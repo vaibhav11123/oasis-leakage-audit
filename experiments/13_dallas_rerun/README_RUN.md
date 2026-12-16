@@ -1,7 +1,7 @@
 # Dallas cohort arm, re-run: claim rows D01-D21
 
 Re-run of `experiments/07_dallas` from the tree at commit
-`7ce7b2555489b7c6f7bbdf436220199b617c871f`, against OpenNeuro **ds004856 v1.3.0**
+`d9397544a515126e15b3af8cc39891de7461e95f`, against OpenNeuro **ds004856 v1.3.0**
 (Park et al., *Sci Data* 12, 846 (2025), doi 10.1038/s41597-025-04847-7; dataset DOI
 10.18112/openneuro.ds004856.v1.3.0). CC0, public, plain HTTPS, no account, no credential.
 Run on 2026-12-12, IST.
