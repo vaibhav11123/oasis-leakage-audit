@@ -32,7 +32,7 @@ from matplotlib.patches import FancyArrowPatch, Rectangle
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                 "..", "..", "experiments", "03_wrong_label_adoption"))
-from figstyle import AMBER, AMBER_EDGE, GROUND, INK, MUTED, NAVY, RULE, save  # noqa: E402
+from figstyle import AMBER, AMBER_EDGE, GROUND, INK, MUTED, RULE, save  # noqa: E402
 
 CLASSES = ["Non Demented", "Very mild", "Mild", "Moderate"]
 
@@ -68,15 +68,18 @@ def main() -> int:
     gs = fig.add_gridspec(2, 2, height_ratios=[1.0, 0.72], width_ratios=[1.25, 1.0],
                           hspace=0.62, wspace=0.28, left=0.115, right=0.975, top=0.76, bottom=0.10)
 
-    # 1. the curve
+    # 1. the curve — solid+filled circles vs dashed+open squares (print B&W)
     ax1 = fig.add_subplot(gs[0, 0])
     ax1.axhline(0, color=INK, lw=0.8)
-    for vals, lo, hi, colour, label, mk in (
-            (dacc, dacc_lo, dacc_hi, NAVY, "accuracy", "o"),
-            (dbac, dbac_lo, dbac_hi, AMBER, "balanced accuracy", "s")):
+    series = (
+        (dacc, dacc_lo, dacc_hi, INK, "accuracy", "o", "-", INK),
+        (dbac, dbac_lo, dbac_hi, MUTED, "balanced accuracy", "s", "--", "white"),
+    )
+    for vals, lo, hi, colour, label, mk, ls, mfc in series:
         ax1.errorbar(xs, vals,
                      yerr=[[v - l for v, l in zip(vals, lo)], [h - v for v, h in zip(vals, hi)]],
-                     fmt=mk + "-", color=colour, ms=6, lw=1.7, capsize=4,
+                     fmt=mk, color=colour, linestyle=ls, ms=6, lw=1.7, capsize=4,
+                     markerfacecolor=mfc, markeredgecolor=INK, markeredgewidth=1.0,
                      label="change in " + label)
     ax1.set_xticks(xs)
     ax1.set_xticklabels([str(d) for d in doses])
@@ -91,7 +94,7 @@ def main() -> int:
     for s in ("top", "right"):
         ax1.spines[s].set_visible(False)
 
-    # 2. per-class recall, both ends of the curve, with denominators
+    # 2. per-class recall — open vs hatched bars (print B&W)
     ax2 = fig.add_subplot(gs[0, 1])
     zero = rows[0]
     eight = rows[max(doses)]
@@ -100,10 +103,10 @@ def main() -> int:
     vals0 = [float(zero[k]) for k in keys]
     vals8 = [float(eight[k]) for k in keys]
     pos = list(range(len(keys)))
-    ax2.bar([p - w / 2 for p in pos], vals0, width=w, color=RULE, edgecolor=MUTED, lw=0.7,
+    ax2.bar([p - w / 2 for p in pos], vals0, width=w, color="white", edgecolor=MUTED, lw=0.9,
             label="dose zero")
-    ax2.bar([p + w / 2 for p in pos], vals8, width=w, color=NAVY, edgecolor=NAVY, lw=0.7,
-            label="dose eight")
+    ax2.bar([p + w / 2 for p in pos], vals8, width=w, color=RULE, edgecolor=INK, lw=0.9,
+            hatch="///", label="dose eight")
     ax2.set_xticks(pos)
     ax2.set_xticklabels(["%s\n%d" % (c, n) for c, n in zip(CLASSES, counts)], fontsize=7.5)
     ax2.set_yticks([0.0, 0.5, 1.0])
@@ -117,7 +120,7 @@ def main() -> int:
     ax2.text(-0.5, -0.34, "each class bar carries its patient count under the label",
              fontsize=7, color=MUTED, transform=ax2.transData)
 
-    # 3. the schematic
+    # 3. the schematic — hatch marks replaced rows (not hue alone)
     ax3 = fig.add_subplot(gs[1, :])
     ax3.set_xlim(0, 10)
     ax3.set_ylim(0, 3.2)
@@ -126,15 +129,18 @@ def main() -> int:
                   "position", fontsize=10, color=INK, loc="left")
     for j in range(9):
         y = 0.45 + j * 0.26
-        face = AMBER if j in (2, 5) else "none"
-        ax3.add_patch(Rectangle((0.5, y), 2.1, 0.19, facecolor=face,
-                                edgecolor=AMBER_EDGE if face != "none" else MUTED, lw=0.7))
+        replaced = j in (2, 5)
+        ax3.add_patch(Rectangle((0.5, y), 2.1, 0.19,
+                                facecolor=AMBER if replaced else "none",
+                                edgecolor=AMBER_EDGE if replaced else MUTED, lw=0.7,
+                                hatch="///" if replaced else None))
     ax3.text(0.5, 2.85, "gallery rows held fixed in count", fontsize=8, color=INK)
     ax3.text(0.5, 0.12, "two rows shown replaced, d in the run", fontsize=7.2, color=MUTED)
     for j in (2, 5):
         y = 0.45 + j * 0.26
-        ax3.add_patch(Rectangle((4.2, y), 2.1, 0.19, facecolor="none", edgecolor=NAVY, lw=0.9))
-    ax3.text(4.2, 2.85, "the evaluated patient's own exposure slices", fontsize=8, color=NAVY)
+        ax3.add_patch(Rectangle((4.2, y), 2.1, 0.19, facecolor="none", edgecolor=INK, lw=1.1,
+                                linestyle="--"))
+    ax3.text(4.2, 2.85, "the evaluated patient's own exposure slices", fontsize=8, color=INK)
     ax3.annotate("", xy=(4.05, 1.35), xytext=(2.75, 1.35),
                  arrowprops=dict(arrowstyle="-|>", color=AMBER_EDGE, lw=1.4))
     ax3.text(3.4, 1.55, "matched on class\nand stored position", fontsize=7.2, color=AMBER_EDGE,

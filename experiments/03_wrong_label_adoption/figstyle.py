@@ -19,18 +19,20 @@ import matplotlib.pyplot as plt
 from matplotlib.path import Path
 from matplotlib.patches import FancyBboxPatch, PathPatch
 
-# ---------------------------------------------------------------- palette
-INK = "#16181d"
-MUTED = "#6b7280"
-RULE = "#e3e0d8"
-GROUND = "#fbfaf7"
-TILE_FACE = "#eeece5"
-TILE_EDGE = "#b7b3a8"
-FRAME = "#dedad0"
-NAVY = "#1f3a5f"
-AMBER = "#e8a33d"          # the only colour that means "deliberately changed"
-AMBER_EDGE = "#8f5a10"
-AMBER_INK = "#4a2c04"
+# ---------------------------------------------------------------- palette (print B&W)
+# Grayscale only: hue is never the sole channel. "Changed" marks use fill + notch/shape
+# (see label_tag), not amber. Wong / Nature print bar.
+INK = "#111111"
+MUTED = "#555555"
+RULE = "#cccccc"
+GROUND = "#ffffff"
+TILE_FACE = "#ececec"
+TILE_EDGE = "#888888"
+FRAME = "#bbbbbb"
+NAVY = "#111111"           # primary structure (was navy)
+AMBER = "#666666"          # deliberately changed — gray fill; pair with shape
+AMBER_EDGE = "#222222"
+AMBER_INK = "#111111"
 
 # ---------------------------------------------------------------- type scale
 # One size per role, the same in every figure. `value` is for a number a reader is meant
@@ -66,8 +68,10 @@ plt.rcParams.update({
     "ytick.major.size": 0,
     "legend.frameon": False,
     "figure.dpi": 110,
-    "savefig.dpi": 220,
-    "hatch.linewidth": 0.0,
+    "savefig.dpi": 300,
+    "pdf.fonttype": 42,
+    "ps.fonttype": 42,
+    "hatch.linewidth": 0.6,
 })
 
 

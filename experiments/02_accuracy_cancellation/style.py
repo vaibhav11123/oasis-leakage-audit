@@ -8,17 +8,18 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-INK = "#16181d"
-MUTED = "#6b7280"
-FAINT = "#d1d5db"
-GRID = "#e5e7eb"
-TRAIN = "#1d4ed8"      # slice-random / training side
-TEST = "#ea580c"       # patient-grouped / test side
-ACC = "#0f766e"        # accuracy
-BAL = "#7c3aed"        # balanced accuracy
-REF = "#b91c1c"        # a published value that the work did not reproduce
-OK = "#15803d"
-PANEL = "#f6f7f9"
+# Print B&W: no hue-only encoding (Wong / Nature print bar).
+INK = "#111111"
+MUTED = "#555555"
+FAINT = "#bbbbbb"
+GRID = "#dddddd"
+TRAIN = "#111111"      # slice-random / training side
+TEST = "#666666"       # patient-grouped / test side
+ACC = "#111111"        # accuracy
+BAL = "#444444"        # balanced accuracy
+REF = "#111111"        # gap / unreproduced published
+OK = "#333333"
+PANEL = "#ffffff"
 
 plt.rcParams.update({
     "font.family": "DejaVu Sans",

@@ -1344,7 +1344,7 @@ this page: edit the CSV and run `make claims`.
 - **cohort**: assigned starter notebook
 - **denominator**: all images
 - **estimate**: 70/15/15
-- **note**: The starter notebook's own make_splits cell, quoted verbatim in research/oasis_starter_notebook_20261212 and pinned by sha256 bf84556255ed98e7878e717d8cd215d8e21c785bac6745b166f818565ac10e0d. It is a stratified train_test_split over the image frame at SEED 0, test_size 0.15 and 0.15/0.85 of the remainder, and the notebook calls it a naive default and asks the student to decide whether it is valid. Executed at its own seed on 86,437 rows it returns 60,507 / 12,965 / 12,965. The notebook is Dr Bhat's attachment on her email of 11 Dec 2026 and is not redistributed.
+- **note**: The starter notebook's own make_splits cell, quoted verbatim in research/oasis_starter_notebook_20261212 and pinned by sha256 bf84556255ed98e7878e717d8cd215d8e21c785bac6745b166f818565ac10e0d. It is a stratified train_test_split over the image frame at SEED 0, test_size 0.15 and 0.15/0.85 of the remainder, and the notebook calls it a naive default and asks the student to decide whether it is valid. Executed at its own seed on 86,437 rows it returns 60,507 / 12,965 / 12,965. The notebook is the assignment attachment on the delivery email of 11 Dec 2026 and is not redistributed.
 - **source**: OASIS1 starter notebook.ipynb, the make_splits cell, run unmodified at its own SEED 0, regenerated
 - **checkable here**: no
 - **provenance**: path:research/oasis_starter_notebook_20261212/outputs/split.json

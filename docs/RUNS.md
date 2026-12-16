@@ -19,7 +19,7 @@ Two conventions, so a row cannot be read as more than it is:
 | `box` | the machine these probes and checks run on: one CPU core, no GPU, Linux x86_64, Python 3.10.12, numpy 2.2.6, scikit-learn 1.7.2, torch 2.14.1+cpu reporting no CUDA | `nproc`, `python3 -c "import torch; print(torch.cuda.is_available())"` and the library versions above, read on that machine; `research/cnn_rerun_20261213/README.md` records its determinism there and `research/pooled_oof_20261213/README.md` records the one-core timing |
 | `delivered-box` | the machine the delivered code ran on before it reached this repository: a box with a `/downloads` data root, per `CHANGES.md` | `CHANGES.md` and `runs/path-normalisation.tsv`; which machine it was, and whether it had a GPU, is not recorded anywhere in the package |
 | `kaggle-t4x2` | a private Kaggle kernel, accelerator T4 x2, notebook `notebookab8fa5af0c` | the kernel's own version page, recorded in `research/pooled_oof_20261213/outputs/kaggle_version1_results.json` and `kaggle_version2_results.json` |
-| `kaggle-console` | Kaggle's interactive console, driving the assignment's starter notebook | the notebook is Dr Bhat's attachment and is not in this tree; the probe carries its sha256 |
+| `kaggle-console` | Kaggle's interactive console, driving the assignment's starter notebook | the notebook is the assignment attachment and is not in this tree; the probe carries its sha256 |
 | `strategy-agent-box` | the box the strategy agent ran on, with a `/downloads/prereg` data root | the claim row's own provenance line for N76 |
 | `unrecorded` | no artefact states the machine | stated per row |
 

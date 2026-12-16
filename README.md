@@ -337,10 +337,12 @@ All four are enforced in `experiments/01_four_cells/metrics.py` and stated in
 ## AI use
 
 An AI assistant was used throughout: to run experiments, to write and refactor code, and to
-draft prose. Three cases where it was wrong, and how each was caught. Five more are set out with
-the claim row behind each number in [the AI-use note](docs/ai-use.md); the strongest is the border
-blackout, where the obvious probe gave an answer far smaller than the donor swap and erred in the
-reassuring direction.
+draft prose. The AI-use note records six cases where the tool was wrong
+([docs/ai-use.md](docs/ai-use.md)). The lead case is a right number attached to the wrong arm
+(N70): a 5-NN recomputation looked four votes off until a per-target trace showed the 224
+changed-class votes belonged to the 65-target swap. Blackout versus donor swap remains a design
+lesson (different interventions; N52 vs N51), not the same experiment as the frozen four-arm
+AUROC panel. Three further README examples below; the full six are in the note.
 
 First, it reported a result as holding that did not. A similarity test gave 0.931 on 58 matched
 pairs, and the assistant reported that similarity explains part of the model's behaviour. A
@@ -445,7 +447,7 @@ of the CNN, not of the published model, whose weights are not available. Section
 
 History was swept read-only before the switch. No credential, token, key or private key
 appears at any commit, no home directory, sandbox path or machine identifier, no personal
-email address and no phone number. The one address in history is Dr Bhat's institutional
+email address and no phone number. The one address in history is the assigner's institutional
 address, published deliberately as the provenance of the assignment attachment. The delivered
 code's original data roots do appear, in `CHANGES.md` and `runs/path-normalisation.tsv` by
 design: documenting the substitution is what those two files are for. See

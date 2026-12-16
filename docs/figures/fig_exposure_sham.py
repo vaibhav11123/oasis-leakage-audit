@@ -69,19 +69,19 @@ def main():
         ax.text(x + 11.0, 10.0 + h / 2.0, f"{value:.2f}%", ha="center", va="center",
                 fontsize=SCALE["value"], color=INK, fontweight="bold", zorder=4)
 
-    bar(12.0, same * 22.0, "same-person", same_pct, "#dfe6ef")
-    bar(42.0, unr * 22.0, "unrelated", unr_pct, "#eeece5")
+    bar(12.0, same * 22.0, "same-person", same_pct, "#dddddd")
+    bar(42.0, unr * 22.0, "unrelated", unr_pct, "#f0f0f0")
 
     ax.add_patch(FancyBboxPatch((68.0, 14.0), 20.0, 14.0,
                                 boxstyle="round,pad=0,rounding_size=0.5",
-                                facecolor=AMBER, edgecolor=AMBER_EDGE,
+                                facecolor="#111111", edgecolor=INK,
                                 linewidth=1.2, zorder=3))
     ax.text(78.0, 24.5, "ES01", ha="center", fontsize=SCALE["label"],
-            color=AMBER_INK, fontweight="bold")
+            color="#ffffff", fontweight="bold")
     ax.text(78.0, 21.0, f"+{pts:.2f} pp", ha="center",
-            fontsize=SCALE["value"], color=AMBER_INK, fontweight="bold")
+            fontsize=SCALE["value"], color="#ffffff", fontweight="bold")
     ax.text(78.0, 17.0, f"[{lo:.2f}, {hi:.2f}]", ha="center",
-            fontsize=SCALE["footer"], color=AMBER_INK)
+            fontsize=SCALE["footer"], color="#eeeeee")
 
     ax.text(46.0, 6.8,
             f"Displayed {same_pct:.2f}% − {unr_pct:.2f}% = {display_diff:.2f} after rounding "

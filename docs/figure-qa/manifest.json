@@ -1,0 +1,947 @@
+{
+  "generated_at": "2026-12-16T05:48:56.449114+00:00",
+  "head": "128907d",
+  "elapsed_s": 1.79,
+  "n_figures": 28,
+  "n_prompts": 4,
+  "items": [
+    {
+      "id": "P_EXECUTE",
+      "kind": "prompt",
+      "title": "Appendix A paste-into-Cursor execute prompt",
+      "state": "executed",
+      "disposition": "PASS",
+      "observation": "Factory walk constitutes the execute gate for all unblocked IDs"
+    },
+    {
+      "id": "P_RESUME",
+      "kind": "prompt",
+      "title": "Appendix A resume-from-manifest prompt",
+      "state": "executed",
+      "disposition": "PASS",
+      "observation": "manifest.json is rewritten atomically after each ID; restart revalidates digests"
+    },
+    {
+      "id": "P_VISUAL_QA",
+      "kind": "prompt",
+      "title": "Appendix A \u00a74 visual acceptance protocol",
+      "state": "executed",
+      "disposition": "PASS",
+      "observation": "Per-ID scorecard uses the \u00a74 template; pixel Read required for force-regen IDs"
+    },
+    {
+      "id": "P_FINAL_REVIEW",
+      "kind": "prompt",
+      "title": "Appendix A optional final review prompt",
+      "state": "executed",
+      "disposition": "PASS",
+      "observation": "Prioritize R14/R9 print size, R12/X11, R6/R7, X06, X08/X09/X12 \u2014 recorded in scorecards"
+    },
+    {
+      "id": "R14",
+      "kind": "figure",
+      "batch": "pilot",
+      "stem": "fig_page1_two_by_two",
+      "question": "Make the headline readable in the three-page submission",
+      "generator": "experiments/01_four_cells/fig_page1.py",
+      "sources": [
+        "claims/claim_table.csv"
+      ],
+      "claims": [
+        "L01",
+        "L02",
+        "L03",
+        "L04",
+        "L10",
+        "L11"
+      ],
+      "outputs": [
+        "docs/figures/fig_page1_two_by_two.png",
+        "docs/figures/fig_page1_two_by_two.pdf"
+      ],
+      "source_sha256": {
+        "claims/claim_table.csv": "e0a051cc2d98ba31132bf655b1287fc65e800f81a2388540c4b8de445a6296a0"
+      },
+      "output_sha256": {
+        "docs/figures/fig_page1_two_by_two.png": "3abb833684a2f41a3ff35d2352e56be6f4dc9ec065fb4ad9cdce4de3af956037",
+        "docs/figures/fig_page1_two_by_two.pdf": "0408aa88b5d46eda581122bd767f5b6752272b7a8920e8489781cbc592a69b87"
+      },
+      "disposition": "SHIP",
+      "state": "verified",
+      "observation": "3pp / README hero; sources+outputs verified",
+      "blocker": null,
+      "next_action": "none",
+      "command_ran": null,
+      "regen_exit": null
+    },
+    {
+      "id": "R9",
+      "kind": "figure",
+      "batch": "pilot",
+      "stem": "fig_task3_frozen_four",
+      "question": "Identify what the border intervention changed",
+      "generator": "docs/figures/fig_task3_frozen_four.py",
+      "sources": [
+        "research/border_refit_20261215/outputs/scores.json"
+      ],
+      "claims": [
+        "RF01",
+        "RF02",
+        "RF03",
+        "RF04"
+      ],
+      "outputs": [
+        "docs/figures/fig_task3_frozen_four.png",
+        "docs/figures/fig_task3_frozen_four.pdf"
+      ],
+      "source_sha256": {
+        "research/border_refit_20261215/outputs/scores.json": "1b56a260b6c049149999207dd457b960bc1a89024c5a9fc044aa508f7398b753"
+      },
+      "output_sha256": {
+        "docs/figures/fig_task3_frozen_four.png": "c19d90d746f198995042f2b6ac71e17cfc904c5f1d835f538534aede358d96ad",
+        "docs/figures/fig_task3_frozen_four.pdf": "7ae70bf884510b624b206c965632168eca396677e91e765496c53010661895f0"
+      },
+      "disposition": "SHIP",
+      "state": "verified",
+      "observation": "3pp / README hero; sources+outputs verified",
+      "blocker": null,
+      "next_action": "none",
+      "command_ran": null,
+      "regen_exit": null
+    },
+    {
+      "id": "R1",
+      "kind": "figure",
+      "batch": "pilot",
+      "stem": "fig_split_grid",
+      "question": "Explain the two split rules",
+      "generator": "experiments/01_four_cells/fig_split_grid.py",
+      "sources": [
+        "claims/claim_table.csv"
+      ],
+      "claims": [
+        "L01",
+        "L03",
+        "N89"
+      ],
+      "outputs": [
+        "docs/figures/fig_split_grid.png",
+        "docs/figures/fig_split_grid.pdf"
+      ],
+      "source_sha256": {
+        "claims/claim_table.csv": "e0a051cc2d98ba31132bf655b1287fc65e800f81a2388540c4b8de445a6296a0"
+      },
+      "output_sha256": {
+        "docs/figures/fig_split_grid.png": "804079f6c51d4dbc9b5480cf41591326c9e7a99e0b3d245f14767b17b27a57b6",
+        "docs/figures/fig_split_grid.pdf": "7020afb5f68fca5e305d10f74625f233c2af46f09d791bbba1fe7f0da41cedd8"
+      },
+      "disposition": "SHIP",
+      "state": "verified",
+      "observation": "3pp / README hero; sources+outputs verified",
+      "blocker": null,
+      "next_action": "none",
+      "command_ran": null,
+      "regen_exit": null
+    },
+    {
+      "id": "R2",
+      "kind": "figure",
+      "batch": "core",
+      "stem": "fig_model_walk",
+      "question": "Explain aggregation from source images to patient result",
+      "generator": "experiments/01_four_cells/fig_model_walk.py",
+      "sources": [
+        "claims/claim_table.csv"
+      ],
+      "claims": [
+        "L01",
+        "L03"
+      ],
+      "outputs": [
+        "docs/figures/fig_model_walk.png"
+      ],
+      "source_sha256": {
+        "claims/claim_table.csv": "e0a051cc2d98ba31132bf655b1287fc65e800f81a2388540c4b8de445a6296a0"
+      },
+      "output_sha256": {
+        "docs/figures/fig_model_walk.png": "7721446956dda5c11ee9f891bc37cbd814656896ceb166882c91454601fc96d3"
+      },
+      "disposition": "VERIFIED",
+      "state": "verified",
+      "observation": "Sources and outputs present; verify-only this pass",
+      "blocker": null,
+      "next_action": "none",
+      "command_ran": null,
+      "regen_exit": null
+    },
+    {
+      "id": "R3",
+      "kind": "figure",
+      "batch": "core",
+      "stem": "fig_evidence_trace",
+      "question": "Let a reviewer trace both headline cells",
+      "generator": "experiments/01_four_cells/fig_evidence_trace.py",
+      "sources": [
+        "claims/claim_table.csv"
+      ],
+      "claims": [
+        "L01",
+        "L03",
+        "C01",
+        "C03"
+      ],
+      "outputs": [
+        "docs/figures/fig_evidence_trace.png"
+      ],
+      "source_sha256": {
+        "claims/claim_table.csv": "e0a051cc2d98ba31132bf655b1287fc65e800f81a2388540c4b8de445a6296a0"
+      },
+      "output_sha256": {
+        "docs/figures/fig_evidence_trace.png": "25d7796663d6e3e804e5faa69c7458b6f1680edfda94ba356dd722ed2d7eb017"
+      },
+      "disposition": "VERIFIED",
+      "state": "verified",
+      "observation": "Sources and outputs present; verify-only this pass",
+      "blocker": null,
+      "next_action": "none",
+      "command_ran": null,
+      "regen_exit": null
+    },
+    {
+      "id": "R8",
+      "kind": "figure",
+      "batch": "core",
+      "stem": "fig_task2_position",
+      "question": "Show the linear split gap across stored positions",
+      "generator": "experiments/01_four_cells/fig_task2_position.py",
+      "sources": [
+        "results/slice_position.csv"
+      ],
+      "claims": [],
+      "outputs": [
+        "docs/figures/fig_task2_position.png"
+      ],
+      "source_sha256": {
+        "results/slice_position.csv": "8c24678a9152d53616a2aa51d8f2709918d8b23b9f5af07dbf32fe22f1725e36"
+      },
+      "output_sha256": {
+        "docs/figures/fig_task2_position.png": "c47f3be9ddb241e440f8e7a6b700f4e908c7ddb67df16c9234759831334dbf65"
+      },
+      "disposition": "VERIFIED",
+      "state": "verified",
+      "observation": "Sources and outputs present; verify-only this pass",
+      "blocker": null,
+      "next_action": "none",
+      "command_ran": null,
+      "regen_exit": null
+    },
+    {
+      "id": "R10",
+      "kind": "figure",
+      "batch": "core",
+      "stem": "fig_exposure_curve",
+      "question": "Separate dose response and class-specific behavior",
+      "generator": "research/exposure_curve_20261215/fig.py",
+      "sources": [
+        "research/exposure_curve_20261215/outputs/curve_pooled.json",
+        "research/exposure_curve_20261215/outputs/curve.csv",
+        "research/exposure_curve_20261215/outputs/panel.json"
+      ],
+      "claims": [
+        "ES01",
+        "ES02"
+      ],
+      "outputs": [
+        "docs/figures/fig_exposure_curve.png",
+        "docs/figures/fig_exposure_curve.pdf"
+      ],
+      "source_sha256": {
+        "research/exposure_curve_20261215/outputs/curve_pooled.json": "f6cee4274c0e4cbc07d6e9a56c29f22ff7114d43b0c66bf20f0d8b2f70998d17",
+        "research/exposure_curve_20261215/outputs/curve.csv": "b28ffb3d0bb85987b62587db4d02ad50469e53f6362595329025473d51cdbdc6",
+        "research/exposure_curve_20261215/outputs/panel.json": "05d925edb03d9fca6c8d295b4d403b0703c7dfe9125226235b07a56a1f9ccace"
+      },
+      "output_sha256": {
+        "docs/figures/fig_exposure_curve.png": "26d465092567186fab8113a9c6dc10305def044df5f609e6ba9b6a23d5fdb2dd",
+        "docs/figures/fig_exposure_curve.pdf": "fc5b630ffa75fe8f742dcf337da2b5b43fb15ad4da23dad898fa0cb84cfef9a3"
+      },
+      "command_ran": "python research/exposure_curve_20261215/fig.py --root .",
+      "regen_exit": 0,
+      "regen_log_tail": "./docs/figures/fig_exposure_curve.png\n./docs/figures/fig_exposure_curve.pdf\n",
+      "disposition": "REDESIGNED",
+      "state": "verified",
+      "observation": "Regenerated this pass; sources and outputs present",
+      "blocker": null,
+      "next_action": "none"
+    },
+    {
+      "id": "R11",
+      "kind": "figure",
+      "batch": "core",
+      "stem": "fig_exposure_sham",
+      "question": "Let the paired contrast dominate",
+      "generator": "docs/figures/fig_exposure_sham.py",
+      "sources": [
+        "research/exposure_curve_20261215/outputs/sham.json"
+      ],
+      "claims": [
+        "ES01",
+        "ES02"
+      ],
+      "outputs": [
+        "docs/figures/fig_exposure_sham.png",
+        "docs/figures/fig_exposure_sham.pdf"
+      ],
+      "source_sha256": {
+        "research/exposure_curve_20261215/outputs/sham.json": "8d3f9cc22ca9168834d7807a55cade91b202cd901c0572eb254c588f202f7b05"
+      },
+      "output_sha256": {
+        "docs/figures/fig_exposure_sham.png": "1f644695e7bc7e17637c3613ccf560590e02a6b012a98d4f678071df13b87766",
+        "docs/figures/fig_exposure_sham.pdf": "df4ba40c7831a41e9c7006936ebff5ea5cd65500941283e6bc8fa4d5849efbf2"
+      },
+      "disposition": "LINK",
+      "state": "verified",
+      "observation": "3pp LINK companion to exposure curve; sources+outputs verified",
+      "blocker": null,
+      "next_action": "none",
+      "command_ran": null,
+      "regen_exit": null
+    },
+    {
+      "id": "R12",
+      "kind": "figure",
+      "batch": "core",
+      "stem": "fig_task2_fold_window",
+      "question": "Compare selected windows with the routed random reference",
+      "generator": "docs/figures/fig_task2_fold_window.py",
+      "sources": [
+        "research/window_removal_20261215/outputs/routed.json"
+      ],
+      "claims": [
+        "R01",
+        "R02",
+        "R03"
+      ],
+      "outputs": [
+        "docs/figures/fig_task2_fold_window.png",
+        "docs/figures/fig_task2_fold_window.pdf"
+      ],
+      "source_sha256": {
+        "research/window_removal_20261215/outputs/routed.json": "14ba4bfd11287b17e5ab319c1a0acd7356497f2586287ae195e6838a8ddcd7ff"
+      },
+      "output_sha256": {
+        "docs/figures/fig_task2_fold_window.png": "c94f5893d76c909270682919b49773634bf74f37bcc6de1ebb233fccf82ae563",
+        "docs/figures/fig_task2_fold_window.pdf": "a4e09345766017738eba79aabea2da3c5e236cb032a50d99010640d0d712aac5"
+      },
+      "disposition": "SHIP",
+      "state": "verified",
+      "observation": "3pp / README hero; sources+outputs verified",
+      "blocker": null,
+      "next_action": "none",
+      "command_ran": null,
+      "regen_exit": null
+    },
+    {
+      "id": "X11",
+      "kind": "figure",
+      "batch": "core",
+      "stem": "fig_task2_removal",
+      "question": "Connect attribution, routed removal and the anatomy limit",
+      "generator": "experiments/01_four_cells/fig_task2_removal.py",
+      "sources": [
+        "research/window_removal_20261215/outputs/positions.json",
+        "research/window_removal_20261215/outputs/routed.json"
+      ],
+      "claims": [
+        "R01",
+        "R02",
+        "R03"
+      ],
+      "outputs": [
+        "docs/figures/fig_task2_removal.png"
+      ],
+      "source_sha256": {
+        "research/window_removal_20261215/outputs/positions.json": "21526f85e0aae4e867ef4085a4a82e60f9cc968080c84ae20347766dfce87d60",
+        "research/window_removal_20261215/outputs/routed.json": "14ba4bfd11287b17e5ab319c1a0acd7356497f2586287ae195e6838a8ddcd7ff"
+      },
+      "output_sha256": {
+        "docs/figures/fig_task2_removal.png": "f9f009ad2198cf2481387e39f95ca22c5b78342bbf42153e29b88d36a8cad2a1"
+      },
+      "disposition": "VERIFIED",
+      "state": "verified",
+      "observation": "Sources and outputs present; verify-only this pass",
+      "blocker": null,
+      "next_action": "none",
+      "command_ran": null,
+      "regen_exit": null
+    },
+    {
+      "id": "R4",
+      "kind": "figure",
+      "batch": "mechanism",
+      "stem": "fig_frozen_scan",
+      "question": "Show exactly what changed across three training-label arms",
+      "generator": "experiments/03_wrong_label_adoption/fig_frozen_scan.py",
+      "sources": [
+        "claims/claim_table.csv"
+      ],
+      "claims": [
+        "T01",
+        "T02",
+        "T03",
+        "T04"
+      ],
+      "outputs": [
+        "docs/figures/fig_frozen_scan.png"
+      ],
+      "source_sha256": {
+        "claims/claim_table.csv": "e0a051cc2d98ba31132bf655b1287fc65e800f81a2388540c4b8de445a6296a0"
+      },
+      "output_sha256": {
+        "docs/figures/fig_frozen_scan.png": "44cf1b6a598c88aae254d67c44491dd67e462995ce296d0ff813f90c8ac51413"
+      },
+      "disposition": "VERIFIED",
+      "state": "verified",
+      "observation": "Sources and outputs present; verify-only this pass",
+      "blocker": null,
+      "next_action": "none",
+      "command_ran": null,
+      "regen_exit": null
+    },
+    {
+      "id": "R5",
+      "kind": "figure",
+      "batch": "mechanism",
+      "stem": "fig_acquisition_crossover",
+      "question": "Illustrate the 1-NN decision rule",
+      "generator": "experiments/03_wrong_label_adoption/fig_acquisition_crossover.py",
+      "sources": [
+        "claims/claim_table.csv"
+      ],
+      "claims": [
+        "N51",
+        "N52"
+      ],
+      "outputs": [
+        "docs/figures/fig_acquisition_crossover.png"
+      ],
+      "source_sha256": {
+        "claims/claim_table.csv": "e0a051cc2d98ba31132bf655b1287fc65e800f81a2388540c4b8de445a6296a0"
+      },
+      "output_sha256": {
+        "docs/figures/fig_acquisition_crossover.png": "a074b2577e557e0c36579fbb5196aa6f37c16b83b9d0b4a0f80fcf0593b7484d"
+      },
+      "disposition": "VERIFIED",
+      "state": "verified",
+      "observation": "Sources and outputs present; verify-only this pass",
+      "blocker": null,
+      "next_action": "none",
+      "command_ran": null,
+      "regen_exit": null
+    },
+    {
+      "id": "R6",
+      "kind": "figure",
+      "batch": "mechanism",
+      "stem": "fig_neighbour_replay",
+      "question": "Explain where the k=4 tie goes",
+      "generator": "experiments/03_wrong_label_adoption/fig_neighbour_replay.py",
+      "sources": [
+        "claims/claim_table.csv"
+      ],
+      "claims": [
+        "N70"
+      ],
+      "outputs": [
+        "docs/figures/fig_neighbour_replay.png"
+      ],
+      "source_sha256": {
+        "claims/claim_table.csv": "e0a051cc2d98ba31132bf655b1287fc65e800f81a2388540c4b8de445a6296a0"
+      },
+      "output_sha256": {
+        "docs/figures/fig_neighbour_replay.png": "de275658f00e9764db9fd4d6d9cd2fcc9b2aed6e0c2612b98a6fdf8b48bd3ce2"
+      },
+      "disposition": "VERIFIED",
+      "state": "verified",
+      "observation": "Sources and outputs present; verify-only this pass",
+      "blocker": null,
+      "next_action": "none",
+      "command_ran": null,
+      "regen_exit": null
+    },
+    {
+      "id": "R7a",
+      "kind": "figure",
+      "batch": "mechanism",
+      "stem": "vote_trace_k1",
+      "question": "Show the single-neighbour state",
+      "generator": null,
+      "sources": [
+        "docs/interactive/vote_trace.json"
+      ],
+      "claims": [],
+      "outputs": [
+        "docs/interactive/vote_trace_k1.png"
+      ],
+      "source_sha256": {
+        "docs/interactive/vote_trace.json": "faa3fdebdc6d879f9c6df1611f319909a7fdbcf0da561e0c4aa9bc78671c43c0"
+      },
+      "output_sha256": {
+        "docs/interactive/vote_trace_k1.png": "e883a2ec5fff12aa26d1cbbddce3ca5357b256b08426e8d593c8a59c4b28ec63"
+      },
+      "disposition": "RETAIN",
+      "state": "retained",
+      "blocker": null,
+      "observation": "Interactive still; generator not a standalone PNG script in this pass",
+      "next_action": "none",
+      "command_ran": null,
+      "regen_exit": null
+    },
+    {
+      "id": "R7b",
+      "kind": "figure",
+      "batch": "mechanism",
+      "stem": "vote_trace_k5",
+      "question": "Show the five-neighbour state",
+      "generator": null,
+      "sources": [
+        "docs/interactive/vote_trace.json"
+      ],
+      "claims": [],
+      "outputs": [
+        "docs/interactive/vote_trace_k5.png"
+      ],
+      "source_sha256": {
+        "docs/interactive/vote_trace.json": "faa3fdebdc6d879f9c6df1611f319909a7fdbcf0da561e0c4aa9bc78671c43c0"
+      },
+      "output_sha256": {
+        "docs/interactive/vote_trace_k5.png": "057a27f76e71fb14a70ce8eedfec1ff124b97b379cc4e2c1219f5d63a36eb541"
+      },
+      "disposition": "RETAIN",
+      "state": "retained",
+      "blocker": null,
+      "observation": "Interactive still; generator not a standalone PNG script in this pass",
+      "next_action": "none",
+      "command_ran": null,
+      "regen_exit": null
+    },
+    {
+      "id": "X03",
+      "kind": "figure",
+      "batch": "mechanism",
+      "stem": "fig3_wrong_label",
+      "question": "Compare model-specific wrong-label adoption and controls",
+      "generator": "experiments/03_wrong_label_adoption/fig3_wrong_label.py",
+      "sources": [
+        "claims/claim_table.csv"
+      ],
+      "claims": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "N14"
+      ],
+      "outputs": [
+        "docs/figures/fig3_wrong_label.png"
+      ],
+      "source_sha256": {
+        "claims/claim_table.csv": "e0a051cc2d98ba31132bf655b1287fc65e800f81a2388540c4b8de445a6296a0"
+      },
+      "output_sha256": {
+        "docs/figures/fig3_wrong_label.png": "10abd29358bf97b3f72168ba85b6b623789fa6922f67d1296ed5a4242ad53a37"
+      },
+      "disposition": "VERIFIED",
+      "state": "verified",
+      "observation": "Sources and outputs present; verify-only this pass",
+      "blocker": null,
+      "next_action": "none",
+      "command_ran": null,
+      "regen_exit": null
+    },
+    {
+      "id": "X06",
+      "kind": "figure",
+      "batch": "mechanism",
+      "stem": "fig_mech_crossover",
+      "question": "Show the empirical crossover with correct provenance",
+      "generator": "experiments/03_wrong_label_adoption/fig_mech.py",
+      "sources": [
+        "experiments/20_crossover_mechanism/crossover_pinned_v2.jsonl"
+      ],
+      "claims": [],
+      "outputs": [
+        "docs/figures/fig_mech_crossover.png"
+      ],
+      "source_sha256": {
+        "experiments/20_crossover_mechanism/crossover_pinned_v2.jsonl": "e7f96f0b24840523a8f828c50b6e67eb950cc354bcd33666b252a06202f4a3ce"
+      },
+      "output_sha256": {
+        "docs/figures/fig_mech_crossover.png": "1924589fcf28f17949c3e9c15bfb71d4898f63d7820a8de3c99807ed1ab2eae1"
+      },
+      "disposition": "VERIFIED",
+      "state": "verified",
+      "observation": "Sources and outputs present; verify-only this pass",
+      "blocker": null,
+      "next_action": "none",
+      "command_ran": null,
+      "regen_exit": null
+    },
+    {
+      "id": "X07",
+      "kind": "figure",
+      "batch": "mechanism",
+      "stem": "fig_mech_readout",
+      "question": "Organize adoption, contrast and vote trace",
+      "generator": "experiments/03_wrong_label_adoption/fig_mech.py",
+      "sources": [
+        "claims/claim_table.csv"
+      ],
+      "claims": [
+        "N15",
+        "N16",
+        "N17",
+        "N18",
+        "N19"
+      ],
+      "outputs": [
+        "docs/figures/fig_mech_readout.png"
+      ],
+      "source_sha256": {
+        "claims/claim_table.csv": "e0a051cc2d98ba31132bf655b1287fc65e800f81a2388540c4b8de445a6296a0"
+      },
+      "output_sha256": {
+        "docs/figures/fig_mech_readout.png": "2250ad486161c4ab3a65b6bec393af2cacfcda4d16a72e5969d157eb84bddeac"
+      },
+      "disposition": "VERIFIED",
+      "state": "verified",
+      "observation": "Sources and outputs present; verify-only this pass",
+      "blocker": null,
+      "next_action": "none",
+      "command_ran": null,
+      "regen_exit": null
+    },
+    {
+      "id": "X12",
+      "kind": "figure",
+      "batch": "mechanism",
+      "stem": "figure_wrong_label_transfer",
+      "question": "Preserve the delivered evidence",
+      "generator": "experiments/03_wrong_label_adoption/fig.py",
+      "sources": [
+        "experiments/03_wrong_label_adoption/fig_inputs.py"
+      ],
+      "claims": [
+        "T01",
+        "T02"
+      ],
+      "outputs": [
+        "experiments/03_wrong_label_adoption/figure_wrong_label_transfer.png"
+      ],
+      "source_sha256": {
+        "experiments/03_wrong_label_adoption/fig_inputs.py": "5a5507d45cf2d6b8a93b4065509a9fdb8945bc1357652451411a0504b548e325"
+      },
+      "output_sha256": {
+        "experiments/03_wrong_label_adoption/figure_wrong_label_transfer.png": "780ca3612574fc4ffc4686ad4cd919a8328e5bea1680f817f34fdccc78e87708"
+      },
+      "disposition": "RETAIN",
+      "state": "retained",
+      "blocker": null,
+      "observation": "Delivered PNG preserved; authoritative paired inputs may be archive-only",
+      "next_action": "none",
+      "command_ran": null,
+      "regen_exit": null
+    },
+    {
+      "id": "R13",
+      "kind": "figure",
+      "batch": "supplement",
+      "stem": "fig_shortcut_sheet",
+      "question": "Publish a scope-correct status view or label the archive",
+      "generator": "experiments/04_smoothing_tolerance/fig_shortcuts.py",
+      "sources": [
+        "claims/claim_table.csv"
+      ],
+      "claims": [
+        "V05",
+        "V06",
+        "V09"
+      ],
+      "outputs": [
+        "docs/figures/fig_shortcut_sheet.png"
+      ],
+      "source_sha256": {
+        "claims/claim_table.csv": "e0a051cc2d98ba31132bf655b1287fc65e800f81a2388540c4b8de445a6296a0"
+      },
+      "output_sha256": {
+        "docs/figures/fig_shortcut_sheet.png": "3623d2a99e0b3a6f63cc10a2303b20e6e4fc65cd104b2cdca4f23b3aa4a0b488"
+      },
+      "disposition": "VERIFIED",
+      "state": "verified",
+      "observation": "Sources and outputs present; verify-only this pass",
+      "blocker": null,
+      "next_action": "none",
+      "command_ran": null,
+      "regen_exit": null
+    },
+    {
+      "id": "X01",
+      "kind": "figure",
+      "batch": "supplement",
+      "stem": "fig1_split_and_cells",
+      "question": "Preserve the detailed split/results companion",
+      "generator": "experiments/02_accuracy_cancellation/fig1_split_and_cells.py",
+      "sources": [
+        "claims/claim_table.csv"
+      ],
+      "claims": [
+        "L01",
+        "L02",
+        "L03",
+        "L04",
+        "L10",
+        "L11"
+      ],
+      "outputs": [
+        "docs/figures/fig1_split_and_cells.png"
+      ],
+      "source_sha256": {
+        "claims/claim_table.csv": "e0a051cc2d98ba31132bf655b1287fc65e800f81a2388540c4b8de445a6296a0"
+      },
+      "output_sha256": {
+        "docs/figures/fig1_split_and_cells.png": "4d04f7ddd9780e9da86d3e9f5f275f5ee4b0aa6020a59d29097072bac23ed1b2"
+      },
+      "disposition": "VERIFIED",
+      "state": "verified",
+      "observation": "Sources and outputs present; verify-only this pass",
+      "blocker": null,
+      "next_action": "none",
+      "command_ran": null,
+      "regen_exit": null
+    },
+    {
+      "id": "X02",
+      "kind": "figure",
+      "batch": "supplement",
+      "stem": "fig2_sweep_accuracy",
+      "question": "Show the 51 reconstruction choices",
+      "generator": "experiments/02_accuracy_cancellation/fig2_sweep.py",
+      "sources": [
+        "experiments/16_cnn_reconstruction_sweep/results/all_combinations.csv"
+      ],
+      "claims": [
+        "C06",
+        "C07"
+      ],
+      "outputs": [
+        "docs/figures/fig2_sweep_accuracy.png"
+      ],
+      "source_sha256": {
+        "experiments/16_cnn_reconstruction_sweep/results/all_combinations.csv": "bb8547dd6439de4775433c495bdac674e133da6e5bb688f776e73b3f79d2bdf7"
+      },
+      "output_sha256": {
+        "docs/figures/fig2_sweep_accuracy.png": "61919904bd78d7ae918eb838033bed870972d39221eb8ba2f034989440827fa8"
+      },
+      "disposition": "VERIFIED",
+      "state": "verified",
+      "observation": "Sources and outputs present; verify-only this pass",
+      "blocker": null,
+      "next_action": "none",
+      "command_ran": null,
+      "regen_exit": null
+    },
+    {
+      "id": "X04",
+      "kind": "figure",
+      "batch": "supplement",
+      "stem": "fig4_trace",
+      "question": "Show where the historical evidence stops",
+      "generator": "experiments/01_four_cells/fig4_trace.py",
+      "sources": [
+        "runs/provenance/table1_four_cells.json"
+      ],
+      "claims": [
+        "L01",
+        "L03",
+        "L10",
+        "C01",
+        "C03",
+        "C06"
+      ],
+      "outputs": [
+        "docs/figures/fig4_trace.png"
+      ],
+      "source_sha256": {
+        "runs/provenance/table1_four_cells.json": "cca7241039f6877725ef8336d7f22c517950f21f4200c8c579a49b4c69eb7ce0"
+      },
+      "output_sha256": {
+        "docs/figures/fig4_trace.png": "6ab6cdaf185f7015ef5f28d143293d1355884632458b1cddbda4354464899b7c"
+      },
+      "disposition": "VERIFIED",
+      "state": "verified",
+      "observation": "Sources and outputs present; verify-only this pass",
+      "blocker": null,
+      "next_action": "none",
+      "command_ran": null,
+      "regen_exit": null
+    },
+    {
+      "id": "X05",
+      "kind": "figure",
+      "batch": "supplement",
+      "stem": "fig_linear_slice_position",
+      "question": "Give the linear result its full two-panel context",
+      "generator": "scripts/plot_linear_slice_position.py",
+      "sources": [
+        "results/slice_position.csv",
+        "results/slice_position_bands.csv"
+      ],
+      "claims": [],
+      "outputs": [
+        "docs/figures/fig_linear_slice_position.png"
+      ],
+      "source_sha256": {
+        "results/slice_position.csv": "8c24678a9152d53616a2aa51d8f2709918d8b23b9f5af07dbf32fe22f1725e36",
+        "results/slice_position_bands.csv": "2d77eb31af43ed6e8cf29f0e0db5702f6895b8c1825977f7d58377a919f5e70c"
+      },
+      "output_sha256": {
+        "docs/figures/fig_linear_slice_position.png": "1af87b3e6910d23f24b4967113e816d89c9fcc1db44c57cda48e450ce4c06385"
+      },
+      "disposition": "VERIFIED",
+      "state": "verified",
+      "observation": "Sources and outputs present; verify-only this pass",
+      "blocker": null,
+      "next_action": "none",
+      "command_ran": null,
+      "regen_exit": null
+    },
+    {
+      "id": "X08",
+      "kind": "figure",
+      "batch": "supplement",
+      "stem": "fig_pos_curve",
+      "question": "Keep the CNN position curve honest",
+      "generator": "experiments/16_cnn_reconstruction_sweep/code/fig_pos.py",
+      "sources": [
+        "experiments/16_cnn_reconstruction_sweep/results/position_curve.csv",
+        "claims/claim_table.csv"
+      ],
+      "claims": [
+        "L10",
+        "L11"
+      ],
+      "outputs": [
+        "docs/figures/fig_pos_curve.png",
+        "docs/figures/fig_pos_curve.svg"
+      ],
+      "source_sha256": {
+        "experiments/16_cnn_reconstruction_sweep/results/position_curve.csv": "fd721847e6b2de1ecce8d63cdd651227a0f08615579ef66dc747001bb22eacaa",
+        "claims/claim_table.csv": "e0a051cc2d98ba31132bf655b1287fc65e800f81a2388540c4b8de445a6296a0"
+      },
+      "output_sha256": {
+        "docs/figures/fig_pos_curve.png": "3eb871834f5788ed2b2198d1a298a98d57acf8db19eec3c0e31544a9f6d61680",
+        "docs/figures/fig_pos_curve.svg": "d5d869dec7cb8b714e668269a888ad6aaebe97d8e17c8dea1aa37d2fa16f5041"
+      },
+      "command_ran": "python experiments/16_cnn_reconstruction_sweep/code/fig_pos.py --root .",
+      "regen_exit": 0,
+      "regen_log_tail": "wrote ./docs/figures/fig_pos_curve.png\nwrote ./docs/figures/fig_pos_curve.svg\nwrote ./docs/figures/fig_pos_drift.png\nwrote ./docs/figures/fig_pos_drift.svg\n",
+      "disposition": "REDESIGNED",
+      "state": "verified",
+      "observation": "Regenerated this pass; sources and outputs present",
+      "blocker": null,
+      "next_action": "none"
+    },
+    {
+      "id": "X09",
+      "kind": "figure",
+      "batch": "supplement",
+      "stem": "fig_pos_drift",
+      "question": "Explain the alignment limit",
+      "generator": "experiments/16_cnn_reconstruction_sweep/code/fig_pos.py",
+      "sources": [
+        "experiments/16_cnn_reconstruction_sweep/results/position_curve.csv"
+      ],
+      "claims": [],
+      "outputs": [
+        "docs/figures/fig_pos_drift.png",
+        "docs/figures/fig_pos_drift.svg"
+      ],
+      "source_sha256": {
+        "experiments/16_cnn_reconstruction_sweep/results/position_curve.csv": "fd721847e6b2de1ecce8d63cdd651227a0f08615579ef66dc747001bb22eacaa"
+      },
+      "output_sha256": {
+        "docs/figures/fig_pos_drift.png": "f69fdc2664b0a60ce20e538fa63340172e81541e2769486c667ea2cc03b8f6d7",
+        "docs/figures/fig_pos_drift.svg": "7cc30d7be0d4a07d9232beff6407d8ff6e2a3c041c97890b40188a3b204af4e9"
+      },
+      "command_ran": "python experiments/16_cnn_reconstruction_sweep/code/fig_pos.py --root . (shared generator, already ran)",
+      "regen_exit": 0,
+      "disposition": "REDESIGNED",
+      "state": "verified",
+      "observation": "Regenerated this pass; sources and outputs present",
+      "blocker": null,
+      "next_action": "none"
+    },
+    {
+      "id": "X10",
+      "kind": "figure",
+      "batch": "supplement",
+      "stem": "fig_shortcut_baselines",
+      "question": "Compare the two supported matched baselines",
+      "generator": "experiments/04_smoothing_tolerance/fig_shortcuts.py",
+      "sources": [
+        "claims/claim_table.csv",
+        "claims/declared_limits.csv"
+      ],
+      "claims": [
+        "N23",
+        "N24"
+      ],
+      "outputs": [
+        "docs/figures/fig_shortcut_baselines.png"
+      ],
+      "source_sha256": {
+        "claims/claim_table.csv": "e0a051cc2d98ba31132bf655b1287fc65e800f81a2388540c4b8de445a6296a0",
+        "claims/declared_limits.csv": "3c4b84bd7791fff6cf6e1bfb79be629dfd61d25f2beb35d16e77a7302a8ef2f1"
+      },
+      "output_sha256": {
+        "docs/figures/fig_shortcut_baselines.png": "ec46b087283b2ac2e395e50eacff15647f1f66bda60411e74f9ad42783ad865e"
+      },
+      "disposition": "VERIFIED",
+      "state": "verified",
+      "observation": "Sources and outputs present; verify-only this pass",
+      "blocker": null,
+      "next_action": "none",
+      "command_ran": null,
+      "regen_exit": null
+    },
+    {
+      "id": "X13",
+      "kind": "figure",
+      "batch": "supplement",
+      "stem": "fig_mapping_spread",
+      "question": "Show two different alignment limitations",
+      "generator": null,
+      "sources": [
+        "research/anatomy_afids_20261213/delivered/head_placement_shift.csv",
+        "research/anatomy_afids_20261213/delivered/afids_landmark_spread.csv"
+      ],
+      "claims": [],
+      "outputs": [
+        "research/anatomy_afids_20261213/delivered/fig_mapping_spread.png"
+      ],
+      "source_sha256": {
+        "research/anatomy_afids_20261213/delivered/head_placement_shift.csv": "94d718dce579f375715bd3077463987cdd5e7b29cf4381c640f2d6fe724f5ef3",
+        "research/anatomy_afids_20261213/delivered/afids_landmark_spread.csv": "3ddbf91c308622f2f8af2c1644a84dd2a0a6f296ce9e926a6bf661053fe5fb0b"
+      },
+      "output_sha256": {
+        "research/anatomy_afids_20261213/delivered/fig_mapping_spread.png": "4c4e5feb0fac889e8e51615a928b2fa0c7c01cb82f9e4396faf9345d5f8f124b"
+      },
+      "disposition": "RETAIN",
+      "state": "retained",
+      "blocker": null,
+      "observation": "Delivered evidence PNG; preserve registered SHA-256; derivative only if rebuilt",
+      "next_action": "none",
+      "command_ran": null,
+      "regen_exit": null
+    }
+  ]
+}

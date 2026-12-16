@@ -98,14 +98,14 @@ def draw_panel(ax, cx, cy, size, title, subtitle, auroc, border_mode):
         ax.add_patch(FancyBboxPatch(
             (x0 - 0.2, y0 - 0.2), size + 0.4, size + 0.4,
             boxstyle="round,pad=0,rounding_size=0.35",
-            facecolor="none", edgecolor=AMBER_EDGE, linewidth=2.4, zorder=6))
-        # amber corner mark: what changed
+            facecolor="none", edgecolor=INK, linewidth=2.6, zorder=6))
+        # solid corner mark: what changed (shape + fill, not hue)
         ax.add_patch(Rectangle((x0 + size - ring_w * 1.6, y0 + size - ring_w * 1.6),
                                ring_w * 1.4, ring_w * 1.4,
-                               facecolor=AMBER, edgecolor=AMBER_EDGE,
+                               facecolor=INK, edgecolor=INK,
                                linewidth=0.8, zorder=7))
         ax.text(cx, cy - half - 1.35, "donor border · what changed", ha="center",
-                fontsize=SCALE["footer"], color=AMBER_INK)
+                fontsize=SCALE["footer"], color=INK)
 
     ax.text(cx, cy - half - 3.0, f"AUROC {fmt(auroc)}", ha="center", va="center",
             fontsize=SCALE["value"], color=INK, fontweight="bold")

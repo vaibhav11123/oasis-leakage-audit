@@ -3,22 +3,26 @@
 Every figure script reads repository files through `paths(root)`; nothing is
 typed in by hand except labels.  Keep this module small so a reader can see
 the whole visual vocabulary at once.
+
+Print B&W: hue is never the sole channel. Series use linestyle + marker fill.
 """
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-INK = "#16181d"
-MUTED = "#6b7280"
-FAINT = "#d1d5db"
-GRID = "#e5e7eb"
-TRAIN = "#1d4ed8"      # slice-random / training side
-TEST = "#ea580c"       # patient-grouped / test side
-ACC = "#0f766e"        # accuracy
-BAL = "#7c3aed"        # balanced accuracy
-REF = "#b91c1c"        # a published value that the work did not reproduce
-OK = "#15803d"
-PANEL = "#f6f7f9"
+INK = "#111111"
+MUTED = "#555555"
+FAINT = "#cccccc"
+GRID = "#e8e8e8"
+# Aliases kept for older call sites; all map onto the grayscale contract.
+TRAIN = "#111111"      # slice-random / primary series
+TEST = "#555555"       # patient-grouped / secondary
+ACC = "#111111"        # accuracy
+BAL = "#555555"        # balanced accuracy / grouped series
+REF = "#111111"        # a published value that the work did not reproduce
+OK = "#333333"
+PANEL = "#f5f5f5"
+HOT_FACE = "#e8e8e8"   # highlight fill (was blue wash)
 
 plt.rcParams.update({
     "font.family": "DejaVu Sans",
@@ -33,6 +37,8 @@ plt.rcParams.update({
     "axes.spines.right": False,
     "figure.dpi": 110,
     "savefig.dpi": 220,
+    "pdf.fonttype": 42,
+    "ps.fonttype": 42,
 })
 
 

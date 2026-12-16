@@ -2,8 +2,9 @@
 """Deeper page 3: slice position, and the check that needs the images.
 
 Reads
-  results/position_curve.csv        (32 rows: 16 positions x 2 splits, aggregates only)
-  claim_table.csv                   (L10, L11: what the split moves)
+  experiments/16_cnn_reconstruction_sweep/results/position_curve.csv
+      (32 rows: 16 positions x 2 splits, aggregates only)
+  claims/claim_table.csv                   (L10, L11: what the split moves)
 
 Writes, under docs/figures/
   fig_pos_curve.png/.svg     the linked slice strip and the accuracy curve
@@ -22,8 +23,13 @@ from matplotlib.patches import FancyBboxPatch
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import style as S  # noqa: E402
 
-POS_CSV = "results/position_curve.csv"
-MISSING_HINT = ("\n  results/position_curve.csv is not shipped in this repository: the CNN sweep's\n  aggregate table is derived from its 45,344-row per-slice export, which stays in the run\n  archive. The curves the tree does hold are the linear arm's, results/slice_position.csv\n  and results/slice_position_bands.csv, and docs/pages/task2-slice-position.md says so.")
+POS_CSV = "experiments/16_cnn_reconstruction_sweep/results/position_curve.csv"
+MISSING_HINT = (
+    "\n  expected aggregate table: experiments/16_cnn_reconstruction_sweep/results/"
+    "position_curve.csv\n"
+    "  (32 rows: 16 positions x 2 splits). Do not substitute the linear arm's "
+    "results/slice_position.csv — that is a different protocol (X05 / R8)."
+)
 
 
 def load(root):
@@ -89,18 +95,22 @@ def curve(root, out):
         col, row = i % 4, i // 4
         x, y = col * 1.1, 6.9 - row * 1.9
         hot = p == best
-        schematic_tile(axl, x, y, 0.95, 1.5, S.TRAIN if hot else S.FAINT,
-                       face="#eef2ff" if hot else "white", lw=1.5 if hot else 0.9)
+        schematic_tile(axl, x, y, 0.95, 1.5, S.INK if hot else S.FAINT,
+                       face=S.HOT_FACE if hot else "white", lw=1.5 if hot else 0.9)
         axl.text(x + 0.475, y - 0.28, str(p), fontsize=5.8,
                  color=S.INK if hot else S.MUTED, ha="center")
     axl.annotate("", xy=(2.3, 8.0), xytext=(2.3, 8.6),
                  arrowprops=dict(arrowstyle="-|>", color=S.MUTED, lw=0.8))
     axl.text(2.45, 8.25, "toward the top of the head", fontsize=6.0, color=S.MUTED)
 
-    # right: the curve
+    # right: the curve — solid filled vs dashed open (print B&W, not hue)
     axr = fig.add_axes([0.53, 0.38, 0.44, 0.44])
-    axr.plot(pos_r, acc_r, "-o", color=S.TRAIN, ms=3.4, lw=1.4, label="slice-random split")
-    axr.plot(pos_g, acc_g, "-o", color=S.BAL, ms=3.4, lw=1.4, label="patient-grouped split")
+    axr.plot(pos_r, acc_r, "-o", color=S.INK, ms=3.8, lw=1.5,
+             markerfacecolor=S.INK, markeredgecolor=S.INK,
+             label="slice-random split")
+    axr.plot(pos_g, acc_g, "--s", color=S.MUTED, ms=3.8, lw=1.5,
+             markerfacecolor="white", markeredgecolor=S.INK, markeredgewidth=1.0,
+             label="patient-grouped split")
     axr.axvline(best, color=S.INK, lw=0.8, ls=(0, (2, 2)))
     axr.annotate(f"position {best}: the highest grouped accuracy", xy=(best, hi_g),
                  xytext=(best - 14.5, hi_g + 0.012), fontsize=6.2, color=S.INK)
@@ -123,11 +133,11 @@ def curve(root, out):
              "curves share a shape, so the position effect is not an artefact of the split",
              fontsize=6.4, color=S.MUTED)
     fig.text(0.035, 0.128,
-             "read from results/position_curve.csv, which holds one row per position and "
+             f"read from {POS_CSV}, which holds one row per position and "
              "split:\nno subject identifier and no per-slice label leaves the script that "
              "writes it", fontsize=6.4, color=S.MUTED)
 
-    S.footer(fig, "Data: results/position_curve.csv (32 rows); claim_table.csv L10, L11. "
+    S.footer(fig, f"Data: {POS_CSV} (32 rows); claim_table.csv L10, L11. "
                   "No patient image is shown.", y=0.0)
     png, svg = S.save(fig, out, "fig_pos_curve")
     print("wrote", png)
@@ -165,8 +175,8 @@ def drift(root, out):
         for i, p_ in enumerate(pos):
             y = 74 - i * 2.55
             is_hot = p_ == hot
-            schematic_tile(ax, x0, y, 24, 1.9, S.TRAIN if is_hot else S.FAINT,
-                           face="#eef2ff" if is_hot else "white", lw=1.3 if is_hot else 0.8,
+            schematic_tile(ax, x0, y, 24, 1.9, S.INK if is_hot else S.FAINT,
+                           face=S.HOT_FACE if is_hot else "white", lw=1.3 if is_hot else 0.8,
                            glyph=False)
             ax.text(x0 - 1.6, y + 0.95, str(p_), fontsize=5.6,
                     color=S.INK if is_hot else S.MUTED, ha="right", va="center")
@@ -174,7 +184,7 @@ def drift(root, out):
     ax.text(14, 33.0, "both stacks are schematic, drawn to no subject's anatomy: the "
                       "outlined position is index 132 in each, the same grid slot and, as far "
                       "as these files can say, nothing more",
-            fontsize=6.2, color=S.TRAIN, style="italic")
+            fontsize=6.2, color=S.MUTED, style="italic")
 
     ax.text(6, 27.5, "WHAT THE COMMITTED FILES CAN SAY", fontsize=6.6, color=S.MUTED,
             fontweight="bold")
@@ -188,7 +198,7 @@ def drift(root, out):
         "and a real side-by-side is withheld under the rule.", 150),
         fontsize=6.6, color=S.INK, va="top", linespacing=1.5)
 
-    S.footer(fig, "Data: results/position_curve.csv (positions and counts). The anatomical "
+    S.footer(fig, f"Data: {POS_CSV} (positions and counts). The anatomical "
                   "check needs the Kaggle JPEG tree and is not reproducible from this "
                   "repository by design: docs/data-availability.md.", y=0.0)
     png, svg = S.save(fig, out, "fig_pos_drift")

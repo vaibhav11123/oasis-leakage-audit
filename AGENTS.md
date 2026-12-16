@@ -5,11 +5,11 @@ being useful here without breaking something.
 
 ## What the task was, and who set it
 
-Dr Sheethal Bhat, FAU Pattern Recognition Lab, set an interview task on 2026-12-12: audit the
-Kaggle OASIS-1 2D slice export for leakage and evaluation failure, answer her numbered tasks, and
+FAU Pattern Recognition Lab set an interview task on 2026-12-12: audit the
+Kaggle OASIS-1 2D slice export for leakage and evaluation failure, answer the numbered tasks, and
 deliver a 2 to 3 page write-up plus a repository that reproduces the work, with a note on how AI
-tools were used and one case where the tool was wrong. Vaibhav Singh (me2230304@iitd.ac.in) owns
-the submission; the repository is his.
+tools were used and one case where the tool was wrong. Vaibhav Singh (`vaibhavsinghiitd28@gmail.com`)
+owns the submission; the repository is his.
 
 The export: 86,437 slices from 347 people, 1,417 series of 61, four CDR classes.
 

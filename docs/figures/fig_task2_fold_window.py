@@ -13,12 +13,8 @@ import sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "experiments", "03_wrong_label_adoption"))
 from figstyle import (  # noqa: E402
-    AMBER,
-    AMBER_EDGE,
-    GROUND,
     INK,
     MUTED,
-    NAVY,
     RULE,
     SCALE,
     canvas,
@@ -64,25 +60,27 @@ def main():
     ax.plot([X(0), X(0)], [y - 8, y + 10], color=RULE, linewidth=0.8, linestyle=(0, (2, 2)))
     ax.text(X(0), y + 11.2, "0", ha="center", fontsize=SCALE["footer"], color=MUTED)
 
-    # random spread band
+    # random spread band (hatch = not a CI; grayscale-safe)
     ax.fill_between([X(r_lo), X(r_hi)], y - 6.5, y + 6.5,
-                    color="#e8e4d8", zorder=2)
+                    facecolor="#dddddd", edgecolor=MUTED, hatch="///",
+                    linewidth=0.6, zorder=2)
     ax.plot([X(r_mean), X(r_mean)], [y - 6.5, y + 6.5], color=MUTED,
             linewidth=1.4, zorder=3)
     ax.text(X(r_mean), y - 8.2, "random-window spread\n(not a CI)",
             ha="center", va="top", fontsize=SCALE["label"], color=MUTED)
 
-    # occlusion paired
+    # occlusion paired — filled circle
     yo = y + 4.5
-    ax.plot([X(o_lo), X(o_hi)], [yo, yo], color=NAVY, linewidth=2.2, zorder=4)
-    ax.plot([X(o_mean)], [yo], marker="o", color=NAVY, markersize=6, zorder=5)
+    ax.plot([X(o_lo), X(o_hi)], [yo, yo], color=INK, linewidth=2.2, zorder=4)
+    ax.plot([X(o_mean)], [yo], marker="o", color=INK, markersize=6, zorder=5)
     ax.text(4.0, yo, "occlusion\npaired CI", va="center", fontsize=SCALE["label"], color=INK)
 
-    # gradient paired
+    # gradient paired — open square (shape, not hue)
     yg = y - 4.5
-    ax.plot([X(g_lo), X(g_hi)], [yg, yg], color=AMBER_EDGE, linewidth=2.2, zorder=4)
-    ax.plot([X(g_mean)], [yg], marker="o", color=AMBER, markersize=6,
-            markeredgecolor=AMBER_EDGE, zorder=5)
+    ax.plot([X(g_lo), X(g_hi)], [yg, yg], color=INK, linewidth=2.2,
+            linestyle=(0, (3, 1.5)), zorder=4)
+    ax.plot([X(g_mean)], [yg], marker="s", color="white", markersize=6,
+            markeredgecolor=INK, markeredgewidth=1.4, zorder=5)
     ax.text(4.0, yg, "gradient\npaired CI", va="center", fontsize=SCALE["label"], color=INK)
 
     ax.text(46.0, 8.5,

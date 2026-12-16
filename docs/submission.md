@@ -1,102 +1,66 @@
 # Leakage in the OASIS-1 slice benchmark: what a random-image split hides and what a subject-level split holds
 
-Prepared for Dr Sheethal Bhat. Every number below resolves to a row of `claims/claim_table.csv`
-in the accompanying repository, pinned at the revision these numbers were checked at.
+Vaibhav Singh · `vaibhavsinghiitd28@gmail.com` · FAU Pattern Recognition Lab interview task.  
+Every number resolves to `claims/claim_table.csv` at tip
+[`128907d`](https://github.com/vaibhav11123/oasis-leakage-audit/tree/128907d).
 
-[https://github.com/vaibhav11123/oasis-leakage-audit/tree/4a7aab3](https://github.com/vaibhav11123/oasis-leakage-audit/tree/4a7aab3)
+**Abstract.** Slice-wise splits on 2D brain MRI can put the same person in train and test (Yagis et al., *Sci Rep* 11:22544, 2021, doi:10.1038/s41598-021-01681-w). The Kaggle OASIS-1 export (86,437 slices, 347 subjects) is widely used; random-image splits remain common. Under slice-random folds **347/347** subjects share a training slice (N89); grouping costs **6.34** accuracy and **25.43** balanced-accuracy points on a linear 16×16 arm (L10–L11), with both protocols differing also in class stratification. Separate controls then ask distinct questions: wrong-label adoption on a frozen scan (T01–T04), fold-routed position removal (R01–R03), matched same-person exposure (ES01), and frozen border donor swaps (RF01–RF04). Report subject-level splits, patient-level scores, and balanced accuracy; every digit here opens a claim row.
 
-**The finding.** The mechanism needs no model: under the slice-random split all 347 subjects share at
-least one slice with their own fold's training set, and under the patient-grouped split none do, 0 of
-347 (claim row N89). A model trained and tested on a random split of *slices* scores 0.830 accuracy
-and 0.528 balanced accuracy on the same 347 people, scored at patient level. The same model, same
-features, on the same five-fold budget, with the split drawn over *people*, scores 0.767 and 0.274.
-Two things differ between the arms, not one: the unit of the split, and the stratification, since the
-subject arm is stratified by class and the image arm is not. The accuracy and balanced-accuracy gaps
-reported here are between these two measured protocols, not a pure isolation of patient overlap alone.
-Splitting over images inflates accuracy by 6.3 points [4.0, 8.9] and balanced accuracy by 25.4 points
-[9.2, 41.6]. Under grouping the model's accuracy, 0.767, is the do-nothing line exactly, 266 of 347
-patients, and its balanced accuracy falls to 0.274 with zero recall on the mild patients and none of
-the 2 moderate patients: the collapse of the minority classes is the number to quote.
+## Task 1 · Split policy × scoring unit
 
-The four evaluation cells were independently re-scored from the retained predictions. This bundle
-includes the aggregate counts and a command to verify the headline metrics. Full score replay requires
-separately authorized access to the prediction arrays.
+Five folds, seed 20261212; two assignment rules (slice-random vs patient-grouped). The subject arm is stratified by class; the image arm is not — so L10/L11 are protocol gaps, not pure overlap isolation. Patient score: mean slice probabilities within subject, then argmax. Features: 16×16 linear arm (`research/linear_converged_20261215`).
 
-![The two split assignments and the four cells they produce. Linear 16x16 arm, patient level, 347 patients, five folds at seed 20261212, fresh run `research/linear_converged_20261215`; claim rows L01 to L04 and the inflations L10 and L11. The two protocols also differ in class stratification.](../figures/fig_page1_two_by_two.png){w=52}
+![Slice-random vs patient-grouped: who crosses the fold, and the four cells. Linear 16×16, 347 patients, seed 20261212; L01–L04, L10–L11. Stratification also differs.](../figures/fig_page1_two_by_two.png){w=58}
 
-The same gap appears at the image level (accuracy 0.833 vs 0.755; balanced accuracy 0.542 vs 0.300),
-and the paired test on patient-level correctness is 22 against 0 with p = 4.8e-07. Both rows are read
-from the same out-of-fold predictions of the same ten fits. Under patient grouping the linear arm
-gained seven correct Very Mild predictions and lost seven correct Non Demented ones against always
-predicting Non Demented, so accuracy stayed at 266/347 while balanced accuracy moved from 25.00% to
-27.36%.
+**Table · Accuracy / balanced accuracy by split and scoring unit** (L01–L08).
 
-The from-scratch CNN, refitted on the same verified export across hosts, leaks the same way and
-further. On this box (CPU) 0.8588 and 0.4892 on the slice-random split against 0.6311 and 0.3272
-grouped, a gap of 22.77 and 16.20 points, 105 against 26; on Kaggle's CPU 0.8703 / 0.5140 against
-0.6744 / 0.3312, 19.59 and 18.28 points, 84 against 16 (C01–C07). Digits differ by machine; the
-leakage claim does not. The grouped CNN is worse than the do-nothing line on accuracy (0.6311–0.6744
-against 0.7666) with zero mild/moderate recall. Each row regenerates from saved out-of-fold
-predictions with a scorer that fits nothing.
-
-**The count that needs no model.** 0.9565 of the 21,167 slices in the one-series-per-subject dump have
-their nearest neighbour in pixel space in the same person; at five neighbours the rate is 0.9918
-(quoted). Split replay: 347 of 347 share a training slice under slice-random, none under grouping (N89).
-
-**What to report for unseen patients.** Always-predict Non Demented: 76.66% accuracy / 25.00% balanced.
-Patient-grouped linear 16×16: 76.66% (0.746–0.787) / 27.36% (0.254–0.297). This report's grouped CNN
-(this box, CPU): 63.11% / 32.72%. For unseen patients: split by patient, aggregate to one prediction
-per patient, pool out-of-fold confusion counts, report balanced accuracy, accuracy and recall by class.
-
-**Task 2 · where in the volume.** Position moves accuracy along the stored slice axis. Fold-routed
-removal of a middle window costs true-class score (occlusion −0.0044 [−0.0072, −0.0018]; gradient
-−0.0026 [−0.0056, +0.0004]) against a random-window mean of −0.0019; both selected changes sit inside
-that **random-window spread**, which is not the same object as a paired CI. Anatomy of a JPEG index is
-unverified without the images. Attribution remains exploratory on a reconstructed CNN.
-
-**What exposure buys.** On 347 patients and a fixed gallery, eight exposure slices per patient take
-accuracy from 0.7522 to 0.8646 and balanced accuracy from 0.2731 to 0.5476: +11.2 [7.8, 14.4] and
-+27.5 [11.4, 43.1] points (5-NN, nothing fitted). Matched sham at dose 8: same-person minus unrelated
-**+10.95** points [7.78, 14.12] (ES01); displayed 86.46% − 75.50% rounds to 10.96 (ES02).
-
-**Task 3 · what the border carries.** Frozen-model refit `border_refit_20261215`, four arms: original
-AUROC 0.788, self-paste Δ 0 (edit control), same-class donor 0.881, opposite-class donor 0.582
-(RF01–RF04). Headline **0.788 → 0.582**. Shell and mask are separate experiments.
-
-![Frozen four-arm border refit. Unweighted AUROC from `scores.json`; RF01–RF04; self-paste = edit control; donor arms substitute the border.](../figures/fig_task3_frozen_four.png){w=52}
-
-**Wrong-label transfer.** Relabelling a person's own training scans moves the decision on a held-out
-scan. Five readouts on the same corrupted training set and frozen scan:
-
-| readout | adoption, 65 targeted | control-adjusted movement |
+| Split | Slice-level (86,437) | Patient-level (347) |
 | --- | --- | --- |
-| 1-NN | 1.000 | +1.000 |
-| MLP | 0.985 | +0.935 |
-| logistic | 0.800 | +0.406 |
-| 5-NN | 0.754 | +0.391 |
-| nearest centroid | 0.738 | +0.417 |
+| Slice-random | 0.833 / 0.542 (L05/L06) | 0.830 / 0.528 (L01/L02) |
+| Patient-grouped | 0.755 / 0.300 (L07/L08) | 0.767 / 0.274 (L03/L04) |
+| Gap (patient-level) | — | **6.34** / **25.43** pts (L10/L11) |
 
-A parameter-free rule adopts completely, so the leak is not an over-fit artefact. Donor and
-direction-matched controls (0.200 [0.105, 0.297] on 33 upward-matched targets) are in the long copy;
-December blackout/swap means (N52, N51) sit beside the frozen four-arm result above.
+Under grouping, patient accuracy equals the always-Non-Demented line (266/347); balanced accuracy collapses minority recall — that is the number to quote. Overlap census with no model: 347 of 347 share a training slice under slice-random, 0 under grouping (N89).
 
-**What is reproducible.** Every number resolves to `claims/claim_table.csv`. `make check` / `make test`
-verify shipped artefacts; Inspect opens files; Replay needs authorised bundles; the linear cold refit
-receipt is `research/linear_converged_20261215/results/refit_receipt.json`. Tables 1–2 are that
-converged run, not the unreproduced published cells.
+The from-scratch CNN, refitted on the same verified export across hosts, leaks the same way and further. On this box (CPU) 0.8588 and 0.4892 on the slice-random split against 0.6311 and 0.3272 grouped, a gap of 22.77 and 16.20 points, 105 against 26; on Kaggle's CPU 0.8703 / 0.5140 against 0.6744 / 0.3312, 19.59 and 18.28 points, 84 against 16 (C01–C07). Digits differ by machine; the leakage claim does not. The published near-zero accuracy cancellation does not reproduce on the documented recipe.
 
-**Where the tool was wrong.** The AI-use note records six cases. Lead: blacking the border moved the
-own-class score by 0.028 (N52), reading as barely used; swapping another subject's border moved it by
-0.1943 (N51). The obvious design erred reassuringly. The frozen four-arm refit separates edit from donor.
+**What to report for unseen patients.** Split by patient, aggregate then score, report balanced accuracy beside accuracy. Majority baseline: 76.66% accuracy / 25.00% balanced.
 
-**How it was run.** From the Kaggle 2D slice export, 86,437 slices, 347 subjects, 1,417 series, four CDR
-classes: five folds at a fixed seed, drawn twice from one generator, over images and over subjects, the
-subject arm stratified by class and the image arm not. Slice scores are averaged within a subject and
-scored once.
+## Task 2 · Where in the stack the score moves
 
-**Limits.** Attribution methods still disagree on the full axis; scanner-margin needs a larger paired
-cohort; transfer in both directions needs matched flips. In the notebook I would default to a
-subject-level split, aggregate before scoring, report balanced accuracy beside accuracy, and treat
-border and scaling as part of the input pipeline. Removal bounds where the score lives, not where the
-model looks.
+**Accuracy by position.** On the stored slice axis (indices 100–160), patient-level accuracy is not flat: mid-stack bands can match or beat the full-series grouped decision, while edge positions sit lower (slice-position sweep; claim family P*). The brief’s “where in the volume” question is therefore answerable as a function of stored index before any removal test.
 
+**Attribution-selected removal.** Fold-routed removal of an attribution-selected middle window then asks whether those selected positions matter under a controlled deletion. Occlusion costs true-class score **−0.0044** [−0.0072, −0.0018]; gradient **−0.0026** [−0.0056, +0.0004] (R01–R02). Both sit inside the **random-window percentile spread** of mean **−0.0019** spanning about −0.0072 to +0.0055 (R03). That spread is the distribution of same-width random deletions — **not** the same object as a paired patient confidence interval on a selected contrast. The figure encodes the distinction: shaded band = random-window percentiles; horizontal marks = paired CIs on the selected edits.
+
+![Fold-routed selected windows vs random-window spread. Paired CI marks selected contrasts; shaded band is the random-window percentile span (R01–R03).](../figures/fig_task2_fold_window.png){w=58}
+
+**Anatomical limit.** How far a JPEG index maps to anatomy is bounded by alignment evidence in the tree, not by assuming decoded volumes on every reviewer’s machine. Attribution remains exploratory on a reconstructed CNN.
+
+**Matched exposure (extension, not a PDF hero).** On 347 patients, eight same-person gallery slots raise accuracy versus an unrelated gallery of equal size: **+10.95** points [7.78, 14.12] (ES01); displayed 86.46% − 75.50% rounds to 10.96 (ES02). Full figure and protocol: [`docs/pages/exposure.md`](pages/exposure.md) · `docs/figures/fig_exposure_sham.png`.
+
+<!--break-->
+
+## Task 3 · Frozen border arms
+
+Frozen-model refit `border_refit_20261215`, four arms: original AUROC **0.788**, self-paste Δ **0** (edit control), same-class donor **0.881**, opposite-class donor **0.582** (RF01–RF04). Headline **0.788 → 0.582**. Shell geometry and mask-only controls are separate experiments (mask-only returned MIXED — no attribution claim).
+
+![Frozen four-arm border refit. Unweighted AUROC; RF01–RF04; self-paste = edit control; donor arms substitute the border.](../figures/fig_task3_frozen_four.png){w=58}
+
+**Wrong-label transfer (extension detail; Task 2 keeps the report space above).** Relabelling a person's own training scans moves the decision on a held-out scan. Populations differ by construction:
+
+| Population | Denominator | Adoption (headline) | Claims |
+| --- | --- | --- | --- |
+| Targeted (own labels flipped) | **65** subjects | 1-NN **1.000**; learned **0.738–0.985** | T01, T02 |
+| Untouched (never targeted) | **75** subjects | learned **0.040–0.227** | T03 |
+
+T03 is not a sloganised “unrelated control” alone: it is the untouched population with its own denominator. Full table, donor controls, and movement-across-fits (N55–N60): long write-up / T01–T04.
+
+## Honesty · AI use and limits
+
+**Where the tool was wrong (lead).** A recomputation of the 5-NN wrong-label decomposition looked four votes off until a per-target trace showed the **224** changed-class votes belonged to the **65-target** swap, not the 140-swap arm; with the binding corrected every contrast reproduces (N70). The verifier exposed a right number on the wrong arm. The AI-use note records six cases where the tool was wrong ([`docs/ai-use.md`](ai-use.md)). Blackout versus donor swap remains a design lesson (different interventions; N52 vs N51), distinct from the frozen four-arm AUROC result above.
+
+**Limits.** Stratification confounds pure overlap attribution for L10/L11; anatomy of JPEG indices unsettled; some `declared_limits` rows lack retained arrays. Prefer subject-level splits, aggregate-before-score, balanced accuracy beside accuracy, and treat border edits as pipeline risk under their own control.
+
+**Reproduce.** `make check` / `make test`; Inspect JSON named in the README Tour; Replay needs authorised bundles; linear cold refit receipt: `research/linear_converged_20261215/results/refit_receipt.json`.
+
+**Data.** OASIS-1 (Marcus et al., *J Cogn Neurosci* 19(9):1498-1507, 2007, doi:10.1162/jocn.2007.19.9.1498); required acknowledgement in `CREDITS.md`. Prior art: Yagis et al., *Sci Rep* 11:22544, 2021, doi:10.1038/s41598-021-01681-w; Santhoshkumar and Lanitha, *Sci Rep*, 14 November 2026, doi:10.1038/s41598-026-77108-1; Young et al., *Diagnostics* 15(18):2348, 2025 (claim rows X04–X06).

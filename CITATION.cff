@@ -10,6 +10,7 @@ abstract: >-
 authors:
   - family-names: "Singh"
     given-names: "Vaibhav"
+    email: "vaibhavsinghiitd28@gmail.com"
 version: "1.0.0"
 date-released: "2026-12-12"
 license: MIT

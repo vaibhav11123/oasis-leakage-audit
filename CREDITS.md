@@ -135,7 +135,8 @@ Dataset: doi:10.18112/openneuro.ds004712.v2.0.1. CC0, no account.
 
 ### The starter notebook
 
-The notebook that arrived with the assignment, authored by Dr Bhat and quoted at its split
+The notebook that arrived with the assignment, authored for the FAU Pattern Recognition Lab
+interview task and quoted at its split
 function. It is not in this tree: `research/oasis_starter_notebook_20261212/` carries its
 sha256 and the email that delivered it instead.
 
