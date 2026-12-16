@@ -58,6 +58,7 @@ metadata-check: clinical-mirror
 check:
 	$(PYTHON) scripts/check_coverage.py
 	$(PYTHON) scripts/check_coverage.py --writeup docs/writeup-short.md
+	$(PYTHON) scripts/check_coverage.py --writeup docs/submission/main.tex
 	$(PYTHON) scripts/check_coverage.py --writeup docs/submission.md
 	$(PYTHON) scripts/check_figure_coverage.py
 	$(PYTHON) scripts/check_provenance.py
@@ -130,12 +131,8 @@ figure:
 	  --predictions "$(PRED_SUBJECT)" --predictions "$(PRED_SLICES)" \
 	  --out "$(OUT)" --seed $(SEED) --draws $(DRAWS)
 
-# The papers as PDFs, from the same markdown the coverage check reads.
-#
-# docs/build.py takes the markdown's name as its argument and writes the matching HTML;
-# wkhtmltopdf prints it, which is the route the committed docs/writeup.pdf and
-# docs/writeup-short.pdf were made by. A local re-render goes to docs/build/ so that
-# running make can never change the document a reader compares against.
+# The papers as PDFs. Long/short write-ups stay on markdown→wkhtml.
+# The 3-pager is Tectonic LaTeX from docs/submission/main.tex (print B&W).
 paper: docs/build/writeup-rebuilt.pdf docs/build/writeup-short-rebuilt.pdf docs/build/submission-rebuilt.pdf
 
 docs/build/writeup-rebuilt.pdf: docs/writeup.md docs/build.py docs/style.css docs/evidence-anchors.json
@@ -154,15 +151,18 @@ docs/build/writeup-short-rebuilt.pdf: docs/writeup-short.md docs/build.py docs/s
 	    docs/build/writeup-short.html "$@"
 	$(PYTHON) scripts/pdf_links.py "$@"
 
-docs/build/submission-rebuilt.pdf: docs/submission.md docs/build.py docs/style.css docs/evidence-anchors.json
+docs/build/submission-rebuilt.pdf: docs/submission/main.tex docs/submission/fig_print.py \
+		docs/submission/figures/fig1.pdf docs/submission/figures/fig2.pdf \
+		docs/submission/figures/fig3.pdf
 	@mkdir -p docs/build
-	cp docs/style.css docs/build/style.css
-	$(PYTHON) docs/build.py docs/submission.md docs/build/submission.html no-appendix
-	wkhtmltopdf --enable-local-file-access -q -s A4 -T 16 -B 16 -L 20 -R 20 \
-	    docs/build/submission.html "$@"
-	@# This document carries no evidence appendix by design, so the link resolver has nothing
-	@# to resolve and says so; that is expected here and is not a build failure.
-	$(PYTHON) scripts/pdf_links.py "$@" || true
+	cd docs/submission && tectonic main.tex
+	cp docs/submission/main.pdf "$@"
+	cp docs/submission/main.pdf docs/submission.pdf
+
+docs/submission/figures/fig1.pdf docs/submission/figures/fig2.pdf docs/submission/figures/fig3.pdf: \
+		docs/submission/fig_print.py results/slice_position.csv \
+		research/window_removal_20261215/outputs/routed.json
+	$(PYTHON) docs/submission/fig_print.py
 
 manifest:
 	OASIS_ZIP="$(DATA_ROOT)/imagesoasis.zip" $(PYTHON) scripts/manifest_from_zip.py

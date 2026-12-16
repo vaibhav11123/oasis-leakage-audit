@@ -7,7 +7,7 @@
 | `PATH=.venv/bin:$PATH make check` | 0 | After checksum + ledger refresh |
 | `PATH=.venv/bin:$PATH make test` | 0 | |
 | `PATH=.venv/bin:$PATH python3 scripts/check_w10.py` | 0 | length = 3 pages |
-| `make docs/build/submission-rebuilt.pdf` | 0 | wkhtml pipeline |
+| `make docs/build/submission-rebuilt.pdf` | 0 | Tectonic from `docs/submission/main.tex` |
 
 ## Deliverables
 
@@ -22,7 +22,7 @@
 
 ## Changed surfaces (explicit; do not `git add -A`)
 
-- `docs/submission.md`, `docs/submission.pdf` (3 pages; wkhtml)
+- `docs/submission/main.tex` → `docs/submission.pdf` (3 pages; Tectonic LaTeX, print B&W)
 - `docs/ai-use.md` (wrong-arm lead)
 - `CITATION.cff` (author email)
 - `README.md` (AI lead; de-name)
@@ -36,7 +36,7 @@
 
 ## Tectonic
 
-**Not done** — first candidate stays on `make paper` / wkhtml / `docs/submission.md` as planned.
+**Done** — three-pager is Tectonic LaTeX (`docs/submission/main.tex`); Markdown mirror keeps claim coverage aligned.
 
 ## STOP
 

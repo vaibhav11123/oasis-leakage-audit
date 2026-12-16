@@ -62,6 +62,8 @@ IDENT = re.compile(r'''
     | \b\d{4}-\d{2}-\d{2}\b                                       # ISO date
     | \b\d{1,2}\s+(?:January|February|March|April|May|June|July
         |August|September|October|November|December)\s+\d{4}\b        # 14 November 2026
+    | \b(?:January|February|March|April|May|June|July
+        |August|September|October|November|December)\s+\d{4}\b        # December 2026
     | \bexperiments/\d+[A-Za-z0-9_]*                                 # experiment path
     | \bresearch/[A-Za-z0-9_.-]+_\d{8}\b                            # dated probe folder
     | \b\d{2}_[a-z0-9_]+                                             # 03_wrong_label_adoption
@@ -69,7 +71,27 @@ IDENT = re.compile(r'''
     | \bSM-\d+\b                                                    # pre-registration entry
     | \b\d+-cubed\b                                                 # 24-cubed grid
     | \b[A-Z]{1,2}\d{2}\b                                           # claim ids, N24, T04
+    | \b(?:P|R|U)\d{2}\s+(?:AG|MH|RR)\d{5,}\b                       # OASIS grant numbers
+    | \b(?:AG|MH|RR)\d{5,}\b                                        # bare grant suffixes
 ''', re.I | re.X)
+
+# LaTeX source: dimensions and commands are layout, not claims. Blank before tokenising.
+TEX_DIM = re.compile(r'\b\d+(?:\.\d+)?(?:in|pt|em|ex|bp|mm|cm|pc)\b', re.I)
+TEX_CMD = re.compile(r'\\[a-zA-Z]+\*?')
+
+TEX_REL = re.compile(
+    r'\d+(?:\.\d+)?(?=\\(?:textheight|textwidth|linewidth|columnwidth|paperwidth|paperheight|baselineskip))'
+)
+
+def blank_tex(text):
+    # thin spaces inside numbers (86\,437) must collapse before command blanking
+    text = text.replace(r'\,', '')
+    # citation keys (yagis2021, marcus2007) are bibliography labels, not claims
+    text = re.sub(r'\\cite[tp]?\{[^}]*\}', lambda m: ' ' * len(m.group(0)), text)
+    text = TEX_REL.sub(lambda m: ' ' * len(m.group(0)), text)
+    text = TEX_DIM.sub(lambda m: ' ' * len(m.group(0)), text)
+    text = TEX_CMD.sub(lambda m: ' ' * len(m.group(0)), text)
+    return text
 
 # Numbers the paper names in order not to claim them. A row would assert these, so
 # they are exempt with a reason instead. Nothing else belongs in this dict: if a
@@ -78,7 +100,11 @@ IDENT = re.compile(r'''
 # version numbers, and no claim row should ever carry one. Everything from the References or
 # Sources heading to the end of the document is blanked before tokenising, and the heading has
 # to be the document's last section, so a claim cannot be parked under it.
-REFERENCES = re.compile(r'^##\s+(?:References|Sources)\s*$', re.M)
+REFERENCES = re.compile(
+    r'(?:^##\s+(?:References|Sources)\s*$)'
+    r'|(?:\\textbf\{References\.?\})'
+    r'|(?:\\begin\{thebibliography\})',
+    re.M)
 
 def blank_references(text):
     m = REFERENCES.search(text)
@@ -120,6 +146,8 @@ def main():
     # a value like 86,437 is also written 86437 in the table
     have |= set(h.replace(',', '') for h in have)
     text = blank_references(text)
+    if a.writeup.endswith('.tex'):
+        text = blank_tex(text)
     text = IDENT.sub(lambda m: ' ' * len(m.group(0)), text)
     missing = []
     for t in tokens(text, drop_citations=True):

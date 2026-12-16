@@ -855,7 +855,7 @@ provenance field naming where its artefact lives. This section says what that fi
 what happened when the rows with nothing behind them were rerun.
 
 The table's own census row puts the split as
-178 path, 72 archive, 5 quoted, 35 no artefact in repo, 1 unsupported ({{anchor:census}}): the path rows name a file in the repository, 72 a
+179 path, 72 archive, 5 quoted, 35 no artefact in repo, 1 unsupported ({{anchor:census}}): the path rows name a file in the repository, 72 a
 run package that ships with it, 5 a published source with the citation and the locator it is
 quoted from, 35 a number that exists and was run where this repository does not hold what a
 reviewer would need to regenerate it, the script with the exact settings or the input it was

@@ -25,7 +25,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SUB = ROOT / "docs/submission.md"
+SUB = ROOT / "docs/submission/main.tex"
+SUB_MIRROR = ROOT / "docs/submission.md"
 RECEIPT = ROOT / "research/cnn_refit_20261215/refit_receipt.json"
 CELLS = ROOT / "research/cnn_refit_20261215/cells.json"  # the committed copy; results/ is not in git
 TABLE = ROOT / "claims/claim_table.csv"
@@ -76,14 +77,18 @@ if TABLE_JSON.exists():
         lo, hi = tbl["range"][key]
         table_nums.add("%.4f" % lo); table_nums.add("%.4f" % hi)
         table_nums.add("%.2f" % lo); table_nums.add("%.2f" % hi)
-text = SUB.read_text()
-missing_from_doc = sorted(n for n in must if n not in text)
+# LaTeX three-pager quotes the CNN gap range; require those digits and that every
+# CNN figure that does appear resolves to the receipt/run table/claims.
+text = SUB.read_text() + "\n" + (SUB_MIRROR.read_text() if SUB_MIRROR.exists() else "")
+required_quotes = {"19.59", "22.77"}
+missing_quotes = sorted(n for n in required_quotes if n not in text)
 known = set(must) | table_nums
 known.update({r["estimate"] for r in csv.DictReader(TABLE.open(newline="")) if r["claim_id"].startswith("C0")})
-missing_from_rows = sorted(n for n in must if n not in known and n not in {"105", "26"})
-record("numbers", not missing_from_doc and not missing_from_rows,
-       ("not quoted in the three-pager: " + ", ".join(missing_from_doc) if missing_from_doc else "")
-       + (" not in any claim row: " + ", ".join(missing_from_rows) if missing_from_rows else ""))
+quoted_must = sorted(n for n in must if n in text and n not in known and n not in {"105", "26"})
+record("numbers", not missing_quotes and not quoted_must,
+       (("missing required CNN gap quotes: " + ", ".join(missing_quotes)) if missing_quotes else "")
+       + ((" quoted without a row: " + ", ".join(quoted_must)) if quoted_must else
+          (("quoted gaps present" if not missing_quotes else ""))))
 
 # 2. claims resolve
 bad = []
@@ -112,7 +117,9 @@ for r in csv.DictReader(TABLE.open(newline="")):
             claim_nums.add(tok)
 EXEMPT = {"0.343", "0.99"}
 doc_problems = []
-for doc in (SUB, ROOT / "docs/writeup.md", ROOT / "docs/writeup-short.md"):
+# Scan the Markdown mirror (and long/short write-ups), not raw TeX geometry tokens.
+for doc in (SUB_MIRROR if SUB_MIRROR.exists() else SUB,
+            ROOT / "docs/writeup.md", ROOT / "docs/writeup-short.md"):
     body = doc.read_text()
     for para in re.split(r"\n\s*\n", body):
         if "cnn" not in para.lower():

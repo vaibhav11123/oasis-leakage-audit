@@ -2,7 +2,9 @@
 
 One row per probe. This is the file that answers "where did this number come from" without
 reading a conversation: the folder, the date, the question it answered, the verdict, the
-archive its files arrived in, and the claim rows its outputs back.
+archive its files arrived in, and the claim rows its outputs back. The three-pager names this
+inventory as 31 probes (probe-folder rows below) beside 22 numbered experiment directories
+under `experiments/`.
 
 `make check` reads this table. A probe folder with no row here fails, a row with no folder
 fails, and a claim id that is not a row of `claims/claim_table.csv` fails. A probe that has
