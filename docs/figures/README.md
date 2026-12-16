@@ -12,9 +12,9 @@ document: they are kept because their scripts and their rows are cited, not beca
 meets them. `fig4_trace` is named in `docs/evidence.md`. The interactive the wrong-label visual
 introduces is `docs/interactive/vote_trace.html` with its data in `vote_trace.json` beside it.
 `fig_pos_curve` and `fig_pos_drift` are here as `.png` for
-`docs/pages/task2-slice-position.md`; their script, `fig_pos.py`, is the write-up agent's and is
-not in this tree either. `fig_shortcut_sheet` remains in this directory for the shortcut pages;
-it is no longer embedded in the root README.
+`docs/pages/task2-slice-position.md`; their script, `fig_pos.py`, is not in this tree.
+`fig_shortcut_sheet` remains in this directory for the shortcut pages; it is no longer embedded in
+the root README.
 
 Their drawing scripts ship with them, one per directory, and `style.py` beside each because
 every script puts its own directory on `sys.path` before importing it. The copies of `style.py`

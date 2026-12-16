@@ -18,7 +18,7 @@
 | Scorecard | `docs/figure-qa/scorecard_3pp.md` |
 | Disposition | `docs/figure-qa/disposition.md` |
 | Web refs log | `docs/figure-qa/web_refs_applied.md` |
-| Tip verify notes | `docs/_factory_verify_128907d.md` |
+| Tip verify notes | removed; was `docs/_factory_verify_128907d.md` (agent scratch) |
 
 ## Changed surfaces (explicit; do not `git add -A`)
 
@@ -29,7 +29,7 @@
 - `CREDITS.md`, `AGENTS.md`, `docs/RUNS.md`, `research/REGISTRY.md`, `research/oasis_starter_notebook_20261212/spec.md`
 - `claims/claim_table.csv` (N01 note de-name) → `docs/claims.md` regenerated
 - `docs/ledger.md`, `runs/checksums.sha256`
-- `docs/figure-qa/*`, `docs/_factory_verify_128907d.md` (new)
+- `docs/figure-qa/*`
 - `docs/build/submission-*` (local build; may be gitignored)
 
 **Assigner personal name:** zero matches in `*.{md,csv,cff,txt,py}` after sweep.

@@ -7,7 +7,7 @@ reachable, not a first-click; **Cut** = present for provenance only.
 
 The FAU argument lives in [submission.pdf](submission.pdf). Historical maintainer notes
 (pipeline, WORK, HANDOVER, claim-inventory, claim-check) carry a banner and are not
-co-heroes.
+primary reading.
 
 ## Tour (primary route)
 
@@ -92,7 +92,7 @@ Registry: [research/REGISTRY.md](../research/REGISTRY.md). Runs: [RUNS.md](RUNS.
 
 | doc | note |
 | --- | --- |
-| [pipeline.md](pipeline.md) | write-up agent README; not the 3-pager |
+| [pipeline.md](pipeline.md) | historical pipeline notes; not the 3-pager |
 | [claim-inventory.md](claim-inventory.md) | dated inventory |
 | [claim-check.md](claim-check.md) | early export check |
 | [WORK.md](WORK.md) | cold-reader brief archive |

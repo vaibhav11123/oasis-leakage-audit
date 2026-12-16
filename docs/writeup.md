@@ -8,7 +8,7 @@
 | task 2, slice position | section 7 | Accuracy by slice position for both splits. The linear arm reports logit-contribution mass of 0.089 to 0.108 across slice deciles and leave-one-position-out sensitivity capped at 0.0015. No CNN saliency map: the weights are not held. |
 | task 3, shortcut and confound probing | section 7 item by item, and section 4 | Masking and mean intensity are covered. Head position and extent were tested: 0.35 to 0.42 balanced accuracy against 0.25 chance, with the splits differing by 0.004. |
 | the write-up | this document | the shorter version in the repository is the submission copy |
-| the repository, with reproduction instructions | section 6, the repository README, and `docs/HANDOVER.md` | what is shipped, what is deliberately not, how to rebuild each table, and what is left for him to decide |
+| the repository, with reproduction instructions | section 6, the repository README, and `docs/HANDOVER.md` | what is shipped, what is deliberately not, and how to rebuild each table |
 | the AI-use note | `docs/ai-use.md`, and the note on how this was produced in section 6 | six cases where the tool was wrong, each with the number that was wrong and the claim row that corrects it: the border blackout, a withdrawn permutation, a share of effect, a mislabelled re-run comparison, and a retained arm total read as the wrong arm |
 
 ## 1. The assigned audit
@@ -823,20 +823,7 @@ holds, kept apart where they are different experiments.
   at its null, p 0.49 and 0.60, and slice index, acquisition index and session together sit at
   0.222 with p 0.65, so the filenames carry no class shortcut.
 
-## 8. Submission notes
-
-Two requirements sit outside the work itself, in her words.
-
-| requirement | her wording | status |
-| --- | --- | --- |
-| student id or institutional email | "You can also include your student id number or institutional email id during submission." | optional, at my discretion, with the submission |
-| proof of enrolment | "You will need to submit proof of student enrollment once you are selected for the internship." | after selection, not part of the 20 December submission |
-
-One gap named rather than filled: neither message says where the submission goes. No address, form
-or drive link appears in either of them, and the only address they carry is her own, in the
-signature. The deadline is 20 December, with no time of day and no timezone.
-
-## 9. The check this audit recommends
+## 8. The check this audit recommends
 
 The audit describes a fault and prices it. The remedy is a check anyone can run on their own
 data before training anything: scripts/check_split.py, documented at docs/check-split.md.
@@ -848,7 +835,7 @@ export the quantity it measures is the one the audit found: the nearest neighbou
 another slice of the same person 95.65 per cent of the time in the historical dump; that figure is not independently verified here. The page's worked example is
 synthetic and says so; it shows the shape of the report, not a result.
 
-## 10. Provenance and reproducibility
+## 9. Provenance and reproducibility
 
 Every number in this document resolves to a row of `claims/claim_table.csv`, and every row carries a
 provenance field naming where its artefact lives. This section says what that field holds, and then
@@ -971,7 +958,7 @@ R01 AG021910, P20 MH071616, U24 RR021382."
 The anatomical landmarks are from the AFIDs-OASIS release (Lau et al.), and the two public
 cohorts are OpenNeuro ds004856 (Park et al.) and ds004712 (Warrington et al.), both CC0.
 
-## 9. Appendix: the two CNN protocols
+## 10. Appendix: the two CNN protocols
 
 The report quotes one CNN, `research/cnn_fresh_20261215`. A second run of the same recipe exists in the
 tree and is reported here rather than beside it, because the two differ in protocol and the difference

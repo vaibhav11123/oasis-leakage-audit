@@ -106,7 +106,7 @@ Do not report these as discoveries.
   committed run was started to settle it (N72, N77).
 - One experiment's code is a reconstruction from an archived transcript and has not been re-run
   against its reported numbers (`experiments/09_exposure_control`).
-- The long document runs 21 pages and the short one 12; the 3-page submission is the one written to
+- The long document runs 20 pages and the short one 13; the 3-page submission is the one written to
   her page limit.
 
 ## How to work in the tree

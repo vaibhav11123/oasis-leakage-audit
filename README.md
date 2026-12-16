@@ -47,7 +47,7 @@ The one experiment a stranger can run end to end today, from public CC0 data, is
 | every experiment and probe | [technical index](docs/README.md) |
 | AI-use note | [docs/ai-use.md](docs/ai-use.md) |
 | citations and terms | [CREDITS.md](CREDITS.md) · [CITATION.cff](CITATION.cff) |
-| agent notes | [AGENTS.md](AGENTS.md) |
+| operating notes | [AGENTS.md](AGENTS.md) |
 | what you cannot get | [docs/data-availability.md](docs/data-availability.md) |
 | check a split before trusting a score | [docs/check-split.md](docs/check-split.md) |
 | how one person becomes one prediction | [docs/models.md](docs/models.md) |
@@ -391,15 +391,13 @@ carry the OASIS acknowledgement below.
 That wording is the acknowledgement the OASIS data use agreement requires of work that uses the
 data.
 
-### For agents
-
-Maintainer operating notes: [AGENTS.md](AGENTS.md). The FAU 3-pager is
-[docs/submission.pdf](docs/submission.pdf); longer companions under `docs/` are second-tier to it.
+Operating notes for working in this tree: [AGENTS.md](AGENTS.md). The assignment argument is
+[docs/submission.pdf](docs/submission.pdf).
 
 ### Release note
 
-This repository is the artefact, history included. Visibility is the author's switch. History
-was swept read-only before publication: no credential, token, private key, home path, personal
-email or phone appears at any commit. Original data-root substitutions are documented in
-[CHANGES.md](CHANGES.md) and [runs/path-normalisation.tsv](runs/path-normalisation.tsv). See
+This repository is the delivered artefact, history included. History was swept for credentials,
+tokens, private keys, and private machine paths before publication. The contact email on the door
+is intentional. Original data-root substitutions are documented in [CHANGES.md](CHANGES.md) and
+[runs/path-normalisation.tsv](runs/path-normalisation.tsv). See
 [RESULTS_TO_CODE.md](RESULTS_TO_CODE.md) and [REPRODUCE.md](REPRODUCE.md).

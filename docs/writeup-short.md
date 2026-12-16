@@ -309,20 +309,7 @@ between text and table: one re-extracts the numeric tokens from the paper and fa
 row, the other fails if either document stops quoting that census row, so a stale census cannot
 pass a green build.
 
-## 7. Submission notes
-
-Two requirements sit outside the work itself, in her words.
-
-| requirement | her wording | status |
-| --- | --- | --- |
-| student id or institutional email | "You can also include your student id number or institutional email id during submission." | optional, at my discretion, with the submission |
-| proof of enrolment | "You will need to submit proof of student enrollment once you are selected for the internship." | after selection, not part of the 20 December submission |
-
-One gap named rather than filled: neither message says where the submission goes. No address, form
-or drive link appears in either of them, and the only address they carry is her own, in the
-signature. The deadline is 20 December, with no time of day and no timezone.
-
-## 8. Provenance and reproducibility
+## 7. Provenance and reproducibility
 
 Every number in this paper resolves to a row of `claims/claim_table.csv`, and every row carries a
 provenance field naming where its artefact lives.
@@ -358,7 +345,7 @@ thirty-six that name nothing a reviewer can open and seven whose named file does
 number make sixty-seven, and every other row names a file in the repository, a run package that
 ships with it, or a published source.
 
-## 9. Appendix: the two CNN protocols
+## 8. Appendix: the two CNN protocols
 
 The report quotes one CNN, `research/cnn_fresh_20261215`. A second run of the same recipe exists in the
 tree and is reported here rather than beside it, because the two differ in protocol and the difference

@@ -15,7 +15,7 @@ already seen the same person, and whether that effect can be made visible in a s
 rather than only in an aggregate.
 
 The answer has four parts. A slice-random split leaks people across the fold, and grouping by
-person costs the linear arm 10.4 points of accuracy and 32.9 of balanced accuracy (L10, L11). A
+person costs the linear arm 6.34 points of accuracy and 25.43 of balanced accuracy (L10, L11). A
 deliberately wrong training label follows the person onto a scan the model never saw, at a
 per-readout rate that runs from 1.000 for a parameter-free rule to 0.391 for 5-NN (T01-T04). The
 published accuracy cancellation of −0.3 points does not reproduce anywhere this project can run,
@@ -151,7 +151,7 @@ grouped arm, about four points, and it is a property of the arm rather than of t
 box was measured deterministic first (N72, N77, N86).
 
 **The documents exceed her page ask.** She asked for 2 to 3 pages and got a 3-page submission,
-which is the one written to that limit; the long copy runs 22 pages and the short copy 14, both of
+which is the one written to that limit; the long copy runs 20 pages and the short copy 13, both of
 which are repository documents rather than the submission.
 
 **One experiment's code is a reconstruction.** `experiments/09_exposure_control` was rebuilt from an
@@ -163,11 +163,11 @@ Next: `docs/withheld.md` for what is deliberately absent, `claims/declared_limit
 ## 7. Reading orders
 
 **Ten minutes.** `README.md` first two screens, then `docs/submission.pdf`, three pages. If one
-number should be checked, take L10: 10.4 points, whose row names the file and whose artefact is
+number should be checked, take L10: 6.34 points, whose row names the file and whose artefact is
 shipped.
 
-**An hour.** `docs/writeup-short.pdf` (12 pages), then `docs/RUNS.md` for what was actually run,
+**An hour.** `docs/writeup-short.pdf` (13 pages), then `docs/RUNS.md` for what was actually run,
 then two probe folders end to end: `research/cnn_rerun_20261213` for a reproduction that failed and
 `research/splithalf_movement_20261213` for a mechanism that was overturned. Then
 `claims/claim_table.csv` for any row that caught your eye, and `docs/HANDOVER.md` for the state of
-the tree and what is left to decide.
+the tree.

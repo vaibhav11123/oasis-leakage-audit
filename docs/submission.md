@@ -10,10 +10,10 @@ Vaibhav Singh · Indian Institute of Technology Delhi ·
 [vaibhavsinghiitd28@gmail.com](mailto:vaibhavsinghiitd28@gmail.com) ·
 [Personal website](https://vaibhav11123.github.io/)  
 FAU Pattern Recognition Lab internship assignment · December 2026  
-Every number resolves to `claims/claim_table.csv` at tip
+Every number resolves to `claims/claim_table.csv` at frozen commit
 [`128907d`](https://github.com/vaibhav11123/oasis-leakage-audit/tree/128907d).
 [Project repository](https://github.com/vaibhav11123/oasis-leakage-audit) ·
-[Full experiment record](https://github.com/vaibhav11123/oasis-leakage-audit/blob/eefd5d4/docs/README.md)
+[Experiment index (pinned snapshot)](https://github.com/vaibhav11123/oasis-leakage-audit/blob/eefd5d4/docs/README.md)
 
 **Abstract.** Slice-wise train–test splits on 2D brain MRI can place the same patient on both sides of a fold. We audited a Kaggle derivative of OASIS-1 (86,437 MRI slices from 347 patients; four Clinical Dementia Rating classes) under random-slice and patient-grouped five-fold protocols. Under random slicing, all 347 patients overlapped the training side of a fold; patient grouping removed that overlap. On a 16×16 linear baseline scored per patient, accuracy fell from 83.00% to 76.66% and balanced accuracy from 52.79% to 27.36%. Controls then changed one part of the evaluation at a time—slice position and window removal, frozen image borders, same-patient gallery exposure, and wrong training labels. The results show why patient-level splits, aggregate-then-score decisions, and balanced accuracy belong in reports on this benchmark.
 
@@ -87,7 +87,7 @@ Paired difference from unrounded estimates (ES01–ES02).
 
 *Limits.* The split comparison also differs in stratification; slice-position analysis is exploratory; border sensitivity is for the tested model. Scores describe the benchmark and its evaluation protocols, not clinical performance.
 
-*Data and code availability.* Verified aggregates, configs, and replay instructions are in the tip-pinned repository ([check the four cells](https://github.com/vaibhav11123/oasis-leakage-audit/tree/128907d/research/linear_converged_20261215/aggregate) · [REPRODUCE.md](https://github.com/vaibhav11123/oasis-leakage-audit/blob/128907d/REPRODUCE.md)).
+*Data and code availability.* Verified aggregates, configs, and replay instructions are in the repository at frozen commit `128907d` ([check the four cells](https://github.com/vaibhav11123/oasis-leakage-audit/tree/128907d/research/linear_converged_20261215/aggregate) · [REPRODUCE.md](https://github.com/vaibhav11123/oasis-leakage-audit/blob/128907d/REPRODUCE.md)).
 
 *AI use.* AI assisted with coding, analysis, and documentation. Two output keys were once bound to the wrong experimental arms; correcting the mapping removed the apparent disagreements. The AI-use note records six cases where the tool was wrong ([`docs/ai-use.md`](https://github.com/vaibhav11123/oasis-leakage-audit/blob/128907d/docs/ai-use.md)).
 
@@ -102,4 +102,4 @@ Data were provided in part by OASIS. Principal Investigators: D. Marcus, R. Buck
 3. Yagis et al. Data leakage in brain MRI classification with 2D CNNs. *Sci Rep*, 2021. DOI 10.1038/s41598-021-01681-w.
 4. Santhoshkumar and Lanitha. Patient-level and duplicate-image leakage in OASIS and KAAD. *Sci Rep*, 2026. DOI 10.1038/s41598-026-77108-1.
 
-Every number resolves to a row in `claims/claim_table.csv`. Tip `128907d`.
+Every number resolves to a row in `claims/claim_table.csv`. Frozen commit `128907d`.
