@@ -6,7 +6,7 @@ are `docs/pages/task2-slice-position.md` and `docs/pages/task3-shortcuts.md`; th
 appendix that says what each one can and cannot settle, and it links sideways to them rather
 than repeating their figures.
 
-Line numbers are as of the reviewed snapshot `d7a3772`; paths are relative to the repository
+Line numbers are as of the reviewed snapshot `9c4f9ba`; paths are relative to the repository
 root. No scan, slice or per-subject row appears on this page or in either canvas.
 
 <a id="slice-position"></a>

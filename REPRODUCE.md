@@ -177,7 +177,7 @@ printf '%s  %s\n' f0edd3412418952a56287fef40ee342a257f9a594198c0ef04d25ecc7787e2
   "$OASIS_AUDIT_DATA_ROOT/feat258_labels.npz" | sha256sum -c -
 ```
 
-The committed builders from `afb43d2` were measured on Kaggle with the mounted dataset, Python
+The committed builders from `ab1b6a2` were measured on Kaggle with the mounted dataset, Python
 3.10.22, NumPy 2.2.6, Pillow 12.3.0, four decode threads and no GPU. The verification run took
 **94.63 s wall clock** for features and **2.06 s** for labels. The feature script reported 93.8 s
 internally, including 92.0 s decoding. A separate rerun took 95.88 s wall clock; the historical

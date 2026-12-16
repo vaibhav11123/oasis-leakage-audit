@@ -82,7 +82,7 @@
     "patch_id": "claim_rows_cnn_rerun_20261213",
     "base": {
      "file": "claims/claim_table.csv",
-     "commit": "9737dba",
+     "commit": "bb68a84",
      "branch": "prov/closure",
      "sha256": "8c5b330ba0c37930eb9237dd9acf0839c9493e8479a4d9118d53e55b78515380"
     },
@@ -91,7 +91,7 @@
      "date": "2026-12-13",
      "recipe": "documented CNN rebuild, 3 epochs, torch seed 1234, 2 arms x 5 folds",
      "probe_results": "research/cnn_rerun_20261213/results/rerun_cells.json",
-     "run_artefact": "research/cnn_rerun_20261213 at the commit that adds it on branch prov/cnn, off 9737dba; identified by the ten per-fit probability hashes in that probe's config.json, not by a commit sha that this patch's own commit would change",
+     "run_artefact": "research/cnn_rerun_20261213 at the commit that adds it on branch prov/cnn, off bb68a84; identified by the ten per-fit probability hashes in that probe's config.json, not by a commit sha that this patch's own commit would change",
      "determinism": {
       "fit_repeated": "patient-grouped fold 2",
       "runs_compared": 3,

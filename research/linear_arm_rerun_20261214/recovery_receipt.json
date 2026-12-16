@@ -9,7 +9,7 @@
  },
  "recovery": {
   "checkout": "/tmp/recover-w07",
-  "checkout_head": "02c509b6568a8ab86a6d632839b76e01da0a287a",
+  "checkout_head": "7b095f509f350e2386097c6175fa90629ba37f9e",
   "command": "cp -a <bundle>/results/. <checkout>/research/linear_arm_rerun_20261214/results/ && python3 research/linear_arm_rerun_20261214/verify.py",
   "verifier_output": "linear_arm_rerun_20261214: 0 problem(s)"
  },

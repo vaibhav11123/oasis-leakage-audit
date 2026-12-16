@@ -6,13 +6,13 @@ number added to the report without a row, or a row whose values change, shows up
 
 ## What is frozen
 
-- **Candidate revision:** `e0e08e2`, the commit whose numbers the report and this ledger carry; the
+- **Candidate revision:** `8ec8f98`, the commit whose numbers the report and this ledger carry; the
   release commit that ships this file differs from it only in this line and in the rebuilt PDF that
   prints it, so the PDF's link names the revision the numbers were checked at.
-- **Pinned evidence revision:** `b54ccd527794f7de3cc16a65b90b0f432b0711e8`, the revision that
+- **Pinned evidence revision:** `f009596cf16d69804321818021cd69948d1ed683`, the revision that
   carries every fixed passage of the two review passes.
-- **Reviewed revisions, kept separate from the candidate:** `cd1ccd1e4ea4ec43a3e2b86642e0c08fcaf27685`
-  (first independent review, thirteen findings) and `543f28fab902b754065c0eb8542eb522005acfe3`
+- **Reviewed revisions, kept separate from the candidate:** `62dcd7bea97fa4899c21eabd4362d67f963dd5cb`
+  (first independent review, thirteen findings) and `2f14c5f20750a276a5a25db063c2f4563fb27eda`
   (second pass, three residues).
 - **Export:** Kaggle OASIS-1 2D slice export, 86,437 slices, 347 patients, 1,417 series of 61,
   four CDR classes, sha256 `441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1c3ecec5c9b3d0`.
@@ -62,9 +62,9 @@ A passing no-data build is evidence about the aggregate tier only. A row in `rep
 
 | finding | what it said | where it was fixed | verification |
 | --- | --- | --- | --- |
-| F1 | Two contradictory CNNs in the same three pages: Table 3 at 0.6744 grouped and Table 4's third row at 0.7723, both called "the CNN". | docs/submission.md, Table 4 caption: the row is named as a different run of the same recipe on its own folds, 0.7723 against this run's 0.6744, and the deficit is assigned to the run. | Fixed. Second pass confirmed; its residual (one generic "the CNN" left in the recalls sentence) was fixed in 517909c as "the pooled run" and "that run". |
+| F1 | Two contradictory CNNs in the same three pages: Table 3 at 0.6744 grouped and Table 4's third row at 0.7723, both called "the CNN". | docs/submission.md, Table 4 caption: the row is named as a different run of the same recipe on its own folds, 0.7723 against this run's 0.6744, and the deficit is assigned to the run. | Fixed. Second pass confirmed; its residual (one generic "the CNN" left in the recalls sentence) was fixed in f934bee as "the pooled run" and "that run". |
 | F2 | The 0.9565 nearest-neighbour count stated over the 86,437-slice export with no artefact. | docs/submission.md, the count paragraph: now 0.9565 of the 21,167 slices in the one-series-per-subject dump, and says it is a count on the dump and not on the export. | Fixed. recon_gallery.py could not run here, feat258_compact.npz is not on this box, so the fallback wording was used. The export-level claim is carried by N89, a fresh run. |
-| F3 | The opening said the leaky arm was scored on held-out people, which no arm does. | docs/submission.md, first sentence: "on the same 347 people, scored at patient level". | Fixed. Second pass confirmed; its residual ("same folds" two lines later) was fixed in 517909c as "on the same five-fold budget". |
+| F3 | The opening said the leaky arm was scored on held-out people, which no arm does. | docs/submission.md, first sentence: "on the same 347 people, scored at patient level". | Fixed. Second pass confirmed; its residual ("same folds" two lines later) was fixed in f934bee as "on the same five-fold budget". |
 | F4 | Table 4's caption pointed at a file whose L03 and L04 are 0.755 and 0.277. | docs/submission.md, Table 4 caption: now claim rows L03 and L04 and research/linear_converged_20261215. | Fixed. Second pass confirmed the rows give 0.7666 and 0.2736. |
 | F5 | The border numbers cited N53, a different claim. | docs/submission.md, the probe paragraph: N52 for the blackout and N51 for the swap, with a note that the pair is quoted. | Fixed, with one deliberate difference: the sentence says both values are the delivery's arm means reconciled against its summary's d-values, because the arm means agree with the probe exactly and it is the summary that was transcribed wrong. |
 | F6 | "The only thing that differs between the two arms is the unit of the split" was false. | docs/submission.md, How it was run: both differences named, the unit of the split and the stratification, since the subject arm is stratified by class and the image arm is not. | Fixed. Second pass confirmed the contradiction is gone. |
@@ -73,7 +73,7 @@ A passing no-data build is evidence about the aggregate tier only. A row in `rep
 | F9 | The gradient window was called the minimum of the random distribution. | docs/submission.md, the position paragraph: "inside the lower tail". research/window_removal_20261215/README.md: the caveat spec.md already carried is copied in. | Fixed. One of the 200 fold-averaged random draws costs more, at -0.0060. |
 | F10 | The probe README carried the pre-weakening sentence while spec.md carried the caveat. | research/window_removal_20261215/README.md, the paragraph after the removal table. | Fixed by the same edit as F9. |
 | F11 | Table 3's caption omitted that the CNN reads every fourth slice. | docs/submission.md, Table 3 caption: every fourth slice, 22,672 of 86,437. | Fixed. |
-| F12 | The pinned revision carried a PDF pointing one revision further back. | docs/submission.md, the pin. It now names b54ccd527794f7de3cc16a65b90b0f432b0711e8, the revision that carries every fixed passage. | Resolved by decision, not by rewriting history: the recursion persists by construction, because a commit cannot contain its own hash. Reviewer's verdict: fixed differently, acceptable. |
+| F12 | The pinned revision carried a PDF pointing one revision further back. | docs/submission.md, the pin. It now names f009596cf16d69804321818021cd69948d1ed683, the revision that carries every fixed passage. | Resolved by decision, not by rewriting history: the recursion persists by construction, because a commit cannot contain its own hash. Reviewer's verdict: fixed differently, acceptable. |
 | F13 | "Every fit exposes the whole panel" was wrong for the 5-NN exposure probe. | docs/submission.md, What exposure buys: no model is fitted, the readout is 5-NN. | Fixed. |
 
 ## Headline numbers

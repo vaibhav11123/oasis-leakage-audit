@@ -1,6 +1,6 @@
 # Fresh-worktree verification, 2026-12-15
 
-Independent of the working checkout. A clean `git clone` of head `1027a17` into an empty directory,
+Independent of the working checkout. A clean `git clone` of head `d3a7a82` into an empty directory,
 then the gates and every probe's own verifier run there. Nothing was copied in from the working tree.
 
 ## Gates
