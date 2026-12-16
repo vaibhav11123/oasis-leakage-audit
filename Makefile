@@ -74,6 +74,8 @@ check:
 	$(PYTHON) scripts/build_ledger.py --check
 	$(PYTHON) scripts/render_claims.py --check
 	$(PYTHON) scripts/anchors.py --check
+	# check_links also requires every cited commit hash to be reachable from main
+	# (scripts/check_commit_citations.py), not merely present in the object store.
 	$(PYTHON) scripts/check_links.py
 	$(PYTHON) scripts/check_aiuse_count.py
 	INTEG_STRICT_ARTEFACTS=$(ARTEFACT_STRICT) $(PYTHON) research/check_probes.py

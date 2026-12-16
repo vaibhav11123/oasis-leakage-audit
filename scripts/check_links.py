@@ -94,6 +94,15 @@ def check():
                                capture_output=True)
             if r.returncode != 0:
                 problems.append("%s: commit %s is not in the tree" % (doc, h))
+    # Commit hashes a tracked file cites must be reachable from main, not merely present in the
+    # object store: a hash only a backup or side branch reaches passes `cat-file` while being
+    # useless to a reader of main, and that is how a push with stale citations once went green.
+    # The reachability test lives in one place, scripts/check_commit_citations.py, over every
+    # tracked text file rather than these docs alone.
+    cited = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "check_commit_citations.py")])
+    if cited.returncode != 0:
+        problems.append("a cited commit hash is not reachable from main (listed above)")
+
     for p in problems:
         print("DEAD REFERENCE  " + p)
     print("links: %d problems" % len(problems))
