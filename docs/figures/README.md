@@ -2,16 +2,19 @@
 
 ## The README visuals, committed here
 
-The root README shows eight visuals, and every one is committed here:
-`fig_split_grid`, `fig_model_walk`, `fig_evidence_trace`, `fig_frozen_scan`,
-`fig_acquisition_crossover`, `fig_neighbour_replay`, `fig_task2_position` and
-`fig_shortcut_sheet`. `fig1_split_and_cells`, `fig2_sweep_accuracy`, `fig3_wrong_label` and
-`fig4_trace` are also here, and three of them, `fig1_split_and_cells`, `fig2_sweep_accuracy`
-and `fig3_wrong_label`, are shown in no document: they are kept because their scripts and their
-rows are cited, not because a reader meets them. `fig4_trace` is named in `docs/evidence.md`. The interactive the wrong-label visual introduces is
-`docs/interactive/vote_trace.html` with its data in `vote_trace.json` beside it. `fig_pos_curve` and `fig_pos_drift` are here as `.png` for
+The root README shows nine visuals, and every one is committed here:
+`fig_split_grid`, `fig_model_walk`, `fig_task2_position`, `fig_task3_frozen_four`,
+`fig_frozen_scan`, `fig_acquisition_crossover`, `fig_neighbour_replay`,
+`fig_exposure_curve` and `fig_evidence_trace`. `fig1_split_and_cells`, `fig2_sweep_accuracy`,
+`fig3_wrong_label` and `fig4_trace` are also here, and three of them,
+`fig1_split_and_cells`, `fig2_sweep_accuracy` and `fig3_wrong_label`, are shown in no
+document: they are kept because their scripts and their rows are cited, not because a reader
+meets them. `fig4_trace` is named in `docs/evidence.md`. The interactive the wrong-label visual
+introduces is `docs/interactive/vote_trace.html` with its data in `vote_trace.json` beside it.
+`fig_pos_curve` and `fig_pos_drift` are here as `.png` for
 `docs/pages/task2-slice-position.md`; their script, `fig_pos.py`, is the write-up agent's and is
-not in this tree either.
+not in this tree either. `fig_shortcut_sheet` remains in this directory for the shortcut pages;
+it is no longer embedded in the root README.
 
 Their drawing scripts ship with them, one per directory, and `style.py` beside each because
 every script puts its own directory on `sys.path` before importing it. The copies of `style.py`

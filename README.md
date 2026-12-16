@@ -1,333 +1,336 @@
-# OASIS-1 slice leakage: an audit, a cancellation, and a wrong label
+# OASIS-1 slice leakage audit
 
 **What changes when a model has already seen the same person, and can we make that effect
 visible in a single prediction?**
 
-The Kaggle OASIS-1 2D export: 86,437 slices from 347 people, 1,417 series of 61, four classes.
-Everything below is measured on that export or says plainly that it is not.
+The Kaggle OASIS-1 2D export: 86,437 slices from 347 people, 1,417 series of 61, four CDR
+classes. Everything below is measured on that export or says plainly that it is not.
 
-Every dataset, tool and published paper this repository uses is cited in
-[CREDITS.md](CREDITS.md), with the identifier a reader needs and the terms it carries.
+Tip-pinned claim spine · 22 experiment directories · 31 research probes · 3-page report plus
+longer write-ups.
 
-[Read the report](docs/submission.pdf) · [Reproduce a result](REPRODUCE.md#one-command-with-no-gated-data) ·
+[Read the report](docs/submission.pdf) · [Reproduce a result](REPRODUCE.md) ·
 [How AI was used](docs/ai-use.md) · [Credits](CREDITS.md) · [Technical index](docs/README.md)
+
+Maintainer: Vaibhav Singh · vaibhavsinghiitd28@gmail.com · [GitHub Issues](https://github.com/vaibhav11123/oasis-leakage-audit/issues)
+
+## Quick start
+
+Python 3.10 and `pip install -r requirements.txt`.
+
+```bash
+make check
+make test
+make data-status
+```
+
+The one experiment a stranger can run end to end today, from public CC0 data, is
+[experiments/08_onharmony/](experiments/08_onharmony/). Full routes:
+[REPRODUCE.md](REPRODUCE.md).
+
+## Map
+
+| if you want | go |
+| --- | --- |
+| the 3-page argument | [docs/submission.pdf](docs/submission.pdf) |
+| Task 1 · split and scoring | [Task 1](#task-1--split-and-scoring) |
+| Task 2 · slice position | [Task 2](#task-2--slice-position) |
+| Task 3 · border shortcut | [Task 3](#task-3--border-shortcut) |
+| mechanism, exposure, shelf | [More in this archive](#more-in-this-archive) |
+| wrong-label arms | [docs/wrong-label.md](docs/wrong-label.md) · [mechanism](docs/pages/mechanism.md) |
+| exposure curve and sham | [docs/pages/exposure.md](docs/pages/exposure.md) |
+| CNN reconstruction sweep | [experiments/16_cnn_reconstruction_sweep/](experiments/16_cnn_reconstruction_sweep/) |
+| claim table (292 rows) | [claims/claim_table.csv](claims/claim_table.csv) |
+| every run | [docs/RUNS.md](docs/RUNS.md) |
+| figure inventory | [docs/figures/README.md](docs/figures/README.md) |
+| long write-up | [docs/writeup.pdf](docs/writeup.pdf) · [docs/writeup-short.pdf](docs/writeup-short.pdf) |
+| every experiment and probe | [technical index](docs/README.md) |
+| AI-use note | [docs/ai-use.md](docs/ai-use.md) |
+| citations and terms | [CREDITS.md](CREDITS.md) · [CITATION.cff](CITATION.cff) |
+| agent notes | [AGENTS.md](AGENTS.md) |
+| what you cannot get | [docs/data-availability.md](docs/data-availability.md) |
+| check a split before trusting a score | [docs/check-split.md](docs/check-split.md) |
+| how one person becomes one prediction | [docs/models.md](docs/models.md) |
+| evidence behind each headline | [docs/evidence.md](docs/evidence.md) |
+
+## What this archive holds
+
+| workstream | established result | open |
+| --- | --- | --- |
+| Task 1 · leakage | Linear accuracy −6.34 / BA −25.43 when people are grouped; CNN same direction; 347/347 overlap under slice-random | [Task 1](#task-1--split-and-scoring) |
+| Task 2 · position | Grouped slice accuracy ~71.4–77.3% along the stack; window cost inside random-window spread | [Task 2](#task-2--slice-position) |
+| Task 3 · border | Frozen four-arm AUROC 0.788 → 0.582 (opposite-class donor) | [Task 3](#task-3--border-shortcut) |
+| Wrong-label | Partner label adoption 1.000 (1-NN) / 0.985 (MLP); own rows supply the votes | [More](#more-in-this-archive) |
+| Exposure | Sham +10.95 accuracy points [7.78, 14.12] at dose 8 | [exposure.md](docs/pages/exposure.md) |
+| CNN sweep | 51 reconstructions; published −0.3 accuracy is not a live result here | [Receipt](#receipt--what-reproduced) |
+| Claim / provenance | 292 claim rows; `make check` fails on a missing path or census drift | [claims/claim_table.csv](claims/claim_table.csv) |
+| Long write-ups | Full argument and evidence appendix | [writeup.pdf](docs/writeup.pdf) · [writeup-short.pdf](docs/writeup-short.pdf) |
+| Full inventory | All 22 experiments and 31 probes | [docs/README.md](docs/README.md) |
+
+## Task 1 · split and scoring
+
+DIAGRAM 01 / "THE SPLIT" / read left to right
+
+```mermaid
+flowchart LR
+  subgraph randomSlice ["RANDOM SLICES"]
+    rPerson["one person / mixed tiles"]
+    rBill["347/347"]
+    rPerson --> rBill
+  end
+  subgraph groupedPeople ["GROUPED PEOPLE"]
+    gPerson["one person / whole row"]
+    gBill["0/347"]
+    gPerson --> gBill
+  end
+  train["TRAINING"]
+  evalNode["EVAL"]
+  randomSlice --- train
+  groupedPeople --- evalNode
+```
+
+Random slice splits put the same person on both sides of a fold; grouped splits put zero people
+on both sides.
 
 ![Who crosses the split, and what it does to the score](docs/figures/fig_split_grid.png)
 
-Under a slice-random split the same people appear on both sides of the fold; grouped, none do.
-The score follows: the linear model's accuracy falls 6.34 points when people are grouped, its
-balanced accuracy 25.43. The two split arms also differ in class stratification / balancing;
-those gaps are between these two measured protocols, not a pure isolation of patient overlap
-alone. How far that answer can be verified: [trace this
-result](#how-far-that-answer-can-be-verified).
-How it was measured: [the split and the scoring units](docs/check-split.md) · Trace the result:
-[claim rows L01-L11](docs/claims.md#l01)
+Under a slice-random split, 347 of 347 people have a slice in their own fold's training set;
+under the grouped split, none do. That overlap is printed by `scripts/make_splits.py` and
+recorded in [experiments/01_four_cells/run_spec.json](experiments/01_four_cells/run_spec.json).
 
-## 1 · What changes when you split by person?
+The linear arm's accuracy falls from 0.830 to 0.767 when people are grouped, 6.34 points, and
+its balanced accuracy from 0.528 to 0.274, 25.43 points (L01–L11). The two split arms also differ
+in class stratification / balancing; those gaps are between these two measured protocols, not a
+pure isolation of patient overlap alone. Scoring every slice instead of every person moves
+accuracy by under two points in both splits and balanced accuracy by one to three, without
+changing which split looks better.
 
-The split decides what the model can see before any number is computed. Slices dealt to folds
-one at a time put a person's own slices on both sides: 347 of the 347 people have a slice in
-their own fold's training set under the slice-random split, and none does under the grouped
-one. That is every subject in the panel, not most of them. The realised overlap is printed by `make_splits.py` and recorded in
-[the run spec](experiments/01_four_cells/run_spec.json).
+The from-scratch CNN, fitted from the verified export, moves the same way and further: 0.8703 to
+0.6744 accuracy, 19.59 points, and 0.5140 to 0.3312 balanced accuracy, 18.28 points (C01–C07).
+The published pair this repository started from, −0.3 accuracy and +28.2 balanced accuracy, is
+kept as history in [Receipt](#receipt--what-reproduced).
 
-The score follows. The linear arm's accuracy falls from 0.830 to 0.767 when people are grouped,
-6.34 points, and its balanced accuracy from 0.528 to 0.274, 25.43 points. The scoring unit
-matters far less than the split: scoring every slice instead of every person moves accuracy by
-under two points in both splits, 0.833 against 0.830 and 0.755 against 0.767, and balanced
-accuracy by one to three points, without changing which split looks better. That is why the
-figure puts the unit on the rows and the split on the columns.
-
-The from-scratch CNN, fitted twice from the verified export, moves the same way and further:
-0.8703 to 0.6744 accuracy, 19.59 points, and 0.5140 to 0.3312 balanced accuracy, 18.28 points
-(claim rows C01 to C07). The published pair this repository started from, −0.3 accuracy and
-+28.2 balanced accuracy, is the earlier run's number and is kept as history in
-[section 4](#4--what-reproduced-and-where-the-trail-stops), which shows what 51 reconstructions
-of its unrecorded choices produced instead.
-
-How a slice score becomes a person's prediction is the other half of the arithmetic: 86,437
-slice scores average within the subject, class by class, and the argmax becomes one row, while
-the wrong-label experiment's five readouts share one feature chain and differ only in the
-decision rule. The figure below draws the second of those chains.
+How it was measured: [docs/check-split.md](docs/check-split.md) · Trace:
+[claim rows L01–L11](docs/claims.md#l01) · Report: [docs/submission.pdf](docs/submission.pdf)
 
 ![How one person becomes one prediction](docs/figures/fig_model_walk.png)
 
-The fits that fed them are not in this tree, and `docs/models.md` says exactly where the record
-stops.
+How a slice score becomes a person's prediction is the other half of the arithmetic. The figure
+draws that chain. The fits that fed some historical arms are not all in this tree;
+[docs/models.md](docs/models.md) says exactly where the record stops. Live CNN refits and fresh
+fits sit under `research/cnn_*` (see [Receipt](#receipt--what-reproduced)).
 
-### How far that answer can be verified
+## Task 2 · slice position
 
-One number, all the way back: from the plotted point to the claim row, the metric output, the
-predictions and their hash, the configuration, the input manifest, and the command that re-runs
-it. The earlier CNN's pair is drawn beside it, stopping where the delivered material stops.
+![Paired gap by slice position, linear arm](docs/figures/fig_task2_position.png)
 
-![One result traced back to its run](docs/figures/fig_evidence_trace.png)
+Position moves accuracy along the stored slice axis. On the patient-grouped arm, slice accuracy
+runs about 71.4% to 77.3% across the 61 positions (P03). Fold-routed removal of a middle window
+costs true-class score, with that cost inside the random-window spread (spread ≠ paired CI;
+R01–R03). Whether the same JPEG index is the same anatomy in two people is unverified here.
 
-## 2 · Can a wrong training label follow the person?
+Method → Evidence → Verify:
+[task2-slice-position.md](docs/pages/task2-slice-position.md) ·
+[anatomical limits](docs/pages/task2-anatomical.md).
 
-205 subjects at CDR 0 or 0.5, with at least three raw MPRAGE repeats, give 70 disjoint
-same-sex nearest-age pairs. Training uses each person's first two repeats and the third is
-frozen: never trained on, never used to fit any transform. Three arms plus a control, all scored
-on the same frozen scan: the person's own acquisitions with their recorded labels, the same
-images with labels swapped within the matched pairs, a donor arm that replaces the person with
-matched training-only controls, and an equal-count swap of labels drawn from unrelated people.
-65 subjects are targeted and 75 untouched.
+## Task 3 · border shortcut
+
+![Frozen four-arm border refit](docs/figures/fig_task3_frozen_four.png)
+
+Frozen four-arm border refit (`border_refit_20261215`): original AUROC 0.788, self-paste Δ 0
+(edit control), same-class donor 0.881, opposite-class donor 0.582 — headline **0.788 → 0.582**
+(RF01–RF04). Shell and mask are separate pages, not arms of this figure.
+
+Method → Evidence → Verify: [task3-shortcuts.md](docs/pages/task3-shortcuts.md).
+
+## More in this archive
+
+The page-limited report is [docs/submission.pdf](docs/submission.pdf). The repository also holds
+mechanism, exposure, reconstruction, and verification work beyond that page count. Open the
+[technical index](docs/README.md) for every experiment and probe.
+
+### Wrong-label
+
+205 subjects at CDR 0 or 0.5, with at least three raw MPRAGE repeats, give 70 disjoint same-sex
+nearest-age pairs. Training uses each person's first two repeats; the third is frozen. 65
+subjects are targeted and 75 untouched.
 
 ![The same scan under three training labels](docs/figures/fig_frozen_scan.png)
 
-The decision follows the label attached to the person's own training images, and a label from
-an unrelated person does not move it: adoption of the partner's label is 1.000 by 1-NN and
-0.985 by the MLP on the targeted subjects, against 0.000 and 0.040 on the unrelated swap, with
-logistic 0.800, 5-NN 0.754 and nearest centroid 0.738 in between. How it was measured:
-[the arms and their controls](docs/pages/mechanism.md) · Trace the result:
-[claim rows T01-T04](docs/claims.md#t01)
+Adoption of the partner's label is 1.000 by 1-NN and 0.985 by the MLP on the targeted subjects,
+against 0.000 and 0.040 on the unrelated swap, with logistic 0.800, 5-NN 0.754 and nearest
+centroid 0.738 in between (T01–T04).
 
 ![The acquisition crossover](docs/figures/fig_acquisition_crossover.png)
 
-With two training scans carrying different labels, the answer follows whichever one is nearer
-the held-out scan. This is the readout's own rule rather than a measurement of this cohort:
-the delivered run holds no per-acquisition distances, so where the crossover falls for these
-people is not measured anywhere here. How it was measured:
-[what the readout does](docs/pages/mechanism.md) · Trace the result:
-[the nearest-neighbour counts](claims/claim_table.csv)
+With two training scans carrying different labels, the readout follows whichever one is nearer
+the held-out scan. The delivered run holds no per-acquisition distances, so where the crossover
+falls for these people is not measured anywhere here.
 
 ![The fifth neighbour breaks the ties](docs/figures/fig_neighbour_replay.png)
 
 At four neighbours the vote ties for 26 of the 65 targeted people; the fifth breaks every tie,
 10 to the wrong label and 16 to the recorded one, while the 39 majorities already there do not
-move. How it was measured: [the vote, one neighbour at a time](docs/interactive/vote_trace.html), and
-because GitHub serves that file as source rather than as a page, its two anchor states are also
-committed as images: [one neighbour, 1.000](docs/interactive/vote_trace_k1.png) and
-[five, 0.754](docs/interactive/vote_trace_k5.png) ·
-Trace the result: [claim rows N15-N19](claims/claim_table.csv)
+move (N15–N19). Interactive:
+[vote_trace.html](docs/interactive/vote_trace.html) ·
+[one neighbour, 1.000](docs/interactive/vote_trace_k1.png) ·
+[five, 0.754](docs/interactive/vote_trace_k5.png).
 
-## 3 · What else did the images reveal?
+Arms and controls: [docs/pages/mechanism.md](docs/pages/mechanism.md) ·
+[docs/wrong-label.md](docs/wrong-label.md).
 
-**Task 2 · where in the stack the result changes.** Position moves accuracy along the stored
-slice axis; fold-routed removal of a middle window costs true-class score, with that cost inside
-the random-window spread (spread ≠ paired CI); whether the same JPEG index is the same anatomy
-in two people is unverified here. Method → Evidence → Verify:
-[task2-slice-position.md](docs/pages/task2-slice-position.md) (Inspect `routed.json`, R01–R03) ·
-[anatomical limits](docs/pages/task2-anatomical.md).
-
-![Paired gap by slice position, linear arm](docs/figures/fig_task2_position.png)
-
-**Task 3 · which part of the input carries the shortcut.** Frozen four-arm border refit
-(`border_refit_20261215`): original AUROC 0.788, self-paste Δ 0 (edit control), same-class donor
-0.881, opposite-class donor 0.582 — headline **0.788 → 0.582** (RF01–RF04).
-Method → Evidence (**Inspect** `scores.json`) → Verify (**Replay** + receipt):
-[task3-shortcuts.md](docs/pages/task3-shortcuts.md). Shell and mask are separate pages, not arms
-of this figure.
-
-![Frozen four-arm border refit](docs/figures/fig_task3_frozen_four.png)
-
-## Exposure, and whose slices are in the gallery
+### Exposure
 
 ![The exposure curve](docs/figures/fig_exposure_curve.png)
 
-On the fixed 347-patient panel and a fixed gallery, each exposure slice replaces one gallery row
-matched on class and stored position. Eight slices per patient take the score from 0.7522 accuracy
-and 0.2731 balanced accuracy to 0.8646 and 0.5476, 11.2 and 27.5 points against the same patients at
-zero. No model is fitted. The matched sham at dose 8 (same-person minus unrelated) is **+10.95**
-accuracy points [7.78, 14.12] (ES01); displayed 86.46% − 75.50% rounds to 10.96 (ES02).
-**Inspect** `sham.json`; re-running the assignment needs the images.
+On the fixed 347-patient panel and a fixed gallery, eight slices per patient take the score from
+0.7522 accuracy and 0.2731 balanced accuracy to 0.8646 and 0.5476. No model is fitted. The
+matched sham at dose 8 (same-person minus unrelated) is **+10.95** accuracy points [7.78, 14.12]
+(ES01–ES02). Design: [docs/pages/exposure.md](docs/pages/exposure.md).
 
-How it was measured: [exposure design and sham](docs/pages/exposure.md)
+### Named shelf streams
 
-## 4 · What reproduced, and where the trail stops
+| stream | one line | open |
+| --- | --- | --- |
+| Identity | Cross-session / cross-scanner recovery probes | [docs/README.md](docs/README.md) |
+| Magnitude | How large the leak is under varied settings | [docs/README.md](docs/README.md) |
+| Scanner / ON-Harmony | Public CC0 stranger path | [experiments/08_onharmony/](experiments/08_onharmony/) |
+| Anatomy (AFIDs) | Landmark displacement and coverage rows | [docs/README.md](docs/README.md) |
+| Mask control | MIXED: own minus donor excludes zero; neither clears random-mask floor (N81–N83) | [docs/README.md](docs/README.md) |
+| Pre-registration | Frozen docs with sha256 on the first line | [docs/pre-registration/](docs/pre-registration/) |
 
-[Section 1](#how-far-that-answer-can-be-verified) draws the trace of one number back to its run,
-beside the earlier CNN's pair, which stops where the delivered material stops.
+### Long write-ups and auditability
+
+[docs/writeup.pdf](docs/writeup.pdf) · [docs/writeup-short.pdf](docs/writeup-short.pdf) ·
+[claims/claim_table.csv](claims/claim_table.csv) · [docs/RUNS.md](docs/RUNS.md) ·
+[runs/checksums.sha256](runs/checksums.sha256)
+
+Hard close: [technical index — all 22 experiments and 31 probes](docs/README.md).
+
+## Receipt · what reproduced
+
+DIAGRAM 02 / "THE RECEIPT" / claim to check
+
+```mermaid
+flowchart LR
+  claimRow["CLAIM ROW"] --> metricOut["METRIC"]
+  metricOut --> predsHash["PREDS+HASH"]
+  predsHash --> configNode["CONFIG"]
+  configNode --> manifestNode["MANIFEST"]
+  manifestNode --> makeCheck["make check"]
+  historyStops["HISTORY STOPS"] -.-> predsHash
+```
+
+Every asserted number traces claim row to metric output, predictions and hash, config, manifest,
+then `make check`; some historical CNN trails stop where material was not delivered.
+
+![One result traced back to its run](docs/figures/fig_evidence_trace.png)
 
 51 reconstructions of the CNN arm's unrecorded choices all produce a positive accuracy gap,
-+3.2 to +48.7 points; the earlier run's −0.3 sits beside them as a reference, not as a result,
-and two of the 51 reach the published balanced-accuracy inflation. What that costs to
-reconstruct is the honest limit of section 2 of the report.
++3.2 to +48.7 points; the earlier run's −0.3 sits beside them as a reference, not as a live
+result, and two of the 51 reach the published balanced-accuracy inflation.
 
 Training reproduces on this box, separately from scoring. A clean fit of fold 0 in both arms,
 from the verified export through `research/cnn_fresh_20261215/run.py --stage fit`, saves
 out-of-fold predictions that hash identically to the arrays the 14 December run retained
-(`probs_random_0.npz` 65ce56ec..., `probs_grouped_0.npz` 120b2d45...). That is a statement about
-training, and it is checked apart from the scoring replay, which regenerates the table from saved
-predictions in a fresh directory with no fit at all.
+(`probs_random_0.npz` 65ce56ec..., `probs_grouped_0.npz` 120b2d45...). Scoring regenerates the
+table from saved predictions in a fresh directory with no fit at all.
 
-How it was measured: [the sweep's own table](experiments/16_cnn_reconstruction_sweep/results/all_combinations.csv) ·
-Trace the result: [the row-by-row map](RESULTS_TO_CODE.md)
+How it was measured:
+[the sweep's own table](experiments/16_cnn_reconstruction_sweep/results/all_combinations.csv) ·
+[RESULTS_TO_CODE.md](RESULTS_TO_CODE.md).
 
-## The experiments
+## Run this repository
 
-Every experiment directory and research probe is listed with status and a working link in the
-[technical index](docs/README.md). The FAU route starts at [docs/submission.pdf](docs/submission.pdf);
-companions under `docs/` that carry a historical banner are second-tier.
+DIAGRAM 03 / "THE DATA ROOT" / one env var
 
-One hop from a number to its script: find the row in `claims/claim_table.csv`, read its
-`where` column, then open the probe or experiment the [technical index](docs/README.md) names.
+```mermaid
+flowchart TB
+  root["OASIS_AUDIT_DATA_ROOT"]
+  notGit["NOT IN GIT"]
+  root --- notGit
+  root --> kaggle["kaggle/Data"]
+  root --> predictions["predictions"]
+  root --> oasisRelease["oasis_release"]
+  root --> wrongLabel["wrong_label"]
+  root --> crossover["crossover"]
+  root --> dallas["dallas"]
+  root --> onharmony["onharmony"]
+  root --> officialMlp["official_mlp"]
+  root --> table2["table2"]
+  root --> identity["identity"]
+  root --> smoothing["smoothing"]
+```
 
-## Start here
+All experiment working files live under `OASIS_AUDIT_DATA_ROOT`; none of that data ships in git.
 
-| if you want | read |
+```bash
+export OASIS_AUDIT_DATA_ROOT=/path/to/your/oasis-audit-data
+```
+
+Every script reads and writes under that root, set in one place:
+[`src/oasis_audit/paths.py`](src/oasis_audit/paths.py). Default: `~/oasis-audit-data`.
+
+### Prerequisites
+
+- Python 3.10 and `pip install -r requirements.txt` (numpy, pandas, matplotlib, scipy,
+  scikit-learn, nibabel, openpyxl; torch only for CNN scripts under `research/cnn_*`).
+- Table 1 / Figure 1 rebuilds need three prediction CSVs under `<root>/predictions/`
+  ([docs/input-schema.md](docs/input-schema.md)).
+- Other experiments need the datasets in [docs/data-availability.md](docs/data-availability.md);
+  two need an account.
+- No data at all: `make check`, `make test`, `make data-status`.
+
+### What `make` does
+
+| target | what it does |
 | --- | --- |
-| the argument (brief's page limit) | [docs/submission.pdf](docs/submission.pdf) |
-| every experiment and probe | [technical index](docs/README.md) |
-| what each dataset, tool and paper is, and how to cite it | `CREDITS.md` |
-| to check a number | `claims/claim_table.csv` → provenance path |
-| checking your own split before trusting a score | `docs/check-split.md`, and `scripts/check_split.py` |
-| to run something without the data | `make check`, `make test`, `make data-status` · [REPRODUCE.md](REPRODUCE.md) |
-| how AI was used | [docs/ai-use.md](docs/ai-use.md) |
-| to know what you cannot get | `docs/data-availability.md` |
-| how one person becomes one prediction | `docs/models.md` |
-| the evidence behind each headline number, and the rows with none | `docs/evidence.md` |
-| the wrong-label arms, in the order they were run | `docs/wrong-label.md` |
-| where the AI assistant was wrong, and what caught it | `docs/ai-use.md`, six cases with the claim row behind each number |
-| slice position, and which shortcut controls were actually run | `docs/image-analysis.md` |
+| `make check` | Coverage, provenance, run-spec, checksums, links, AI-use count, runs register — build fails on any |
+| `make test` | Arithmetic on hand-computed rows; no data needed |
+| `make data-status` | Which experiments have inputs under the data root |
+| `make all` | Checks, tests, rebuilt PDFs, hash-verified public-mirror metadata |
+| `make reproduce` | Full 01 pipeline with claim check against `claims/claim_table.csv` |
+| `make paper` | Rebuild long and short write-ups from Markdown, and the 3-pager from Tectonic (`docs/submission/main.tex` → `docs/submission.pdf`); rebuilt copies land under the local build output directory |
 
-## What you need before you run anything
+Every row of `claims/claim_table.csv` carries a `provenance` column naming where its artefact
+lives: a path in this repository, a run package listed in `provenance/archives.txt`,
+`no artefact in repo`, or `unsupported`. `scripts/check_provenance.py` fails if a path does not
+resolve or an archive is not listed, and prints every `no artefact in repo` row so the count
+cannot grow quietly. Spec: [docs/spec-provenance.md](docs/spec-provenance.md). What it proves is
+that a named path exists — not that the numbers in the row came from it.
 
-Python 3.10 and `pip install -r requirements.txt` (numpy, pandas, matplotlib, scipy,
-scikit-learn, nibabel, openpyxl; torch only for two CNN scripts). Then a data root with
-something in it, because none of the data ships:
+### What is not here, and why
 
-- to rebuild Table 1 and Figure 1: three prediction CSVs under `<root>/predictions/`,
-  described in `docs/input-schema.md`;
-- to run any other experiment: the datasets in `docs/data-availability.md`, of which two
-  need an account;
-- to run something with no data at all: `make check`, `make test`, `make data-status`.
-
-The one experiment a stranger can run end to end today is ON-Harmony, from public CC0
-data, in about five minutes; `experiments/08_onharmony/README.md` records a fresh-clone
-run of it that reproduced that run's own numbers.
-
-## The one edit: the data root
-
-Every script reads its inputs and writes its outputs under one root, set in one place,
-`src/oasis_audit/paths.py`, from the environment variable `OASIS_AUDIT_DATA_ROOT`. The
-default is `~/oasis-audit-data`. Each script carries a marked block at the top that
-binds that root to the variable name it already used, so the body of the script is
-unchanged apart from its literal path prefixes. Nothing else in this repository
-hardcodes a path, and no expression, seed, threshold or hyperparameter was touched.
-
-    export OASIS_AUDIT_DATA_ROOT=/path/to/your/oasis-audit-data
-
-The layout under it, one directory per experiment that needs working files:
-
-    <root>/kaggle/Data        the Kaggle OASIS-1 2D slice JPEG tree
-    <root>/predictions        subject-level and slice-level prediction exports
-    <root>/oasis_release      OASIS-1 discs, clinical workbook, reliability workbook
-    <root>/wrong_label        the 205-panel wrong-label run's sessions, features, outputs
-    <root>/crossover          the crossover run's 24^3 volumes and outputs
-    <root>/dallas             ds004856 volumes, blocks, features, outputs
-    <root>/onharmony          ds004712 images, features, outputs
-    <root>/official_mlp       the 205-panel feature array and cohort, built by 11
-    <root>/table2             the Table 2 re-run's sessions, volumes, features, outputs
-    <root>/identity           the identity protocol's panel run, reliability features, outputs
-    <root>/smoothing          the Route A smoothing test's slice cache, scratch and outputs
-
-## The tree
-
-    README.md  LICENSE  CITATION.cff  CREDITS.md  requirements.txt  Makefile  CHANGES.md
-    claims/claim_table.csv       292 rows: every number, its cohort, denominator, interval, source
-    docs/                        writeup.md, the long document's markdown, the source of truth
-                                 writeup.pdf, the built long document, 14 pages of text and a
-                                 7-page evidence appendix
-                                 writeup-short.md and writeup-short.pdf, the short version: a
-                                 5-page body and a 7-page evidence appendix
-                                 build.py, markdown to HTML for the PDF, one file at a time
-                                 style.css, the PDF's stylesheet and page margins
-                                 claim-table.md, withheld.md, claim-check.md, input-schema.md,
-                                 evaluation.md, pipeline.md, data-availability.md,
-                                 spec-provenance.md, check-split.md, RUNS.md, the register
-                                 of every run and where its numbers went, WORK.md, the brief
-                                 that tells a cold reader what was done and where to look,
-                                 pages/, figures/, interactive/, pre-registration/
-    src/oasis_audit/             paths.py: the one place the data root is set
-    experiments/                 01 to 21, one directory per experiment, each with its README
-    runs/                        provenance records, the path-normalisation log, seeds, checksums
-    research/research-map-20261213.pdf
-                                 the working research map and method document, kept as the record of
-                                 how the work was organised. Its first page is a notice saying exactly
-                                 that, and that the body is unaltered from the version delivered on
-                                 13 December. It is superseded by docs/writeup.md and docs/submission.md
-                                 wherever the two disagree, and it carries claims since withdrawn,
-                                 including the historical retrieval figure and the pre-258-feature
-                                 framing; read those two documents, not this one.
-    scripts/                     check_coverage.py, check_figure_coverage.py, check_provenance.py,
-                                 verify_checksums.py, data_status.py
-    provenance/                  archives.txt: the run packages this repository ships
-
-## What `make` does
-
-    make check        the coverage check (every number in the paper has a row), the provenance
-                      check (every row says where its artefact lives and a named path resolves),
-                      the run-spec check (every experiment directory carries its construction
-                      record with no empty field), the checksum verification (every shipped file
-                      matches runs/checksums.sha256), the link check (every reference in this
-                      file and the handover resolves), the AI-use count check (the note's own
-                      count, asserted against every document that quotes it) and the runs
-                      register (every probe and experiment has a row, and every artefact a row
-                      names exists). The build fails on any of them.
-    make test         arithmetic on hand-computed rows, no data needed
-    make data-status  which experiments have their inputs under the data root, and which do not
-    make all          checks, tests, rebuilt PDFs and the hash-verified public-mirror
-                      metadata check; prints what it skipped and why
-    make reproduce    the full 01 pipeline with the claim check against claims/claim_table.csv
-    make paper        rebuild both PDFs from their Markdown into docs/build/. It is not
-                      what ships: the checked-in PDFs are untouched.
-
-Every row of `claims/claim_table.csv` also carries a `provenance` column naming where its
-artefact lives: a path in this repository, a run package listed in
-`provenance/archives.txt`, a number that exists and was run whose script with the exact
-settings is not in this repository and is marked `no artefact in repo`, so a reviewer cannot
-regenerate it here, or `unsupported` for a number with nothing behind it.
-`scripts/check_provenance.py` fails if a path does not resolve or an archive is not listed,
-and prints every `no artefact in repo` row so the count cannot grow quietly. `docs/spec-provenance.md` is the spec. What it proves
-is that a named path exists, and nothing about whether the numbers in the row came from
-it.
-
-## What is not here, and why
-
-- **Which datasets, and how to get them.** `docs/data-availability.md` has the size, the access
-  route and the hash of every dataset the runs read, and [CREDITS.md](CREDITS.md) has the
-  citation for each.
-- **One training run, and it is not the CNN.** The 01 pipeline starts from exported
-  predictions. The single run here that trains a model is
-  `11_official_mlp_rebuild`, which rebuilds the official-release MLP from the twelve
-  discs on 205 subjects at CDR 0 or 0.5; its README says before anything else that the
-  rebuild is not a reproduction of the published numbers, and how the two differ. The CNN
-  arm that produced C01 and C02 was run earlier, its per-slice predictions were not
-  retained, and no CNN is trained anywhere in this repository: those cells are quoted
-  rather than regenerated.
-- **One experiment's code is a reconstruction.** `09_exposure_control` was rebuilt from
-  the deleted agent's archived transcript, not delivered as a working copy. It compiles
-  and matches the frozen spec, and it has not been re-run against the reported numbers
-  because the inputs, fold arrays and weights are not in the archive. Its README says all
-  of that before it says anything else. `02_accuracy_cancellation` holds no code of its
-  own: its linear and CNN grouped cells regenerate from 01, the official-release arm
-  regenerates from 11, and the CNN's slice-random cells are the only part of section 2
-  whose code was never delivered. `docs/withheld.md` names that run and its numbers.
+- **Which datasets, and how to get them.** [docs/data-availability.md](docs/data-availability.md)
+  has size, access route and hash; [CREDITS.md](CREDITS.md) has the citation for each.
+- **CNN training in this tree.** The 01 pipeline starts from exported predictions. Live CNN
+  refits and fresh fits are under `research/cnn_arm_rerun_20261214/`,
+  `research/cnn_fresh_20261215/`, and related `research/cnn_*` probes; some historical CNN
+  trails still stop where per-slice material was not retained. `11_official_mlp_rebuild`
+  rebuilds the official-release MLP on 205 subjects and is not a reproduction of the published
+  numbers.
+- **One experiment's code is a reconstruction.** `09_exposure_control` was rebuilt from an
+  archived transcript; it has not been re-run against the reported numbers.
+  `02_accuracy_cancellation` holds no code of its own: linear and CNN grouped cells regenerate
+  from 01, the official-release arm from 11. [docs/withheld.md](docs/withheld.md) names the
+  rest.
 - **The pre-registration is here, with its hashes.** Five frozen documents live in
-  `docs/pre-registration/`, each with its sha256 on the first line; the body below that
-  line reproduces the hash with `tail -n +2 <file> | sha256sum`, and Appendix C stays in
-  marked withdrawn because a frozen document that is wrong in a known way is evidence.
-  Hashing a Google Docs export of the same text will not match: the Doc carries appendix
-  header lines the files do not.
+  `docs/pre-registration/`, each with its sha256 on the first line.
 
-## Conventions that change numbers
+### Conventions that change numbers
 
 All four are enforced in `experiments/01_four_cells/metrics.py` and stated in
-`docs/input-schema.md`.
+[docs/input-schema.md](docs/input-schema.md).
 
-- Intervals resample **subjects**, never slices. 249 slices of one person are not 249
-  independent observations; that is the assumption the audit prices.
-- Balanced accuracy averages per-class recall over all four classes, so the two-subject
-  Moderate class enters at recall 0 rather than being dropped.
+- Intervals resample **subjects**, never slices.
+- Balanced accuracy averages per-class recall over all four classes.
 - Macro F1 keeps a never-predicted class at F1 = 0.
 - AUC is macro one-vs-rest with ties counted half.
 
-## Known issues, kept from the write-up
+### Known issues
 
-- The CNN's slice-random decision thresholds were fitted on out-of-fold predictions from
-  the same subjects they are scored on, so that arm's sensitivity is contaminated twice.
-  No sensitivity figure is quoted from it.
+- The CNN's slice-random decision thresholds were fitted on out-of-fold predictions from the
+  same subjects they are scored on; no sensitivity figure is quoted from that contamination.
 - The four-class restricted-cohort numbers are structurally broken; three-class is the
   publishable restriction.
 - `lambda`, the fraction of a metric's headroom a leak captures, is not cohort-invariant.
@@ -339,76 +342,45 @@ All four are enforced in `experiments/01_four_cells/metrics.py` and stated in
 An AI assistant was used throughout: to run experiments, to write and refactor code, and to
 draft prose. The AI-use note records six cases where the tool was wrong
 ([docs/ai-use.md](docs/ai-use.md)). The lead case is a right number attached to the wrong arm
-(N70): a 5-NN recomputation looked four votes off until a per-target trace showed the 224
-changed-class votes belonged to the 65-target swap. Blackout versus donor swap remains a design
-lesson (different interventions; N52 vs N51), not the same experiment as the frozen four-arm
-AUROC panel. Three further README examples below; the full six are in the note.
+(N70). Three further README examples below; the full six are in the note.
 
-First, it reported a result as holding that did not. A similarity test gave 0.931 on 58 matched
-pairs, and the assistant reported that similarity explains part of the model's behaviour. A
-held-out split-half check, run afterwards, put both readouts at chance, 30 of 58 and 26 of 58,
-because the original panel had each subject's own scans inside the training set that scored them.
+- It reported a similarity result of 0.931 as explanatory; a held-out split-half check put both
+  readouts at chance (30 of 58 and 26 of 58) because each subject's own scans sat in the
+  training set that scored them.
+- It stated that accuracy goes blind while the leak persists. On the linear arm, accuracy moves
+  about ten points between the two splits, so the claim is false there.
+- It predicted that gradient-based attribution would recover which training scan drives a
+  prediction. TracIn, linear influence and representer numbers were reported during the project
+  and never delivered (claim row N91).
 
-Second, it stated that accuracy goes blind while the leak persists. On the arm where that can be
-tested, the linear arm, accuracy moves ten points between the two splits, so the claim is false
-there; the arm it is about, the CNN, has no per-slice predictions anywhere in the census, so it
-cannot be tested at all. The section now says both.
+Which of those checks have code here is stated row by row in
+[RESULTS_TO_CODE.md](RESULTS_TO_CODE.md).
 
-Third, it predicted that gradient-based attribution would recover which training scan drives a
-prediction. It did not: TracIn 0.474 and linear influence 0.517 on the near-duplicate panel, 0.500
-and 0.440 on the distinct-donor panel. Only the representer recovered it, at 0.931, and only on
-the distinct-donor panel. No artefact in this repository holds any of those five numbers (claim row
-N91): they were reported during the project and never delivered, and the row records that rather than
-letting them pass as results.
-
-In each case the correction came from a check specified before the result was seen. Which of those
-checks have code in this repository, and which do not, is stated row by row in
-`RESULTS_TO_CODE.md`. The full record of what was withdrawn, and why, is in the claim table and in
-that results map.
-
-Three prediction exports are needed for Table 1, Figure 1 and the original slice analysis. None ships; the input table in [REPRODUCE.md](REPRODUCE.md) records the names, digests and access limits.
+Three prediction exports are needed for Table 1, Figure 1 and the original slice analysis. None
+ships; the input table in [REPRODUCE.md](REPRODUCE.md) records the names, digests and access
+limits.
 
 The 258-feature builders were verified on the mounted Kaggle dataset: 94.63 s for the feature
 matrix, 2.06 s for labels. The compact NPZ matched the original byte-for-byte. The label arrays
-matched, but ZIP member order changed the container hash. [Commands and digests](REPRODUCE.md#build-the-two-derived-feature-inputs).
+matched, but ZIP member order changed the container hash.
+[Commands and digests](REPRODUCE.md#build-the-two-derived-feature-inputs).
 
-If you have your own split and want to know whether it is leaking before you train
-anything, `docs/check-split.md` is the check the audit recommends: label-free, no model,
-and it exits non-zero when the split puts the same person or acquisition on both sides.
+If you have your own split and want to know whether it is leaking before you train anything,
+[docs/check-split.md](docs/check-split.md) is the check the audit recommends: label-free, no
+model, and it exits non-zero when the split puts the same person or acquisition on both sides.
 
-## Where the AI-use requirement is answered
+## Licence, citation, and acknowledgement
 
-| her item | where it is answered | note |
-| --- | --- | --- |
-| task 2, slice position | `docs/writeup.md`, section 7 | Accuracy by slice position for both splits. The linear arm reports logit-contribution mass of 0.089 to 0.108 across slice deciles and leave-one-position-out sensitivity capped at 0.0015. No CNN saliency map: the weights are not held. |
-| task 3, shortcut and confound probing | `docs/writeup.md`, sections 4 and 7 | Masking and mean intensity are covered. Head position and extent were tested: 0.35 to 0.42 balanced accuracy against 0.25 chance, with the splits differing by 0.004. |
-| the AI-use note | [docs/ai-use.md](docs/ai-use.md), the AI use section above, and section 6 of the record | names six cases where the tool was wrong, each with the number that was wrong and the claim row that corrects it |
+Code: MIT ([LICENSE](LICENSE)). Figures: the acquisition tile is traced from a CC0 brain icon
+(Wikimedia Commons, File:Red Silhouette - Brain.svg, CC0 1.0), stored as
+`experiments/03_wrong_label_adoption/assets/brain_tile.json`. Data: not included here, and not
+ours to licence.
 
-## Licence, citation, and the data statement
-
-Code: MIT (`LICENSE`). Figures: the acquisition tile is traced from a CC0 brain icon
-(Wikimedia Commons, File:Red Silhouette - Brain.svg, CC0 1.0, author ben via Openclipart),
-stored as `experiments/03_wrong_label_adoption/assets/brain_tile.json` with its source,
-licence and derivation. It is a lateral brain icon, not a mid-sagittal section: the CC0
-mid-sagittal source would not reduce to a usable single contour, and the icon reads as an
-image of a person at the sizes the figures use. Data: not included here, and not ours to
-licence. [CREDITS.md](CREDITS.md) gives the citation and the identifier for every
-dataset, tool and paper this repository uses; this paragraph is the short version of it.
-
-If you use OASIS-1, cite Marcus et al. 2007, *Journal of Cognitive Neuroscience*
-19(9):1498-1507, doi 10.1162/jocn.2007.19.9.1498, and carry the OASIS acknowledgement with its
-grant numbers (below). The slices every OASIS number here is computed on come from the Kaggle
-upload `ninadaithal/imagesoasis` (Aithal, Kaggle), a 2D derivative of that release; its page
-label is Apache 2.0, which covers the uploader's packaging and not the images. The NIfTI
-volumes and the FSL FAST segmentations come from the public mirror
-`ProbioticFarmer/oasis-1-lab-processed` on Hugging Face. If you use ds004856, cite Park et al., *Scientific Data* 12:846 (2025),
-doi 10.1038/s41597-025-04847-7; ds004712, Warrington et al., *Scientific Data* 12:609 (2025),
-doi 10.1038/s41597-025-04822-2; the AFIDs protocol, Lau et al., *Human Brain Mapping*
-40(14):4163-4179 (2019), doi 10.1002/hbm.24693, with its OASIS annotation release,
-doi 10.5281/zenodo.7641090; FSL, Jenkinson et al., *NeuroImage* 62(2):782-790 (2012),
-doi 10.1016/j.neuroimage.2011.09.015, and FAST, Zhang, Brady and Smith, *IEEE Transactions on
-Medical Imaging* 20(1):45-57 (2001), doi 10.1109/42.906424. `CITATION.cff` carries the
-references; [CREDITS.md](CREDITS.md) carries the terms and the access routes.
+If you use this work, cite [CITATION.cff](CITATION.cff). Every dataset, tool and paper this
+repository uses — Marcus / OASIS, the Kaggle export, OpenNeuro cohorts, AFIDs, FSL — is listed
+with identifier and terms in [CREDITS.md](CREDITS.md). If you use OASIS-1, cite Marcus et al.
+2007, *Journal of Cognitive Neuroscience* 19(9):1498-1507, doi 10.1162/jocn.2007.19.9.1498, and
+carry the OASIS acknowledgement below.
 
 ### Acknowledgements
 
@@ -417,38 +389,17 @@ references; [CREDITS.md](CREDITS.md) carries the terms and the access routes.
 > R01 AG021910, P20 MH071616, U24 RR021382.
 
 That wording is the acknowledgement the OASIS data use agreement requires of work that uses the
-data, so it travels with the submission and not only with the repository. The anatomical
-landmarks are from the AFIDs-OASIS release (Lau et al.), and the two public cohorts are
-OpenNeuro ds004856 (Park et al.) and ds004712 (Warrington et al.), both CC0.
+data.
 
-## For agents working in this tree
+### For agents
 
-Maintainer operating notes (not the FAU 3-pager): [AGENTS.md](AGENTS.md). Longer companion
-write-ups sit under `docs/` and are shelved relative to [docs/submission.pdf](docs/submission.pdf).
+Maintainer operating notes: [AGENTS.md](AGENTS.md). The FAU 3-pager is
+[docs/submission.pdf](docs/submission.pdf); longer companions under `docs/` are second-tier to it.
 
-## Release and data handling
+### Release note
 
-This repository is the artefact. It is published as it stands, history included: there is no
-separate export to build, and the commits behind the tip are part of what a reader is shown.
-Visibility is the author's switch and it can be closed again; nothing in the tree depends on
-it staying open.
-
-The licence covers the code, the figures and the text of the three documents: [MIT](LICENSE).
-It does not cover the data. `docs/data-availability.md` names every dataset the runs used with
-its size, access route and hash, and [CREDITS.md](CREDITS.md) carries the citation for each and
-the acknowledgement the release asks for.
-
-The limits a reader should carry are the ones the documents state rather than hide: the
-published accuracy cancellation is unverified rather than refuted; one experiment's code is a
-reconstruction from an archived transcript, not a delivered working copy; the CNN cells are
-quoted rather than regenerated; and the attribution analysis is of this repository's rebuild
-of the CNN, not of the published model, whose weights are not available. Section 4 and
-`docs/withheld.md` say which numbers those sentences touch.
-
-History was swept read-only before the switch. No credential, token, key or private key
-appears at any commit, no home directory, sandbox path or machine identifier, no personal
-email address and no phone number. The one address in history is the assigner's institutional
-address, published deliberately as the provenance of the assignment attachment. The delivered
-code's original data roots do appear, in `CHANGES.md` and `runs/path-normalisation.tsv` by
-design: documenting the substitution is what those two files are for. See
-[the results map](RESULTS_TO_CODE.md) and [reproduction instructions](REPRODUCE.md).
+This repository is the artefact, history included. Visibility is the author's switch. History
+was swept read-only before publication: no credential, token, private key, home path, personal
+email or phone appears at any commit. Original data-root substitutions are documented in
+[CHANGES.md](CHANGES.md) and [runs/path-normalisation.tsv](runs/path-normalisation.tsv). See
+[RESULTS_TO_CODE.md](RESULTS_TO_CODE.md) and [REPRODUCE.md](REPRODUCE.md).
