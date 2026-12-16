@@ -4,12 +4,14 @@ This audit was produced with an AI assistant. Six places where it gave a confide
 turned out to be false are recorded here, because a note that lists only what the tool did well is
 not a note. Each number below names the claim row that carries it.
 
-**The blackout probe.** The obvious test of whether a model reads image borders is to black them
-out. Blacking out the border moved the original model's own-class score by 0.028 (N52), which reads
-as the model barely using it. Swapping in another subject's border moved the same score by 0.194,
-and by 0.299 on a class-weighted refit (N51). The obvious design gave an answer far smaller
+**The blackout probe (lead case).** The obvious test of whether a model reads image borders is to
+black them out. Blacking out the border moved the original model's own-class score by 0.028 (N52),
+which reads as the model barely using it. Swapping in another subject's border moved the same score
+by 0.194, and by 0.299 on a class-weighted refit (N51). The obvious design gave an answer far smaller
 than the swap (0.194 against 0.028), and it erred in the reassuring direction. The two numbers are
-different edits against different references, so the comparison is a direction and not a ratio.
+different edits against different references, so the comparison is a direction and not a ratio. The
+frozen four-arm refit (RF01–RF04) later separates the edit operation (self-paste Δ 0) from donor
+border swaps (0.788 → 0.582 opposite-class); that is the Task 3 answer the 3-pager leads with.
 
 **The permutation test.** A label permutation was reported at the matched-pair level, with the null
 centred below the panel mean, and the result was withdrawn. An independent rebuild from the same

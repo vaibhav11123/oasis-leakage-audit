@@ -1,13 +1,18 @@
-# Task 2: slice position, and the check that needs the images
+# Task 2: slice position, fold-routed removal, and anatomy
 
-This page asks whether the position of a slice in the stack carries the leak. The short
-answer is that position moves accuracy about nine points, that the split moves it 10.4 and
-balanced accuracy 32.9 on the same data, and that position is therefore real and second
-order, not the leak.
+This page answers the brief in three parts on one surface: (1) accuracy moves with stored
+slice position; (2) fold-routed removal of a middle window costs score, but that cost sits
+inside the **random-window spread** and is not the same object as a **paired confidence
+interval**; (3) whether the same JPEG index lands on the same anatomy in two people is
+unverified here, because the images are not shipped.
 
-Two canvases carry it. Both draw schematics, never a scan.
+The split's own movement on this export is elsewhere (claim rows L10 and L11: 6.34 and 25.43
+accuracy and balanced-accuracy points on the linear arm). It is a secondary comparator for
+scale, not the lead of this page.
 
-## The linked strip and the curve
+Two canvases carry the position story. Both draw schematics, never a scan.
+
+## 1 · Position curves
 
 `docs/figures/fig_pos_curve.png`. Left, the 16 sampled positions of one series as a
 schematic strip: JPEG indices 100 to 160, every fourth slice of the 61-slice span, with one
@@ -31,26 +36,56 @@ positions averaging 0.8142 against 0.8562 for positions 115 to 152 on the slice-
 split and 0.7217 against 0.7504 grouped; the early positions are the weakest there too, so
 the shape is a property of the export rather than of one arm.
 
-Set against the split's own movement on the same export, from `claim_table.csv` L10 and
-L11: 10.4 points of accuracy and 32.9 points of balanced accuracy. A reader who wants to
-know which of these two effects to worry about has the answer on one canvas.
+How the attributions that nominated the middle were built, and where gradient and occlusion
+disagree: [attribution](attribution.md). Whether index equals anatomy:
+[anatomical registration](task2-anatomical.md).
 
-## The same index in two people
+## 2 · Fold-routed removal (spread ≠ paired CI)
+
+`research/window_removal_20261215/outputs/routed.json` is the current result. Windows of
+width 17 are chosen on training-side slices only, per fold, by gradient-times-input mass and
+by occlusion drop; held-out patients are scored only after the window is fixed. Two hundred
+contiguous random windows of the same width are drawn per fold (1,000 draws) to give a
+**random-window spread**: the distribution of score change under matched-budget deletions
+that were not selected by attribution.
+
+| window | true-class score change | what the interval is |
+| --- | --- | --- |
+| gradient-selected | −0.0026 (paired CI −0.0056 to +0.0004) | patient-paired bootstrap on the selected window |
+| occlusion-selected | −0.0044 (paired CI −0.0072 to −0.0018) | patient-paired bootstrap on the selected window |
+| random windows (fold-averaged) | mean −0.0019; span ≈ −0.0072 to +0.0055 | **spread of random deletions**, not a CI on the selected window |
+
+Claim rows R01–R03 bind the selected-window paired estimates. The random arm's span is a
+different object: it answers “how costly is a typical same-width deletion?”, not “what is the
+uncertainty of the selected contrast?”. The selected windows sit in the middle of the axis and
+cost more than the average random window, with the occlusion paired interval clear of zero;
+neither selected change is distinguished from the most costly random draw in that spread. The
+middle is load-bearing for the score relative to doing nothing; uniqueness against random
+matched deletions is not claimed. Balanced accuracy does not move detectably under these
+windows.
+
+The historical whole-panel scorer in `outputs/windows.json` is kept as the record of the
+routing defect; it is not the current answer.
+
+![Selected windows vs random-window spread; paired CIs labeled separately](../figures/fig_task2_fold_window.png)
+
+Regenerating: `python3 docs/figures/fig_task2_fold_window.py`.
+
+## 3 · Anatomy unverified
 
 `docs/figures/fig_pos_drift.png`. The export puts every series on the same 16-position
 grid, so an index is a grid slot, not a registered anatomical position. Whether index 132
 lands on the same anatomy in two people is a question about the images, and the answer
 would need a real side-by-side of two scans. That is withheld under the data-availability
-rule, and both stacks on the canvas are schematic, drawn to no subject's anatomy.
+rule, and both stacks on the canvas are schematic, drawn to no subject's anatomy. Detail:
+[task2-anatomical.md](task2-anatomical.md).
 
-The canvas says what the committed files can and cannot settle, rather than drawing a
-comparison the repository is not allowed to ship.
+## Where the position-curve numbers come from
 
-## Where the numbers come from
-
-`results/position_curve.csv` is the aggregate table the canvases read, and it is not in this tree (see the last section): 32 rows, one per
-position and split, with slices, subjects, accuracy, balanced accuracy and mean
-confidence. It carries no subject identifier and no per-slice label.
+`results/position_curve.csv` is the aggregate table the canvases read, and it is not in this
+tree (see the last section): 32 rows, one per position and split, with slices, subjects,
+accuracy, balanced accuracy and mean confidence. It carries no subject identifier and no
+per-slice label.
 
 It is written by `experiments/16_cnn_reconstruction_sweep/code/position_table.py` from
 `predictions/run1_slice_predictions.csv.gz`, the 45,344-row per-slice export that stays in
@@ -100,17 +135,10 @@ The middle-band peak is not shared between splits: occlusion peaks at 132 to 136
 slice-random fit and at 140 to 144 under the patient-grouped one, so the position effect moves
 with the split.
 
-A removal test settles whether the occlusion peak is load-bearing, and it is, for the score if
-not for correctness. Dropping the five central sampled positions leaves a true-class score of
-0.6245 against 0.6281 with nothing removed and 0.6392 with the five lowest removed: the paired
-difference is -0.0216 [-0.0216, -0.0084], so the middle costs more, and balanced accuracy does not
-move detectably, -0.0158 [-0.0358, +0.0015]. Removing the five highest positions costs 0.6223,
-which is at least as much as the middle, so the middle is not uniquely important. The test is
-scored on the retained reconstruction in `research/cnn_arm_rerun_20261214`, because the fit the
-attribution above comes from is not retained, and it is exploratory: the panel is the one that
-revealed the peak, and the windows were frozen before the script scored them but not before the
-peak was seen. Removing the lowest five raises the score above the full model, which says the
-bottom of the sampled range was mildly working against the model's own class.
+An earlier five-position removal on the reconstruction (not the fold-routed seventeen-position
+protocol above) is exploratory history on that arm: dropping the five central sampled positions
+left a true-class score of 0.6245 against 0.6281 with nothing removed. The fold-routed probe is
+the brief's removal answer; that five-position panel does not replace it.
 
 That also reconciles the two attribution profiles. Along the straight path from a slice to a
 blank one, the gradient's signed prediction of the edit tracks the actual signed drop at a
@@ -131,11 +159,14 @@ driven by a single position.
 | what | where |
 | --- | --- |
 | the position curve, both splits | `results/position_curve.csv` |
-| what the split moves | `claim_table.csv` L10, L11 |
+| fold-routed removal + random spread | `research/window_removal_20261215/outputs/routed.json` (R01–R03) |
+| what the split moves (secondary scale) | `claim_table.csv` L10, L11 (6.34 / 25.43) |
 | the per-slice export the table is aggregated from | `experiments/16_cnn_reconstruction_sweep/HELD_IN_RUN_ARCHIVE.sha256` |
 | why no scan is shown | `docs/data-availability.md` |
 | the script that draws both canvases | `experiments/16_cnn_reconstruction_sweep/code/fig_pos.py` |
 | the script that writes the aggregate table | `experiments/16_cnn_reconstruction_sweep/code/position_table.py` |
+| attribution detail | [attribution.md](attribution.md) |
+| anatomy detail | [task2-anatomical.md](task2-anatomical.md) |
 
 ## Regenerating the canvases
 

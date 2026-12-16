@@ -46,7 +46,9 @@ Written to `outputs/protocol.json` before any score was read.
 
 The self-paste arm is a no-op by construction and comes back bit-identical, which is the check that the
 edit path itself carries nothing. The border ring carries class information: pasting a same-class donor's
-ring raises AUROC, pasting an opposite-class donor's ring drops it below chance, in both weightings.
+ring raises AUROC (0.8807 unweighted), pasting an opposite-class donor's ring drops it from 0.7876 to
+0.5819 (written 0.788 → 0.582; claim rows RF01, RF03), in both weightings. Quote the AUROCs; do not
+sloganize the opposite-class arm as “below chance.”
 
 ## Artifact and recovery
 

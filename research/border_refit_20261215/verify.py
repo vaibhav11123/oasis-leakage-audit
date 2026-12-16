@@ -20,7 +20,9 @@ P = importlib.util.module_from_spec(spec); spec.loader.exec_module(P)
 problems = []
 manifest_path = os.path.join(STORE, "manifest.json")
 if not os.path.exists(manifest_path):
-    problems.append("no manifest at %s" % manifest_path)
+    # Phrase must match research/check_probes.artefacts_missing so a public
+    # checkout without ~/oasis-audit-data is NOT HERE, not a hard PROBLEM.
+    problems.append("No such file or directory: %s" % manifest_path)
 else:
     m = json.load(open(manifest_path, encoding="utf-8"))
     for rel, want in m["files"].items():

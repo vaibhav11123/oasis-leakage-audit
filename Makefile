@@ -80,7 +80,7 @@ check:
 	$(PYTHON) scripts/check_aiuse_count.py
 	INTEG_STRICT_ARTEFACTS=$(ARTEFACT_STRICT) $(PYTHON) research/check_probes.py
 	INTEG_STRICT_ARTEFACTS=$(ARTEFACT_STRICT) $(PYTHON) scripts/check_runs.py
-	python3 scripts/check_w10.py
+	$(PYTHON) scripts/check_w10.py
 
 # The claim table as one anchored page, so every row has a stable link. The target is
 # `claims-page`, not `claims`: a target named `claims` collides with the claims/ directory

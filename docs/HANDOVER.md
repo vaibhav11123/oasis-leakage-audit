@@ -1,3 +1,5 @@
+> **Status: historical / maintainer notes.** Not the FAU 3-page argument; see [docs/submission.pdf](submission.pdf) and the root [README](../README.md).
+
 # Handover
 
 The deliverable is three documents in `docs/` and the repository that produces them: the long

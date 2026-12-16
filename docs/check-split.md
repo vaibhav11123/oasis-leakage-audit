@@ -99,8 +99,8 @@ they are here to show the shape of the report, not to report a result.
 The audit's finding is that a slice-level split is barely a split: on the OASIS export
 the nearest neighbour of a slice is another slice of the same person 95.65 per cent of
 the time, and a gallery grouped by patient returns 0.0 at every k by construction. The
-cost of that is 10.4 points of accuracy and 32.9 of balanced accuracy for the linear
-readout, the original CNN comparison is quoted and could not be re-checked.
+cost of that is 6.34 points of accuracy and 25.43 of balanced accuracy for the linear
+readout (L10, L11), the original CNN comparison is quoted and could not be re-checked.
 
 A reader who has absorbed that still has to check their own split. This script is the
 check: the same quantity the audit measured, on their data, with no model, no labels and

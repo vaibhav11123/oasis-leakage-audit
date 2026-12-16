@@ -23,7 +23,7 @@ export stays in the run archive, accuracy runs 0.625 to 0.716 under grouping and
 under the leaky split: spreads of 9.1 and 6.4 points. On the linear arm, whose export carries
 all 61 positions, the paired gap between the splits restricted to one position runs from +0.055
 at position 160 to +0.147 at 120, and all 61 paired intervals exclude zero (P04, P05). Against
-the split's own movement on the same export, 10.4 points of accuracy and 32.9 of balanced
+the split's own movement on the same export, 6.34 points of accuracy and 25.43 of balanced
 accuracy (L10, L11), position is not the leak.
 
 The attribution curve that belongs beside it, mass by position decile at 0.089 to 0.108 with

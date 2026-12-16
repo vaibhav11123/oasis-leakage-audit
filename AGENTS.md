@@ -17,8 +17,9 @@ The export: 86,437 slices from 347 people, 1,417 series of 61, four CDR classes.
 
 Each part is a set of claim rows, and every number in the documents resolves to one.
 
-1. **A slice-random split leaks people, and grouping costs the score.** Accuracy 10.4 points,
-   balanced accuracy 32.9 points (L10, L11; cells L01-L08).
+1. **A slice-random split leaks people, and grouping costs the score.** Accuracy 6.34 points,
+   balanced accuracy 25.43 points (L10, L11; cells L01-L08). The older delivered aggregate
+   quoted 10.4 / 32.9; the claim spine and linear_converged run are 6.34 / 25.43.
 2. **A wrong training label follows the person onto a scan the model never saw.** Adoption runs from
    1.000 for a parameter-free rule to 0.391 for 5-NN (T01-T04), and it is the person's own rows that
    supply the votes (N70).

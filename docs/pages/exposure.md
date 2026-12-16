@@ -74,16 +74,17 @@ predictions about that patient ([Knolle et al.](https://arxiv.org/abs/2609.17223
 between them: it measures a dose-response under a controlled replacement, on a fixed panel, with no
 model fit, and it says nothing about a new cohort or a new representation.
 
-**The sham was not run.** The highest-value control would replace the same slots with unrelated
-acquisitions matched by class and position, keeping panel, slot list and reference arm, and contrast
-same-person replacement minus unrelated replacement at a dose fixed before scoring. It needs the
-slices themselves: the probe's retained outputs are per-patient predictions at each dose
-(`~/oasis-audit-data/exposure_curve_20261215/predictions_dose*.csv`), and a new assignment of gallery
-rows cannot be computed from them. Checked 2026-12-15: the verified export `441c7790` and the 42,334
-decoded images the curve was built from are not on this machine, and the data root holds the
-predictions and the window-removal work only. So the sham is recorded as not run, with its design
-above and its requirement named, and the existing curve stands as a valid estimate of the
-replacement protocol it did run.
+**Matched sham at dose 8 (Inspect).** Same-person gallery replacement minus unrelated
+replacement, same panel and slot list, patient-level 5-NN, nothing fitted:
+`research/exposure_curve_20261215/outputs/sham.json`. Same-person accuracy 0.8646 (86.46%);
+unrelated 0.7550 (75.50%) — claim row ES02. The unrounded contrast is **+10.95** accuracy
+points with interval 7.78 to 14.12 (ES01). Rounding the two displayed percents first and then
+subtracting gives 10.96; the claim uses the unrounded contrast. Cohort: 347 patients; dose 8
+slots; paired patient bootstrap, 2,000 draws (seed in the file). Opening `sham.json` is
+**Inspect**; re-running the gallery assignment against the JPEG export is a separate analysis
+and needs the images.
+
+![Matched sham at dose 8: same-person vs unrelated; ES01 10.95 vs displayed 10.96](../figures/fig_exposure_sham.png)
 
 ## Evidence
 
@@ -93,6 +94,8 @@ replacement protocol it did run.
 | the gallery, held fixed across doses | `claim_table.csv` W02, `outputs/curve_cells.json` |
 | the score at dose zero, four and eight | `claim_table.csv` W03, W04, W05 |
 | the paired change at dose eight | `claim_table.csv` W06 |
+| matched sham at dose 8 | `claim_table.csv` ES01, ES02 → `outputs/sham.json` |
+| sham canvas | `docs/figures/fig_exposure_sham.png` |
 | the curve and its intervals | `research/exposure_curve_20261215/outputs/curve.csv`, `curve_pooled.json` |
 | the nine design checks | `research/exposure_curve_20261215/outputs/curve_cells.json` |
 | the run and its inputs | `docs/RUNS.md`, `research/exposure_curve_20261215/spec.md` |

@@ -265,5 +265,11 @@ It checks the bundle's sha256 (`8c7d080b…`) before running, fits nothing, and 
 the compared objects and the number of differences. Run from a fresh clone of this repository it
 returns zero differences against `results/cells.json` and `results/bootstrap.json`.
 
-This is a score replay, not a refit. A refit would prepare the features and folds from the verified
-export and run the ten fits; it is a separate receipt and has not been run here.
+This is a score **Replay**: it loads retained probabilities, fits nothing, and compares cells.
+A cold **refit** (prepare features and folds from the verified export, run the ten fits, score)
+was run separately; its receipt is
+`research/linear_converged_20261215/results/refit_receipt.json` (`probs_identical_to_bundle:
+true`, `all_converged: true`, zero differences on `cells.json` / `bootstrap.json` /
+`coverage.json`). **Inspect** opens that receipt and the committed cells; **Replay** needs the
+authorised bundle above; **Recompute** of the four headline cells with no gated data is the
+empty-directory aggregate checker under `research/linear_converged_20261215/aggregate/`.

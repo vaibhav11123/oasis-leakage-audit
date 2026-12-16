@@ -1,0 +1,63 @@
+# Inventory draft
+
+## Experiments
+| dir | status | link |
+| --- | --- | --- |
+| `01_four_cells` | shelf | [`01_four_cells`](../experiments/01_four_cells/) |
+| `02_accuracy_cancellation` | shelf | [`02_accuracy_cancellation`](../experiments/02_accuracy_cancellation/) |
+| `03_wrong_label_adoption` | shelf | [`03_wrong_label_adoption`](../experiments/03_wrong_label_adoption/) |
+| `04_identity` | shelf | [`04_identity`](../experiments/04_identity/) |
+| `04_smoothing_tolerance` | shelf | [`04_smoothing_tolerance`](../experiments/04_smoothing_tolerance/) |
+| `05_magnitude` | shelf | [`05_magnitude`](../experiments/05_magnitude/) |
+| `06_identity_205_and_audit` | shelf | [`06_identity_205_and_audit`](../experiments/06_identity_205_and_audit/) |
+| `07_dallas` | shelf | [`07_dallas`](../experiments/07_dallas/) |
+| `08_onharmony` | shelf | [`08_onharmony`](../experiments/08_onharmony/) |
+| `09_exposure_control` | shelf | [`09_exposure_control`](../experiments/09_exposure_control/) |
+| `10_age_matched_pair_test` | shelf | [`10_age_matched_pair_test`](../experiments/10_age_matched_pair_test/) |
+| `11_official_mlp_rebuild` | shelf | [`11_official_mlp_rebuild`](../experiments/11_official_mlp_rebuild/) |
+| `12_routeA_predictive` | shelf | [`12_routeA_predictive`](../experiments/12_routeA_predictive/) |
+| `13_dallas_rerun` | shelf | [`13_dallas_rerun`](../experiments/13_dallas_rerun/) |
+| `14_table2_and_identity` | shelf | [`14_table2_and_identity`](../experiments/14_table2_and_identity/) |
+| `15_routeA_smoothing` | shelf | [`15_routeA_smoothing`](../experiments/15_routeA_smoothing/) |
+| `16_cnn_reconstruction_sweep` | shelf | [`16_cnn_reconstruction_sweep`](../experiments/16_cnn_reconstruction_sweep/) |
+| `17_onharmony_cross_scanner` | shelf | [`17_onharmony_cross_scanner`](../experiments/17_onharmony_cross_scanner/) |
+| `18_mrart` | shelf | [`18_mrart`](../experiments/18_mrart/) |
+| `19_onharmony_vendor_recut` | shelf | [`19_onharmony_vendor_recut`](../experiments/19_onharmony_vendor_recut/) |
+| `20_crossover_mechanism` | shelf | [`20_crossover_mechanism`](../experiments/20_crossover_mechanism/) |
+| `21_reconstructions` | shelf | [`21_reconstructions`](../experiments/21_reconstructions/) |
+
+## Research probes
+| dir | status | link |
+| --- | --- | --- |
+| `__pycache__` | shelf | [`__pycache__`](../research/__pycache__/) |
+| `anatomy_afids_20261213` | shelf | [`anatomy_afids_20261213`](../research/anatomy_afids_20261213/) |
+| `border_auroc_20261213` | shelf | [`border_auroc_20261213`](../research/border_auroc_20261213/) |
+| `border_refit_20261215` | shelf | [`border_refit_20261215`](../research/border_refit_20261215/) |
+| `cnn_arm_rerun_20261214` | shelf | [`cnn_arm_rerun_20261214`](../research/cnn_arm_rerun_20261214/) |
+| `cnn_fresh_20261215` | shelf | [`cnn_fresh_20261215`](../research/cnn_fresh_20261215/) |
+| `cnn_instr_20261213` | shelf | [`cnn_instr_20261213`](../research/cnn_instr_20261213/) |
+| `cnn_refit_20261215` | shelf | [`cnn_refit_20261215`](../research/cnn_refit_20261215/) |
+| `cnn_rerun_20261213` | shelf | [`cnn_rerun_20261213`](../research/cnn_rerun_20261213/) |
+| `cnn_saliency_20261213` | shelf | [`cnn_saliency_20261213`](../research/cnn_saliency_20261213/) |
+| `cross_session_identity_20261213` | shelf | [`cross_session_identity_20261213`](../research/cross_session_identity_20261213/) |
+| `donor_140swap_20261213` | shelf | [`donor_140swap_20261213`](../research/donor_140swap_20261213/) |
+| `exposure_curve_20261215` | shelf | [`exposure_curve_20261215`](../research/exposure_curve_20261215/) |
+| `gate_wronglabel_20261213` | shelf | [`gate_wronglabel_20261213`](../research/gate_wronglabel_20261213/) |
+| `gpu_cnn_instr_20261213` | shelf | [`gpu_cnn_instr_20261213`](../research/gpu_cnn_instr_20261213/) |
+| `interventions_20261213` | shelf | [`interventions_20261213`](../research/interventions_20261213/) |
+| `linear_arm_rerun_20261214` | shelf | [`linear_arm_rerun_20261214`](../research/linear_arm_rerun_20261214/) |
+| `linear_converged_20261215` | shelf | [`linear_converged_20261215`](../research/linear_converged_20261215/) |
+| `linear_settings_sweep_20261214` | shelf | [`linear_settings_sweep_20261214`](../research/linear_settings_sweep_20261214/) |
+| `mask_control_sealed_20261213` | shelf | [`mask_control_sealed_20261213`](../research/mask_control_sealed_20261213/) |
+| `n69_resample_20261215` | shelf | [`n69_resample_20261215`](../research/n69_resample_20261215/) |
+| `oasis_export_maxima_20261213` | shelf | [`oasis_export_maxima_20261213`](../research/oasis_export_maxima_20261213/) |
+| `oasis_starter_notebook_20261212` | shelf | [`oasis_starter_notebook_20261212`](../research/oasis_starter_notebook_20261212/) |
+| `path3_out` | shelf | [`path3_out`](../research/path3_out/) |
+| `pooled_oof_20261213` | shelf | [`pooled_oof_20261213`](../research/pooled_oof_20261213/) |
+| `retrieval_1616_20261213` | shelf | [`retrieval_1616_20261213`](../research/retrieval_1616_20261213/) |
+| `smoothing_crossover_20261213` | shelf | [`smoothing_crossover_20261213`](../research/smoothing_crossover_20261213/) |
+| `split_replay_20261213` | shelf | [`split_replay_20261213`](../research/split_replay_20261213/) |
+| `splithalf_movement_20261213` | shelf | [`splithalf_movement_20261213`](../research/splithalf_movement_20261213/) |
+| `vote_decomposition_20261213` | shelf | [`vote_decomposition_20261213`](../research/vote_decomposition_20261213/) |
+| `vote_trace_20261213` | shelf | [`vote_trace_20261213`](../research/vote_trace_20261213/) |
+| `window_removal_20261215` | shelf | [`window_removal_20261215`](../research/window_removal_20261215/) |

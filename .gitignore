@@ -1,80 +1,80 @@
-# outputs, never committed: a result that is checked in drifts from the code.
-# experiments/06_identity_205_and_audit/out/ is a delivered run folder and IS shipped,
-# so nothing here ignores a bare "out/".
-results/
-# except the reconstruction sweep's aggregate tables, which are the deliverable its claim
-# rows cite. Negated by full path, because a bare "results/" would otherwise swallow it,
-# the way a bare "wrong_label/" once swallowed a run folder's own out/.
+
+!docs/figures/*.png
+!docs/interactive/*.png
+!docs/writeup-short.pdf
+!docs/writeup.pdf
+!experiments/03_wrong_label_adoption/figure_wrong_label_transfer.png
 !experiments/16_cnn_reconstruction_sweep/results/
 !experiments/16_cnn_reconstruction_sweep/results/**
-# the CNN rerun probe's cells table is the artefact its six claim-row patches cite, and it
-# carries counts, intervals and hashes only, no per-subject or per-slice scores
-!research/cnn_rerun_20261213/results/
-!research/cnn_rerun_20261213/results/**
-# the sealed mask probe's two outputs are what N81 to N83 cite; the same bare "results/"
-# rule swallowed them, and a fresh clone failed make check on three rows that pointed at a
-# file the tree did not have
-!research/mask_control_sealed_20261213/results/
-!research/mask_control_sealed_20261213/results/**
-# the converged linear baseline's cells, intervals and convergence evidence are what L01-L11 cite
-!research/linear_converged_20261215/results/
-!research/linear_converged_20261215/results/**
-# the fresh CNN run's table will be cited the same way once it exists
+!research/anatomy_afids_20261213/delivered/fig_mapping_spread.png
+!research/cnn_arm_rerun_20261214/results/
+!research/cnn_arm_rerun_20261214/results/run1_cells.json
 !research/cnn_fresh_20261215/results/
 !research/cnn_fresh_20261215/results/**
-*.pyc
-__pycache__/
-.venv/
-.DS_Store
-
-# data root, if someone points OASIS_AUDIT_DATA_ROOT at the repository.
+!research/cnn_rerun_20261213/results/
+!research/cnn_rerun_20261213/results/**
+!research/linear_converged_20261215/results/
+!research/linear_converged_20261215/results/**
+!research/linear_settings_sweep_20261214/results/
+!research/linear_settings_sweep_20261214/results/sweep_cells.json
+!research/mask_control_sealed_20261213/results/
+!research/mask_control_sealed_20261213/results/**
+!research/research-map-*.pdf
 # Anchored to the repository root: a bare name would also match a run folder's own
-# subdirectory, which is how 14_table2_and_identity/table2_oasis/wrong_label/out/ first
-# went missing from a commit.
-/data/
-/predictions/
-/kaggle/
-/oasis_release/
-/wrong_label/
-/crossover/
-/dallas/
-/onharmony/
-/official_mlp/
-/table2/
-/identity/
-
-# local paper rebuilds from `make paper`; the committed docs/paper.pdf is not one of these
+# Run output containing person-, acquisition-, or slice-level scores or labels.
+# a delivered run's own figure is an artefact the probe pins by sha256, so it ships
+# carries counts, intervals and hashes only, no per-subject or per-slice scores
+# data root, if someone points OASIS_AUDIT_DATA_ROOT at the repository.
 # derived arrays and figures
+# except the reconstruction sweep's aggregate tables, which are the deliverable its claim
+# experiments/06_identity_205_and_audit/out/ is a delivered run folder and IS shipped,
+# file the tree did not have
+# local PDF toolchain (wkhtmltopdf extract)
+# local paper rebuilds from `make paper`; the committed docs/paper.pdf is not one of these
+# outputs, never committed: a result that is checked in drifts from the code.
+# per-slice predictions, which stay in the private data root.
+# rows (N09, N10, C17, C18, C19) cite. Only those two files: the same folders hold per-subject and
+# rows cite. Negated by full path, because a bare "results/" would otherwise swallow it,
+# rule swallowed them, and a fresh clone failed make check on three rows that pointed at a
+# so nothing here ignores a bare "out/".
+# subdirectory, which is how 14_table2_and_identity/table2_oasis/wrong_label/out/ first
+# the CNN rerun probe's cells table is the artefact its six claim-row patches cite, and it
+# the CNN rerun's and the settings sweep's aggregate cells tables are the artefacts five claim
+# the converged linear baseline's cells, intervals and convergence evidence are what L01-L11 cite
+# the fresh CNN run's table will be cited the same way once it exists
+# the interactive's two anchor states, committed because GitHub serves the page as source
+# the sealed mask probe's two outputs are what N81 to N83 cite; the same bare "results/"
+# the visuals under docs/figures are committed, unlike every other png here
+# the way a bare "wrong_label/" once swallowed a run folder's own out/.
+# the working research map is a shipped record, kept as delivered and never re-rendered
+# went missing from a commit.
+# with it; a bare *.png would otherwise drop it from the tree and leave the pin dangling
 *.npy
 *.npz
-*.png
 *.pdf
-!docs/writeup.pdf
-!docs/writeup-short.pdf
-docs/build/
-!experiments/03_wrong_label_adoption/figure_wrong_label_transfer.png
-# the visuals under docs/figures are committed, unlike every other png here
-!docs/figures/*.png
-# the working research map is a shipped record, kept as delivered and never re-rendered
-!research/research-map-*.pdf
-# the interactive's two anchor states, committed because GitHub serves the page as source
-!docs/interactive/*.png
-# a delivered run's own figure is an artefact the probe pins by sha256, so it ships
-# with it; a bare *.png would otherwise drop it from the tree and leave the pin dangling
-!research/anatomy_afids_20261213/delivered/fig_mapping_spread.png
-docs/writeup.html
-docs/writeup-short.html
-
-# Run output containing person-, acquisition-, or slice-level scores or labels.
+*.png
+*.pyc
+.DS_Store
+.local/
+.venv/
+/crossover/
+/dallas/
+/data/
 /experiments/11_official_mlp_rebuild/out/predictions_*.csv
 /experiments/18_mrart/predictions.csv
+/identity/
+/kaggle/
+/oasis_release/
+/official_mlp/
+/onharmony/
+/predictions/
 /splits/
-# the CNN rerun's and the settings sweep's aggregate cells tables are the artefacts five claim
-# rows (N09, N10, C17, C18, C19) cite. Only those two files: the same folders hold per-subject and
-# per-slice predictions, which stay in the private data root.
-!research/cnn_arm_rerun_20261214/results/
+/table2/
+/wrong_label/
+__pycache__/
+docs/build/
+docs/writeup-short.html
+docs/writeup.html
 research/cnn_arm_rerun_20261214/results/*
-!research/cnn_arm_rerun_20261214/results/run1_cells.json
-!research/linear_settings_sweep_20261214/results/
 research/linear_settings_sweep_20261214/results/*
-!research/linear_settings_sweep_20261214/results/sweep_cells.json
+results/

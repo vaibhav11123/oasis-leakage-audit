@@ -1,3 +1,5 @@
+> **Status: historical / maintainer notes.** Not the FAU 3-page argument; see [docs/submission.pdf](submission.pdf) and the root [README](../README.md).
+
 *This is the write-up agent's own README, as delivered, and it describes the
 `scripts/` layout it shipped with. In this repository those files live together in
 `experiments/01_four_cells/`, and the claim table sits at `claims/claim_table.csv`; the tree at the top
@@ -189,7 +191,7 @@ the root README is the one to read.
 ```
 README.md                  this file
 data/README.md             input schema, what is excluded, how the splits are built
-claims/claim_table.csv     285 rows: cohort, outcome, denominator, estimate, interval, source, source kind
+claims/claim_table.csv     291 rows: cohort, outcome, denominator, estimate, interval, source, source kind
 claims/withheld.md         what is contested or withdrawn, and why it is not reported
 provenance/*.json          one record per result: command, seed, input hashes, script version
 scripts/                   pipeline (see above)

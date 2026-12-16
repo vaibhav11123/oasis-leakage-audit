@@ -60,6 +60,10 @@ them rather than asserting the zero, which is the difference between a construct
 claim: `experiments/01_four_cells/run_spec.json` records the realised overlap in its
 `fold_population` field, and the two numbers above are that record.
 
+The two split arms also differ in class stratification / balancing. The accuracy and
+balanced-accuracy gaps on the four-cell table (L01–L11) are between these two measured
+protocols, not a pure isolation of patient overlap alone.
+
 The split grid on the README's first screen is this construction drawn for six people, and
 `docs/check-split.md` is the label-free check that produces the same verdict on someone
 else's split, with no model and no training.

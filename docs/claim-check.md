@@ -1,3 +1,5 @@
+> **Status: historical / maintainer notes.** Not the FAU 3-page argument; see [docs/submission.pdf](submission.pdf) and the root [README](../README.md).
+
 # Claim check against the delivered exports
 
 Run 2026-12-12 on the two delivered files after conversion:

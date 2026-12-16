@@ -42,7 +42,7 @@ before trusting a number. The tiers, with the counts as of this commit:
 
 | tier | what it proves | rows |
 | --- | --- | --- |
-| path | an artefact in this tree carries the number, and `make check` re-derives or re-reads it | 172 |
+| path | an artefact in this tree carries the number, and `make check` re-derives or re-reads it | 178 |
 | archive | the number lives in a delivered run package listed in `provenance/archives.txt`, not in this tree | 72 |
 | quoted | the number comes from a publication or a delivered document, and is cited rather than recomputed | 5 |
 | no artefact in repo | the number exists and was run, but nothing a reviewer can open carries it; each row says why | 35 |

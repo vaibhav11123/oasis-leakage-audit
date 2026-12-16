@@ -29,6 +29,9 @@ are byte-identical; they are five copies of one module, not five modules.
 | `fig_shortcut_sheet`, `fig_shortcut_baselines` | `experiments/04_smoothing_tolerance/fig_shortcuts.py` | `claims/claim_table.csv` rows V05, V06, N23, N24 |
 | `fig_model_walk` | `experiments/01_four_cells/fig_model_walk.py` | `docs/models.md`, `aggregate_slices.py:81-86`, `exp2.py:34`, `claims/claim_table.csv` rows C01, C13 |
 | `fig_pos_curve`, `fig_pos_drift` | `experiments/16_cnn_reconstruction_sweep/code/fig_pos.py` | `results/position_curve.csv` |
+| `fig_task3_frozen_four` | `docs/figures/fig_task3_frozen_four.py` | `research/border_refit_20261215/outputs/scores.json` (RF01–RF04) |
+| `fig_task2_fold_window` | `docs/figures/fig_task2_fold_window.py` | `research/window_removal_20261215/outputs/routed.json` (R01–R03) |
+| `fig_exposure_sham` | `docs/figures/fig_exposure_sham.py` | `research/exposure_curve_20261215/outputs/sham.json` (ES01–ES02) |
 
 `fig_pos.py` and `fig_shortcuts.py` were each run here. `fig_shortcuts.py` was rewritten in
 the shared figure language (`experiments/03_wrong_label_adoption/figstyle.py`) so the two

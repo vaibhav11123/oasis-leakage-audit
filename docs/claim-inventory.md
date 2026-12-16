@@ -1,3 +1,5 @@
+> **Status: historical / maintainer notes.** Not the FAU 3-page argument; see [docs/submission.pdf](submission.pdf) and the root [README](../README.md).
+
 # Claim inventory, 15 December 2026
 
 Every quantitative result in the three-page submission, traced to its claim row, its run, the

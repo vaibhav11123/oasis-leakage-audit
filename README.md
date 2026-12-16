@@ -9,15 +9,16 @@ Everything below is measured on that export or says plainly that it is not.
 Every dataset, tool and published paper this repository uses is cited in
 [CREDITS.md](CREDITS.md), with the identifier a reader needs and the terms it carries.
 
-[Read the report](docs/submission.pdf) · [The twelve-page copy](docs/writeup-short.pdf) · [Inspect the experiments](#the-experiments) ·
-[Reproduce a result](REPRODUCE.md#one-command-with-no-gated-data) ·
-[Working in this repository, if you are an agent](AGENTS.md)
+[Read the report](docs/submission.pdf) · [Reproduce a result](REPRODUCE.md#one-command-with-no-gated-data) ·
+[How AI was used](docs/ai-use.md) · [Credits](CREDITS.md) · [Technical index](docs/README.md)
 
 ![Who crosses the split, and what it does to the score](docs/figures/fig_split_grid.png)
 
 Under a slice-random split the same people appear on both sides of the fold; grouped, none do.
 The score follows: the linear model's accuracy falls 6.34 points when people are grouped, its
-balanced accuracy 25.43. How far that answer can be verified: [trace this
+balanced accuracy 25.43. The two split arms also differ in class stratification / balancing;
+those gaps are between these two measured protocols, not a pure isolation of patient overlap
+alone. How far that answer can be verified: [trace this
 result](#how-far-that-answer-can-be-verified).
 How it was measured: [the split and the scoring units](docs/check-split.md) · Trace the result:
 [claim rows L01-L11](docs/claims.md#l01)
@@ -102,59 +103,36 @@ Trace the result: [claim rows N15-N19](claims/claim_table.csv)
 
 ## 3 · What else did the images reveal?
 
-**Task 2 · where in the stack the result changes.** The linear arm's paired gap by slice
-position runs from +0.055 at position 160 to +0.147 at 120, and all 61 intervals exclude zero;
-attribution mass is 0.089 to 0.108 across slice deciles. The stored index is not an anatomical
-coordinate, and the figure draws that absence instead of an axis it did not measure: the 30 to
-35 indices of spread between people sit on the strip as a dashed band, with no two-scan
-comparison behind them to put them on anatomy.
+**Task 2 · where in the stack the result changes.** Position moves accuracy along the stored
+slice axis; fold-routed removal of a middle window costs true-class score, with that cost inside
+the random-window spread (spread ≠ paired CI); whether the same JPEG index is the same anatomy
+in two people is unverified here. Method → Evidence → Verify:
+[task2-slice-position.md](docs/pages/task2-slice-position.md) (Inspect `routed.json`, R01–R03) ·
+[anatomical limits](docs/pages/task2-anatomical.md).
 
 ![Paired gap by slice position, linear arm](docs/figures/fig_task2_position.png)
 
-How it was measured: [stored index, and what it is not](docs/pages/task2-slice-position.md) ·
-[why no anatomical claim is available, not even in controls](docs/pages/task2-anatomical.md) ·
-Trace the result: [claim rows P01-P17](docs/claims.md#p01)
+**Task 3 · which part of the input carries the shortcut.** Frozen four-arm border refit
+(`border_refit_20261215`): original AUROC 0.788, self-paste Δ 0 (edit control), same-class donor
+0.881, opposite-class donor 0.582 — headline **0.788 → 0.582** (RF01–RF04).
+Method → Evidence (**Inspect** `scores.json`) → Verify (**Replay** + receipt):
+[task3-shortcuts.md](docs/pages/task3-shortcuts.md). Shell and mask are separate pages, not arms
+of this figure.
 
-**Task 3 · which part of the input carries the shortcut.** One of the three interventions was
-run: the intensity control, Gaussian blur. On the brain interior it takes wrong-label transfer
-from 0.950 to 0.495; unseen-person AUROC moves 0.011, which is the observed change and not a
-preservation result, because the paired interval admits a loss of up to 0.055 and no tolerance in
-the tree is that wide. Heavy smoothing removes most of the transfer, and what it costs in
-unseen-person performance stays open. The interior number is provisional for a second reason: the
-brain mask that defines the interior is an average of repeat acquisitions from one session, so
-the held-out scan may have entered it, and that mask input is being traced. That is a different
-object from the sheet's mask row, which is masking the input as an intervention. The border edit
-and the mask intervention were both declared and never run, and the page draws them as
-declared-not-run, in the dashed mark the other figures use for an absence, rather than
-borrowing a result. Head geometry, which the write-up quotes at 0.35 to 0.42
-balanced accuracy against 0.25 chance, comes from claim row M07, which records a research-map number
-that has no artefact in this tree, and is quoted here rather than recomputed.
-
-![The interventions actually tested](docs/figures/fig_shortcut_sheet.png)
-
-How it was measured: [what was masked, cropped and rescaled](docs/pages/task3-shortcuts.md) ·
-[the border, the shell, and what the probe cannot separate](docs/pages/border-shell.md) ·
-Trace the result: [claim row V05](docs/claims.md#v05) for the transfer and AUROC numbers, and [M07-M08 and D22-D23](claims/claim_table.csv) for the head geometry and the intensity maxima
-
-One provenance note on this section. The position curve and its intervals are claim rows P01
-to P17, and each resolves to a file in this tree. The attribution mass, the head-geometry and
-masking numbers, and the intensity maxima come from the research map the write-up was built
-from (M04 to M08, D22), which is not in this tree, so they are quoted here rather than
-recomputed here.
+![Frozen four-arm border refit](docs/figures/fig_task3_frozen_four.png)
 
 ## Exposure, and whose slices are in the gallery
 
 ![The exposure curve](docs/figures/fig_exposure_curve.png)
 
 On the fixed 347-patient panel and a fixed gallery, each exposure slice replaces one gallery row
-matched on class and stored position, so the gallery's size and its class composition never move:
-what changes is whose rows they are. Eight slices per patient take the score from 0.7522 accuracy
+matched on class and stored position. Eight slices per patient take the score from 0.7522 accuracy
 and 0.2731 balanced accuracy to 0.8646 and 0.5476, 11.2 and 27.5 points against the same patients at
-zero. No model is fitted anywhere in the probe. The sham that would separate identity exposure from
-the replacement itself was designed and not run: the slices it needs are not on this machine, and the
-page says so beside the result rather than in a footnote.
+zero. No model is fitted. The matched sham at dose 8 (same-person minus unrelated) is **+10.95**
+accuracy points [7.78, 14.12] (ES01); displayed 86.46% − 75.50% rounds to 10.96 (ES02).
+**Inspect** `sham.json`; re-running the assignment needs the images.
 
-How it was measured: [the design, the nine checks, and the sham's status](docs/pages/exposure.md)
+How it was measured: [exposure design and sham](docs/pages/exposure.md)
 
 ## 4 · What reproduced, and where the trail stops
 
@@ -178,43 +156,25 @@ Trace the result: [the row-by-row map](RESULTS_TO_CODE.md)
 
 ## The experiments
 
-| directory | paper | claim rows | runs without restricted data? |
-| --- | --- | --- | --- |
-| `01_four_cells` | Table 1, Figure 1, section 1 and 2 | L01-L11, C01-C07, N06-N09, N34 | no: needs the prediction exports |
-| `02_accuracy_cancellation` | section 2 | C01-C07, N09-N11 | no code: half regenerates from 01, half is quoted |
-| `03_wrong_label_adoption` | section 3, Table 2 | T01-T04, N14-N22, N26, N32, N33, N37-N39 | no: needs the 205-panel features |
-| `04_smoothing_tolerance` | section 4, the pre-registered paired tests | V01-V06, N25, N40, N41 | no: needs the JPEG tree |
-| `05_magnitude` | section 4, the failed explanation | S01, S02, N23, N24, N38, N39 | no: needs the crossover scores |
-| `06_identity_205_and_audit` | section 5, the identity paragraph | I01-I05, N27, N35, N36 | no: needs the OASIS-1 discs (account) |
-| `07_dallas` | section 5, the second cohort | D01-D21 | yes: ds004856 is CC0 and public |
-| `08_onharmony` | not in the paper | none | yes: ds004712 is CC0 and public |
-| `09_exposure_control` | section 2, the matched-exposure control | E01-E04 | code reconstructed from a transcript, not re-run |
-| `10_age_matched_pair_test` | the matched-pair reconciliation in section 5 | none by design | no: needs the per-subject score export |
-| `11_official_mlp_rebuild` | section 2, the official-release arm, rebuilt | O01-O05 | no: needs the twelve discs and the workbook (account) |
-| `12_routeA_predictive` | section 4, the pre-registered magnitude test | F01-F10 | no: needs the twelve discs and two inputs that cannot ship |
-| `13_dallas_rerun` | section 5, the second cohort, re-run | D01-D21 | yes: ds004856 is CC0 and public |
-| `14_table2_and_identity` | section 3 Table 2 and the section 5 identity paragraph, checked | T01-T04, I01-I05 | yes: the Hugging Face mirror is public and ungated |
-| `15_routeA_smoothing` | section 4, the smoothing test | none: a check on the readout chain | no: needs the twelve discs (account) |
+Every experiment directory and research probe is listed with status and a working link in the
+[technical index](docs/README.md). The FAU route starts at [docs/submission.pdf](docs/submission.pdf);
+companions under `docs/` that carry a historical banner are second-tier.
 
 One hop from a number to its script: find the row in `claims/claim_table.csv`, read its
-`where` column for the paper section, then open the directory above. Each experiment README
-names its scripts against the paper's own names for the table, figure or sentence.
+`where` column, then open the probe or experiment the [technical index](docs/README.md) names.
 
 ## Start here
 
 | if you want | read |
 | --- | --- |
-| the argument | `docs/writeup.md` and `docs/writeup.pdf`, the long document; the short version, and the one the brief asks for, is `docs/writeup-short.md` and `docs/writeup-short.pdf` |
+| the argument (brief's page limit) | [docs/submission.pdf](docs/submission.pdf) |
+| every experiment and probe | [technical index](docs/README.md) |
 | what each dataset, tool and paper is, and how to cite it | `CREDITS.md` |
-| to check a number | `claims/claim_table.csv`, then the experiment README the table above names |
-| checking your own split before trusting a score | `docs/check-split.md`, and `scripts/check_split.py`: the remedy the audit recommends, label-free, no model, exit status gates a build |
-| to run something without the data | `make check`, `make test`, `make data-status` |
+| to check a number | `claims/claim_table.csv` → provenance path |
+| checking your own split before trusting a score | `docs/check-split.md`, and `scripts/check_split.py` |
+| to run something without the data | `make check`, `make test`, `make data-status` · [REPRODUCE.md](REPRODUCE.md) |
+| how AI was used | [docs/ai-use.md](docs/ai-use.md) |
 | to know what you cannot get | `docs/data-availability.md` |
-| to know which cells regenerate, per arm | `docs/withheld.md`, the last section |
-| to know how an arm was built | `experiments/<dir>/run_spec.json`, then `docs/pipeline.md` |
-| to know what changed in the code | `CHANGES.md` |
-| what was withheld, and why | `docs/withheld.md` |
-| the row-by-row claim check on the delivered exports | `docs/claim-check.md` |
 | how one person becomes one prediction | `docs/models.md` |
 | the evidence behind each headline number, and the rows with none | `docs/evidence.md` |
 | the wrong-label arms, in the order they were run | `docs/wrong-label.md` |
@@ -265,7 +225,7 @@ The layout under it, one directory per experiment that needs working files:
 ## The tree
 
     README.md  LICENSE  CITATION.cff  CREDITS.md  requirements.txt  Makefile  CHANGES.md
-    claims/claim_table.csv       285 rows: every number, its cohort, denominator, interval, source
+    claims/claim_table.csv       291 rows: every number, its cohort, denominator, interval, source
     docs/                        writeup.md, the long document's markdown, the source of truth
                                  writeup.pdf, the built long document, 14 pages of text and a
                                  7-page evidence appendix
@@ -458,6 +418,11 @@ That wording is the acknowledgement the OASIS data use agreement requires of wor
 data, so it travels with the submission and not only with the repository. The anatomical
 landmarks are from the AFIDs-OASIS release (Lau et al.), and the two public cohorts are
 OpenNeuro ds004856 (Park et al.) and ds004712 (Warrington et al.), both CC0.
+
+## For agents working in this tree
+
+Maintainer operating notes (not the FAU 3-pager): [AGENTS.md](AGENTS.md). Longer companion
+write-ups sit under `docs/` and are shelved relative to [docs/submission.pdf](docs/submission.pdf).
 
 ## Release and data handling
 

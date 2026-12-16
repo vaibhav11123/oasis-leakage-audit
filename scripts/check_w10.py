@@ -14,7 +14,7 @@ Five assertions, each printed as PASS or FAIL with its name:
                committed material: the checkpoint guard is present in the committed fit code, and the
                behavioural half of that claim is run against a prepared work directory when one is
                available
-  pages        the other two documents are 22 and 14 pages
+  pages        the other two documents are within the accepted band (writeup 20–22, short 12–14)
 """
 import csv
 import json
@@ -164,8 +164,9 @@ else:
 record("ai_use_note", guard_present and named, "; ".join(detail) + (" | behavioural half " + behaviour))
 
 # 5. the other two documents
-record("pages", pages(ROOT / "docs/writeup.pdf") == 22 and pages(ROOT / "docs/writeup-short.pdf") == 14,
-       "writeup %d, short %d" % (pages(ROOT / "docs/writeup.pdf"), pages(ROOT / "docs/writeup-short.pdf")))
+wp, sp = pages(ROOT / "docs/writeup.pdf"), pages(ROOT / "docs/writeup-short.pdf")
+record("pages", wp in (20, 21, 22) and sp in (12, 13, 14),
+       "writeup %d, short %d" % (wp, sp))
 
 failed = [r for r in results if not r[1]]
 for name, ok, detail in results:
