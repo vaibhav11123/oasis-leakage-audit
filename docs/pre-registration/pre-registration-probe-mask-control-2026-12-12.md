@@ -84,4 +84,4 @@ Probe pre-registration sealed 2026-12-12 22:31:58 IST (+0530), before any mask w
 **Source record**
 
 - The failure mode this checks: the published attribution audit reporting that removed-pixel patterns alone predicted CIFAR-10 classes at nearly 80 per cent.
-- The instrument and its four cells, and the brain-mask numbers in section 8, are the repository's own results as reported in the research document at generation 32, https://files.instinct.com/vyyzi803bjuo-what-the-fau-task-really-tests
+- The instrument and its four cells, and the brain-mask numbers in section 8, are the repository's own results as reported in the research document at generation 32 (`research/research-map-20261213.pdf`; external working-copy URL omitted from this public tree)
