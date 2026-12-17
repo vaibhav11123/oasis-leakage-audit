@@ -18,10 +18,29 @@ Maintainer: Vaibhav Singh · vaibhavsinghiitd28@gmail.com · [GitHub Issues](htt
 
 Python 3.10 and `pip install -r requirements.txt`.
 
+Primary gate (checks, metric tests, regenerated PDFs when Tectonic / wkhtmltopdf are
+installed, then a data-status report that never fails the build):
+
+```bash
+make all
+```
+
+Green means the public Makefile gate finished: checks, metric tests, regenerated PDFs, and
+public-mirror metadata arithmetic. `make data-status` then reports which local inputs are
+still absent; it does not fail the build. Without PDF tools, run the same triad CI runs:
+
 ```bash
 make check
 make test
 make data-status
+```
+
+From a claim id (or a 1-based [claim table](claims/claim_table.csv) row) to that claim's
+probe verifier:
+
+```bash
+make verify CLAIM=L01
+# CLAIM=47 resolves to N09
 ```
 
 The one experiment a stranger can run end to end today, from public CC0 data, is
@@ -33,6 +52,7 @@ The one experiment a stranger can run end to end today, from public CC0 data, is
 | if you want | go |
 | --- | --- |
 | the 3-page argument | [docs/submission.pdf](docs/submission.pdf) |
+| verify one claim from its id | `make verify CLAIM=L01` |
 | Task 1 · split and scoring | [Task 1](#task-1--split-and-scoring) |
 | Task 2 · slice position | [Task 2](#task-2--slice-position) |
 | Task 3 · border shortcut | [Task 3](#task-3--border-shortcut) |

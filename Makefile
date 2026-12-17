@@ -28,7 +28,7 @@ PRED_SUBJECT ?= $(DATA_ROOT)/predictions/subject_predictions.csv
 PRED_SLICES  ?= $(DATA_ROOT)/predictions/subject_from_slices.csv
 SLICES       ?= $(DATA_ROOT)/predictions/slice_predictions.csv
 
-.PHONY: manifest splits position slices all check test data-status clinical-mirror metadata-check reproduce table figure paper checksums clean probe-new probe-verify claims-page
+.PHONY: manifest splits position slices all check test data-status clinical-mirror metadata-check reproduce table figure paper checksums clean probe-new probe-verify verify claims-page
 
 # Run the guide's public-only checks, and report what still needs local inputs.
 all: check test paper metadata-check
@@ -96,6 +96,7 @@ test:
 	$(PYTHON) research/n69_resample_20261215/selftest.py
 	$(PYTHON) research/window_removal_20261215/test_routing.py
 	$(PYTHON) research/cnn_fresh_20261215/score.py --self-test
+	$(PYTHON) scripts/test_verify_claim.py
 
 # Research probes. A probe is a folder under research/ that carries a spec written before
 # its run, its parameters, a regeneration entry point and a verifier that fails on drift.
@@ -109,6 +110,11 @@ probe-new:
 probe-verify:
 	@test -n "$(NAME)" || { printf '%s\n' 'usage: make probe-verify NAME=<name>'; exit 2; }
 	$(PYTHON) research/check_probes.py --only "$(NAME)"
+
+# From a claim id (or 1-based claim_table row) to that claim's probe verifier.
+verify:
+	@test -n "$(CLAIM)" || { printf '%s\n' 'usage: make verify CLAIM=<claim_id|row>'; exit 2; }
+	$(PYTHON) scripts/verify_claim.py "$(CLAIM)"
 
 data-status:
 	$(PYTHON) scripts/data_status.py
