@@ -16,7 +16,9 @@ Maintainer: Vaibhav Singh · vaibhavsinghiitd28@gmail.com · [GitHub Issues](htt
 
 ## Quick start
 
-Python 3.10 and `pip install -r requirements.txt`.
+Python 3.10 and `pip install -r requirements.txt`. `make check` also needs
+`pdftotext` / `pdfinfo` from poppler-utils (`brew install poppler` or
+`apt-get install poppler-utils`).
 
 Primary gate (checks, metric tests, regenerated PDFs when Tectonic / wkhtmltopdf are
 installed, then a data-status report that never fails the build):

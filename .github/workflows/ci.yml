@@ -23,6 +23,16 @@ jobs:
           python-version: "3.10"
           cache: pip
 
+      # make check reads canvas PDF text layers (pdftotext) and page counts (pdfinfo).
+      # Both ship in poppler-utils; ubuntu-latest does not install them by default.
+      # Same pattern as GitHub's apt guidance and other PDF-gated scientific CIs.
+      - name: Install OS tools for make check
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends poppler-utils
+          command -v pdftotext
+          command -v pdfinfo
+
       - name: Install dependencies
         run: pip install -r requirements.txt
 
