@@ -36,6 +36,17 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      # make check's W10 AI-use behaviour half builds a short CNN fixture and
+      # asserts the fit stage refuses a leftover checkpoint. That needs torch;
+      # it stays out of requirements.txt (CNN-only), so CI installs the CPU
+      # wheel pinned to the archive's documented box (docs/RUNS.md).
+      - name: Install CPU torch for make check
+        run: |
+          pip install --index-url https://download.pytorch.org/whl/cpu \
+            --extra-index-url https://pypi.org/simple \
+            "torch==2.14.1"
+          python -c "import torch; print(torch.__version__, 'cuda=', torch.cuda.is_available())"
+
       - name: make check
         run: make check
 

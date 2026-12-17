@@ -18,7 +18,8 @@ Maintainer: Vaibhav Singh · vaibhavsinghiitd28@gmail.com · [GitHub Issues](htt
 
 Python 3.10 and `pip install -r requirements.txt`. `make check` also needs
 `pdftotext` / `pdfinfo` from poppler-utils (`brew install poppler` or
-`apt-get install poppler-utils`).
+`apt-get install poppler-utils`) and a CPU torch install for the AI-use
+behaviour assertion (see [REPRODUCE.md](REPRODUCE.md)).
 
 Primary gate (checks, metric tests, regenerated PDFs when Tectonic / wkhtmltopdf are
 installed, then a data-status report that never fails the build):
@@ -296,7 +297,8 @@ Every script reads and writes under that root, set in one place:
 ### Prerequisites
 
 - Python 3.10 and `pip install -r requirements.txt` (numpy, pandas, matplotlib, scipy,
-  scikit-learn, nibabel, openpyxl; torch only for CNN scripts under `research/cnn_*`).
+  scikit-learn, nibabel, openpyxl; torch for CNN scripts under `research/cnn_*`
+  and for the AI-use behaviour half of `make check`).
 - Table 1 / Figure 1 rebuilds need three prediction CSVs under `<root>/predictions/`
   ([docs/input-schema.md](docs/input-schema.md)).
 - Other experiments need the datasets in [docs/data-availability.md](docs/data-availability.md);
