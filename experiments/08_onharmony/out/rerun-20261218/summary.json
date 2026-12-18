@@ -1,0 +1,41 @@
+{
+ "run_id": "onh_rerun_20261218",
+ "what": "fresh recomputation of the ON-Harmony identity arms from the public dataset, not a recovery of the lost per-query table",
+ "dataset": "OpenNeuro ds004712, CC0, no account, downloaded 2026-12-18",
+ "volumes": 165,
+ "template_reference_volumes": 20,
+ "chance": 0.05,
+ "x4_closed_set": {
+  "pairs": 12,
+  "people": 20,
+  "mean_rank1": 0.529167
+ },
+ "xa": {
+  "pairs": 30,
+  "people": 10,
+  "mean_rank1": 0.476667
+ },
+ "xb": {
+  "pairs": 30,
+  "people": 10,
+  "mean_rank1": 0.556667
+ },
+ "same_scanner": {
+  "people": 9,
+  "mean_rank1": 0.688889
+ },
+ "paired_drop": {
+  "mean": 0.188889,
+  "ci": [
+   0.188889,
+   0.011111,
+   0.351852
+  ]
+ },
+ "controls": {
+  "shuffled_mean": 0.044333,
+  "deranged_mean": 0.033333
+ },
+ "withheld": "per-person rates and the per-query table are keyed to participant ids and stay out of this repository; regenerate.sh rebuilds them in about six minutes from the public dataset",
+ "note": "aggregate fields only, read from the run's results.json on 2026-12-18; the per-person keys in that file are not reproduced here"
+}

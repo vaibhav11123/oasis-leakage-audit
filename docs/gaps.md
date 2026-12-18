@@ -40,16 +40,25 @@ D14, D18 and D22 already carried theirs.
 **Still not in the tree, and not claimed:** the fourteen withheld files the package names, the
 per-subject prediction arrays, which are subject-keyed and stay out of Git.
 
-## G2. The ON-Harmony family (H01 to H08)
+## G2. The ON-Harmony family (H01 to H08) — closed 2026-12-18 by recomputation
 
-**Missing:** `onh_run_20261212`, twenty participants, 165 T1w volumes. N76 records that the per-query
-table and both scripts sit in the strategy agent's downloads, not in this tree.
-**Rows:** 2 of the headline set (H01, H02); the family's other rows carry no count either.
-**Route to research first:** the write-up of record, `onharmony-margin-results.md`, is named in N76;
-check whether it and the per-query table still exist in that location, and whether ON-Harmony is a
-public dataset whose margins can be recomputed.
-**Acceptance:** artefacts copied in with hashes, or a dead end with the location checked and the
-reason recorded.
+**Was missing:** `onh_run_20261212`, twenty participants and 165 T1w volumes, with the per-query
+table and both scripts lost when the research agent's workspace was rebuilt.
+**Closed:** `experiments/08_onharmony/regenerate.sh` rebuilt the run from public OpenNeuro ds004712
+(CC0, no account) on 2026-12-18 under its own id, `onh_rerun_20261218`. This is a fresh
+recomputation, not a recovery of the lost table, and the ticket says so. It reproduces the family:
+closed-set rank-1 over the twelve ordered pairs 0.5292 on 20 people, phase A 0.4767 and phase B
+0.5567 on 10 each, same-scanner 0.6889 on the nine people with repeats, paired drop +0.1889 with
+interval 0.0111 to 0.3519, shuffled-label control 0.0443 and derangement 0.0333 against chance 0.050.
+**Artefact:** `experiments/08_onharmony/out/rerun-20261218/summary.json`, aggregate fields only. The
+per-person rates and the per-query table are keyed to participant ids and stay out of Git; the script
+rebuilds them in about six minutes from the public dataset.
+**One thing checked hardest before closing:** the run folder's headline says 0.529 and its paragraph
+on the paired drop says 0.500, which reads as a contradiction. It is not one. 0.529 is the closed-set
+arm over twelve ordered pairs with galleries of 20; 0.500 is the cross-scanner side of the
+same-scanner pairing over nine people, thirty ordered pairs each. H02 and H06 carry the two
+separately and H06's note already says the 0.500 is not a second cross-scanner estimate. Both
+reproduce, so no number in the record needed replacing, and this ticket changes none.
 
 ## G3. The route-A families (F01 to F10, X01 to X08, V07 to V09) — closed 2026-12-18 as a partial recovery
 

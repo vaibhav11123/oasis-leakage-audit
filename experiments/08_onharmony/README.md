@@ -66,3 +66,19 @@ relative invocation failed before downloading anything; the two lines are swappe
 `CHANGES.md` section 10 records it. This is the one experiment in the repository that a
 reader can run end to end without asking anyone for access, which is why it is the one the
 smoke test uses.
+
+## The 2026-12-18 rerun, and the two numbers that look like a contradiction
+
+`regenerate.sh` was run again on 2026-12-18 from the public dataset as a fresh computation with its
+own id, `onh_rerun_20261218`: 165 T1w volumes, a template from 20 reference volumes, and the arms
+reproduced — closed-set rank-1 over the twelve ordered pairs 0.5292 on 20 people, phase A 0.4767 and
+phase B 0.5567 on 10 each, same-scanner 0.6889 on the nine people with repeats, paired drop +0.1889
+with interval 0.0111 to 0.3519, shuffled-label control 0.0443 and derangement 0.0333 against chance
+0.050. The aggregate fields are in `out/rerun-20261218/summary.json`; the per-person rates and the
+per-query table are keyed to participant ids and stay out of the repository.
+
+The headline above says 0.529 and the paragraph on the paired drop says 0.500, which reads like a
+contradiction and is not one: 0.529 is the closed-set arm over twelve ordered pairs with galleries of
+20, and 0.500 is the cross-scanner side of the same-scanner pairing over nine people, thirty ordered
+pairs each. Claim rows H02 and H06 carry the two separately, and H06's note says the 0.500 is not a
+second cross-scanner estimate. Both reproduce in the rerun.
