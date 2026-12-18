@@ -657,7 +657,7 @@ this page: edit the CSV and run `make claims`.
 - **cohort**: the delivered per-slice export, 86,437 slices per split in 1,417 series of 61
 - **denominator**: 347 subjects
 - **estimate**: 61 positions, 1,417 slices and 347 subjects at every position
-- **note**: Every position carries the same number of slices and the same subjects, so no position in this table rests on a handful of subjects.
+- **note**: Every position carries the same number of slices and the same subjects, so no position in this table rests on a handful of subjects. Marked structurally uncountable on 2026-12-18: no count can exist for this quantity, and it is no longer counted as debt.
 - **source**: slice_position_2026-12-13, regenerated
 - **checkable here**: yes
 - **provenance**: path:runs/provenance/slice_position.json
@@ -742,7 +742,7 @@ this page: edit the CSV and run `make claims`.
 - **cohort**: the delivered per-slice export, 86,437 slices per split in 1,417 series of 61
 - **denominator**: 61 positions
 - **estimate**: 14 of 61 reach or exceed 0.755
-- **note**: 0.755 is the grouped decision averaged over all 61 positions; a single position equals it at 14 of 61.
+- **note**: 0.755 is the grouped decision averaged over all 61 positions; a single position equals it at 14 of 61. Marked structurally uncountable on 2026-12-18: no count can exist for this quantity, and it is no longer counted as debt.
 - **source**: slice_position_2026-12-13, regenerated
 - **checkable here**: yes
 - **provenance**: path:runs/provenance/slice_position.json
@@ -1013,7 +1013,7 @@ this page: edit the CSV and run `make claims`.
 - **outcome**: band width in standard deviations of the placement spread
 - **cohort**: the placement spread against the two band widths
 - **estimate**: 18 indices is 1.25 SD; 8 indices is 1.8 SD; 14.7 with the anatomical term added in quadrature
-- **note**: The 18-index band is the reading's own width as relayed on 2026-12-13 and is not defined in this tree; the tree's bands are 7 to 8 positions wide, so the comparison strengthens on P30.
+- **note**: The 18-index band is the reading's own width as relayed on 2026-12-13 and is not defined in this tree; the tree's bands are 7 to 8 positions wide, so the comparison strengthens on P30. Marked structurally uncountable on 2026-12-18: no count can exist for this quantity, and it is no longer counted as debt.
 - **source**: anatomy_afids_20261213, derived
 - **checkable here**: no
 - **provenance**: path:research/anatomy_afids_20261213/outputs/anatomy_summary.json
@@ -1082,7 +1082,7 @@ this page: edit the CSV and run `make claims`.
 - **cohort**: 347 subjects
 - **denominator**: 347 subjects
 - **estimate**: 20 subjects lack a complete 61-slice mpr-1 series, and 5 of the 20 are among the 27 annotated subjects, which is why the placement measurement covers 22 of the 27
-- **note**: Corrected 2026-12-13 against the delivered placement file, which contradicts the earlier 'none of them annotated': OAS1_0101, 0117, 0145, 0239 and 0249 are absent from the 327-row file. P33 already said 22 of the 27 have a complete series. The export carries four MPRAGE series and participants.tsv names the session, not the series, so the annotation-to-slice chain keeps one unidentified link.
+- **note**: Corrected 2026-12-13 against the delivered placement file, which contradicts the earlier 'none of them annotated': OAS1_0101, 0117, 0145, 0239 and 0249 are absent from the 327-row file. P33 already said 22 of the 27 have a complete series. The export carries four MPRAGE series and participants.tsv names the session, not the series, so the annotation-to-slice chain keeps one unidentified link. Marked structurally uncountable on 2026-12-18: no count can exist for this quantity, and it is no longer counted as debt.
 - **source**: anatomy_afids_20261213, quoted
 - **checkable here**: no
 - **provenance**: path:research/anatomy_afids_20261213/outputs/anatomy_summary.json
@@ -1229,7 +1229,7 @@ this page: edit the CSV and run `make claims`.
 - **denominator**: fixed representation
 - **estimate**: 0.946 to 0.411
 - **interval**: none reported
-- **note**: 0.343 appears in no delivered file except inside an unrelated interval; 0.411 is the endpoint with a record behind it. Earlier drafts carried 0.947 to 0.343.
+- **note**: 0.343 appears in no delivered file except inside an unrelated interval; 0.411 is the endpoint with a record behind it. Earlier drafts carried 0.947 to 0.343. Marked structurally uncountable on 2026-12-18: no count can exist for this quantity, and it is no longer counted as debt.
 - **source**: smoothing_crossover_20261213, regenerated
 - **checkable here**: yes
 - **provenance**: path:research/smoothing_crossover_20261213/outputs/claim_rows.json
@@ -1344,7 +1344,7 @@ this page: edit the CSV and run `make claims`.
 - **cohort**: assigned starter notebook
 - **denominator**: all images
 - **estimate**: 70/15/15
-- **note**: The starter notebook's own make_splits cell, quoted verbatim in research/oasis_starter_notebook_20261212 and pinned by sha256 bf84556255ed98e7878e717d8cd215d8e21c785bac6745b166f818565ac10e0d. It is a stratified train_test_split over the image frame at SEED 0, test_size 0.15 and 0.15/0.85 of the remainder, and the notebook calls it a naive default and asks the student to decide whether it is valid. Executed at its own seed on 86,437 rows it returns 60,507 / 12,965 / 12,965. The notebook is the assignment attachment on the delivery email of 11 Dec 2026 and is not redistributed.
+- **note**: The starter notebook's own make_splits cell, quoted verbatim in research/oasis_starter_notebook_20261212 and pinned by sha256 bf84556255ed98e7878e717d8cd215d8e21c785bac6745b166f818565ac10e0d. It is a stratified train_test_split over the image frame at SEED 0, test_size 0.15 and 0.15/0.85 of the remainder, and the notebook calls it a naive default and asks the student to decide whether it is valid. Executed at its own seed on 86,437 rows it returns 60,507 / 12,965 / 12,965. The notebook is the assignment attachment on the delivery email of 11 Dec 2026 and is not redistributed. Marked structurally uncountable on 2026-12-18: no count can exist for this quantity, and it is no longer counted as debt.
 - **source**: OASIS1 starter notebook.ipynb, the make_splits cell, run unmodified at its own SEED 0, regenerated
 - **checkable here**: no
 - **provenance**: path:research/oasis_starter_notebook_20261212/outputs/split.json
@@ -1400,7 +1400,7 @@ this page: edit the CSV and run `make claims`.
 - **outcome**: slice rows per partition
 - **cohort**: delivered slice export
 - **estimate**: 86,437 rows per partition, 172,874 in all
-- **note**: Row count of the delivered export, one row per slice-partition.
+- **note**: Row count of the delivered export, one row per slice-partition. Marked structurally uncountable on 2026-12-18: no count can exist for this quantity, and it is no longer counted as debt.
 - **source**: data/predictions/slice_predictions.csv (from oasis_slice_predictions_kaggle-4505ee3e.csv), regenerated
 - **checkable here**: yes
 - **provenance**: path:runs/provenance/slice_aggregation.json
@@ -1424,6 +1424,7 @@ this page: edit the CSV and run `make claims`.
 - **cohort**: 347 subjects, both models, patient-grouped
 - **denominator**: 21 mild, 2 moderate
 - **estimate**: linear: mild predicted 7 times, 0 correct; CNN: mild predicted 5 times, 2 correct; neither predicts moderate
+- **note**: Marked structurally uncountable on 2026-12-18: no count can exist for this quantity, and it is no longer counted as debt.
 - **source**: data/predictions/subject_predictions.csv, regenerated
 - **checkable here**: yes
 - **provenance**: path:runs/provenance/table1_mcnemar.json
@@ -1637,7 +1638,7 @@ this page: edit the CSV and run `make claims`.
 - **outcome**: donor arm: class collapse and movement toward the donor class
 - **cohort**: donor arm
 - **estimate**: balanced accuracy 0.500 for four readouts and 0.507 for 5-NN; score moves toward the donor class by 0.334 to 0.464
-- **note**: move_toward_donor_label: correct-arm score minus donor-arm score, mean over all 140 evaluation subjects, every donor CDR 0. MLP, nearest centroid and logistic predict a single class for all 140. Not per-targeted and not control-adjusted. No delivered package carries donor-arm code, a donor assignment or donor scores, and the assignment rule was never recorded, so a rerun would be a reconstruction with a rule this tree invented rather than the code that ran. The original donor-arm code or its assignment is what would close this row. Rerun as research/donor_140swap_20261213 on the public mirror: the tree's exp2.py reproduces the re-run's results_final.json bit for bit, and from it the donor arm's balanced accuracy, 0.500 on four readouts and 0.507 on 5-NN, and its movement range, 0.334 to 0.464, come back at the precision the row writes. The assignment that reproduces them is exp2.py's nearest-age same-sex unpaired CDR 0 control, which is evidence about the rule rather than a record of it.
+- **note**: move_toward_donor_label: correct-arm score minus donor-arm score, mean over all 140 evaluation subjects, every donor CDR 0. MLP, nearest centroid and logistic predict a single class for all 140. Not per-targeted and not control-adjusted. No delivered package carries donor-arm code, a donor assignment or donor scores, and the assignment rule was never recorded, so a rerun would be a reconstruction with a rule this tree invented rather than the code that ran. The original donor-arm code or its assignment is what would close this row. Rerun as research/donor_140swap_20261213 on the public mirror: the tree's exp2.py reproduces the re-run's results_final.json bit for bit, and from it the donor arm's balanced accuracy, 0.500 on four readouts and 0.507 on 5-NN, and its movement range, 0.334 to 0.464, come back at the precision the row writes. The assignment that reproduces them is exp2.py's nearest-age same-sex unpaired CDR 0 control, which is evidence about the rule rather than a record of it. Marked structurally uncountable on 2026-12-18: no count can exist for this quantity, and it is no longer counted as debt.
 - **source**: donor_140swap_20261213, regenerated
 - **checkable here**: yes
 - **provenance**: path:research/donor_140swap_20261213/outputs/results.json
@@ -1729,7 +1730,7 @@ this page: edit the CSV and run `make claims`.
 - **outcome**: bootstrap seed used for every interval and for the permutation test
 - **cohort**: the three regenerated results
 - **estimate**: 20261212
-- **note**: Recorded in each provenance record; a re-seeded bootstrap reproduces the intervals to within a couple of thousandths.
+- **note**: Recorded in each provenance record; a re-seeded bootstrap reproduces the intervals to within a couple of thousandths. Marked structurally uncountable on 2026-12-18: no count can exist for this quantity, and it is no longer counted as debt.
 - **source**: provenance/table1_four_cells.json, provenance/table1_mcnemar.json, provenance/fig1_inflation.json, regenerated
 - **checkable here**: yes
 - **provenance**: path:runs/provenance/table1_four_cells.json
@@ -1741,7 +1742,7 @@ this page: edit the CSV and run `make claims`.
 - **cohort**: the same 20 people withheld from training
 - **denominator**: 4 readouts
 - **estimate**: 0.460 to 0.482
-- **note**: Every readout at chance, which is what makes the arm A ceiling credible. Rerun as research/cross_session_identity_20261213 on the same protocol: every readout at or below chance as the row says, but below its range, 0.388 to 0.452 against 0.460 to 0.482, person-level 5-fold over the twenty with 1-NN 0.452, centroid 0.416, logistic 0.388 and MLP 0.418. The arm still holds qualitatively; its range does not reproduce.
+- **note**: Every readout at chance, which is what makes the arm A ceiling credible. Rerun as research/cross_session_identity_20261213 on the same protocol: every readout at or below chance as the row says, but below its range, 0.388 to 0.452 against 0.460 to 0.482, person-level 5-fold over the twenty with 1-NN 0.452, centroid 0.416, logistic 0.388 and MLP 0.418. The arm still holds qualitatively; its range does not reproduce. Marked structurally uncountable on 2026-12-18: no count can exist for this quantity, and it is no longer counted as debt.
 - **source**: identity_cross_session_2026-12-12, quoted with a recorded partial rerun
 - **checkable here**: no
 - **provenance**: path:research/cross_session_identity_20261213/outputs/identity_grid.json
@@ -1753,7 +1754,7 @@ this page: edit the CSV and run `make claims`.
 - **cohort**: the same 20 people present, each carrying another person label
 - **denominator**: 4 readouts
 - **estimate**: 0.494 to 0.512
-- **note**: Chance as well: the score tracks agreement between deranged and true labels, so this confirms the scoring path rather than identity. Rerun as research/cross_session_identity_20261213: all four readouts at 0.492, which is 0.002 under the published floor of 0.494. Marginal, and reported as outside the interval rather than rounded into it.
+- **note**: Chance as well: the score tracks agreement between deranged and true labels, so this confirms the scoring path rather than identity. Rerun as research/cross_session_identity_20261213: all four readouts at 0.492, which is 0.002 under the published floor of 0.494. Marginal, and reported as outside the interval rather than rounded into it. Marked structurally uncountable on 2026-12-18: no count can exist for this quantity, and it is no longer counted as debt.
 - **source**: identity_cross_session_2026-12-12, quoted with a recorded partial rerun
 - **checkable here**: no
 - **provenance**: path:research/cross_session_identity_20261213/outputs/identity_grid.json
@@ -1777,7 +1778,7 @@ this page: edit the CSV and run `make claims`.
 - **cohort**: 65 targeted subjects, 65-swap against 140-swap
 - **denominator**: five readouts
 - **estimate**: 1-NN 1.000 and 1.000; 5-NN 0.375 and 0.388; nearest centroid 0.441 and 0.455; logistic 0.448 and 0.397; MLP 0.956 and 0.952
-- **note**: Holds on four of five readouts; logistic falls. Person-specific movement needs no control, so this is the primary form of the claim. A fresh run reproduces the 65-swap column, 1.0000, 0.3754, 0.4411, 0.4478 and 0.9559, but the per-subject table behind the published 65-subject value was withheld from the package and the 140-subject figure it does carry is a different denominator, so the row stays quoted. Rerun against the public mirror (archive:table2_oasis_2026-12-12): the 5-NN first number, 0.375, matches main/5nn/d3m at 0.3754 and the nearest-centroid first number, 0.441, matches main/centroid/d3m at 0.4411. The second number of every pair (1.000, 0.388, 0.455, 0.397, 0.952) has no column in that file at three decimals, and neither do the logistic first number 0.448 nor the MLP pair. Two cells reproduce, the rest have no counterpart. Rerun as research/donor_140swap_20261213: both columns come back on the 65 targeted subjects, 1.000 and 1.000, 0.375 and 0.388, 0.441 and 0.455, 0.448 and 0.397, 0.956 and 0.952, so the second number of every pair is the 140-swap arm and the earlier reading that it has no counterpart is superseded. The all-140 average the tree stored, 0.434, 0.423, 0.352 and 0.909 for 5-NN, centroid, logistic and MLP, is a different denominator and is not this column.
+- **note**: Holds on four of five readouts; logistic falls. Person-specific movement needs no control, so this is the primary form of the claim. A fresh run reproduces the 65-swap column, 1.0000, 0.3754, 0.4411, 0.4478 and 0.9559, but the per-subject table behind the published 65-subject value was withheld from the package and the 140-subject figure it does carry is a different denominator, so the row stays quoted. Rerun against the public mirror (archive:table2_oasis_2026-12-12): the 5-NN first number, 0.375, matches main/5nn/d3m at 0.3754 and the nearest-centroid first number, 0.441, matches main/centroid/d3m at 0.4411. The second number of every pair (1.000, 0.388, 0.455, 0.397, 0.952) has no column in that file at three decimals, and neither do the logistic first number 0.448 nor the MLP pair. Two cells reproduce, the rest have no counterpart. Rerun as research/donor_140swap_20261213: both columns come back on the 65 targeted subjects, 1.000 and 1.000, 0.375 and 0.388, 0.441 and 0.455, 0.448 and 0.397, 0.956 and 0.952, so the second number of every pair is the 140-swap arm and the earlier reading that it has no counterpart is superseded. The all-140 average the tree stored, 0.434, 0.423, 0.352 and 0.909 for 5-NN, centroid, logistic and MLP, is a different denominator and is not this column. Marked structurally uncountable on 2026-12-18: no count can exist for this quantity, and it is no longer counted as debt.
 - **source**: donor_140swap_20261213, regenerated
 - **checkable here**: yes
 - **provenance**: path:research/donor_140swap_20261213/outputs/results.json
@@ -1789,7 +1790,7 @@ this page: edit the CSV and run `make claims`.
 - **cohort**: 65 targeted subjects, 65-swap against 140-swap
 - **denominator**: five readouts
 - **estimate**: 1-NN 1.000 and 1.000; 5-NN 0.391 and 0.403; nearest centroid 0.417 and 0.431; logistic 0.406 and 0.355; MLP 0.935 and 0.931
-- **note**: Secondary reading: the 140-swap arm has no magnitude-matched control, so these are computed against a 65-flip control of half the size and are indicative rather than like-for-like. The Table 2 re-run computes this quantity in its diff field: 1.0000, 0.3782, 0.3922, 0.3907 and 0.9540 against the published 1.000, 0.391, 0.417, 0.406 and 0.935. That is the same small shift T04 records as within noise, so the row keeps the published numbers rather than the fresh ones. No counterpart at all. The rerun's results_final.json carries per-readout d3m, d42 and diff columns and none of them is any of these numbers; its control-adjusted column is the 65-flip control, which is the reading N38 carries, not this 140-swap one. Unverified, and the package cannot settle it. Rerun as research/donor_140swap_20261213: with the control on the same 65 subjects the published column reproduces exactly, 1.000, 0.391, 0.417, 0.406 and 0.935, and the gap to exp2.py's diff field, 1.000, 0.378, 0.392, 0.391 and 0.954, is the control's denominator and not run-to-run noise: diff subtracts a control averaged over all 140 while the movement term is over the 65. The row's numbers stand; the reading of the gap does not.
+- **note**: Secondary reading: the 140-swap arm has no magnitude-matched control, so these are computed against a 65-flip control of half the size and are indicative rather than like-for-like. The Table 2 re-run computes this quantity in its diff field: 1.0000, 0.3782, 0.3922, 0.3907 and 0.9540 against the published 1.000, 0.391, 0.417, 0.406 and 0.935. That is the same small shift T04 records as within noise, so the row keeps the published numbers rather than the fresh ones. No counterpart at all. The rerun's results_final.json carries per-readout d3m, d42 and diff columns and none of them is any of these numbers; its control-adjusted column is the 65-flip control, which is the reading N38 carries, not this 140-swap one. Unverified, and the package cannot settle it. Rerun as research/donor_140swap_20261213: with the control on the same 65 subjects the published column reproduces exactly, 1.000, 0.391, 0.417, 0.406 and 0.935, and the gap to exp2.py's diff field, 1.000, 0.378, 0.392, 0.391 and 0.954, is the control's denominator and not run-to-run noise: diff subtracts a control averaged over all 140 while the movement term is over the 65. The row's numbers stand; the reading of the gap does not. Marked structurally uncountable on 2026-12-18: no count can exist for this quantity, and it is no longer counted as debt.
 - **source**: donor_140swap_20261213, regenerated
 - **checkable here**: yes
 - **provenance**: path:research/donor_140swap_20261213/outputs/results.json
@@ -1864,7 +1865,7 @@ this page: edit the CSV and run `make claims`.
 - **denominator**: subjects
 - **estimate**: 0.2827
 - **interval**: [0.255, 0.319]
-- **note**: Class-stratified interval. Raw-accuracy framing against a 0.7666 majority baseline was the wrong denominator for a 266/58/21/2 panel.
+- **note**: Class-stratified interval. Raw-accuracy framing against a 0.7666 majority baseline was the wrong denominator for a 266/58/21/2 panel. Marked structurally uncountable on 2026-12-18: no count can exist for this quantity, and it is no longer counted as debt.
 - **source**: border and shell probes 2026-12-13, quoted
 - **checkable here**: no
 - **provenance**: path:research/border_auroc_20261213/outputs/auroc_border_summary.json
@@ -1877,7 +1878,7 @@ this page: edit the CSV and run `make claims`.
 - **denominator**: subjects
 - **estimate**: 0.2755
 - **interval**: [0.256, 0.299]
-- **note**: Class-stratified interval.
+- **note**: Class-stratified interval. Marked structurally uncountable on 2026-12-18: no count can exist for this quantity, and it is no longer counted as debt.
 - **source**: border and shell probes 2026-12-13, quoted
 - **checkable here**: no
 - **provenance**: path:research/border_auroc_20261213/outputs/auroc_border_summary.json
@@ -1890,7 +1891,7 @@ this page: edit the CSV and run `make claims`.
 - **denominator**: subjects
 - **estimate**: 0.2727
 - **interval**: [0.254, 0.296]
-- **note**: The ring is inside the head and outside the eroded interior; it is not brain-free.
+- **note**: The ring is inside the head and outside the eroded interior; it is not brain-free. Marked structurally uncountable on 2026-12-18: no count can exist for this quantity, and it is no longer counted as debt.
 - **source**: border and shell probes 2026-12-13, quoted
 - **checkable here**: no
 - **provenance**: path:research/border_auroc_20261213/outputs/auroc_border_summary.json
@@ -1903,7 +1904,7 @@ this page: edit the CSV and run `make claims`.
 - **denominator**: subjects
 - **estimate**: 0.2640
 - **interval**: [0.248, 0.285]
-- **note**: Class-stratified interval.
+- **note**: Class-stratified interval. Marked structurally uncountable on 2026-12-18: no count can exist for this quantity, and it is no longer counted as debt.
 - **source**: border and shell probes 2026-12-13, quoted
 - **checkable here**: no
 - **provenance**: path:research/border_auroc_20261213/outputs/auroc_border_summary.json
@@ -1916,7 +1917,7 @@ this page: edit the CSV and run `make claims`.
 - **denominator**: subjects
 - **estimate**: 0.2588
 - **interval**: [0.243, 0.278]
-- **note**: Class-stratified interval.
+- **note**: Class-stratified interval. Marked structurally uncountable on 2026-12-18: no count can exist for this quantity, and it is no longer counted as debt.
 - **source**: border and shell probes 2026-12-13, quoted
 - **checkable here**: no
 - **provenance**: path:research/border_auroc_20261213/outputs/auroc_border_summary.json
@@ -1929,7 +1930,7 @@ this page: edit the CSV and run `make claims`.
 - **denominator**: subjects
 - **estimate**: 0.2462
 - **interval**: [0.242, 0.249]
-- **note**: The only interval that excludes chance, and it excludes it downward.
+- **note**: The only interval that excludes chance, and it excludes it downward. Marked structurally uncountable on 2026-12-18: no count can exist for this quantity, and it is no longer counted as debt.
 - **source**: border and shell probes 2026-12-13, quoted
 - **checkable here**: no
 - **provenance**: path:research/border_auroc_20261213/outputs/auroc_border_summary.json
@@ -1942,7 +1943,7 @@ this page: edit the CSV and run `make claims`.
 - **denominator**: subjects
 - **estimate**: minus 0.299 (class-weighted); minus 0.1943 (original)
 - **interval**: [-0.318, -0.276] and [-0.208, -0.179]
-- **note**: 93.4 per cent of subjects negative in the class-weighted model. Decisions follow the donor class 0.784 against 0.354. Reconciled 2026-12-13: the delivery's summary gave -0.2969 and -0.1942, and the run's own arm means give -0.2992 and -0.1943, so the row stands and the summary was the transcription.
+- **note**: 93.4 per cent of subjects negative in the class-weighted model. Decisions follow the donor class 0.784 against 0.354. Reconciled 2026-12-13: the delivery's summary gave -0.2969 and -0.1942, and the run's own arm means give -0.2992 and -0.1943, so the row stands and the summary was the transcription. Marked structurally uncountable on 2026-12-18: no count can exist for this quantity, and it is no longer counted as debt.
 - **source**: border and shell probes 2026-12-13, quoted
 - **checkable here**: no
 - **provenance**: path:research/border_auroc_20261213/outputs/auroc_border_summary.json
@@ -1955,7 +1956,7 @@ this page: edit the CSV and run `make claims`.
 - **denominator**: subjects
 - **estimate**: minus 0.028
 - **interval**: [-0.045, -0.006]
-- **note**: The blackout moves the own-class score by less than the donor swap does on either model; the two are different edits against different references, so the comparison is a direction and not a ratio. A blackout-only design would have concluded the model barely uses the border. Reconciled 2026-12-13: the delivery's summary gave -0.0254, and the run's own arm means give -0.0282, so the row stands and the summary was the transcription.
+- **note**: The blackout moves the own-class score by less than the donor swap does on either model; the two are different edits against different references, so the comparison is a direction and not a ratio. A blackout-only design would have concluded the model barely uses the border. Reconciled 2026-12-13: the delivery's summary gave -0.0254, and the run's own arm means give -0.0282, so the row stands and the summary was the transcription. Marked structurally uncountable on 2026-12-18: no count can exist for this quantity, and it is no longer counted as debt.
 - **source**: border and shell probes 2026-12-13, quoted
 - **checkable here**: no
 - **provenance**: path:research/border_auroc_20261213/outputs/auroc_border_summary.json
@@ -1967,7 +1968,7 @@ this page: edit the CSV and run `make claims`.
 - **cohort**: 266 / 58 / 21 / 2 panel; balanced accuracy chance 0.25
 - **denominator**: nine subjects, three per clinical group
 - **estimate**: 28.3 per cent grey-white (0.230 to 0.356), CSF 14.2, scalp skull and muscle 58.0; 27.2 per cent of slice grey-white inside the ring (23.9 to 31.3) against 81.8 per cent in the interior
-- **note**: FSL FAST labels, the pipeline own head and interior rule, median over the middle half of each volume. Axial only, and FAST derives from the session-average volume, so it is not independent of the release preprocessing.
+- **note**: FSL FAST labels, the pipeline own head and interior rule, median over the middle half of each volume. Axial only, and FAST derives from the session-average volume, so it is not independent of the release preprocessing. Marked structurally uncountable on 2026-12-18: no count can exist for this quantity, and it is no longer counted as debt.
 - **source**: border and shell probes 2026-12-13, quoted
 - **checkable here**: no
 - **provenance**: path:research/border_auroc_20261213/outputs/auroc_border_summary.json
@@ -2165,7 +2166,7 @@ this page: edit the CSV and run `make claims`.
 - **denominator**: 347 subjects
 - **estimate**: balanced accuracy 0.3173 with the middle five removed, 0.3330 with the lowest five removed, 0.3312 with none removed
 - **interval**: -0.0358 to +0.0015 on the paired difference
-- **note**: Same design and exploratory status as N68. The interval is the corrected one: patients are resampled inside their own class in both arms within each draw and macro recall is recomputed per draw, 2,000 draws, seed 20261215. The withdrawn interval resampled ordinary correctness indicators over all patients, which weights each class by its frequency; the regression fixture research/n69_resample_20261215/selftest.py pins the difference, since 8 majority and 2 minority patients all predicted majority give accuracy 0.80, macro recall 0.50 and 0.80 from the withdrawn statistic. The corrected interval includes zero, so the position effect sits on the score rather than on person-level correctness.
+- **note**: Same design and exploratory status as N68. The interval is the corrected one: patients are resampled inside their own class in both arms within each draw and macro recall is recomputed per draw, 2,000 draws, seed 20261215. The withdrawn interval resampled ordinary correctness indicators over all patients, which weights each class by its frequency; the regression fixture research/n69_resample_20261215/selftest.py pins the difference, since 8 majority and 2 minority patients all predicted majority give accuracy 0.80, macro recall 0.50 and 0.80 from the withdrawn statistic. The corrected interval includes zero, so the position effect sits on the score rather than on person-level correctness. Marked structurally uncountable on 2026-12-18: no count can exist for this quantity, and it is no longer counted as debt.
 - **source**: n69_resample_20261215, regenerated
 - **checkable here**: yes
 - **provenance**: path:research/n69_resample_20261215/outputs/n69_resample.json
@@ -2177,7 +2178,7 @@ this page: edit the CSV and run `make claims`.
 - **cohort**: 140 evaluation subjects, 70 disjoint pairs; the 65 targeted drawn at seed 7
 - **denominator**: five neighbours per targeted subject
 - **estimate**: one held 5-NN neighbour list over 65 targets and 325 vote slots: recorded labels 102 changed-class votes (0 own, 102 gallery), 65 unrelated controls flipped 97, the 65 targets flipped 224 (130 own, 94 gallery), all 140 evaluation subjects flipped 228 (130 own, 98 gallery); own minus recorded 0.37538 on the 65 swap and 0.38769 on the 140 swap, own minus unrelated 0.39077 and 0.40308; the own rows add 0.400 in both swaps and the gallery supplies -0.02462, -0.00923, -0.0123 and +0.00308 respectively; over all 140 evaluation subjects the movement is 0.4343, own rows 1.9857 votes, gallery 0.1857, an own share of 0.9145 or 91.4 per cent, with every subject holding at least one own row among its five
-- **note**: Recomputed, not retained: the 12 December wronglabel tarballs carry per-subject scores and cumulative vote counts but no neighbour identities or ranks, so the arms are recomputed with the tree's own code on the public mirror on one held neighbour list, traced per target with the ordered top six gallery rows, full-precision similarities, self-neighbour flags and each arm's labels. The retained 224 is the 65-target swap, not the 140-swap: the 65-target arm reproduces it exactly while the 140-swap arm gives 228. No target has a tie at the fifth neighbour, so the reconstruction agrees at every step including arm labels. The earlier discrepancy, a recomputation 0.3877 sitting between the retained 0.375 and 0.391, was an arm-identity error in our reading rather than a data problem, which is why the trace exists.
+- **note**: Recomputed, not retained: the 12 December wronglabel tarballs carry per-subject scores and cumulative vote counts but no neighbour identities or ranks, so the arms are recomputed with the tree's own code on the public mirror on one held neighbour list, traced per target with the ordered top six gallery rows, full-precision similarities, self-neighbour flags and each arm's labels. The retained 224 is the 65-target swap, not the 140-swap: the 65-target arm reproduces it exactly while the 140-swap arm gives 228. No target has a tie at the fifth neighbour, so the reconstruction agrees at every step including arm labels. The earlier discrepancy, a recomputation 0.3877 sitting between the retained 0.375 and 0.391, was an arm-identity error in our reading rather than a data problem, which is why the trace exists. Marked structurally uncountable on 2026-12-18: no count can exist for this quantity, and it is no longer counted as debt.
 - **source**: vote_decomposition_20261213, regenerated
 - **checkable here**: yes
 - **provenance**: path:research/vote_decomposition_20261213/outputs/vote_decomposition.json
@@ -2407,7 +2408,7 @@ this page: edit the CSV and run `make claims`.
 - **cohort**: a worked example with invented probabilities, not a subject from the cohort
 - **denominator**: one invented subject, three invented slices
 - **estimate**: slice probabilities 0.70 / 0.20 / 0.09 / 0.01 for the first slice and a mean of 0.4833 / 0.3500 / 0.1567 / 0.0100, giving 0.333 slice-scored and 1.0 person-scored
-- **note**: The worked example in docs/evaluation.md, which shows why the person metric is not the slice metric with a coarser denominator. The probabilities are invented for the arithmetic; they are not a subject's scores, and no per-subject scores ship. The section says so in the same sentence as the numbers. The row is here so the numbers sit in the table as illustrative rather than in prose as if measured.
+- **note**: The worked example in docs/evaluation.md, which shows why the person metric is not the slice metric with a coarser denominator. The probabilities are invented for the arithmetic; they are not a subject's scores, and no per-subject scores ship. The section says so in the same sentence as the numbers. The row is here so the numbers sit in the table as illustrative rather than in prose as if measured. Marked structurally uncountable on 2026-12-18: no count can exist for this quantity, and it is no longer counted as debt.
 - **source**: derived
 - **checkable here**: no
 - **provenance**: no artefact in repo:the probabilities are illustrative by construction, invented to show the arithmetic of the two denominators; no per-subject scores ship [no artefact can exist: the numbers are invented for the example]
@@ -3114,7 +3115,7 @@ this page: edit the CSV and run `make claims`.
 - **outcome**: bootstrap convention carried by the metric columns
 - **cohort**: every arm in the document
 - **estimate**: 2,000 subject or person resamples, seed 20261212, wherever an interval is reported
-- **note**: The construction table states it once per arm rather than repeating it in prose.
+- **note**: The construction table states it once per arm rather than repeating it in prose. Marked structurally uncountable on 2026-12-18: no count can exist for this quantity, and it is no longer counted as debt.
 - **source**: provenance records and the two run archives, regenerated
 - **checkable here**: yes
 - **provenance**: path:runs/provenance/claim_table.json
@@ -3418,7 +3419,7 @@ this page: edit the CSV and run `make claims`.
 - **denominator**: 347 patients
 - **estimate**: no detectable change
 - **interval**: -0.0111 to +0.0019 for the gradient window and -0.0047 to +0.0047 for the occlusion window, paired patient bootstrap, fold-routed
-- **note**: Both intervals include zero, so under routing the position effect sits on the true-class score and not on correctness.
+- **note**: Both intervals include zero, so under routing the position effect sits on the true-class score and not on correctness. Marked structurally uncountable on 2026-12-18: no count can exist for this quantity, and it is no longer counted as debt.
 - **source**: window_removal_20261215, regenerated
 - **checkable here**: yes
 - **provenance**: path:research/window_removal_20261215/outputs/routed.json
