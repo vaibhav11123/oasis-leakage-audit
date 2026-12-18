@@ -10,10 +10,11 @@
  "inputs": {
   "dataset": "ninadaithal/imagesoasis version 1",
   "bytes": 1322017985,
-  "sha256": "441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1ecec5c9b3d0",
+  "sha256": "441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1c3ecec5c9b3d0",
   "manifest_builder": "experiments/16_cnn_reconstruction_sweep/code/manifest_from_zip.py (unmodified)",
   "fold_builder": "experiments/01_four_cells/make_splits.py (unmodified)",
-  "folds": "5, seed 20261212, slice_random and patient_grouped"
+  "folds": "5, seed 20261212, slice_random and patient_grouped",
+  "sha256_correction": "corrected 2026-12-18: this field carried a 62-character string, 441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1ecec5c9b3d0, which cannot be a sha256 and does not match the export. The bytes on disk hash to 441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1c3ecec5c9b3d0 at the recorded 1,322,017,985 bytes, which is the value every other run in this repository records. spec.md is left as frozen."
  },
  "params": {
   "input": "16x16 grayscale, PIL convert('L') + bilinear resize, /255 float32",

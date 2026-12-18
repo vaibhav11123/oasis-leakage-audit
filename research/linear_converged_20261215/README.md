@@ -129,3 +129,46 @@ Measured on one core: 10 to 13 s per converged fit, ten fits in about two minute
 and `score.py` in a temporary directory, and compares the four cells, the per-class counts and the
 paired intervals with the committed results. It writes `results/replay_receipt.json`. Zero
 differences from a fresh clone; a refit is a separate receipt and has not been run.
+
+## G5: where the per-fold arrays are, and why they are not in Git
+
+Ticket G5 asked for the ten `probs_*.npz` arrays and the `state1000` receipts that `score.py` reads,
+which the run kept under the private data root. They were not lost. The run's state directory survived
+the 2026-12-15 pause as `state1000_and_score_inputs.tgz`, 3,830,957 bytes, sha256
+`8c7d080bfba39e94b2d101358a61d0b11a0f3cdcb0d6e7e8281e9c5c376c5764`, and its own `MANIFEST.sha256`
+verifies all 23 files inside it.
+
+`replay.py --bundle` on that file unpacks it, checks the bundle hash, re-runs `run.py check` and
+`score.py`, and compares the four cells, the per-class counts and the paired intervals with the
+committed results. Run on 2026-12-18: **0 differences**, `compared: cells, bootstrap`.
+
+It is not committed, and that is this repository's rule rather than an omission: the bundle holds one
+probability per slice keyed to OASIS subject ids, so it travels with the authorised inputs and stays
+out of Git, as `replay.py`'s own docstring says.
+
+What a reader can do without the bundle was verified the same day. Both pinned builders reproduce the
+run's inputs byte for byte from the public export:
+
+```sh
+export OASIS_ZIP=/path/to/imagesoasis.zip      # 1,322,017,985 bytes, sha256 441c7790...
+python3 experiments/16_cnn_reconstruction_sweep/code/manifest_from_zip.py
+python3 experiments/01_four_cells/make_splits.py \
+  --manifest experiments/16_cnn_reconstruction_sweep/manifest/images.csv \
+  --out experiments/16_cnn_reconstruction_sweep/manifest/splits --seed 20261212
+```
+
+`images.csv` came back identical to the copy inside the bundle (sha256
+`872de93f584fb6dcd26255be00927537b8a58b7dde312881f1005969b3101c2e`, 86,437 slices), and so did both
+fold files. The ten fits then take about two minutes on one core, and the arrays they produce are a
+cold refit's arrays under the same run id, not a copy of the retained ones; `run.py check` and
+`score.py` are the same two commands as in section 8.
+
+## The export hash in `config.json`, corrected 2026-12-18
+
+`config.json` recorded the export's sha256 as a 62-character string,
+`441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1ecec5c9b3d0`, which cannot be a sha256 and does
+not match the dataset. The bytes on disk hash to
+`441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1c3ecec5c9b3d0`, the value every other run in this
+repository records, and the byte count in `config.json` was already right at 1,322,017,985.
+`config.json` now carries the full hash with a `sha256_correction` note saying what it replaced.
+`spec.md` is left exactly as frozen, typo included, because its hash is the proof it preceded the run.

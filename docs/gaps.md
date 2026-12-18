@@ -67,19 +67,29 @@ the notebook is public, and whether its printed cells carry the counts the rows 
 **Acceptance:** the notebook fetched and quoted with its URL and version, or a dead end naming where
 it was looked for.
 
-## G5. The converged linear run's per-fold arrays
+## G5. The converged linear run's per-fold arrays — closed 2026-12-18
 
-**Missing:** the ten `probs_*.npz` arrays and the `state1000` receipts of
-`research/linear_converged_20261215`. The results and the convergence summary ship; the arrays do not,
-and they are what `score.py` reads.
-**Blocks:** ticket 02's regeneration step, and any future re-score of Tables 1 and 2.
-**Route to research first:** the run's own work directory was under the private data root and is no
-longer on this machine; check whether a copy exists in the delivered archives or on the machine that
-ran it, and whether the ten fits can be cold-refitted from the pinned recipe, which is fully specified
-in `config.json` down to the solver, C, tol and cap. A cold refit is a new fit and would carry a new
-run id, not reproduce this one.
-**Acceptance:** the arrays restored and `score.py` regenerating `results/cells.json` unchanged, or a
-cold refit landed under its own run id with the old table retained as history, or a dead end.
+**Was missing:** the ten `probs_*.npz` arrays and the `state1000` receipts of
+`research/linear_converged_20261215`, which are what `score.py` reads.
+**Closed:** recovered, not lost. The state directory survived the 2026-12-15 pause as
+`state1000_and_score_inputs.tgz`, 3,830,957 bytes, sha256
+`8c7d080bfba39e94b2d101358a61d0b11a0f3cdcb0d6e7e8281e9c5c376c5764`; its own manifest verifies all 23
+files. `replay.py --bundle` on it checks the bundle hash, re-runs `run.py check` and `score.py` and
+compares the four cells, the per-class counts and the paired intervals with the committed results:
+**0 differences**.
+**Why the arrays are still not in Git:** the bundle holds one probability per slice keyed to OASIS
+subject ids, so by this repository's own rule it travels with the authorised inputs and stays out of
+the tree (`replay.py`, module docstring). The committed `results/cells.json` carries the numbers the
+rows cite, and it is what the replay is compared against.
+**What a reader reproduces without the bundle, verified 2026-12-18:** the two pinned builders rebuild
+the run's inputs byte for byte from the public export — `images.csv` identical (sha256
+`872de93f584fb6dcd26255be00927537b8a58b7dde312881f1005969b3101c2e`, 86,437 slices) and both fold files
+identical — and the ten fits then take about two minutes on one core. Details and commands in
+`research/linear_converged_20261215/README.md`.
+**Also corrected in the same pass:** `config.json` recorded the export's sha256 as a 62-character
+string that cannot be a hash; it now carries the full
+`441c77909d9d6c791bd9e7098786f0dcdac8a744498727763e1c3ecec5c9b3d0` with a note of the correction.
+`spec.md` stays as frozen.
 
 ## G6. The rows no family owns
 
