@@ -3356,7 +3356,7 @@ this page: edit the CSV and run `make claims`.
 - **cohort**: the fixed panel, dose zero, no same-patient exposure
 - **denominator**: 347 patients
 - **estimate**: 0.7522 accuracy and 0.2731 balanced accuracy at dose zero
-- **note**: Unrounded in curve.csv: 0.752161 and 0.273118. Recalls 0.9586, 0.0862, 0.0476 and 0.0000. This is the zero point the curve is measured from, on this cohort and pipeline.
+- **note**: Unrounded in curve.csv: 0.752161 and 0.273118. Recalls 0.9586, 0.0862, 0.0476 and 0.0000. This is the zero point the curve is measured from, on this cohort and pipeline. Count read on 2026-12-18 from the artefact's own recall vector against the panel's class supports 266, 58, 21 and 2, which reproduces the stored proportion exactly.
 - **source**: exposure_curve_20261215, regenerated
 - **checkable here**: yes
 - **provenance**: path:research/exposure_curve_20261215/outputs/curve.csv
@@ -3406,7 +3406,7 @@ this page: edit the CSV and run `make claims`.
 - **cohort**: the fixed panel, four exposure slices per evaluated patient
 - **denominator**: 347 patients
 - **estimate**: 0.7752 accuracy and 0.2907 balanced accuracy at four exposure slices per patient
-- **note**: Unrounded 0.775216 and 0.290748. The curve is flat between one and two slices and first separates from zero here: +2.31 accuracy points [0.86, 3.75].
+- **note**: Unrounded 0.775216 and 0.290748. The curve is flat between one and two slices and first separates from zero here: +2.31 accuracy points [0.86, 3.75]. Count read on 2026-12-18 from the artefact's own recall vector against the panel's class supports 266, 58, 21 and 2, which reproduces the stored proportion exactly.
 - **source**: exposure_curve_20261215, regenerated
 - **checkable here**: yes
 - **provenance**: path:research/exposure_curve_20261215/outputs/curve.csv
@@ -3456,7 +3456,7 @@ this page: edit the CSV and run `make claims`.
 - **cohort**: the fixed panel, eight exposure slices per evaluated patient
 - **denominator**: 347 patients
 - **estimate**: 0.8646 accuracy and 0.5476 balanced accuracy at eight exposure slices per patient
-- **note**: Unrounded 0.864553 and 0.547619. Recalls 1.0000, 0.5000, 0.1905 and 0.5000 against 0.9586, 0.0862, 0.0476 and 0.0000 at dose zero, so the gain is not only the majority class. The moderate recall is one of two people.
+- **note**: Unrounded 0.864553 and 0.547619. Recalls 1.0000, 0.5000, 0.1905 and 0.5000 against 0.9586, 0.0862, 0.0476 and 0.0000 at dose zero, so the gain is not only the majority class. The moderate recall is one of two people. Count read on 2026-12-18 from the artefact's own recall vector against the panel's class supports 266, 58, 21 and 2, which reproduces the stored proportion exactly.
 - **source**: exposure_curve_20261215, regenerated
 - **checkable here**: yes
 - **provenance**: path:research/exposure_curve_20261215/outputs/curve.csv
@@ -3495,7 +3495,7 @@ this page: edit the CSV and run `make claims`.
 - **denominator**: 347 patients
 - **estimate**: 11.2 accuracy points [7.8, 14.4] and 27.5 balanced-accuracy points [11.4, 43.1] at eight exposure slices per patient
 - **interval**: paired patient bootstrap, 1,000 draws, seed 20260615
-- **note**: Unrounded 11.2392 [7.781, 14.4092] and 27.4501 [11.3896, 43.0626], from curve.csv. Each draw resamples patients and recomputes per-class recall and balanced accuracy inside the draw, so the interval is paired and patient-level. Conditional on the five folds and the gallery construction. Every fit exposes the whole evaluated panel, so this is the effect of exposing the panel, not of one patient scans alone.
+- **note**: Unrounded 11.2392 [7.781, 14.4092] and 27.4501 [11.3896, 43.0626], from curve.csv. Each draw resamples patients and recomputes per-class recall and balanced accuracy inside the draw, so the interval is paired and patient-level. Conditional on the five folds and the gallery construction. Every fit exposes the whole evaluated panel, so this is the effect of exposing the panel, not of one patient scans alone. Count read on 2026-12-18 from the artefact's own recall vector against the panel's class supports 266, 58, 21 and 2, which reproduces the stored proportion exactly.
 - **source**: exposure_curve_20261215, regenerated
 - **checkable here**: yes
 - **provenance**: path:research/exposure_curve_20261215/outputs/curve.csv
