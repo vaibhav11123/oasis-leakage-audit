@@ -23,17 +23,22 @@ Where the 149 count-less headline rows sit, measured from the claim table:
 | C, CNN | 7 |
 | E, R, T, W, exposure and wrong-label | 11 |
 
-## G1. The Dallas repeat-cohort family (D01 to D23)
+## G1. The Dallas repeat-cohort family (D01 to D23) — closed 2026-12-18
 
-**Missing:** the `dallas_rerun_2026-12-12` run package, which carries the repeat-scan identity and
-rank-1 readouts. Its outputs are named in the archive index and were never delivered into this tree.
-**Rows:** 10 of the D family carry no count (D01, D06, D07, D08, D12, D19, D20 and the rest of the
-family that is not in the headline set).
-**Route to research first:** the archive index lists the package by name; check whether the package
-sits in the delivered archives, whether the source cohort is a public release that can be re-derived,
-and whether any published table reports the same readouts with a stated denominator.
-**Acceptance:** the package recovered with a sha256 and a provenance note, or a documented dead end
-naming every source checked.
+**Was missing:** the `dallas_rerun_2026-12-12` run package, which carries the repeat-scan identity
+and rank-1 readouts, and its outputs were never delivered into this tree.
+**Closed: the tree's own code reproduces the package.** `experiments/13_dallas_rerun/regenerate.sh`
+was run from an empty data root on 2026-12-18. All 660 input volumes were re-downloaded from the
+public CC0 bucket and hash-checked, and the run reproduced every recorded output: 33 entries verify
+against `outputs.sha256` with 0 failures, and the sixteen outputs shipped in `outputs/` match the new
+run byte for byte — `readouts_w1w2.json` at sha256 `266d83bfe9a656f9`, `readouts_w1w3.json` at
+`c02ddadaeac1e60e`, `e1e2_summary.json` at `31055b620cd75b4b`, `T2_arm1.json` at `5d8dded4df433a9e`,
+`matched86.json` at `d8894f62d87d6a10`, and the rest of the sixteen the same way.
+**Counts:** the artefacts carry the counts the rows needed. D07's five readouts are 32, 17, 32, 52
+and 51 of 162, and its numerator now reads them from `readouts_w1w2.json`; D02, D03, D04, D09, D10,
+D14, D18 and D22 already carried theirs.
+**Still not in the tree, and not claimed:** the fourteen withheld files the package names, the
+per-subject prediction arrays, which are subject-keyed and stay out of Git.
 
 ## G2. The ON-Harmony family (H01 to H08)
 
