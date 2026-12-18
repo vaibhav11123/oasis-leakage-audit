@@ -11,7 +11,7 @@ this page: edit the CSV and run `make claims`.
 - **denominator**: 347 patients
 - **estimate**: 0.8300
 - **interval**: 0.8040-0.8559, written in the report as 0.804 to 0.856
-- **note**: Fresh fit 2026-12-15 in research/linear_converged_20261215: 16x16 grayscale /255, multinomial logistic regression lbfgs C=1.0 tol=1e-4 max_iter=1000, five folds at seed 20261212, mean probability within patient then argmax. All ten folds stopped below the cap with no ConvergenceWarning (n_iter 219 to 294). Supersedes the 200-iteration run linear_fresh_20261215, which truncated every fold: this cell moved 0.8329 to 0.8300.
+- **note**: Fresh fit 2026-12-15 in research/linear_converged_20261215: 16x16 grayscale /255, multinomial logistic regression lbfgs C=1.0 tol=1e-4 max_iter=1000, five folds at seed 20261212, mean probability within patient then argmax. All ten folds stopped below the cap with no ConvergenceWarning (n_iter 219 to 294). Supersedes the 200-iteration run linear_fresh_20261215, which truncated every fold: this cell moved 0.8329 to 0.8300. Count computed on 2026-12-18 from the run's retained per-fold probability arrays, bundle sha256 8c7d080b, by averaging each patient's slice probabilities and taking the argmax: it reproduces the stored proportion exactly.
 - **source**: linear_converged_20261215, fresh run
 - **checkable here**: yes
 - **provenance**: path:research/linear_converged_20261215/results/cells.json
@@ -63,7 +63,7 @@ this page: edit the CSV and run `make claims`.
 - **denominator**: 86,437 slices
 - **estimate**: 0.8329
 - **interval**: 0.8163-0.8506, written in the report as 0.833 and as 0.816 to 0.851
-- **note**: Out-of-fold over all 86,437 slices, one prediction per slice per split. Intervals resample patients, not slices.
+- **note**: Out-of-fold over all 86,437 slices, one prediction per slice per split. Intervals resample patients, not slices. Count computed on 2026-12-18 from the run's retained per-fold probability arrays, bundle sha256 8c7d080b, by averaging each patient's slice probabilities and taking the argmax: it reproduces the stored proportion exactly.
 - **source**: linear_converged_20261215, fresh run
 - **checkable here**: yes
 - **provenance**: path:research/linear_converged_20261215/results/cells.json
@@ -89,7 +89,7 @@ this page: edit the CSV and run `make claims`.
 - **denominator**: 86,437 slices
 - **estimate**: 0.7546
 - **interval**: 0.7357-0.7726, written in the report as 0.736 to 0.773
-- **note**: Replaces the delivered aggregate 0.746.
+- **note**: Replaces the delivered aggregate 0.746. Count computed on 2026-12-18 from the run's retained per-fold probability arrays, bundle sha256 8c7d080b, by averaging each patient's slice probabilities and taking the argmax: it reproduces the stored proportion exactly.
 - **source**: linear_converged_20261215, fresh run
 - **checkable here**: yes
 - **provenance**: path:research/linear_converged_20261215/results/cells.json
