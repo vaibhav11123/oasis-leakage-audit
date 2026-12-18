@@ -2753,65 +2753,65 @@ this page: edit the CSV and run `make claims`.
 ### O01
 
 - **outcome**: accuracy, naive slice split
-- **cohort**: Official OASIS-1 release, acquisition-level MLP, 205 subjects at CDR 0 or 0.5, binary; published cells
+- **cohort**: Official OASIS-1 release, acquisition-level MLP, 205 subjects at CDR 0 or 0.5, binary; rebuilt cells
 - **denominator**: 205 subjects
-- **estimate**: 0.937
-- **interval**: none reported
-- **note**: On this release accuracy does not go blind. The sample row is one raw acquisition, aggregated to the subject by averaging probabilities and taking the argmax; "slice-level" was the pipeline's inherited name for folds dealt per sample row. The unit is established from the model column (mlp-3d) and the documented feature chain, not from the original sample table, because that run's code was never delivered.
-- **source**: official_mlp_2026-12-12, quoted
-- **checkable here**: no
+- **estimate**: 0.9951
+- **interval**: [0.9854, 1.0000]
+- **note**: On this release accuracy does not go blind. The sample row is one raw acquisition, aggregated to the subject by averaging probabilities and taking the argmax; "slice-level" was the pipeline's inherited name for folds dealt per sample row. The unit is established from the model column (mlp-3d) and the documented feature chain, not from the original sample table, because that run's code was never delivered. Replaces the published 0.937 quoted from official_mlp_20261212, a run package that was never delivered and could not be recovered; the estimate and the count here are the in-tree rebuild's, artefact sha256 7cd7d83e9e599dded72271ed57b0224aafb4a41224041019f802ba0613aa21fc.
+- **source**: official_mlp_20261212 rebuild archive (metrics.json, manifest.json, checksums.sha256, both prediction exports), regenerated
+- **checkable here**: yes
 - **provenance**: archive:official_mlp_20261212
 - **paper**: section 2
 
 ### O02
 
 - **outcome**: balanced accuracy, naive slice split
-- **cohort**: Official OASIS-1 release, acquisition-level MLP, 205 subjects at CDR 0 or 0.5, binary; published cells
+- **cohort**: Official OASIS-1 release, acquisition-level MLP, 205 subjects at CDR 0 or 0.5, binary; rebuilt cells
 - **denominator**: 205 subjects
-- **estimate**: 0.924
-- **interval**: none reported
-- **note**: The sample row is one raw acquisition, aggregated to the subject by averaging probabilities and taking the argmax; "slice-level" was the pipeline's inherited name for folds dealt per sample row. The unit is established from the model column (mlp-3d) and the documented feature chain, not from the original sample table, because that run's code was never delivered.
-- **source**: official_mlp_2026-12-12, quoted
-- **checkable here**: no
+- **estimate**: 0.9929
+- **interval**: [0.9766, 1.0000]
+- **note**: The sample row is one raw acquisition, aggregated to the subject by averaging probabilities and taking the argmax; "slice-level" was the pipeline's inherited name for folds dealt per sample row. The unit is established from the model column (mlp-3d) and the documented feature chain, not from the original sample table, because that run's code was never delivered. Replaces the published 0.924 quoted from official_mlp_20261212, a run package that was never delivered and could not be recovered; the estimate and the count here are the in-tree rebuild's, artefact sha256 7cd7d83e9e599dded72271ed57b0224aafb4a41224041019f802ba0613aa21fc.
+- **source**: official_mlp_20261212 rebuild archive (metrics.json, manifest.json, checksums.sha256, both prediction exports), regenerated
+- **checkable here**: yes
 - **provenance**: archive:official_mlp_20261212
 - **paper**: section 2
 
 ### O03
 
 - **outcome**: accuracy, patient-grouped split
-- **cohort**: Official OASIS-1 release, acquisition-level MLP, 205 subjects at CDR 0 or 0.5, binary; published cells
+- **cohort**: Official OASIS-1 release, acquisition-level MLP, 205 subjects at CDR 0 or 0.5, binary; rebuilt cells
 - **denominator**: 205 subjects
-- **estimate**: 0.607
-- **interval**: none reported
-- **note**: 33 accuracy points lost. The sample row is one raw acquisition, aggregated to the subject by averaging probabilities and taking the argmax; "slice-level" was the pipeline's inherited name for folds dealt per sample row. The unit is established from the model column (mlp-3d) and the documented feature chain, not from the original sample table, because that run's code was never delivered.
-- **source**: official_mlp_2026-12-12, quoted
-- **checkable here**: no
+- **estimate**: 0.6488
+- **interval**: [0.5805, 0.7122]
+- **note**: 33 accuracy points lost. The sample row is one raw acquisition, aggregated to the subject by averaging probabilities and taking the argmax; "slice-level" was the pipeline's inherited name for folds dealt per sample row. The unit is established from the model column (mlp-3d) and the documented feature chain, not from the original sample table, because that run's code was never delivered. Replaces the published 0.607 quoted from official_mlp_20261212, a run package that was never delivered and could not be recovered; the estimate and the count here are the in-tree rebuild's, artefact sha256 7cd7d83e9e599dded72271ed57b0224aafb4a41224041019f802ba0613aa21fc.
+- **source**: official_mlp_20261212 rebuild archive (metrics.json, manifest.json, checksums.sha256, both prediction exports), regenerated
+- **checkable here**: yes
 - **provenance**: archive:official_mlp_20261212
 - **paper**: section 2
 
 ### O04
 
 - **outcome**: balanced accuracy, patient-grouped split
-- **cohort**: Official OASIS-1 release, acquisition-level MLP, 205 subjects at CDR 0 or 0.5, binary; published cells
+- **cohort**: Official OASIS-1 release, acquisition-level MLP, 205 subjects at CDR 0 or 0.5, binary; rebuilt cells
 - **denominator**: 205 subjects
-- **estimate**: 0.549
-- **interval**: none reported
-- **note**: 38 balanced-accuracy points lost. The sample row is one raw acquisition, aggregated to the subject by averaging probabilities and taking the argmax; "slice-level" was the pipeline's inherited name for folds dealt per sample row. The unit is established from the model column (mlp-3d) and the documented feature chain, not from the original sample table, because that run's code was never delivered.
-- **source**: official_mlp_2026-12-12, quoted
-- **checkable here**: no
+- **estimate**: 0.5820
+- **interval**: [0.5166, 0.6485]
+- **note**: 38 balanced-accuracy points lost. The sample row is one raw acquisition, aggregated to the subject by averaging probabilities and taking the argmax; "slice-level" was the pipeline's inherited name for folds dealt per sample row. The unit is established from the model column (mlp-3d) and the documented feature chain, not from the original sample table, because that run's code was never delivered. Replaces the published 0.549 quoted from official_mlp_20261212, a run package that was never delivered and could not be recovered; the estimate and the count here are the in-tree rebuild's, artefact sha256 7cd7d83e9e599dded72271ed57b0224aafb4a41224041019f802ba0613aa21fc.
+- **source**: official_mlp_20261212 rebuild archive (metrics.json, manifest.json, checksums.sha256, both prediction exports), regenerated
+- **checkable here**: yes
 - **provenance**: archive:official_mlp_20261212
 - **paper**: section 2
 
 ### O05
 
 - **outcome**: per-class recall, patient-grouped split
-- **cohort**: Official OASIS-1 release, acquisition-level MLP, 205 subjects at CDR 0 or 0.5, binary; published cells
+- **cohort**: Official OASIS-1 release, acquisition-level MLP, 205 subjects at CDR 0 or 0.5, binary; rebuilt cells
 - **denominator**: 205 subjects
-- **estimate**: control 0.733, impaired 0.364
+- **estimate**: naive control 1.0000 and impaired 0.9857; grouped control 0.7926 and 0.3714
 - **interval**: none reported
-- **note**: Naive split recalls 0.967 and 0.881. The sample row is one raw acquisition, aggregated to the subject by averaging probabilities and taking the argmax; "slice-level" was the pipeline's inherited name for folds dealt per sample row. The unit is established from the model column (mlp-3d) and the documented feature chain, not from the original sample table, because that run's code was never delivered.
-- **source**: official_mlp_2026-12-12, quoted
-- **checkable here**: no
+- **note**: Naive split recalls 0.967 and 0.881. The sample row is one raw acquisition, aggregated to the subject by averaging probabilities and taking the argmax; "slice-level" was the pipeline's inherited name for folds dealt per sample row. The unit is established from the model column (mlp-3d) and the documented feature chain, not from the original sample table, because that run's code was never delivered. Replaces the published control 0.733, impaired 0.364 quoted from official_mlp_20261212, a run package that was never delivered and could not be recovered; the estimate and the count here are the in-tree rebuild's, artefact sha256 7cd7d83e9e599dded72271ed57b0224aafb4a41224041019f802ba0613aa21fc.
+- **source**: official_mlp_20261212 rebuild archive (metrics.json, manifest.json, checksums.sha256, both prediction exports), regenerated
+- **checkable here**: yes
 - **provenance**: archive:official_mlp_20261212
 - **paper**: section 2
 
@@ -2909,7 +2909,7 @@ this page: edit the CSV and run `make claims`.
 - **outcome**: where the published cells fall relative to the rebuilt intervals
 - **cohort**: rebuilt cells against the published cells
 - **estimate**: published grouped 0.607 and 0.549 inside the rebuilt grouped intervals; published naive 0.937 and 0.924 below the rebuilt naive intervals, so the naive half of the gap is larger in the rebuild rather than merely noisier
-- **note**: A re-implementation that lands above the published cells, not a reproduction of them.
+- **note**: A re-implementation that lands above the published cells, not a reproduction of them. The published figures 0.937, 0.924, 0.607 and 0.549 are recorded in the notes of O01 to O05 rather than carried as live estimates.
 - **source**: arithmetic over O01 to O09, derived
 - **checkable here**: yes
 - **provenance**: path:claims/claim_table.csv

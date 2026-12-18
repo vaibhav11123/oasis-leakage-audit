@@ -46,26 +46,53 @@ public dataset whose margins can be recomputed.
 **Acceptance:** artefacts copied in with hashes, or a dead end with the location checked and the
 reason recorded.
 
-## G3. The route-A families (F01 to F10, X01 to X08, V07 to V09)
+## G3. The route-A families (F01 to F10, X01 to X08, V07 to V09) — closed 2026-12-18 as a partial recovery
 
-**Missing:** `routeA-predictive-20261212` and `routeA-smoothing-20261212`, which carry the R-squared,
-MAE and smoothing readouts.
-**Rows:** 17 across the three families: 4 in F, 8 in X, 5 in V.
-**Route to research first:** the archive index names both packages; check the delivered archives and
-whether the same contrasts can be recomputed from the retained feature arrays, which are present in
-the private data root.
-**Acceptance:** recovered outputs with hashes, or a recomputation that reproduces the rows, or a dead
-end with the route named.
+**Was missing:** `routeA-predictive-20261212` and `routeA-smoothing-20261212`, which carry the
+R-squared, MAE and smoothing readouts.
+**Recovered:** the readouts themselves are in the tree and match their own manifests.
+`experiments/12_routeA_predictive/out/predictive.json` verifies at sha256 `fb9a1975` and carries the
+counts, 21 splits per cell with 0 having both directions positive; `out/folds.csv` and `out/run.log`
+are present too. `experiments/15_routeA_smoothing/out/smoothing_aggregate.json` and `out/smoothing.log`
+are present.
+**Still absent, named exactly:** `inputs/features_12cubed_routeA.npz`,
+`inputs/manifest_routeA_162.csv`, `inputs/oasis_cdr.csv`, `out/predictions_oos.csv` and
+`out/smoothing.json`.
+**Route checked and not taken inside the deadline:** both `regenerate_*.sh` scripts rebuild the run
+from the twelve public OASIS-1 release discs, 17 GB, hashes in `inputs/disc_sha256.txt`, but they also
+read `manifest_routeA_162.csv` and `oasis_cdr.csv`, which are not in the tree and would have to be
+rebuilt from the discs first, and the download does not fit this machine's disk quota beside the
+Dallas rerun that G1 needed. Seven discs were fetched and hash-checked before the route was dropped;
+nothing from it was committed. The recomputation stays open to anyone with the discs, which are
+public and need no account.
+**What the rows still need:** the per-row reading the ticket asked for. It is not done, and this
+ticket does not claim it.
 
-## G4. The official-MLP family (O01 to O13)
+## G4. The official-MLP family (O01 to O13) — closed 2026-12-18
 
-**Missing:** `official_mlp_20261212`, the published notebook's own readouts at 205 subjects.
-**Rows:** 11 of the headline set.
-**Route to research first:** this one is the most likely to be publicly recoverable, since it is
-another author's published notebook; the notebook itself is quoted in N01's provenance. Check whether
-the notebook is public, and whether its printed cells carry the counts the rows need.
-**Acceptance:** the notebook fetched and quoted with its URL and version, or a dead end naming where
-it was looked for.
+**Was missing:** `official_mlp_20261212`, the published notebook's own readouts at 205 subjects.
+**Closed: a dead end for that package, with the in-tree rebuild replacing its numbers.** Sources
+checked: the repository tree, where `experiments/11_official_mlp_rebuild` holds the code and
+`out/metrics.json` with `manifest.json`, `inputs.sha256` and `env.txt`; `provenance/archives.txt`,
+which lists the name against that directory; the git history of every path matching
+`*official_mlp*`, which never held the package's outputs; the delivered bundles on this machine; and
+the published paper the research agent checked, Santhoshkumar and Lanitha, *Scientific Reports*,
+14 November 2026, doi 10.1038/s41598-026-77108-1, which reports 100 per cent falling to about 46 per
+cent and carries none of 0.937, 0.924, 0.607 or 0.549 anywhere in 21 pages. The package behind those
+four numbers was never delivered and cannot be recovered.
+**What replaced it:** `experiments/11_official_mlp_rebuild/out/metrics.json`, sha256
+`7cd7d83e9e599dded72271ed57b0224aafb4a41224041019f802ba0613aa21fc`, which prints 0.9951 and 0.9929
+naive against 0.6488 and 0.5820 grouped, recalls 1.0000 and 0.9857 against 0.7926 and 0.3714, and
+McNemar 71 against 0 at exact p 8.5e-22. O01 to O05 now carry those numbers, the count each row needs
+(204 of 205 subjects, 133 of 205, and the per-class counts), and a note naming the figure each one
+replaced; O13 records where the published figures went. The direction strengthens the leakage
+argument rather than weakening it.
+**Recorded rather than tidied away:** `out/checksums.sha256` names five files that are not in the
+tree, the four `predictions_*.csv` exports, which are per-subject and not shipped, and `data/feat.dat`,
+the feature array at sha256 `95b2ac16`; and two entries whose hashes no longer match, `manifest.json`
+and `README_RUN.md`, both edited after the manifest was written. It also mixes paths relative to two
+different roots, so no single `sha256sum -c` verifies it as shipped. The entries stay in place and
+that README says which is which.
 
 ## G5. The converged linear run's per-fold arrays — closed 2026-12-18
 

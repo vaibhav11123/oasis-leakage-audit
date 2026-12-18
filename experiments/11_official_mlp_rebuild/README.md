@@ -41,3 +41,24 @@ without the rows changing hands: predictions_subjects_patient_grouped.csv sha256
 predictions_subjects_slice_random.csv a58bb4a87464df1ed2589cf4e84b386a02e431841981567621257cda6106041e,
 predictions_samples_patient_grouped.csv 7b8c72ff794758c104b9bc470342caf65b4a76144b9e77ec80891aefbcbd51d1,
 predictions_samples_slice_random.csv 7a2b1583fbd97c4397a2cfe67448e704210684abfe1829a955608e12ae9133ee.
+
+## What `out/checksums.sha256` names, and what is here
+
+It was written by the run and is left as it stands rather than trimmed until it passes, because a
+reader who finds the discrepancy named is better served than one who finds it gone.
+
+Eight entries verify: `metrics.json`, `env.txt` and `inputs.sha256` from `out/`, and `train_mlp.py`,
+`regenerate.sh`, `fetch.sh`, `clinical.py` and `features.py` from this directory.
+
+Five entries name files that are not in the repository: the four exports
+`predictions_samples_patient_grouped.csv`, `predictions_samples_slice_random.csv`,
+`predictions_subjects_patient_grouped.csv` and `predictions_subjects_slice_random.csv`, which are
+per-sample and per-subject and are not shipped, and `data/feat.dat`, the feature array at sha256
+`95b2ac16a3e701c0ea93d8d4ae2534fff64f050996bc3f3d19a47f92cfb4aa9a`.
+
+Two entries no longer match their files: `manifest.json` and `README_RUN.md`, both edited after the
+manifest was written, the second by later documentation commits.
+
+The entries are also relative to two different roots, this directory for the code and `out/` for the
+outputs, so no single `sha256sum -c` verifies the file as shipped. Checked on 2026-12-18 with a
+script that tries both roots for each entry: 8 OK, 5 absent, 2 changed, which is the state above.
